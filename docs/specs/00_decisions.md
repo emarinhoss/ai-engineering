@@ -707,3 +707,16 @@ Stage 1 (S3M-8) and that an independent neutral point is needed.
   different gear, not P3's convention); moving the wheel (the tipback rule places it). The value of k and what it costs
   are in `docs/validation/2026-11-28_task12_pd_p9.md`, generated from the P9 record; none is typed here. Override: a
   gear design with its own stowage replaces the scale with the same code.
+- **PD-28 (2026-11-28, owner ruling: rework the main-gear stowage before anything else).** An owner ruling (Éder,
+  2026-11-28), not an agent's assumption. P9 failed its acceptance 1 (no re-size of W/S 13, A 8 reaches a guarantee
+  horizon of 1; `docs/validation/2026-11-28_task12_pd_p9.md`): the climb to 20,000 ft at the sizing's cliff corner C2
+  fails, and the main cause recorded there is the uniformly scaled sponson of PD-27. Of the choices put to the owner
+  (rework the gear stowage first, or return to Stage 1 with the full study of W/S 13, A 7 under PD-4), the owner chose
+  "Rework gear stowage first": PD-27 is treated as the problem; a work package P9b studies other stowages of the main
+  gear on W/S 13, A 8 (retraction into the fuselage, a fixed gear with fairings, a re-shaped sponson, and any other
+  sensible option), each with a fit check against P3's gear boxes and its weight and drag through the routes P9 used,
+  no band added; the choice is recorded as PD-29, which supersedes PD-27; then P9 is run again with it. No other cell
+  is sized: if no stowage gives the lightest design a climbing horizon of at least 1.05 at corner C2, or if P9's
+  acceptance 1 or 2 fails again, the work stops and is reported. P9b and the P9 re-run are made on Opus 5.5 now, as
+  PD-22 and PD-25; Fable 5.1 reviews them later with P5, P7, P8 and P9, and every new report is marked "not yet
+  Fable-reviewed". Nothing was run for this entry. Override: a finding of that review re-opens P9b with the same code.
