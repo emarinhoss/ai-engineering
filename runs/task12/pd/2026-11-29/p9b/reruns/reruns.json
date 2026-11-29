@@ -1,0 +1,3372 @@
+{
+ "inputs": {
+  "commit": "66aef41933c3c2898282f51a78a1f7f69a276be9",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/reruns",
+  "command": "python -m prelim.p9_r1 reruns --design runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json --ledger data/task12/ledger_r1b.yaml --out runs/task12/pd/2026-11-29/p9b/reruns",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Not yet Fable-reviewed (rulings PD-22 and PD-25)",
+  "design": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+  "design_sha256": "4a8cd75f8f0a0b23a0d9b45433bbe7955913c47d5419546dc542fbe3c7ee68e0",
+  "ledger_sha256": "cbc205d381aba76daf0781de5cfb0e14022f03ca4d3d7602d4a9d1ae9473d74a",
+  "seed": null,
+  "seed_note": "no random numbers are drawn in these re-runs",
+  "tree_unchanged_during_run": true
+ },
+ "p3": {
+  "gates": {
+   "1": {
+    "failing": [],
+    "verdict": "pass"
+   },
+   "2": {
+    "circle_radius_error_exact_rho": 2.220446049250313e-16,
+    "circle_radius_error_printed_rho": 9.590045984331219e-06,
+    "parabola_error": 2.220446049250313e-16,
+    "mac_ft": 6.242224683923705,
+    "mac_y_ft": 10.406855675769929,
+    "area_ft2": 283.8444322822614,
+    "mac_rel": 2.220446049250313e-16,
+    "mac_y_rel": 2.220446049250313e-16,
+    "area_rel": 2.220446049250313e-16,
+    "verdict": "pass"
+   },
+   "3": {
+    "components": {
+     "wing": {
+      "loft_wetted_ft2": 523.1008194046843,
+      "loft_whole_ft2": 589.8566154737509,
+      "stage1_ft2": 522.3078800296867,
+      "loft_over_stage1": 0.0015181455331529925,
+      "raymer_form_on_loft_ft2": 524.2806304889,
+      "loft_over_raymer_form": -0.0022503426897833023,
+      "verdict": "pass",
+      "r1_build_up_ft2": 523.2113425883506,
+      "loft_over_r1_build_up": -0.00021124003757166943,
+      "verdict_against_r1_build_up": "pass"
+     },
+     "fuselage": {
+      "loft_wetted_ft2": 282.1658454303695,
+      "loft_whole_ft2": 314.6689657366504,
+      "stage1_ft2": 283.9701610484777,
+      "loft_over_stage1": -0.006353891590039962,
+      "raymer_form_on_loft_ft2": 317.249608610062,
+      "loft_over_raymer_form": -0.11058725441270667,
+      "verdict": "pass",
+      "r1_build_up_ft2": 282.16588413112146,
+      "loft_over_r1_build_up": -1.3715602831254614e-07,
+      "verdict_against_r1_build_up": "pass"
+     },
+     "horizontal_tail": {
+      "loft_wetted_ft2": 284.8437676530177,
+      "loft_whole_ft2": 302.4811857608854,
+      "stage1_ft2": 299.05885989850145,
+      "loft_over_stage1": -0.04753275743212637,
+      "raymer_form_on_loft_ft2": 274.62814351567306,
+      "loft_over_raymer_form": 0.037198023503959066,
+      "verdict": "pass",
+      "r1_build_up_ft2": 284.84376765301766,
+      "loft_over_r1_build_up": 2.220446049250313e-16,
+      "verdict_against_r1_build_up": "pass"
+     },
+     "vertical_tail": {
+      "loft_wetted_ft2": 71.14143983146809,
+      "loft_whole_ft2": 85.46740382507619,
+      "stage1_ft2": 80.37804975097788,
+      "loft_over_stage1": -0.11491458113410391,
+      "raymer_form_on_loft_ft2": 72.08554013256088,
+      "loft_over_raymer_form": -0.013096944260341914,
+      "verdict": "fail",
+      "r1_build_up_ft2": 71.14143983146809,
+      "loft_over_r1_build_up": 0.0,
+      "verdict_against_r1_build_up": "pass"
+     },
+     "sponsons": {
+      "loft_wetted_ft2": 100.01303759699546,
+      "loft_whole_ft2": 108.18302294130545,
+      "stage1_ft2": 123.4755982500255,
+      "loft_over_stage1": -0.1900177928720843,
+      "raymer_form_on_loft_ft2": null,
+      "loft_over_raymer_form": null,
+      "verdict": "fail",
+      "r1_build_up_ft2": 100.01303759699549,
+      "loft_over_r1_build_up": -3.3306690738754696e-16,
+      "verdict_against_r1_build_up": "pass"
+     }
+    },
+    "exposed_planform_ft2": {
+     "wing": 255.12439439849146,
+     "horizontal_tail": 134.66124522686724,
+     "vertical_tail": 35.34644509785274
+    },
+    "tolerance": 0.05,
+    "fuselage_projected_ft2": {
+     "top": 91.61587340656135,
+     "side": 95.00154342288688,
+     "fill_top": 0.8775400018993749,
+     "fill_side": 0.9099695445330227
+    },
+    "total_loft_ft2": 1261.264909916535,
+    "total_stage1_ft2": 1309.190548977669,
+    "failing": [
+     "vertical_tail",
+     "sponsons"
+    ],
+    "verdict": "fail",
+    "failing_against_r1_build_up": [],
+    "verdict_against_r1_build_up": "pass"
+   },
+   "4": {
+    "tank": {
+     "gross_ft3": 86.45372154849184,
+     "usable_ft3": 73.48566331621807,
+     "needed_ft3": 21.83195798129101,
+     "stage1_claim_ft3": 73.48566331597044,
+     "usable_over_claim": 3.369748924342275e-12,
+     "margin_ft3": 51.653705334927054,
+     "span_stations_ft": [
+      1.8062460597112453,
+      19.060977764041763
+     ],
+     "verdict": "pass"
+    },
+    "fuselage_volume": {
+     "by_sections_ft3": 251.89329407852722,
+     "by_surface_ft3": 250.46704171667503,
+     "raymer_7_13_ft3": 238.73320969775148,
+     "sections_over_surface": 0.00569437141141127
+    },
+    "boxes": {
+     "engine": {
+      "lo": [
+       23.560111187401,
+       -0.7826666666666666,
+       -0.9415
+      ],
+      "hi": [
+       27.30377785406767,
+       0.7826666666666666,
+       0.9415
+      ],
+      "volume_ft3": 11.034542356444453,
+      "inside": "fuselage",
+      "clearance_in": 1.5703125,
+      "verdict": "pass"
+     },
+     "payload_bay_forward": {
+      "lo": [
+       1.8,
+       -1.0,
+       -0.38
+      ],
+      "hi": [
+       3.3,
+       1.0,
+       0.97
+      ],
+      "volume_ft3": 4.05,
+      "inside": "fuselage",
+      "clearance_in": 1.20703125,
+      "verdict": "pass"
+     },
+     "payload_bay_aft": {
+      "lo": [
+       3.3,
+       -1.35,
+       -0.38
+      ],
+      "hi": [
+       6.42,
+       1.35,
+       1.17
+      ],
+      "volume_ft3": 13.0572,
+      "inside": "fuselage",
+      "clearance_in": 1.21875,
+      "verdict": "pass"
+     },
+     "avionics_bay": {
+      "lo": [
+       6.5,
+       -1.3,
+       0.16
+      ],
+      "hi": [
+       7.85,
+       1.3,
+       1.25
+      ],
+      "volume_ft3": 3.8258999999999994,
+      "inside": "fuselage",
+      "clearance_in": 3.0,
+      "verdict": "pass"
+     },
+     "nose_gear_leg_1": {
+      "lo": [
+       0.9809974782151969,
+       -0.175,
+       -0.7749999999999999
+      ],
+      "hi": [
+       4.034074194860492,
+       0.175,
+       -0.425
+      ],
+      "volume_ft3": 0.3740018977890485,
+      "inside": "fuselage",
+      "clearance_in": 1.72265625,
+      "verdict": "pass"
+     },
+     "nose_gear_leg_2": {
+      "lo": [
+       4.034074194860492,
+       -0.175,
+       -0.7749999999999999
+      ],
+      "hi": [
+       6.862150911505786,
+       0.175,
+       -0.425
+      ],
+      "volume_ft3": 0.3464393977890485,
+      "inside": "fuselage",
+      "clearance_in": 9.48046875,
+      "verdict": "pass"
+     },
+     "nose_gear_wheel": {
+      "lo": [
+       6.862150911505786,
+       -0.29093422464143165,
+       -1.3194499945852307
+      ],
+      "hi": [
+       8.301050900676248,
+       0.29093422464143165,
+       0.1194499945852307
+      ],
+      "volume_ft3": 1.2047197431123682,
+      "inside": "fuselage",
+      "clearance_in": 5.30859375,
+      "verdict": "pass"
+     },
+     "main_gear_left_leg_1": {
+      "lo": [
+       12.899652021049711,
+       -5.095754382487831,
+       -1.5755703285358196
+      ],
+      "hi": [
+       15.38508107478079,
+       -4.745754382487831,
+       -1.2255703285358195
+      ],
+      "volume_ft3": 0.30446505908205684,
+      "inside": "sponson_left",
+      "clearance_in": 1.3125,
+      "verdict": "pass"
+     },
+     "main_gear_left_leg_2": {
+      "lo": [
+       10.639222967318634,
+       -5.095754382487831,
+       -1.5755703285358196
+      ],
+      "hi": [
+       12.899652021049711,
+       -4.745754382487831,
+       -1.2255703285358195
+      ],
+      "volume_ft3": 0.2769025590820567,
+      "inside": "sponson_left",
+      "clearance_in": 6.55078125,
+      "verdict": "pass"
+     },
+     "main_gear_left_wheel": {
+      "lo": [
+       8.865597980855558,
+       -5.271922163289621,
+       -2.2873828217673577
+      ],
+      "hi": [
+       10.639222967318634,
+       -4.569586601686042,
+       -0.5137578353042812
+      ],
+      "volume_ft3": 2.2093689974450235,
+      "inside": "sponson_left",
+      "clearance_in": 0.99609375,
+      "verdict": "fail"
+     },
+     "main_gear_right_leg_1": {
+      "lo": [
+       12.899652021049711,
+       4.745754382487831,
+       -1.5755703285358196
+      ],
+      "hi": [
+       15.38508107478079,
+       5.095754382487831,
+       -1.2255703285358195
+      ],
+      "volume_ft3": 0.30446505908205684,
+      "inside": "sponson_right",
+      "clearance_in": 1.3125,
+      "verdict": "pass"
+     },
+     "main_gear_right_leg_2": {
+      "lo": [
+       10.639222967318634,
+       4.745754382487831,
+       -1.5755703285358196
+      ],
+      "hi": [
+       12.899652021049711,
+       5.095754382487831,
+       -1.2255703285358195
+      ],
+      "volume_ft3": 0.2769025590820567,
+      "inside": "sponson_right",
+      "clearance_in": 6.55078125,
+      "verdict": "pass"
+     },
+     "main_gear_right_wheel": {
+      "lo": [
+       8.865597980855558,
+       4.569586601686042,
+       -2.2873828217673577
+      ],
+      "hi": [
+       10.639222967318634,
+       5.271922163289621,
+       -0.5137578353042812
+      ],
+      "volume_ft3": 2.2093689974450235,
+      "inside": "sponson_right",
+      "clearance_in": 0.99609375,
+      "verdict": "fail"
+     },
+     "wing_carry_through": {
+      "lo": [
+       11.493580377948765,
+       -1.8062460597112453,
+       -0.7058002433017536
+      ],
+      "hi": [
+       15.190752789077555,
+       1.8062460597112453,
+       0.5729260817161903
+      ],
+      "volume_ft3": 17.078676724210425,
+      "inside": null
+     },
+     "turret": {
+      "lo": [
+       2.4399936955379924,
+       -0.45,
+       -2.2562460597112453
+      ],
+      "hi": [
+       3.3399936955379927,
+       0.45,
+       -1.3562460597112453
+      ],
+      "volume_ft3": 0.7290000000000003,
+      "inside": null
+     }
+    },
+    "overlaps": [],
+    "payload_bay": {
+     "bay_ft3": 17.1072,
+     "needed_ft3": 16.666666666666668,
+     "centroid_x_ft": 4.313124999999999,
+     "verdict": "pass"
+    },
+    "avionics_bay": {
+     "bay_ft3": 3.8258999999999994,
+     "needed_ft3": 3.2182125188251813,
+     "centroid_x_ft": 7.175,
+     "verdict": "pass"
+    },
+    "clearance_required_in": 1.0,
+    "legs": {
+     "nose": {
+      "leg_ft": 6.42560342787582,
+      "pivot_x": 1.155997478215197,
+      "stowed_axle_x": 7.581600906091017
+     },
+     "main_left": {
+      "leg_ft": 5.457670600693692,
+      "pivot_x": 15.210081074780788,
+      "stowed_axle_x": 9.752410474087096
+     },
+     "main_right": {
+      "leg_ft": 5.457670600693692,
+      "pivot_x": 15.210081074780788,
+      "stowed_axle_x": 9.752410474087096
+     }
+    },
+    "spar_fractions": [
+     0.15,
+     0.6
+    ],
+    "failing": [
+     "box main_gear_left_wheel: clearance 1.00 in",
+     "box main_gear_right_wheel: clearance 1.00 in"
+    ],
+    "verdict": "fail"
+   },
+   "5": {
+    "perimeter": {
+     "largest_slope_change_per_ft": 0.0014116166634441135,
+     "at_x_ft": 1.7198891591854948
+    },
+    "area": {
+     "largest_slope_change_per_ft": 0.0012259400385973551,
+     "at_x_ft": 10.396807439760964
+    },
+    "bound": 0.01,
+    "steps": 4000,
+    "judged_from_x_over_length": 0.05,
+    "aft_body_angle_deg": {
+     "side": 9.94463891916201,
+     "top": 14.09909961149154,
+     "bottom": 14.09909961149154
+    },
+    "aft_body_guides_deg": [
+     12.0,
+     30.0
+    ],
+    "aft_body_over_pusher_guide": false,
+    "verdict": "pass"
+   },
+   "6": {
+    "rotation_deg": 10.0,
+    "propeller_clearance_in": 16.923194189593204,
+    "propeller_clearance_stage1_expression_in": 20.95914276475365,
+    "propeller_clearance_record_in": 16.606011672067083,
+    "propeller_clearance_required_in": 9.0,
+    "lowest_point_at_rotation_in": 48.67275645584249,
+    "lowest_part_at_rotation": "fuselage",
+    "first_to_touch": "propeller",
+    "angle_at_first_touch_deg": 14.90793712430542,
+    "touch_angles_deg": {
+     "propeller": 14.90793712430542,
+     "fuselage": 23.936213773614636,
+     "wing": 65.96194730598455,
+     "horizontal_tail": 30.229154775176553,
+     "vertical_tail": 30.240749832385497,
+     "sponson_left": 84.87005466863287,
+     "sponson_right": 84.87005466863287,
+     "spinner": 23.52773121247638
+    },
+    "cg_angle_at_main_wheel_deg": 15.000000000000005,
+    "tipback_needed_deg": 15.0,
+    "overturn_deg": {
+     "cg_full": 62.97704845183374,
+     "cg_empty": 62.75161870811684
+    },
+    "overturn_max_deg": 63.0,
+    "verdict": "pass"
+   },
+   "9": {
+    "propeller_plane_x_ft": 31.138993859198102,
+    "disc_radius_ft": 3.4543345136976806,
+    "behind_plane_ft": {
+     "fuselage": -0.14999999999999858,
+     "wing": -12.660155381352766,
+     "horizontal_tail": -0.8805181098114083,
+     "vertical_tail": -1.6029507384941866,
+     "sponson_left": null,
+     "sponson_right": null,
+     "turret": -27.79900016366011
+    },
+    "failing": {},
+    "verdict": "pass"
+   },
+   "7": {
+    "verdict": "not run",
+    "reason": "r1 changes neither the STL writer nor the parts it writes (P3's row 7 passed)"
+   },
+   "10": {
+    "verdict": "not run",
+    "reason": "the mesh is P3's (P3's row 10: +0.77 % at most from the base mesh to four times finer)"
+   },
+   "8": {
+    "components": {
+     "wing": {
+      "loft_wetted_ft2": 523.1008194046843,
+      "loft_whole_ft2": 589.8566154737509,
+      "openvsp_default_mesh_wetted_ft2": 533.493998550811,
+      "openvsp_default_mesh_whole_ft2": 588.7585926092365,
+      "openvsp_fine_mesh_wetted_ft2": 538.0936570978837,
+      "openvsp_fine_mesh_whole_ft2": 589.1620463884385,
+      "wetted_rel_default": -0.019481342197585905,
+      "wetted_rel_fine": -0.027862877577967904,
+      "whole_rel_fine": 0.0011789100970949207,
+      "verdict": "pass"
+     },
+     "fuselage": {
+      "loft_wetted_ft2": 282.1658454303695,
+      "loft_whole_ft2": 314.6689657366504,
+      "openvsp_default_mesh_wetted_ft2": 280.5356420483103,
+      "openvsp_default_mesh_whole_ft2": 311.50318952695216,
+      "openvsp_fine_mesh_wetted_ft2": 282.71727826470715,
+      "openvsp_fine_mesh_whole_ft2": 314.16013824862796,
+      "wetted_rel_default": 0.005811038377000255,
+      "wetted_rel_fine": -0.0019504744730223234,
+      "whole_rel_fine": 0.0016196436978257456,
+      "verdict": "pass"
+     },
+     "horizontal_tail": {
+      "loft_wetted_ft2": 284.8437676530177,
+      "loft_whole_ft2": 302.4811857608854,
+      "openvsp_default_mesh_wetted_ft2": 283.66397819501753,
+      "openvsp_default_mesh_whole_ft2": 301.94927202794685,
+      "openvsp_fine_mesh_wetted_ft2": 284.8581114962117,
+      "openvsp_fine_mesh_whole_ft2": 302.18342055442395,
+      "wetted_rel_default": 0.00415910918794582,
+      "wetted_rel_fine": -5.0354343496206155e-05,
+      "whole_rel_fine": 0.0009853790320963896,
+      "verdict": "pass"
+     },
+     "vertical_tail": {
+      "loft_wetted_ft2": 71.14143983146809,
+      "loft_whole_ft2": 85.46740382507619,
+      "openvsp_default_mesh_wetted_ft2": 71.90073234727616,
+      "openvsp_default_mesh_whole_ft2": 85.26781427807065,
+      "openvsp_fine_mesh_wetted_ft2": 72.13795508615662,
+      "openvsp_fine_mesh_whole_ft2": 85.35490535784291,
+      "wetted_rel_default": -0.010560289040461135,
+      "wetted_rel_fine": -0.013814021391351683,
+      "whole_rel_fine": 0.0013180082241510682,
+      "verdict": "pass"
+     },
+     "sponsons": {
+      "loft_wetted_ft2": 100.01303759699546,
+      "loft_whole_ft2": 108.18302294130545,
+      "openvsp_default_mesh_wetted_ft2": 96.48090180280693,
+      "openvsp_default_mesh_whole_ft2": 103.9840985676731,
+      "openvsp_fine_mesh_wetted_ft2": 99.02089911494147,
+      "openvsp_fine_mesh_whole_ft2": 109.58228961354837,
+      "wetted_rel_default": 0.0366096888419194,
+      "wetted_rel_fine": 0.010019485693644636,
+      "whole_rel_fine": -0.012769095053384527,
+      "verdict": "fail"
+     }
+    },
+    "tolerance": 0.02,
+    "openvsp": "OpenVSP 3.57.1",
+    "failing": [
+     "sponsons"
+    ],
+    "judged_on": "OpenVSP's default surface mesh, as conceptual/openvsp_model.py uses it",
+    "verdict": "fail"
+   }
+  },
+  "moved_masses": {
+   "moved": [
+    {
+     "item": "payload",
+     "weight_lb": 500.0,
+     "station_r0_ft": 2.8899936955379926,
+     "station_p3_ft": 4.313124999999999,
+     "note": "volume centre of the two payload-bay boxes; the turret's share of the 500 lb is not known and is not split off",
+     "shift_ft": 1.4231313044620069,
+     "moment_change_lb_ft": 711.5656522310035
+    },
+    {
+     "item": "avionics",
+     "weight_lb": 96.54637556475544,
+     "station_r0_ft": 7.175,
+     "station_p3_ft": 7.175,
+     "note": "centre of the avionics box",
+     "shift_ft": 0.0,
+     "moment_change_lb_ft": 0.0
+    }
+   ],
+   "moment_change_lb_ft": 711.5656522310035,
+   "cg_shift_takeoff_weight_ft": 0.19283738970068767,
+   "cg_shift_zero_fuel_weight_ft": 0.2741249478576821,
+   "cg_shift_takeoff_weight_mac": 0.030892414077520036,
+   "cg_shift_zero_fuel_weight_mac": 0.04391462366993399,
+   "static_margin_r0": {
+    "full": 0.1092662212719378,
+    "empty": 0.09073377872806118
+   },
+   "static_margin_with_shift_stage1_neutral_point": {
+    "full": 0.07837380719441776,
+    "empty": 0.04681915505812719
+   },
+   "gear_up_and_down": [
+    {
+     "item": "nose gear",
+     "weight_lb": 103.34579004785051,
+     "station_gear_down_ft": 1.155997478215197,
+     "leg_mid_point_gear_up_ft": 4.368799192153107,
+     "stowed_axle_ft": 7.581600906091017,
+     "retracts": "aft"
+    },
+    {
+     "item": "main gear",
+     "weight_lb": 237.84375112279156,
+     "station_gear_down_ft": 15.210081074780788,
+     "leg_mid_point_gear_up_ft": 12.481245774433942,
+     "stowed_axle_ft": 9.752410474087096,
+     "retracts": "forward"
+    }
+   ],
+   "not_moved": "every other station of r0 (engine, nose gear down, main gear down, systems, wing, tails, fuel)"
+  },
+  "sponson_need": {
+   "length_needed_ft": 6.686149760591898,
+   "length_r0_ft": 11.301675728900195,
+   "depth_needed_ft": 1.9402916531297432,
+   "depth_r0_ft": 2.3096024813190454,
+   "length_needed_per_tyre": 3.995010719051193,
+   "depth_needed_per_tyre": 1.1593347785935137,
+   "note": "a box-shaped least size; a body with curved ends needs more"
+  },
+  "loft": {
+   "fuselage_length_ft": 30.988993859198104,
+   "propeller_plane_x_ft": 31.138993859198102,
+   "sponson": {
+    "a": 5.650837864450097,
+    "b": 0.7681938687865522,
+    "c": 1.1548012406595227
+   },
+   "sponson_centre": [
+    10.1243269967757,
+    -4.920754382487831,
+    -1.4005703285358195
+   ]
+  }
+ },
+ "p4": {
+  "layout": {
+   "x_le": 10.146892241407057,
+   "arm": 13.727470053805463,
+   "ht_area": 146.6406099335596,
+   "vt_area": 39.41259672010291,
+   "x_main": 15.16919586602054,
+   "x_nose": 1.155997478215197,
+   "payload_x": 4.313124999999999,
+   "avionics_x": 7.175,
+   "weights": {
+    "wing": 455.8721971040243,
+    "horizontal_tail": 106.33768332882734,
+    "vertical_tail": 33.100934373855075,
+    "fuselage": 253.28702567588064,
+    "main_gear": 237.84375112279156,
+    "nose_gear": 103.34579004785051,
+    "installed_engine": 296.79999999999995,
+    "sponsons": 155.57925379503212,
+    "fuel_system": 92.56155944160615,
+    "flight_controls": 78.64281053158051,
+    "hydraulics": 3.6899776196693974,
+    "avionics": 96.54637556475544,
+    "electrical": 182.16177581097025
+   },
+   "tail_te_straight": true,
+   "nose_gear_up_x": 4.368799192153107,
+   "main_gear_up_ahead_ft": 2.728835300346846
+  },
+  "x_le_stage1_ft": 10.261189574239168,
+  "x_le_p4_ft": 10.146892241407057,
+  "wing_p4_minus_stage1_ft": -0.11429733283211085,
+  "x_main_stage1_ft": 15.210081074780788,
+  "x_main_p4_ft": 15.16919586602054,
+  "neutral_point": {
+   "independent_power_off_ft": 13.600175931388861,
+   "stage1_method_ft": 13.684753427300585,
+   "difference_mac": -0.013549255304690559,
+   "Cma_fus_multhopp_per_rad": 0.18914930995771156,
+   "Cma_fus_raymer_16_22_per_rad": 0.10461986025062622,
+   "fuselage_moment": {
+    "ahead_of_wing_ft3": 297.68727693626136,
+    "behind_wing_ft3": 37.451389920626504,
+    "total_ft3": 335.1386668568879
+   },
+   "dah_da": 0.5476635275497215,
+   "tail_term": 0.9461926481531826,
+   "CLa_w": 5.292485995522761,
+   "x_ac_ft": 11.707448412387983,
+   "x_ach_ft": 25.434918466193444,
+   "power_on": {
+    "loiter": {
+     "x_np_ft": 13.63394615398416,
+     "Fp_alpha_over_qS": 0.021976039183785382,
+     "x_p_ft": 31.138993859198102,
+     "shift_mac": 0.00540996588640447
+    },
+    "cruise_out": {
+     "x_np_ft": 13.640643060294318,
+     "Fp_alpha_over_qS": 0.026344142697012185,
+     "x_p_ft": 31.138993859198102,
+     "shift_mac": 0.006482805562843014
+    },
+    "climb_sea_level": {
+     "x_np_ft": 13.653799653397687,
+     "Fp_alpha_over_qS": 0.03493536545961971,
+     "x_p_ft": 31.138993859198102,
+     "shift_mac": 0.008590482516101861
+    }
+   },
+   "shift_by_fuselage_multhopp_mac": -0.030318809600723612,
+   "shift_by_fuselage_raymer_mac": -0.016769554296033155,
+   "propeller": {
+    "side_force_factor": 98.804015022732,
+    "blade_c_over_D": {
+     "0.3": 0.06708053185745025,
+     "0.6": 0.09227113789043476,
+     "0.9": 0.0560903274262681
+    },
+    "points": {
+     "loiter": {
+      "T_c": 0.1599363035675625,
+      "f": 1.1319238836129688,
+      "CY_psi0_3155_6": 0.12383286037776453,
+      "side_force_ratio": 1.187129277511422,
+      "CY_psi": 0.16639916559377246,
+      "thrust_lb": 224.1326013290477,
+      "V_fps": 152.21216708614594,
+      "rho": 0.0012672738224019863,
+      "beta_at_075R_deg": 17.353644975053985,
+      "plane_behind_fuselage_ft": 0.15
+     },
+     "cruise_out": {
+      "T_c": 0.08297561825153615,
+      "f": 1.069618544061352,
+      "CY_psi0_3155_6": 0.15709373084719971,
+      "side_force_ratio": 1.187129277511422,
+      "CY_psi": 0.19947376897200353,
+      "thrust_lb": 250.43768147916433,
+      "V_fps": 223.38035113720326,
+      "rho": 0.0012672738224019863,
+      "beta_at_075R_deg": 24.58948428345448,
+      "plane_behind_fuselage_ft": 0.15
+     },
+     "climb_sea_level": {
+      "T_c": 0.37338049691621467,
+      "f": 1.279019846907438,
+      "CY_psi0_3155_6": 0.17421747486726363,
+      "side_force_ratio": 1.187129277511422,
+      "CY_psi": 0.26452517733420294,
+      "thrust_lb": 1092.9368463628236,
+      "V_fps": 160.62499521054144,
+      "rho": 0.0023769957643675808,
+      "beta_at_075R_deg": 28.706811950561228,
+      "plane_behind_fuselage_ft": 0.15
+     }
+    }
+   }
+  },
+  "row1": {
+   "gear_up/empty_weight_x0.95": {
+    "x_cg_full_ft": 12.905707562866718,
+    "x_cg_empty_ft": 12.898153432153007,
+    "sm_full": 0.11125334374949444,
+    "sm_empty": 0.11246351017191845,
+    "weight_full_lb": 3585.187070441433,
+    "weight_empty_lb": 2490.9806776960013
+   },
+   "gear_up/empty_weight_x1": {
+    "x_cg_full_ft": 12.966718865919969,
+    "x_cg_empty_ft": 12.985188060098412,
+    "sm_full": 0.10147937595074157,
+    "sm_empty": 0.09852062404518946,
+    "weight_full_lb": 3689.9755271622753,
+    "weight_empty_lb": 2595.7691344168434,
+    "verdict": "pass",
+    "power_on": {
+     "loiter": {
+      "sm_full": 0.10688934183714603,
+      "sm_empty": 0.10393058993159393
+     },
+     "cruise_out": {
+      "sm_full": 0.10796218151358458,
+      "sm_empty": 0.10500342960803248
+     },
+     "climb_sea_level": {
+      "sm_full": 0.11006985846684343,
+      "sm_empty": 0.10711110656129133
+     }
+    },
+    "stage1_method": {
+     "sm_full": 0.11502863125543213,
+     "sm_empty": 0.11206987934988002
+    }
+   },
+   "gear_up/empty_weight_x1.05": {
+    "x_cg_full_ft": 13.024360641742208,
+    "x_cg_empty_ft": 13.065468361179171,
+    "sm_full": 0.09224520404233685,
+    "sm_empty": 0.08565977632730558,
+    "weight_full_lb": 3794.7639838831174,
+    "weight_empty_lb": 2700.5575911376854
+   },
+   "gear_down/empty_weight_x0.95": {
+    "x_cg_full_ft": 12.989707795515068,
+    "x_cg_empty_ft": 13.019052221413586,
+    "sm_full": 0.09779656561321794,
+    "sm_empty": 0.09309560924199148,
+    "weight_full_lb": 3585.187070441433,
+    "weight_empty_lb": 2490.9806776960013
+   },
+   "gear_down/empty_weight_x1": {
+    "x_cg_full_ft": 13.052629162696537,
+    "x_cg_empty_ft": 13.107312515788113,
+    "sm_full": 0.08771660688576025,
+    "sm_empty": 0.07895637221615466,
+    "weight_full_lb": 3689.9755271622753,
+    "weight_empty_lb": 2595.7691344168434
+   },
+   "gear_down/empty_weight_x1.05": {
+    "x_cg_full_ft": 13.112075513782294,
+    "x_cg_empty_ft": 13.188723365390505,
+    "sm_full": 0.07819334329051414,
+    "sm_empty": 0.065914411420982,
+    "weight_full_lb": 3794.7639838831174,
+    "weight_empty_lb": 2700.5575911376854
+   }
+  },
+  "envelope": {
+   "forward": {
+    "rotation_ft": 12.845458059996961,
+    "trim_ft": 7.132857404610803,
+    "trim_leg": "loiter_start",
+    "trim_CL": 0.8306299487067985,
+    "forward_limit_ft": 12.845458059996961
+   },
+   "aft_limit_ft": 13.288064697192675,
+   "x_np_ft": 13.600175931388861,
+   "payload_on": {
+    "loadings": 132,
+    "outside_envelope": 0,
+    "too_far_aft": 0,
+    "too_far_forward": 0,
+    "x_cg_min_ft": 12.891336682697615,
+    "x_cg_max_ft": 13.188723365390505,
+    "static_margin_min": 0.065914411420982,
+    "static_margin_max": 0.1135555486358572,
+    "nose_load_min": 0.14132908461165405,
+    "nose_load_max": 0.15553109362971132,
+    "nose_load_outside_limits": 0,
+    "nose_load_outside_optimum": 31,
+    "tipback_min_deg": 14.432955884383551,
+    "overturn_max_deg": 63.00061167453047
+   },
+   "payload_off": {
+    "loadings": 132,
+    "outside_envelope": 132,
+    "too_far_aft": 132,
+    "too_far_forward": 0,
+    "x_cg_min_ft": 14.298262109265305,
+    "x_cg_max_ft": 15.205393685934544,
+    "static_margin_min": -0.2571547542464754,
+    "static_margin_max": -0.11183291426120935,
+    "nose_load_min": -0.0025831233464519597,
+    "nose_load_max": 0.05518512105104669,
+    "nose_load_outside_limits": 58,
+    "nose_load_outside_optimum": 66,
+    "tipback_min_deg": -0.2695195078340068,
+    "overturn_max_deg": 60.31444050327223
+   },
+   "payload_on_by_empty_weight_factor": {
+    "0.95": {
+     "loadings": 44,
+     "outside_envelope": 0,
+     "too_far_aft": 0,
+     "too_far_forward": 0,
+     "x_cg_min_ft": 12.891336682697615,
+     "x_cg_max_ft": 13.019052221413586,
+     "static_margin_min": 0.09309560924199148,
+     "static_margin_max": 0.1135555486358572,
+     "nose_load_min": 0.1534370373631523,
+     "nose_load_max": 0.15553109362971132,
+     "nose_load_outside_limits": 0,
+     "nose_load_outside_optimum": 22,
+     "tipback_min_deg": 15.611369696129481,
+     "overturn_max_deg": 63.00061167453047
+    },
+    "1": {
+     "loadings": 44,
+     "outside_envelope": 0,
+     "too_far_aft": 0,
+     "too_far_forward": 0,
+     "x_cg_min_ft": 12.963447826151056,
+     "x_cg_max_ft": 13.107312515788113,
+     "static_margin_min": 0.07895637221615466,
+     "static_margin_max": 0.10200339421899415,
+     "nose_load_min": 0.14713866835901881,
+     "nose_load_max": 0.15104094331283402,
+     "nose_load_outside_limits": 0,
+     "nose_load_outside_optimum": 9,
+     "tipback_min_deg": 14.99999999978911,
+     "overturn_max_deg": 62.87751553584325
+    },
+    "1.05": {
+     "loadings": 44,
+     "outside_envelope": 0,
+     "too_far_aft": 0,
+     "too_far_forward": 0,
+     "x_cg_min_ft": 13.024360641742208,
+     "x_cg_max_ft": 13.188723365390505,
+     "static_margin_min": 0.065914411420982,
+     "static_margin_max": 0.09224520404233685,
+     "nose_load_min": 0.14132908461165405,
+     "nose_load_max": 0.1467987746486489,
+     "nose_load_outside_limits": 0,
+     "nose_load_outside_optimum": 0,
+     "tipback_min_deg": 14.432955884383551,
+     "overturn_max_deg": 62.761466086469774
+    }
+   },
+   "row3": "fail",
+   "row3_payload_on_only": "pass",
+   "row4": "fail",
+   "row4_payload_on_only": "pass",
+   "gear_down_loadings": 132
+  },
+  "rotation": {
+   "x_cg_ft": 13.052629162696537,
+   "limit": 1.0,
+   "p2_section_moment": {
+    "V_kt": 41.292194696557,
+    "Cm_without_tail": -0.8300851155095118,
+    "CL_tail_needed": -0.9000045155047167,
+    "main_wheel_load_lb": 3444.9687680229517,
+    "cm_wing": -0.07290328
+   },
+   "ledger_section_moment": {
+    "V_kt": 41.292194696557,
+    "Cm_without_tail": -0.8300851155095118,
+    "CL_tail_needed": -0.9000045155047167,
+    "main_wheel_load_lb": 3444.9687680229517,
+    "cm_wing": -0.07290328
+   },
+   "used_of_limit": 0.9000045155047167,
+   "verdict": "pass"
+  },
+  "trim": {
+   "legs": {
+    "cruise_out_start": {
+     "CL_wing": 0.4033062752105219,
+     "x_cg_ft": 12.968791725090853,
+     "CL_tail": 0.009252347354922613
+    },
+    "cruise_out_end": {
+     "CL_wing": 0.38567046858295345,
+     "x_cg_ft": 12.973752810674712,
+     "CL_tail": 0.005746948557671398
+    },
+    "loiter_start": {
+     "CL_wing": 0.8306299487067985,
+     "x_cg_ft": 12.973752810674712,
+     "CL_tail": 0.10299558529729688
+    },
+    "loiter_end": {
+     "CL_wing": 0.675759970390601,
+     "x_cg_ft": 12.985213191012601,
+     "CL_tail": 0.07054932649245865
+    },
+    "cruise_back_start": {
+     "CL_wing": 0.3738692916851482,
+     "x_cg_ft": 12.985213191012601,
+     "CL_tail": 0.003910834879644912
+    },
+    "cruise_back_end": {
+     "CL_wing": 0.35464336391585716,
+     "x_cg_ft": 12.985197123094645,
+     "CL_tail": -0.00033402582931435374
+    }
+   },
+   "limit": 0.5,
+   "largest": 0.10299558529729688,
+   "verdict": "pass",
+   "clean_stall_forward_cg_reported": {
+    "CL_wing": 1.275993,
+    "x_cg_ft": 12.966718865919969,
+    "CL_tail": 0.19867120713613923
+   },
+   "zero_fuel_weight_lb": 2595.7691344168434
+  },
+  "ground": {
+   "propeller_clearance_in": 16.520815968130094,
+   "propeller_clearance_needed_in": 9.0,
+   "tipback_needed_deg": 15.0,
+   "overturn_limit_deg": 63.0,
+   "main_wheel_behind_root_le_over_root_chord": 0.6112878653625059
+  },
+  "static_margin": {
+   "full": 0.10147937595074157,
+   "empty": 0.09852062404518946
+  },
+  "stage1_static_margin": {
+   "full": 0.1092662212719378,
+   "empty": 0.09073377872806118
+  },
+  "neutral_point_difference_mac": -0.013549255304690559,
+  "ballast": {
+   "ballast_every_loading_lb": 471.0,
+   "with_that_ballast": {
+    "loadings": 132,
+    "outside_envelope": 0,
+    "too_far_aft": 0,
+    "too_far_forward": 0,
+    "nose_load_min": 0.13445375017815814,
+    "nose_load_max": 0.1504818672307008,
+    "nose_load_outside_limits": 0,
+    "tipback_min_deg": 13.758145248946866
+   }
+  },
+  "payload_off": {
+   "aftmost_loading": {
+    "gear": "down",
+    "empty_weight_factor": 1.05,
+    "tank_order": "outboard_first",
+    "fuel_lb": 0.0,
+    "weight_lb": 2200.5575911376854,
+    "x_cg_ft": 15.205393685934544,
+    "static_margin": -0.2571547542464754
+   },
+   "ballast_at_payload_station_lb": 470.10821278320185
+  },
+  "extension_needed_ft": 2.094241461174658,
+  "extension_used_ft": 2.0890569038181788,
+  "tail_rearmost_ft": {
+   "horizontal_tail": 30.14417841655458,
+   "vertical_tail": 29.4217457878718
+  },
+  "propeller_plane_unextended_ft": 29.049936955379923,
+  "multhopp_over_16_22": 1.9386580206778157,
+  "rows": {
+   "row1_R13": "pass",
+   "row3_envelope_payload_on": "pass",
+   "row4_nose_load_payload_on": "pass",
+   "rotation_tail_lift": "pass",
+   "trim_tail_lift": "pass",
+   "propeller_ground_clearance": "pass",
+   "tails_clear_of_disc": "pass",
+   "overturn": "fail",
+   "row3_envelope_payload_off_no_ballast": "fail",
+   "with_ballast": "pass"
+  },
+  "mac_ft": 6.242224683923704,
+  "tanks": {
+   "tanks": [
+    {
+     "y_from_ft": 1.8062460597112453,
+     "y_to_ft": 3.522032981169568,
+     "gross_ft3_per_side": 6.421164112144658,
+     "centre_behind_root_le_ft": 2.838617339776126
+    },
+    {
+     "y_from_ft": 3.522032981169568,
+     "y_to_ft": 5.400083443571571,
+     "gross_ft3_per_side": 6.421164112144162,
+     "centre_behind_root_le_ft": 2.713407534011155
+    }
+   ],
+   "centre_chord_fraction": 0.36803208387303926,
+   "spar_fractions": [
+    0.15,
+    0.6
+   ],
+   "gross_ft3_per_side": 12.84232822428883,
+   "available_gross_ft3_per_side": 43.21478801259854
+  },
+  "tailplane_root_le_behind_wing_root_te_ft": 3.7083304259882617
+ },
+ "p5": {
+  "weights": {
+   "takeoff": 3689.9776196693974,
+   "zero_fuel": 2595.7712269239655,
+   "payload_off_no_ballast": 2095.7712269239655,
+   "payload_off_with_ballast": 2566.7712269239655,
+   "payload_off_full_fuel_with_ballast": 3660.9776196693974
+  },
+  "ballast_lb": 471.0,
+  "row1": {
+   "row": 1,
+   "points": [
+    {
+     "altitude": "sea_level",
+     "weight": "takeoff",
+     "record": 2.5643555320862896,
+     "cs23_mean_geometric_chord": 2.5890624169475447,
+     "cs23_mean_aerodynamic_chord": 2.5643555320862896,
+     "mu_mgc": 10.793905999270956,
+     "k_mgc": 0.5902008673213777,
+     "deviation": 0.009634734556933422,
+     "deviation_with_mac": 0.0
+    },
+    {
+     "altitude": "sea_level",
+     "weight": "zero_fuel",
+     "record": 2.945204443748894,
+     "cs23_mean_geometric_chord": 2.9835528361812615,
+     "cs23_mean_aerodynamic_chord": 2.9452041462026557,
+     "mu_mgc": 7.593138362053219,
+     "k_mgc": 0.518257197818727,
+     "deviation": 0.013020621544205913,
+     "deviation_with_mac": -1.010273629198366e-07
+    },
+    {
+     "altitude": "mission_altitude",
+     "weight": "takeoff",
+     "record": 2.878260033703021,
+     "cs23_mean_geometric_chord": 2.897141647240926,
+     "cs23_mean_aerodynamic_chord": 2.878260033703021,
+     "mu_mgc": 19.9848628643211,
+     "k_mgc": 0.6955418115167528,
+     "deviation": 0.00656007911613643,
+     "deviation_with_mac": 0.0
+    },
+    {
+     "altitude": "mission_altitude",
+     "weight": "zero_fuel",
+     "record": 3.445794569246406,
+     "cs23_mean_geometric_chord": 3.477907679085054,
+     "cs23_mean_aerodynamic_chord": 3.4457941049145377,
+     "mu_mgc": 14.05865762456137,
+     "k_mgc": 0.6390742038806176,
+     "deviation": 0.009319507937372906,
+     "deviation_with_mac": -1.3475320681521907e-07
+    }
+   ],
+   "mean_geometric_chord_ft": 5.95655555126305,
+   "mean_aerodynamic_chord_ft": 6.242224683923704,
+   "tolerance": 0.05,
+   "worst_deviation": 0.013020621544205913,
+   "verdict": "pass",
+   "evidence_class": "partly independent (same physics, second text: CS-23 Amendment 4)"
+  },
+  "row2": {
+   "row": 2,
+   "points": [
+    {
+     "altitude": "sea_level",
+     "weight": "takeoff",
+     "mu": 10.299933750438965,
+     "K_14_6": 0.5810243713458872,
+     "K_integrated": 0.579225912019733,
+     "peak_at_chords": 11.906,
+     "deviation": -0.003095325110009317,
+     "n_14_6": 2.5643555320862896,
+     "n_integrated": 2.5595133431268406,
+     "n_record": 2.5643555320862896
+    },
+    {
+     "altitude": "sea_level",
+     "weight": "zero_fuel",
+     "mu": 7.245646024001616,
+     "K_14_6": 0.5082375581873503,
+     "K_integrated": 0.5053378616726742,
+     "peak_at_chords": 11.38,
+     "deviation": -0.005705395966834725,
+     "n_14_6": 2.945204146202656,
+     "n_integrated": 2.9341059863122414,
+     "n_record": 2.945204443748894
+    },
+    {
+     "altitude": "mission_altitude",
+     "weight": "takeoff",
+     "mu": 19.070275721135456,
+     "K_14_6": 0.6886193175091949,
+     "K_integrated": 0.6871608584186648,
+     "peak_at_chords": 12.644,
+     "deviation": -0.0021179468153834646,
+     "n_14_6": 2.8782600337030204,
+     "n_integrated": 2.8742819788461773,
+     "n_record": 2.878260033703021
+    },
+    {
+     "altitude": "mission_altitude",
+     "weight": "zero_fuel",
+     "mu": 13.415277302106027,
+     "K_14_6": 0.6307918304007624,
+     "K_integrated": 0.6293193806330986,
+     "peak_at_chords": 12.252,
+     "deviation": -0.0023342879484160584,
+     "n_14_6": 3.4457941049145377,
+     "n_integrated": 3.4400849172111285,
+     "n_record": 3.445794569246406
+    }
+   ],
+   "H_chords": 12.5,
+   "tolerance": 0.05,
+   "worst_deviation": 0.005705395966834725,
+   "verdict": "pass",
+   "evidence_class": "independent of Raymer's text (a time integration of NACA Report 1206's plunge equation); it re-derives the factor with the model it came from, so it checks (14.6) and its use, not the model",
+   "indicial": {
+    "wagner": {
+     "equation": "(5), printed p. 3 (PDF page 6), right column",
+     "what": "transient lift after a unit jump in angle of attack, normalized to 1, infinite aspect ratio (from NACA Rep. 681, R. T. Jones)",
+     "form": "phi(s) = 1 - sum A_i exp(-b_i s), s in chords",
+     "A": [
+      0.165,
+      0.335
+     ],
+     "b": [
+      0.09,
+      0.6
+     ]
+    },
+    "kussner": {
+     "equation": "(6), printed p. 3 (PDF page 6), right column",
+     "what": "transient lift on penetration of a sharp-edge gust, normalized to 1, infinite aspect ratio (from NACA Rep. 681)",
+     "form": "psi(s) = 1 - sum A_i exp(-b_i s), s in chords",
+     "A": [
+      0.236,
+      0.513,
+      0.171
+     ],
+     "b": [
+      0.116,
+      0.728,
+      4.84
+     ]
+    }
+   }
+  },
+  "row3": {
+   "row": 3,
+   "points": [
+    {
+     "altitude": "sea_level",
+     "altitude_ft": 0.0,
+     "speed": "V_C",
+     "V_eas_kt": 110.0,
+     "U_de_fps": 30.0,
+     "n_up": 2.5643555320862896,
+     "n_down": -0.5643555320862896,
+     "K": 0.5810243713458872,
+     "mu": 10.299933750438965,
+     "W_lb": 3689.9776196693974,
+     "weight": "takeoff"
+    },
+    {
+     "altitude": "sea_level",
+     "altitude_ft": 0.0,
+     "speed": "V_D",
+     "V_eas_kt": 165.0,
+     "U_de_fps": 15.0,
+     "n_up": 2.183999405329601,
+     "n_down": -0.18399940532960102,
+     "K": 0.5782894154396209,
+     "mu": 10.158522964303321,
+     "W_lb": 3689.9776196693974,
+     "weight": "takeoff"
+    },
+    {
+     "altitude": "sea_level",
+     "altitude_ft": 0.0,
+     "speed": "level_top_speed",
+     "V_eas_kt": 188.60386525644233,
+     "U_de_fps": 15.0,
+     "n_up": 2.3603346287649174,
+     "n_down": -0.3603346287649174,
+     "K": 0.576737877013727,
+     "mu": 10.079434642456533,
+     "W_lb": 3689.9776196693974,
+     "weight": "takeoff"
+    },
+    {
+     "altitude": "mission_altitude",
+     "altitude_ft": 20000.0,
+     "speed": "V_C",
+     "V_eas_kt": 110.0,
+     "U_de_fps": 30.0,
+     "n_up": 2.878260033703021,
+     "n_down": -0.8782600337030209,
+     "K": 0.6886193175091949,
+     "mu": 19.070275721135456,
+     "W_lb": 3689.9776196693974,
+     "weight": "takeoff"
+    },
+    {
+     "altitude": "mission_altitude",
+     "altitude_ft": 20000.0,
+     "speed": "V_D",
+     "V_eas_kt": 165.0,
+     "U_de_fps": 15.0,
+     "n_up": 2.443796731630907,
+     "n_down": -0.4437967316309068,
+     "K": 0.6838505148954216,
+     "mu": 18.47778354867135,
+     "W_lb": 3689.9776196693974,
+     "weight": "takeoff"
+    },
+    {
+     "altitude": "mission_altitude",
+     "altitude_ft": 20000.0,
+     "speed": "level_top_speed",
+     "V_eas_kt": 123.20398427760806,
+     "U_de_fps": 26.398913378834166,
+     "n_up": 2.8602621394835337,
+     "n_down": -0.8602621394835337,
+     "K": 0.6876821190850131,
+     "mu": 18.95151513634707,
+     "W_lb": 3689.9776196693974,
+     "weight": "takeoff"
+    },
+    {
+     "altitude": "sea_level",
+     "altitude_ft": 0.0,
+     "speed": "V_C",
+     "V_eas_kt": 110.0,
+     "U_de_fps": 30.0,
+     "n_up": 2.9452041462026557,
+     "n_down": -0.9452041462026557,
+     "K": 0.5082375581873503,
+     "mu": 7.245646024001616,
+     "W_lb": 2595.7712269239655,
+     "weight": "zero_fuel"
+    },
+    {
+     "altitude": "sea_level",
+     "altitude_ft": 0.0,
+     "speed": "V_D",
+     "V_eas_kt": 165.0,
+     "U_de_fps": 15.0,
+     "n_up": 2.4705635779988846,
+     "n_down": -0.4705635779988846,
+     "K": 0.5052661996669385,
+     "mu": 7.146168442384064,
+     "W_lb": 2595.7712269239655,
+     "weight": "zero_fuel"
+    },
+    {
+     "altitude": "sea_level",
+     "altitude_ft": 0.0,
+     "speed": "level_top_speed",
+     "V_eas_kt": 188.60386525644233,
+     "U_de_fps": 15.0,
+     "n_up": 2.688480896773325,
+     "n_down": -0.6884808967733251,
+     "K": 0.5035835723434096,
+     "mu": 7.090532552035768,
+     "W_lb": 2595.7712269239655,
+     "weight": "zero_fuel"
+    },
+    {
+     "altitude": "mission_altitude",
+     "altitude_ft": 20000.0,
+     "speed": "V_C",
+     "V_eas_kt": 110.0,
+     "U_de_fps": 30.0,
+     "n_up": 3.4457941049145377,
+     "n_down": -1.4457941049145377,
+     "K": 0.6307918304007624,
+     "mu": 13.415277302106027,
+     "W_lb": 2595.7712269239655,
+     "weight": "zero_fuel"
+    },
+    {
+     "altitude": "mission_altitude",
+     "altitude_ft": 20000.0,
+     "speed": "V_D",
+     "V_eas_kt": 165.0,
+     "U_de_fps": 15.0,
+     "n_up": 2.876127792763639,
+     "n_down": -0.8761277927636391,
+     "K": 0.6251154359344726,
+     "mu": 12.998479616054537,
+     "W_lb": 2595.7712269239655,
+     "weight": "zero_fuel"
+    },
+    {
+     "altitude": "mission_altitude",
+     "altitude_ft": 20000.0,
+     "speed": "level_top_speed",
+     "V_eas_kt": 123.20398427760806,
+     "U_de_fps": 26.398913378834166,
+     "n_up": 3.4213622309172402,
+     "n_down": -1.4213622309172402,
+     "K": 0.6296743908861823,
+     "mu": 13.331733351258439,
+     "W_lb": 2595.7712269239655,
+     "weight": "zero_fuel"
+    }
+   ],
+   "manoeuvre": {
+    "takeoff": {
+     "W_lb": 3689.9776196693974,
+     "CL_max": 1.275993,
+     "CL_neg": -0.7917236999999999,
+     "positive_corner_kt": 106.93633987163201,
+     "negative_corner_kt": 93.43446274925269,
+     "negative_corner_below_V_C": true,
+     "negative_stall_at_V_C": -2.494845695402272,
+     "positive_at_V_C": 3.8,
+     "positive_at_V_D": 3.8,
+     "negative_at_V_C": -1.8,
+     "negative_at_V_D": -0.0
+    },
+    "zero_fuel": {
+     "W_lb": 2595.7712269239655,
+     "CL_max": 1.275993,
+     "CL_neg": -0.7917236999999999,
+     "positive_corner_kt": 89.69054363265525,
+     "negative_corner_kt": 78.36613604005197,
+     "negative_corner_below_V_C": true,
+     "negative_stall_at_V_C": -3.546508523199905,
+     "positive_at_V_C": 3.8,
+     "positive_at_V_D": 3.8,
+     "negative_at_V_C": -1.8,
+     "negative_at_V_D": -0.0
+    }
+   },
+   "worst_up": {
+    "altitude": "mission_altitude",
+    "altitude_ft": 20000.0,
+    "speed": "V_C",
+    "V_eas_kt": 110.0,
+    "U_de_fps": 30.0,
+    "n_up": 3.4457941049145377,
+    "n_down": -1.4457941049145377,
+    "K": 0.6307918304007624,
+    "mu": 13.415277302106027,
+    "W_lb": 2595.7712269239655,
+    "weight": "zero_fuel"
+   },
+   "worst_down": {
+    "altitude": "mission_altitude",
+    "altitude_ft": 20000.0,
+    "speed": "V_C",
+    "V_eas_kt": 110.0,
+    "U_de_fps": 30.0,
+    "n_up": 3.4457941049145377,
+    "n_down": -1.4457941049145377,
+    "K": 0.6307918304007624,
+    "mu": 13.415277302106027,
+    "W_lb": 2595.7712269239655,
+    "weight": "zero_fuel"
+   },
+   "margin_up": 0.3542058950854621,
+   "margin_down": 0.2542058950854622,
+   "gust_inside": true,
+   "manoeuvre_inside": true,
+   "verdict": "pass",
+   "limits": {
+    "positive": 3.8,
+    "negative_gust": -1.7,
+    "negative_manoeuvre": -1.8
+   },
+   "evidence_class": "coding check of the ruled rule (Stage 1's own formula) with the negative manoeuvre added from measured data (P2)"
+  },
+  "row5": {
+   "row": 5,
+   "cases": {
+    "payload_off_no_ballast": {
+     "W_lb": 2095.7712269239655,
+     "W_S": 7.383520649226204,
+     "points": [
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 3.1886888601776615,
+       "n_down": -1.1886888601776615,
+       "K": 0.46170338233331015,
+       "mu": 5.8499825793867695,
+       "W_lb": 2095.7712269239655
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 15.0,
+       "n_up": 2.653426690982265,
+       "n_down": -0.6534266909822648,
+       "K": 0.4586684256609729,
+       "mu": 5.769666467120936,
+       "W_lb": 2095.7712269239655
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 188.60386525644233,
+       "U_de_fps": 15.0,
+       "n_up": 2.8976559828565476,
+       "n_down": -0.8976559828565476,
+       "K": 0.4569517515104513,
+       "mu": 5.724747216546443,
+       "W_lb": 2095.7712269239655
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 3.837586589476194,
+       "n_down": -1.837586589476194,
+       "K": 0.5908710996474438,
+       "mu": 10.831213428726214,
+       "W_lb": 2095.7712269239655
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 15.0,
+       "n_up": 3.173532056807084,
+       "n_down": -1.1735320568070842,
+       "K": 0.5847110687669891,
+       "mu": 10.49469972181132,
+       "W_lb": 2095.7712269239655
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 123.20398427760806,
+       "U_de_fps": 26.398913378834166,
+       "n_up": 3.8084440000534903,
+       "n_down": -1.8084440000534903,
+       "K": 0.5896570492432591,
+       "mu": 10.763761795641656,
+       "W_lb": 2095.7712269239655
+      }
+     ],
+     "manoeuvre": {
+      "W_lb": 2095.7712269239655,
+      "CL_max": 1.275993,
+      "CL_neg": -0.7917236999999999,
+      "positive_corner_kt": 80.5907850042683,
+      "negative_corner_kt": 70.4153210073714,
+      "negative_corner_below_V_C": true,
+      "negative_stall_at_V_C": -4.392619128603443,
+      "positive_at_V_C": 3.8,
+      "positive_at_V_D": 3.8,
+      "negative_at_V_C": -1.8,
+      "negative_at_V_D": -0.0
+     },
+     "largest_up": 3.837586589476194,
+     "lowest_down": -1.837586589476194,
+     "inside_at_V_C_V_D": false,
+     "operating_limit": [
+      {
+       "altitude_ft": 0.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 2500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 5000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 7500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 10000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 12500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 15000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 17500.0,
+       "V_eas_kt": 107.8997829553161,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      },
+      {
+       "altitude_ft": 20000.0,
+       "V_eas_kt": 104.82363412999608,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      },
+      {
+       "altitude_ft": 22500.0,
+       "V_eas_kt": 101.9270925679815,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      },
+      {
+       "altitude_ft": 23000.0,
+       "V_eas_kt": 101.36847538290229,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      },
+      {
+       "altitude_ft": 25000.0,
+       "V_eas_kt": 99.20036885086454,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      },
+      {
+       "altitude_ft": 27500.0,
+       "V_eas_kt": 96.63367523020437,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      },
+      {
+       "altitude_ft": 30000.0,
+       "V_eas_kt": 94.21718345348312,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      }
+     ],
+     "lowest_altitude_limited_below_V_C_ft": 17500.0
+    },
+    "payload_off_with_ballast": {
+     "W_lb": 2566.7712269239655,
+     "W_S": 9.042880306954586,
+     "points": [
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 2.9578367285780587,
+       "n_down": -0.9578367285780587,
+       "K": 0.5058232513499693,
+       "mu": 7.164697544213955,
+       "W_lb": 2566.7712269239655
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 15.0,
+       "n_up": 2.480057545913854,
+       "n_down": -0.4800575459138541,
+       "K": 0.5028469158425303,
+       "mu": 7.066331327818803,
+       "W_lb": 2566.7712269239655
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 188.60386525644233,
+       "U_de_fps": 15.0,
+       "n_up": 2.6993452049509044,
+       "n_down": -0.6993452049509044,
+       "K": 0.5011615703646014,
+       "mu": 7.011317002577387,
+       "W_lb": 2566.7712269239655
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 3.4655386341666268,
+       "n_down": -1.4655386341666268,
+       "K": 0.6287800101969994,
+       "mu": 13.265401597449998,
+       "W_lb": 2566.7712269239655
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 15.0,
+       "n_up": 2.8911361072462194,
+       "n_down": -0.8911361072462194,
+       "K": 0.6230764555894206,
+       "mu": 12.85326038218843,
+       "W_lb": 2566.7712269239655
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 123.20398427760806,
+       "U_de_fps": 26.398913378834166,
+       "n_up": 3.4408746184890413,
+       "n_down": -1.4408746184890413,
+       "K": 0.6276571585027708,
+       "mu": 13.182791001032667,
+       "W_lb": 2566.7712269239655
+      }
+     ],
+     "manoeuvre": {
+      "W_lb": 2566.7712269239655,
+      "CL_max": 1.275993,
+      "CL_neg": -0.7917236999999999,
+      "positive_corner_kt": 89.18812429762858,
+      "negative_corner_kt": 77.92715261590071,
+      "negative_corner_below_V_C": true,
+      "negative_stall_at_V_C": -3.5865778313228773,
+      "positive_at_V_C": 3.8,
+      "positive_at_V_D": 3.8,
+      "negative_at_V_C": -1.8,
+      "negative_at_V_D": -0.0
+     },
+     "largest_up": 3.4655386341666268,
+     "lowest_down": -1.4655386341666268,
+     "inside_at_V_C_V_D": true,
+     "operating_limit": [
+      {
+       "altitude_ft": 0.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 2500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 5000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 7500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 10000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 12500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 15000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 17500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 20000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 22500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 23000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 25000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 27500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 30000.0,
+       "V_eas_kt": 109.13811469574136,
+       "limited_by": "negative",
+       "at_or_above_V_C": false
+      }
+     ],
+     "lowest_altitude_limited_below_V_C_ft": 30000.0
+    },
+    "payload_off_full_fuel_with_ballast": {
+     "W_lb": 3660.9776196693974,
+     "W_S": 12.897831358653667,
+     "points": [
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 2.572515356969253,
+       "n_down": -0.5725153569692529,
+       "K": 0.5794648864819588,
+       "mu": 10.218985270651304,
+       "W_lb": 3660.9776196693974
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 15.0,
+       "n_up": 2.1901460356133655,
+       "n_down": -0.19014603561336552,
+       "K": 0.5767231110921328,
+       "mu": 10.07868584973806,
+       "W_lb": 3660.9776196693974
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 188.60386525644233,
+       "U_de_fps": 15.0,
+       "n_up": 2.367377642620464,
+       "n_down": -0.3673776426204638,
+       "K": 0.5751677638306246,
+       "mu": 10.000219092998153,
+       "W_lb": 3660.9776196693974
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 2.8898826966601545,
+       "n_down": -0.8898826966601545,
+       "K": 0.687435054878258,
+       "mu": 18.920400016479427,
+       "W_lb": 3660.9776196693974
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 15.0,
+       "n_up": 2.452668686973243,
+       "n_down": -0.4526686869732428,
+       "K": 0.6826452001622983,
+       "mu": 18.332564314805246,
+       "W_lb": 3660.9776196693974
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 123.20398427760806,
+       "U_de_fps": 26.398913378834166,
+       "n_up": 2.871757668095742,
+       "n_down": -0.871757668095742,
+       "K": 0.686493686736811,
+       "mu": 18.802572786121296,
+       "W_lb": 3660.9776196693974
+      }
+     ],
+     "manoeuvre": {
+      "W_lb": 3660.9776196693974,
+      "CL_max": 1.275993,
+      "CL_neg": -0.7917236999999999,
+      "positive_corner_kt": 106.51529788602765,
+      "negative_corner_kt": 93.06658189820573,
+      "negative_corner_below_V_C": true,
+      "negative_stall_at_V_C": -2.5146083196745286,
+      "positive_at_V_C": 3.8,
+      "positive_at_V_D": 3.8,
+      "negative_at_V_C": -1.8,
+      "negative_at_V_D": -0.0
+     },
+     "largest_up": 2.8898826966601545,
+     "lowest_down": -0.8898826966601545,
+     "inside_at_V_C_V_D": true,
+     "operating_limit": [
+      {
+       "altitude_ft": 0.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 2500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 5000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 7500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 10000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 12500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 15000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 17500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 20000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 22500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 23000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 25000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 27500.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      },
+      {
+       "altitude_ft": 30000.0,
+       "V_eas_kt": 165.0,
+       "limited_by": null,
+       "at_or_above_V_C": true
+      }
+     ],
+     "lowest_altitude_limited_below_V_C_ft": null
+    }
+   },
+   "operating_case": "payload_off_with_ballast",
+   "hypothetical_case": "payload_off_no_ballast",
+   "ballast_lb": 471.0,
+   "p4b_chosen": "P4's route on r1 (prelim/p9_r1.p4_route)",
+   "verdict": "reported (no verdict; operating limit for P8 under PD-13)",
+   "evidence_class": "coding check of the ruled rule at a lighter weight; no verdict"
+  },
+  "r0": {
+   "V_C_kt": 110.0,
+   "V_D_kt": 165.0,
+   "level_top_speed_kt": {
+    "sea_level": 188.60386525644233,
+    "mission_altitude": 123.20398427760806
+   },
+   "note": "the baseline of this record is r1 (P5's key names are kept so that P8 reads it)"
+  },
+  "row4": {
+   "cases": {
+    "cs23_speeds": {
+     "points": [
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 50.0,
+       "n_up": 3.6484373615792407,
+       "n_down": -1.6484373615792407,
+       "K": 0.5902008673213777,
+       "mu": 10.793905999270956,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 25.0,
+       "n_up": 3.00478810863975,
+       "n_down": -1.00478810863975,
+       "K": 0.5875075974904798,
+       "mu": 10.64571332446214,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 188.60386525644233,
+       "U_de_fps": 25.0,
+       "n_up": 3.303553742959487,
+       "n_down": -1.3035537429594868,
+       "K": 0.5859793614932968,
+       "mu": 10.562832023248147,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 50.0,
+       "n_up": 4.161902745401543,
+       "n_down": -2.161902745401543,
+       "K": 0.6955418115167528,
+       "mu": 19.9848628643211,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 25.0,
+       "n_up": 3.4311269943620615,
+       "n_down": -1.4311269943620615,
+       "K": 0.6908981342516286,
+       "mu": 19.363955490561654,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 123.20398427760806,
+       "U_de_fps": 43.99818896472361,
+       "n_up": 4.13175888073088,
+       "n_down": -2.13175888073088,
+       "K": 0.6946293872848183,
+       "mu": 19.860406666865497,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 50.0,
+       "n_up": 4.305921393635437,
+       "n_down": -2.3059213936354372,
+       "K": 0.518257197818727,
+       "mu": 7.593138362053219,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 25.0,
+       "n_up": 3.499652164026284,
+       "n_down": -1.4996521640262839,
+       "K": 0.5153084579146666,
+       "mu": 7.4888899570604295,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 188.60386525644233,
+       "U_de_fps": 25.0,
+       "n_up": 3.870322430405591,
+       "n_down": -1.870322430405591,
+       "K": 0.513638226897315,
+       "mu": 7.430585837329595,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 50.0,
+       "n_up": 5.129846131808423,
+       "n_down": -3.1298461318084234,
+       "K": 0.6390742038806176,
+       "mu": 14.05865762456137,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 25.0,
+       "n_up": 4.1688836964699085,
+       "n_down": -2.168883696469908,
+       "K": 0.633512745022479,
+       "mu": 13.621870830300514,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 123.20398427760806,
+       "U_de_fps": 43.99818896472361,
+       "n_up": 5.0888324157914715,
+       "n_down": -3.0888324157914715,
+       "K": 0.6379796532649814,
+       "mu": 13.971107007818992,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      }
+     ],
+     "largest_up_V_C_V_D": 5.129846131808423,
+     "lowest_down_V_C_V_D": -3.1298461318084234
+    },
+    "ruled_held_30": {
+     "points": [
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 2.5643555320862896,
+       "n_down": -0.5643555320862896,
+       "K": 0.5810243713458872,
+       "mu": 10.299933750438965,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 30.0,
+       "n_up": 3.3679988106592016,
+       "n_down": -1.3679988106592016,
+       "K": 0.5782894154396209,
+       "mu": 10.158522964303321,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 188.60386525644233,
+       "U_de_fps": 30.0,
+       "n_up": 3.7206692575298352,
+       "n_down": -1.7206692575298352,
+       "K": 0.576737877013727,
+       "mu": 10.079434642456533,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 2.878260033703021,
+       "n_down": -0.8782600337030209,
+       "K": 0.6886193175091949,
+       "mu": 19.070275721135456,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 30.0,
+       "n_up": 3.8875934632618137,
+       "n_down": -1.8875934632618137,
+       "K": 0.6838505148954216,
+       "mu": 18.47778354867135,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 123.20398427760806,
+       "U_de_fps": 30.0,
+       "n_up": 3.1140212623013124,
+       "n_down": -1.1140212623013124,
+       "K": 0.6876821190850131,
+       "mu": 18.95151513634707,
+       "W_lb": 3689.9776196693974,
+       "weight": "takeoff"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 2.9452041462026557,
+       "n_down": -0.9452041462026557,
+       "K": 0.5082375581873503,
+       "mu": 7.245646024001616,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 30.0,
+       "n_up": 3.9411271559977687,
+       "n_down": -1.9411271559977687,
+       "K": 0.5052661996669385,
+       "mu": 7.146168442384064,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "sea_level",
+       "altitude_ft": 0.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 188.60386525644233,
+       "U_de_fps": 30.0,
+       "n_up": 4.37696179354665,
+       "n_down": -2.3769617935466503,
+       "K": 0.5035835723434096,
+       "mu": 7.090532552035768,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_C",
+       "V_eas_kt": 110.0,
+       "U_de_fps": 30.0,
+       "n_up": 3.4457941049145377,
+       "n_down": -1.4457941049145377,
+       "K": 0.6307918304007624,
+       "mu": 13.415277302106027,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "V_D",
+       "V_eas_kt": 165.0,
+       "U_de_fps": 30.0,
+       "n_up": 4.752255585527278,
+       "n_down": -2.752255585527278,
+       "K": 0.6251154359344726,
+       "mu": 12.998479616054537,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      },
+      {
+       "altitude": "mission_altitude",
+       "altitude_ft": 20000.0,
+       "speed": "level_top_speed",
+       "V_eas_kt": 123.20398427760806,
+       "U_de_fps": 30.0,
+       "n_up": 3.7516612477602362,
+       "n_down": -1.7516612477602362,
+       "K": 0.6296743908861823,
+       "mu": 13.331733351258439,
+       "W_lb": 2595.7712269239655,
+       "weight": "zero_fuel"
+      }
+     ],
+     "largest_up_V_C_V_D": 4.752255585527278,
+     "lowest_down_V_C_V_D": -2.752255585527278
+    }
+   },
+   "weight_cost": "not re-run on r1 (O-2; PD-8)",
+   "verdict": "reported (no verdict)"
+  },
+  "acceptance": [
+   {
+    "row": 1,
+    "verdict": "pass"
+   },
+   {
+    "row": 2,
+    "verdict": "pass"
+   },
+   {
+    "row": 3,
+    "verdict": "pass"
+   },
+   {
+    "row": 5,
+    "verdict": "reported (no verdict; operating limit for P8 under PD-13)"
+   }
+  ]
+ },
+ "p7": {
+  "row1": {
+   "row": 1,
+   "airload_largest_error": 3.3306690738754696e-16,
+   "airload_tolerance": 1e-09,
+   "uniform": {
+    "strips": 20,
+    "V_error": 8.64834515505928e-15,
+    "M_error": 1.7022319459710023e-14
+   },
+   "elliptic_check_grid": {
+    "strips": 20000,
+    "V_error": 1.323401172615673e-07,
+    "M_error": 3.111921451827337e-07
+   },
+   "elliptic_run_stations": {
+    "strips": 23,
+    "V_error": 0.0041567668920285536,
+    "M_error": 0.009152138003375946
+   },
+   "closed_form_tolerance": 1e-06,
+   "verdict": "pass",
+   "note": "the elliptic check on the run's own stations is reported, not judged: the tolerance is for the method, on the check grid",
+   "evidence_class": "coding check"
+  },
+  "row2": {
+   "row": 2,
+   "schrenk_ybar_ft_stations": 10.23450649769119,
+   "schrenk_ybar_ft_exact": 10.259509213350535,
+   "lattice_level": "fine",
+   "alpha_deg": 4.0,
+   "deviation": -0.010917846609506454,
+   "tolerance": 0.05,
+   "verdict": "pass",
+   "used": "schrenk",
+   "evidence_class": "partly independent (the study's own vortex lattice against Schrenk's approximation, same planform)"
+  },
+  "row3": {
+   "row": 3,
+   "cases": [
+    "+3.8 takeoff weight",
+    "+3.8 zero-fuel weight",
+    "worst gust up (P5 row 3)",
+    "worst gust down (P5 row 3)",
+    "-1.8 takeoff weight",
+    "-1.8 zero-fuel weight"
+   ],
+   "least_margin_by_case": {
+    "+3.8 takeoff weight": -2.4424906541753444e-13,
+    "+3.8 zero-fuel weight": 0.0,
+    "worst gust up (P5 row 3)": 0.182172438894733,
+    "worst gust down (P5 row 3)": 2.6786890888708084,
+    "-1.8 takeoff weight": 1.4056857388039412,
+    "-1.8 zero-fuel weight": 1.620569521758625
+   },
+   "least_margin": -2.4424906541753444e-13,
+   "every_station_sized": true,
+   "verdict": "pass",
+   "root_moment_case": "+3.8 takeoff weight",
+   "root_shear_case": "+3.8 zero-fuel weight",
+   "evidence_class": "coding check of the sizing (every station is sized to the envelope of the ruled cases, so the governing case is at zero margin by construction); the content is whether a sizing exists and what margin the other cases keep"
+  },
+  "row4": {
+   "row": 4,
+   "fits": true,
+   "largest_caps_share_of_depth": 0.012115420263449106,
+   "least_fit_discriminant_in2": 34.211738518054226,
+   "skin_in": 0.06,
+   "verdict": "pass",
+   "evidence_class": "layout construction on the loft's section with an assumed skin"
+  },
+  "row5": {
+   "row": 5,
+   "spar_lb": 60.622781045035495,
+   "caps_lb": 19.77050194833214,
+   "web_lb": 40.852279096703356,
+   "r0_wing_lb": 455.8721971040243,
+   "share": 0.132981966064498,
+   "heavier_than_wing": false,
+   "verdict": "reported (no tolerance)",
+   "evidence_class": "independent of the statistical wing weight (bottom-up spar, typical material values with a judged knock-down); no tolerance"
+  },
+  "cases": [
+   {
+    "name": "+3.8 takeoff weight",
+    "kind": "ruled",
+    "n": 3.8,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "fuel_lb": 1094.206392745432,
+    "speed": "V_D",
+    "speeds_kt": {
+     "positive_corner": 106.93633987163201,
+     "V_C": 110.0,
+     "V_D": 165.0
+    },
+    "by_speed": {
+     "positive_corner": {
+      "V_kt": 106.93633987163201,
+      "q_psf": 38.714945928386754,
+      "x_cg_ft": 12.966718865919969,
+      "CL_wing": 1.1920924979159064,
+      "CL_tail": 0.18044637909911002,
+      "L_wing_lb": 13099.930504293388,
+      "L_tail_lb": 921.9844504503222,
+      "airload_error": 0.0,
+      "root_M_ult_lbft": 70447.58672467708,
+      "root_V_ult_lb": 4285.968333133292
+     },
+     "V_C": {
+      "V_kt": 110.0,
+      "q_psf": 40.96504126405404,
+      "x_cg_ft": 12.966718865919969,
+      "CL_wing": 1.1284350745618903,
+      "CL_tail": 0.16661874320791475,
+      "L_wing_lb": 13121.103253781175,
+      "L_tail_lb": 900.8117009625335,
+      "airload_error": 0.0,
+      "root_M_ult_lbft": 70610.10620633212,
+      "root_V_ult_lb": 4301.84789524913
+     },
+     "V_D": {
+      "V_kt": 165.0,
+      "q_psf": 92.1713428441216,
+      "x_cg_ft": 12.966718865919969,
+      "CL_wing": 0.5199438934635843,
+      "CL_tail": 0.03444257188476491,
+      "L_wing_lb": 13602.939813488278,
+      "L_tail_lb": 418.9751412554323,
+      "airload_error": -1.1102230246251565e-16,
+      "root_M_ult_lbft": 74308.62575719276,
+      "root_V_ult_lb": 4663.225315029457
+     }
+    },
+    "L_wing_lb": 13602.939813488278,
+    "L_tail_lb": 418.9751412554323,
+    "V_ult_lb": [
+     4663.225315029457,
+     4078.691104933855,
+     3780.035405893348,
+     4040.611682983838,
+     4538.904626715049,
+     4984.889771717775,
+     6160.615838756265,
+     6323.271120535046,
+     6068.935930377848,
+     5533.012508232003,
+     5009.444449753105,
+     4499.196295485035,
+     4003.2926519478015,
+     3522.834845354141,
+     3059.022735806807,
+     2613.184292188059,
+     2186.817279094972,
+     1781.6507824968446,
+     1399.7413468862837,
+     1043.634828743,
+     716.6688108250205,
+     423.63594915457736,
+     172.74058438061002,
+     0.0
+    ],
+    "M_ult_lbft": [
+     74308.62575719276,
+     69102.21291086993,
+     66686.022845552,
+     64431.57987326796,
+     59315.81634456153,
+     53637.85647349675,
+     52858.410291009925,
+     49866.15050025731,
+     46418.30527452901,
+     39508.72025909336,
+     33230.32036541377,
+     27567.81721743522,
+     22504.739039042077,
+     18023.349590667647,
+     14104.544389385419,
+     10727.716637999822,
+     7870.581251371233,
+     5508.938393027156,
+     3616.3450427650982,
+     2163.637122891311,
+     1118.1857091499628,
+     442.6111074623909,
+     92.08832721877575,
+     0.0
+    ],
+    "cap_margin": [
+     -7.438494264988549e-15,
+     1.7763568394002505e-15,
+     1.1102230246251565e-15,
+     -1.9984014443252818e-15,
+     8.881784197001252e-15,
+     -1.176836406102666e-14,
+     6.661338147750939e-15,
+     -6.994405055138486e-15,
+     6.439293542825908e-15,
+     -4.3298697960381105e-15,
+     -2.6645352591003757e-15,
+     7.993605777301127e-15,
+     2.220446049250313e-16,
+     7.771561172376096e-15,
+     -1.0103029524088925e-14,
+     2.6201263381153694e-14,
+     -2.275957200481571e-14,
+     -8.992806499463768e-15,
+     7.771561172376096e-15,
+     2.220446049250313e-14,
+     -5.284661597215745e-14,
+     -1.199040866595169e-14,
+     -2.4424906541753444e-13,
+     null
+    ],
+    "web_margin": [
+     0.05921156324591159,
+     0.11366159587232905,
+     0.14794492848179375,
+     0.02714699388376074,
+     4.440892098500626e-16,
+     4.440892098500626e-16,
+     4.440892098500626e-16,
+     -1.1102230246251565e-16,
+     2.220446049250313e-16,
+     2.220446049250313e-16,
+     2.220446049250313e-16,
+     2.220446049250313e-16,
+     0.0,
+     4.440892098500626e-16,
+     2.220446049250313e-16,
+     4.440892098500626e-16,
+     4.440892098500626e-16,
+     4.440892098500626e-16,
+     4.440892098500626e-16,
+     4.440892098500626e-16,
+     2.220446049250313e-16,
+     4.440892098500626e-16,
+     6.661338147750939e-16,
+     null
+    ],
+    "min_cap_margin": -2.4424906541753444e-13,
+    "min_web_margin": -1.1102230246251565e-16
+   },
+   {
+    "name": "+3.8 zero-fuel weight",
+    "kind": "ruled",
+    "n": 3.8,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "fuel_lb": 0.0,
+    "speed": "V_D",
+    "speeds_kt": {
+     "positive_corner": 89.69054363265522,
+     "V_C": 110.0,
+     "V_D": 165.0
+    },
+    "by_speed": {
+     "positive_corner": {
+      "V_kt": 89.69054363265522,
+      "q_psf": 27.234621195840017,
+      "x_cg_ft": 12.985188060098412,
+      "CL_wing": 1.190375753141016,
+      "CL_tail": 0.1841386141962944,
+      "L_wing_lb": 9202.075474614123,
+      "L_tail_lb": 661.855187696945,
+      "airload_error": 0.0,
+      "root_M_ult_lbft": 51595.64363607322,
+      "root_V_ult_lb": 4481.065280198324
+     },
+     "V_C": {
+      "V_kt": 110.0,
+      "q_psf": 40.96504126405404,
+      "x_cg_ft": 12.985188060098412,
+      "CL_wing": 0.8025039924977716,
+      "CL_tail": 0.09852275932386104,
+      "L_wing_lb": 9331.27477557627,
+      "L_tail_lb": 532.6558867347987,
+      "airload_error": -2.220446049250313e-16,
+      "root_M_ult_lbft": 52587.3619499689,
+      "root_V_ult_lb": 4577.964755919934
+     },
+     "V_D": {
+      "V_kt": 165.0,
+      "q_psf": 92.1713428441216,
+      "x_cg_ft": 12.985188060098412,
+      "CL_wing": 0.37508563476842033,
+      "CL_tail": 0.004177690158518809,
+      "L_wing_lb": 9813.111335283369,
+      "L_tail_lb": 50.81932702769749,
+      "airload_error": 0.0,
+      "root_M_ult_lbft": 56285.88150082954,
+      "root_V_ult_lb": 4939.342175700261
+     }
+    },
+    "L_wing_lb": 9813.111335283369,
+    "L_tail_lb": 50.81932702769749,
+    "V_ult_lb": [
+     4939.342175700261,
+     4542.28164499091,
+     4339.272473676885,
+     4150.302143628451,
+     3764.0704390076153,
+     3384.1515276387645,
+     4456.304903533347,
+     4305.71737638996,
+     4132.373149873838,
+     3766.9477736302842,
+     3409.749013572214,
+     3061.47268574195,
+     2722.8579375585864,
+     2394.6992617487454,
+     2077.86223302909,
+     1773.3048433241538,
+     1482.107574569977,
+     1205.5177830996358,
+     945.0190526346241,
+     702.4479547853389,
+     480.2122096214106,
+     281.76922177617905,
+     113.03757277131216,
+     0.0
+    ],
+    "M_ult_lbft": [
+     56285.88150082954,
+     50638.57843324321,
+     47907.86136603565,
+     45461.32972749094,
+     40747.68627619962,
+     36490.465026385864,
+     35968.01529790591,
+     33868.11547264051,
+     31520.409440183834,
+     26815.918161429632,
+     22541.929151496388,
+     18688.231264466547,
+     15243.759653919618,
+     12196.537294098538,
+     9533.600113459446,
+     7240.9002764057095,
+     5303.179236518726,
+     3703.79715272803,
+     2424.4959593742933,
+     1445.0546298151423,
+     742.7526096926427,
+     291.4421565677385,
+     59.60451814702944,
+     0.0
+    ],
+    "cap_margin": [
+     0.3202000888286174,
+     0.36461597163450077,
+     0.3919640940772453,
+     0.41728322201506995,
+     0.4556855067181549,
+     0.469914303221709,
+     0.4695948567973316,
+     0.47236271650662265,
+     0.4726428399547653,
+     0.47333087837059806,
+     0.47415601131936724,
+     0.4751431971977127,
+     0.4763247092560563,
+     0.4777431623472861,
+     0.47945626222276894,
+     0.48154459093382274,
+     0.4841250691986225,
+     0.4873758377856896,
+     0.49158633520611095,
+     0.4972701226998877,
+     0.5054618382460052,
+     0.5186928091492888,
+     0.544989039112679,
+     null
+    ],
+    "web_margin": [
+     0.0,
+     2.220446049250313e-16,
+     6.661338147750939e-16,
+     4.440892098500626e-16,
+     0.20585007646980102,
+     0.4730102157086036,
+     0.3824493548167214,
+     0.46857551663938124,
+     0.46863211773678626,
+     0.4688317547072671,
+     0.46915342736765697,
+     0.4696183037787427,
+     0.4702539551282281,
+     0.47109697723862376,
+     0.47219709140552113,
+     0.4736238397057031,
+     0.4754781074035481,
+     0.47791331448952334,
+     0.4811779116875341,
+     0.4857112496852882,
+     0.4924002273703696,
+     0.5034855350208869,
+     0.5281696178144586,
+     null
+    ],
+    "min_cap_margin": 0.3202000888286174,
+    "min_web_margin": 0.0
+   },
+   {
+    "name": "worst gust up (P5 row 3)",
+    "kind": "ruled",
+    "n": 3.4457941049145377,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "fuel_lb": 0.0,
+    "speed": "V_C",
+    "speeds_kt": {
+     "V_C": 110.0
+    },
+    "by_speed": {
+     "V_C": {
+      "V_kt": 110.0,
+      "q_psf": 40.96504126405404,
+      "x_cg_ft": 12.985188060098412,
+      "CL_wing": 0.7307909968251743,
+      "CL_tail": 0.08269337947988793,
+      "L_wing_lb": 8497.41765603979,
+      "L_tail_lb": 447.0755354015875,
+      "airload_error": 0.0,
+      "root_M_ult_lbft": 47961.382037529715,
+      "root_V_ult_lb": 4178.190941685527
+     }
+    },
+    "L_wing_lb": 8497.41765603979,
+    "L_tail_lb": 447.0755354015875,
+    "V_ult_lb": [
+     4178.190941685527,
+     3837.9774141831062,
+     3664.011292376121,
+     3502.0629874083506,
+     3171.0250318647563,
+     2845.352792110817,
+     3819.999505410255,
+     3690.8997134583365,
+     3542.282733207811,
+     3228.959428295218,
+     2922.6590661444416,
+     2623.9841712068423,
+     2333.574789652773,
+     2052.118892533632,
+     1780.3660025674117,
+     1519.1456688355108,
+     1269.3935075728511,
+     1032.1896357133883,
+     808.8187253736904,
+     600.8711096800815,
+     410.4316934432185,
+     240.49432949648508,
+     96.18406507541867,
+     0.0
+    ],
+    "M_ult_lbft": [
+     47961.382037529715,
+     43186.911462791795,
+     40880.35486765908,
+     38815.23072914195,
+     34840.87534596016,
+     31257.74528083162,
+     30818.53898478287,
+     29018.482144463793,
+     27006.013909915822,
+     22973.354020676416,
+     19309.834590370705,
+     16006.733485449839,
+     13054.589331824442,
+     10443.150876585449,
+     8161.312159278936,
+     6197.028761149396,
+     4537.207878768721,
+     3167.5606112467026,
+     2072.396796694155,
+     1234.3264963880972,
+     633.7953682663175,
+     248.28138269884076,
+     50.611618772805116,
+     0.0
+    ],
+    "cap_margin": [
+     0.5493428796327389,
+     0.6000730445937517,
+     0.6312486293583559,
+     0.6599561219378112,
+     0.7024777866678886,
+     0.7159861017355205,
+     0.7151497777720719,
+     0.7184272510190726,
+     0.7188136475589189,
+     0.7197628271228771,
+     0.7209013474400632,
+     0.7222637737108981,
+     0.7238948286316516,
+     0.7258536052637019,
+     0.7282201825045047,
+     0.7311064788426727,
+     0.7346750384086265,
+     0.7391737899085926,
+     0.7450060956153983,
+     0.7528888257868751,
+     0.7642692975314516,
+     0.7826995429587327,
+     0.8195096195625855,
+     null
+    ],
+    "web_margin": [
+     0.182172438894733,
+     0.18350921717388768,
+     0.18429560594035665,
+     0.18510208370061965,
+     0.43136827401387556,
+     0.7519408438697508,
+     0.6127268681660831,
+     0.7132058878430492,
+     0.7132838871057474,
+     0.7135590059591577,
+     0.714002330200471,
+     0.7146430778260877,
+     0.7155193266993927,
+     0.7166816494753399,
+     0.7181988037265841,
+     0.7201670292692703,
+     0.7227260625243668,
+     0.7260886186533677,
+     0.7305995805668026,
+     0.7368697078790447,
+     0.7461341857221093,
+     0.7615215711802017,
+     0.7959376560469025,
+     null
+    ],
+    "min_cap_margin": 0.5493428796327389,
+    "min_web_margin": 0.182172438894733
+   },
+   {
+    "name": "worst gust down (P5 row 3)",
+    "kind": "ruled",
+    "n": -1.4457941049145377,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "fuel_lb": 0.0,
+    "speed": "V_C",
+    "speeds_kt": {
+     "V_C": 110.0
+    },
+    "by_speed": {
+     "V_C": {
+      "V_kt": 110.0,
+      "q_psf": 40.96504126405404,
+      "x_cg_ft": 12.985188060098412,
+      "CL_wing": -0.25956644496433107,
+      "CL_tail": -0.13591057061812623,
+      "L_wing_lb": -3018.160461660749,
+      "L_tail_lb": -734.7902759326967,
+      "airload_error": -3.3306690738754696e-16,
+      "root_M_ult_lbft": -15923.463224952497,
+      "root_V_ult_lb": -1342.6908489340194
+     }
+    },
+    "L_wing_lb": -3018.160461660749,
+    "L_tail_lb": -734.7902759326967,
+    "V_ult_lb": [
+     -1342.6908489340194,
+     -1227.0122131143953,
+     -1167.82931281061,
+     -1112.7166689486655,
+     -1000.0092901305086,
+     -889.0638492861776,
+     -1301.325705104325,
+     -1257.325759101839,
+     -1206.66282323435,
+     -1099.8157722182161,
+     -995.3192823465985,
+     -893.3873616334552,
+     -794.2473452673258,
+     -698.1435906648055,
+     -605.3423175086375,
+     -516.1381696941564,
+     -430.863464643182,
+     -349.9018443462537,
+     -273.70960585093945,
+     -202.85161259658935,
+     -138.06839276723773,
+     -80.4233198035637,
+     -31.73673672700594,
+     0.0
+    ],
+    "M_ult_lbft": [
+     -15923.463224952497,
+     -14392.934757830282,
+     -13656.618557582045,
+     -12999.409614466402,
+     -11741.118300681208,
+     -10616.065586995346,
+     -10478.923120361098,
+     -9865.718144914938,
+     -9180.168927730318,
+     -7806.525161431933,
+     -6558.7900138456625,
+     -5434.036922905405,
+     -4429.076758943602,
+     -3540.4398387035585,
+     -2764.3528991089775,
+     -2096.709350200586,
+     -1533.0302308712025,
+     -1068.4117434085533,
+     -697.4523823596511,
+     -414.14690600236383,
+     -211.72130769721107,
+     -82.34750088987417,
+     -16.54546937517638,
+     0.0
+    ],
+    "cap_margin": [
+     3.6666120747368938,
+     3.801120415923232,
+     3.883055242729066,
+     3.956500470726386,
+     4.0519733151075235,
+     4.052517435386077,
+     4.0442597663784365,
+     4.054487647810954,
+     4.0563672237353545,
+     4.060986731239357,
+     4.066532134016211,
+     4.073174438920781,
+     4.081135474475223,
+     4.09070918071795,
+     4.10229514977322,
+     4.116453855167772,
+     4.134002639268435,
+     4.156194161112404,
+     4.185078055838236,
+     4.224322798342986,
+     4.281403753414627,
+     4.374918518223194,
+     4.565773030103085,
+     null
+    ],
+    "web_margin": [
+     2.6786890888708084,
+     2.701904183546566,
+     2.715673537285666,
+     2.7298822417658273,
+     3.538862460090436,
+     4.606897385064195,
+     3.7341075447844023,
+     4.029143063967787,
+     4.029520934531336,
+     4.03085393753945,
+     4.033002513467507,
+     4.036109182537324,
+     4.040360129375545,
+     4.046003275629204,
+     4.053376655371791,
+     4.062954932661794,
+     4.0754298253298815,
+     4.091858792072471,
+     4.1139650087712845,
+     4.144818990512417,
+     4.190679752702091,
+     4.267575998967969,
+     4.442922058007902,
+     null
+    ],
+    "min_cap_margin": 3.6666120747368938,
+    "min_web_margin": 2.6786890888708084
+   },
+   {
+    "name": "-1.8 takeoff weight",
+    "kind": "ruled",
+    "n": -1.8,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "fuel_lb": 1094.206392745432,
+    "speed": "negative_corner",
+    "speeds_kt": {
+     "negative_corner": 93.43446274925269,
+     "V_C": 110.0
+    },
+    "by_speed": {
+     "negative_corner": {
+      "V_kt": 93.43446274925269,
+      "q_psf": 29.555765477274463,
+      "x_cg_ft": 12.966718865919969,
+      "CL_wing": -0.6859450742929646,
+      "CL_tail": -0.22750006878127194,
+      "L_wing_lb": -5754.5574932698155,
+      "L_tail_lb": -887.4022221350996,
+      "airload_error": -1.1102230246251565e-16,
+      "root_M_ult_lbft": -29910.599643735117,
+      "root_V_ult_lb": -1692.1909670165323
+     },
+     "V_C": {
+      "V_kt": 110.0,
+      "q_psf": 40.96504126405404,
+      "x_cg_ft": 12.966718865919969,
+      "CL_wing": -0.4856678479304583,
+      "CL_tail": -0.18399594282823006,
+      "L_wing_lb": -5647.199491925869,
+      "L_tail_lb": -994.7602234790455,
+      "airload_error": 0.0,
+      "root_M_ult_lbft": -29086.5325219848,
+      "root_V_ult_lb": -1611.6724660085729
+     }
+    },
+    "L_wing_lb": -5754.5574932698155,
+    "L_tail_lb": -887.4022221350996,
+    "V_ult_lb": [
+     -1692.1909670165323,
+     -1449.3865577722563,
+     -1325.3053328837861,
+     -1464.899441563794,
+     -1733.9069229250003,
+     -1977.5208367212902,
+     -2538.6203424399655,
+     -2628.469304423299,
+     -2522.7178185483917,
+     -2299.8536280713847,
+     -2082.09142700733,
+     -1869.839252448984,
+     -1663.530551666432,
+     -1463.6312272584514,
+     -1270.6488653821375,
+     -1085.1452470485797,
+     -907.7539832715365,
+     -739.2065427450934,
+     -580.372921490876,
+     -432.3301129884587,
+     -296.4900408464799,
+     -174.88017964055393,
+     -70.97127544513212,
+     0.0
+    ],
+    "M_ult_lbft": [
+     -29910.599643735117,
+     -28039.60991062089,
+     -27186.528386757425,
+     -26382.12190651503,
+     -24474.152765157804,
+     -22260.960623389652,
+     -21951.100184641327,
+     -20712.57855756414,
+     -19279.37935840016,
+     -16407.274690987728,
+     -13797.670981357413,
+     -11444.249339945896,
+     -9340.190254252333,
+     -7478.139295961711,
+     -5850.163218122155,
+     -4447.693238084901,
+     -3261.450593991114,
+     -2281.3465118241224,
+     -1496.3432660965373,
+     -894.252021194034,
+     -461.41818049614653,
+     -182.17739225174415,
+     -37.715662975573636,
+     0.0
+    ],
+    "cap_margin": [
+     1.4843576070784796,
+     1.4644498668540824,
+     1.452906891857324,
+     1.4422440356230992,
+     1.423610611314234,
+     1.409503227688147,
+     1.4080073365978287,
+     1.407529818736454,
+     1.4076659529138076,
+     1.4080001708507228,
+     1.4084006938788804,
+     1.4088794641349334,
+     1.409451887641827,
+     1.4101382546324888,
+     1.4109659617176793,
+     1.411973142873331,
+     1.4132149252457742,
+     1.4147749429884984,
+     1.4167883965548689,
+     1.4194936903831668,
+     1.4233672542931846,
+     1.4295611106934594,
+     1.441646784212538,
+     null
+    ],
+    "web_margin": [
+     1.9189035232877498,
+     2.1339338843962454,
+     2.2741681226279282,
+     1.8331652165816692,
+     1.617732570706957,
+     1.5207773688911788,
+     1.426757453946447,
+     1.4056857388039412,
+     1.4057133484196034,
+     1.4058107179942088,
+     1.4059675693268536,
+     1.4061941632641974,
+     1.4065038348334067,
+     1.4069142416104468,
+     1.4074493112515634,
+     1.4081424116223151,
+     1.4090417881877033,
+     1.4102205262964325,
+     1.4117964416578825,
+     1.4139767214662218,
+     1.4171766740593683,
+     1.4224354642436463,
+     1.4339506835290825,
+     null
+    ],
+    "min_cap_margin": 1.407529818736454,
+    "min_web_margin": 1.4056857388039412
+   },
+   {
+    "name": "-1.8 zero-fuel weight",
+    "kind": "ruled",
+    "n": -1.8,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "fuel_lb": 0.0,
+    "speed": "negative_corner",
+    "speeds_kt": {
+     "negative_corner": 78.36613604005197,
+     "V_C": 110.0
+    },
+    "by_speed": {
+     "negative_corner": {
+      "V_kt": 78.36613604005197,
+      "q_psf": 20.79145553801365,
+      "x_cg_ft": 12.985188060098412,
+      "CL_wing": -0.6848798744641789,
+      "CL_tail": -0.22979101397643575,
+      "L_wing_lb": -4041.8452165321614,
+      "L_tail_lb": -630.5429919309765,
+      "airload_error": -1.1102230246251565e-16,
+      "root_M_ult_lbft": -22006.537262849237,
+      "root_V_ult_lb": -1884.8353896696249
+     },
+     "V_C": {
+      "V_kt": 110.0,
+      "q_psf": 40.96504126405404,
+      "x_cg_ft": 12.985188060098412,
+      "CL_wing": -0.3312794406369283,
+      "CL_tail": -0.15173995046209934,
+      "L_wing_lb": -3852.017581197229,
+      "L_tail_lb": -820.370627265908,
+      "airload_error": -1.1102230246251565e-16,
+      "root_M_ult_lbft": -20549.443137391685,
+      "root_V_ult_lb": -1742.464663168426
+     }
+    },
+    "L_wing_lb": -4041.8452165321614,
+    "L_tail_lb": -630.5429919309765,
+    "V_ult_lb": [
+     -1884.8353896696249,
+     -1726.7547282404742,
+     -1645.898410021677,
+     -1570.614567496936,
+     -1416.6895370149873,
+     -1265.212348761776,
+     -1776.7511421222976,
+     -1716.6895005488927,
+     -1647.5397285854783,
+     -1501.7275994500312,
+     -1359.1515820130912,
+     -1220.09827046953,
+     -1084.8721064340439,
+     -953.8003272645941,
+     -827.2394477207229,
+     -705.584047558567,
+     -589.279157981339,
+     -478.83854277463814,
+     -374.87326356439917,
+     -278.13977138075234,
+     -189.6297630987898,
+     -110.76728190944996,
+     -43.99008578720628,
+     0.0
+    ],
+    "M_ult_lbft": [
+     -22006.537262849237,
+     -19855.45565077606,
+     -18818.502062586827,
+     -17891.565422904026,
+     -16112.391725373242,
+     -14515.157405240661,
+     -14319.927525220683,
+     -13482.691729425516,
+     -12546.671205569048,
+     -10671.100058312253,
+     -8967.336586033525,
+     -7431.356418417119,
+     -6058.783561164029,
+     -4844.866309605664,
+     -3784.4464125504505,
+     -2871.9192357583865,
+     -2101.1814748351817,
+     -1465.5608948005895,
+     -957.7187428809558,
+     -569.5077577483042,
+     -291.75116727058,
+     -113.86060178278403,
+     -23.035468631070167,
+     0.0
+    ],
+    "cap_margin": [
+     2.376661437900898,
+     2.4802632649817413,
+     2.543641392060154,
+     2.6012265193287805,
+     2.6813787397654654,
+     2.6952996771588786,
+     2.69124845065832,
+     2.698530790511644,
+     2.6996510479947684,
+     2.7024036925150816,
+     2.705706822376819,
+     2.7096615564170974,
+     2.714398907281384,
+     2.7200922458755628,
+     2.726976908065084,
+     2.7353824245573666,
+     2.7457884269555666,
+     2.758928347891457,
+     2.7759990285735032,
+     2.799135469981755,
+     2.8326691872764984,
+     2.887306939645118,
+     2.997675441017284,
+     null
+    ],
+    "web_margin": [
+     1.620569521758625,
+     1.6305308858886969,
+     1.6364157394257024,
+     1.6424701702867335,
+     2.2038809549470355,
+     2.939962945031586,
+     2.467348742715607,
+     2.6834099110603566,
+     2.6836355597861252,
+     2.6844315242380348,
+     2.685714320645109,
+     2.687568783909194,
+     2.6901056154043417,
+     2.6934720450948975,
+     2.69786854850222,
+     2.703576209283774,
+     2.7110039435065576,
+     2.720775633834819,
+     2.733905516699576,
+     2.7521956085681234,
+     2.779305522053855,
+     2.8245584964420396,
+     2.9268071723299207,
+     null
+    ],
+    "min_cap_margin": 2.376661437900898,
+    "min_web_margin": 1.620569521758625
+   }
+  ],
+  "root_M_env_ult_lbft": 74308.62575719276,
+  "root_moment_case": "+3.8 takeoff weight",
+  "acceptance": [
+   {
+    "row": 1,
+    "verdict": "pass"
+   },
+   {
+    "row": 2,
+    "verdict": "pass"
+   },
+   {
+    "row": 3,
+    "verdict": "pass"
+   },
+   {
+    "row": 4,
+    "verdict": "pass"
+   },
+   {
+    "row": 5,
+    "verdict": "reported (no tolerance)"
+   }
+  ]
+ },
+ "tree_at_end": {
+  "commit": "66aef41933c3c2898282f51a78a1f7f69a276be9",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/reruns"
+ },
+ "runtime_s": 79.28592324256897
+}
