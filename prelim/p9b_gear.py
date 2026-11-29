@@ -763,8 +763,9 @@ def ledger_r1b_text(inputs_path):
     text = p9.ledger_r1_text(rec["values"], inputs_path, measured=kinds,
                              extra=fixed_stowage_entries(rec["rule"], f"chosen in {STUDY.relative_to(REPO)} (candidate {rec['chosen']})"),
                              writer="python -m prelim.p9b_gear ledger")
-    return text.replace("# r1 ledger of Task 12 preliminary design P9 (decision PD-26).",
-                        "# r1 ledger of Task 12 preliminary design P9 with P9b's main-gear stowage (decisions PD-26, PD-29).")
+    return (text.replace("# r1 ledger of Task 12 preliminary design P9 (decision PD-26).",
+                         "# r1 ledger of Task 12 preliminary design P9 with P9b's main-gear stowage (decisions PD-26, PD-29).")
+            .replace("tests/task12_pd/test_p9_r1.py writes it again", "tests/task12_pd/test_p9b_record.py writes it again"))
 
 
 def cmd_ledger(inputs_path):
