@@ -145,8 +145,8 @@ def p5_on_r1(c):
     O-2's question and was not re-run)."""
     W = p5.weights(c)
     V_C, V_D, top = p5.speeds(c)
-    out = {"weights": W, "ballast_lb": c["ballast_lb"], "row1": p5.row1(c), "row2": p5.row2(c), "row3": p5.row3(c),
-           "row5": p5.row5(c),
+    out = {"weights": W, "ballast_lb": c["ballast_lb"], "sources": c["src"], "row1": p5.row1(c), "row2": p5.row2(c),
+           "row3": p5.row3(c), "row5": p5.row5(c),
            "r0": {"V_C_kt": V_C / KT, "V_D_kt": V_D / KT, "level_top_speed_kt": {k: v / KT for k, v in top.items()},
                   "note": "the baseline of this record is r1 (P5's key names are kept so that P8 reads it)"}}
     cases = {}
@@ -372,9 +372,14 @@ def cmd_p8(out, design, reruns_path, log):
                "note": "P4b's ballast rule on r1 (prelim/p9_study.p4_on_r1), in P4b's key layout so that P8 reads it"}
     out.mkdir(parents=True, exist_ok=True)
     (out / "p4b_r1.json").write_text(json.dumps(ballast, indent=1))
+    # P8 reads P5's sources (its operating-limit altitudes) from the P5 record; a re-run record made before p5_on_r1
+    # stored them gets P5's own sources file, the one P5's rows on r1 were computed with
+    p5r1 = p9.load(Path(reruns_path).parent / "p5_r1.json")
+    p5r1.setdefault("sources", p5.load_sources())
+    (out / "p5_r1.json").write_text(json.dumps(p9.plain(p5r1), indent=1))
     rel = lambda p: str(Path(p).resolve().relative_to(REPO))
     records = dict(p8.RECORDS, r0_design=rel(design), r0_ledger=rel(design.parent / "ledger.yaml"),
-                   p5=rel(Path(reruns_path).parent / "p5_r1.json"), p4b=rel(out / "p4b_r1.json"), p8=rel(out / "p8.json"))
+                   p5=rel(out / "p5_r1.json"), p4b=rel(out / "p4b_r1.json"), p8=rel(out / "p8.json"))
     old = dict(p8.RECORDS)
     p8.RECORDS.update(records)
     try:
