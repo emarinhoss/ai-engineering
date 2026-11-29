@@ -1,0 +1,3849 @@
+{
+ "band_weight": true,
+ "power_band": "cap",
+ "engine": {
+  "name": "RR_M250_B17F",
+  "rated_shp": 450.0,
+  "sfc_allowance": 1.02,
+  "propeller_rpm": 2030.0
+ },
+ "nominal": {
+  "R5_hours": 10.812508943444783,
+  "takeoff_ft": 751.2966010671876,
+  "landing_ft": 1359.6497670864728
+ },
+ "record": {
+  "fuel_lb": 1094.206392745432,
+  "W0_lb": 3689.9776196693974,
+  "takeoff_ft": 751.2971699335338,
+  "landing_ft": 1359.649954857073
+ },
+ "w0_check": {
+  "record_lb": 3689.9776196693974,
+  "fixed_point_lb": 3689.9754631954193,
+  "difference_lb": -0.0021564739781751996,
+  "within_0.1_lb": true
+ },
+ "rebuild_check": {
+  "fuel_lb": {
+   "record": 1094.206392745432,
+   "rebuilt": 1094.206392745432
+  },
+  "power_climb_sl_hp": {
+   "record": 230.61666099265156,
+   "rebuilt": 230.61666099265156
+  },
+  "power_ceiling_hp": {
+   "record": 285.7992930811853,
+   "rebuilt": 285.7992930811853
+  },
+  "power_takeoff_hp": {
+   "record": 163.01982032427088,
+   "rebuilt": 163.01982032427088
+  },
+  "power_turn_at_loiter_hp": {
+   "record": 247.32923892172835,
+   "rebuilt": 247.32923892172835
+  },
+  "power_cruise_at_altitude_hp": {
+   "record": 214.97549072226658,
+   "rebuilt": 214.97549072226658
+  }
+ },
+ "variables": [
+  {
+   "name": "cbhp_cruise",
+   "kind": "ledger",
+   "units": "lb/(hp h)",
+   "nominal": 0.5,
+   "band_lo": 0.45,
+   "band_hi": 0.6,
+   "w_lower": 0.04999999999999999,
+   "w_upper": 0.09999999999999998,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "cbhp_loiter",
+   "kind": "ledger",
+   "units": "lb/(hp h)",
+   "nominal": 0.6,
+   "band_lo": 0.5,
+   "band_hi": 0.75,
+   "w_lower": 0.09999999999999998,
+   "w_upper": 0.15000000000000002,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "eta_p",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.8,
+   "band_lo": 0.75,
+   "band_hi": 0.85,
+   "w_lower": 0.050000000000000044,
+   "w_upper": 0.04999999999999993,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "prop_real_to_ideal",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.85,
+   "band_lo": 0.8,
+   "band_hi": 0.9,
+   "w_lower": 0.04999999999999993,
+   "w_upper": 0.050000000000000044,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "static_ct_over_cp",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 2.5,
+   "band_lo": 2.0,
+   "band_hi": 2.8,
+   "w_lower": 0.5,
+   "w_upper": 0.2999999999999998,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "airfoil_cl_max",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 1.41777,
+   "band_lo": 1.3,
+   "band_hi": 1.7,
+   "w_lower": 0.11776999999999993,
+   "w_upper": 0.28223,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "airfoil_cm0",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": -0.0911291,
+   "band_lo": -0.1,
+   "band_hi": -0.04,
+   "w_lower": 0.008870900000000001,
+   "w_upper": 0.051129100000000004,
+   "clip_lo": "-inf",
+   "clip_hi": "inf"
+  },
+  {
+   "name": "wing_t_c",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.15,
+   "band_lo": 0.12,
+   "band_hi": 0.18,
+   "w_lower": 0.03,
+   "w_upper": 0.03,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "flap_span_fraction",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.6,
+   "band_lo": 0.5,
+   "band_hi": 0.7,
+   "w_lower": 0.09999999999999998,
+   "w_upper": 0.09999999999999998,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "takeoff_flap_fraction",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.6,
+   "band_lo": 0.4,
+   "band_hi": 0.8,
+   "w_lower": 0.19999999999999996,
+   "w_upper": 0.20000000000000007,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "laminar_fraction_wing",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.15,
+   "band_lo": 0.1,
+   "band_hi": 0.5,
+   "w_lower": 0.04999999999999999,
+   "w_upper": 0.35,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "laminar_fraction_fuselage",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.0,
+   "band_lo": 0.0,
+   "band_hi": 0.2,
+   "w_lower": 0.0,
+   "w_upper": 0.2,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "sensor_drag_area_ft2",
+   "kind": "ledger",
+   "units": "ft^2",
+   "nominal": 0.4,
+   "band_lo": 0.2,
+   "band_hi": 0.8,
+   "w_lower": 0.2,
+   "w_upper": 0.4,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "fuselage_fineness",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 8.0,
+   "band_lo": 6.0,
+   "band_hi": 10.0,
+   "w_lower": 2.0,
+   "w_upper": 2.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "fuselage_fill",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.8,
+   "band_lo": 0.75,
+   "band_hi": 0.85,
+   "w_lower": 0.050000000000000044,
+   "w_upper": 0.04999999999999993,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "fuselage_kf",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.008,
+   "band_lo": 0.005,
+   "band_hi": 0.015,
+   "w_lower": 0.003,
+   "w_upper": 0.006999999999999999,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "tail_height_over_df",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.4,
+   "band_lo": 0.1,
+   "band_hi": 0.9,
+   "w_lower": 0.30000000000000004,
+   "w_upper": 0.5,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "composite_factor",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.95,
+   "band_lo": 0.9,
+   "band_hi": 1.0,
+   "w_lower": 0.04999999999999993,
+   "w_upper": 0.050000000000000044,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "empty_weight_factor",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 1.0,
+   "band_lo": 0.95,
+   "band_hi": 1.05,
+   "w_lower": 0.050000000000000044,
+   "w_upper": 0.050000000000000044,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "avionics_uninstalled_lb",
+   "kind": "ledger",
+   "units": "lb",
+   "nominal": 60.0,
+   "band_lo": 40.0,
+   "band_hi": 100.0,
+   "w_lower": 20.0,
+   "w_upper": 40.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "main_gear_length_in",
+   "kind": "ledger",
+   "units": "in",
+   "nominal": 30.0,
+   "band_lo": 24.0,
+   "band_hi": 40.0,
+   "w_lower": 6.0,
+   "w_upper": 10.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "nose_gear_length_in",
+   "kind": "ledger",
+   "units": "in",
+   "nominal": 30.0,
+   "band_lo": 24.0,
+   "band_hi": 40.0,
+   "w_lower": 6.0,
+   "w_upper": 10.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "gust_ude_fps",
+   "kind": "ledger",
+   "units": "ft/s",
+   "nominal": 30.0,
+   "band_lo": 30.0,
+   "band_hi": 50.0,
+   "w_lower": 0.0,
+   "w_upper": 20.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "wing_tank_chord_fraction",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.45,
+   "band_lo": 0.4,
+   "band_hi": 0.5,
+   "w_lower": 0.04999999999999999,
+   "w_upper": 0.04999999999999999,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "wing_tank_span_fraction",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.8,
+   "band_lo": 0.7,
+   "band_hi": 0.85,
+   "w_lower": 0.10000000000000009,
+   "w_upper": 0.04999999999999993,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "rolling_mu",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.03,
+   "band_lo": 0.03,
+   "band_hi": 0.05,
+   "w_lower": 0.0,
+   "w_upper": 0.020000000000000004,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "braking_mu",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.5,
+   "band_lo": 0.3,
+   "band_hi": 0.5,
+   "w_lower": 0.2,
+   "w_upper": 0.0,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "free_roll_s",
+   "kind": "ledger",
+   "units": "s",
+   "nominal": 2.0,
+   "band_lo": 1.0,
+   "band_hi": 3.0,
+   "w_lower": 1.0,
+   "w_upper": 1.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "flap_deflection_takeoff_deg",
+   "kind": "ledger",
+   "units": "deg",
+   "nominal": 30.0,
+   "band_lo": 20.0,
+   "band_hi": 40.0,
+   "w_lower": 10.0,
+   "w_upper": 10.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "flap_deflection_landing_deg",
+   "kind": "ledger",
+   "units": "deg",
+   "nominal": 60.0,
+   "band_lo": 60.0,
+   "band_hi": 70.0,
+   "w_lower": 0.0,
+   "w_upper": 10.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "strut_width_in",
+   "kind": "ledger",
+   "units": "in",
+   "nominal": 3.0,
+   "band_lo": 2.0,
+   "band_hi": 4.0,
+   "w_lower": 1.0,
+   "w_upper": 1.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "rotation_angle_deg",
+   "kind": "ledger",
+   "units": "deg",
+   "nominal": 15.0,
+   "band_lo": 10.0,
+   "band_hi": 15.0,
+   "w_lower": 5.0,
+   "w_upper": 0.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "main_gear_station_guess",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.4,
+   "band_lo": 0.3,
+   "band_hi": 0.5,
+   "w_lower": 0.10000000000000003,
+   "w_upper": 0.09999999999999998,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "tail_cl_max_trim",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.5,
+   "band_lo": 0.4,
+   "band_hi": 0.7,
+   "w_lower": 0.09999999999999998,
+   "w_upper": 0.19999999999999996,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "tail_cl_max_rotation",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 1.0,
+   "band_lo": 0.8,
+   "band_hi": 1.2,
+   "w_lower": 0.19999999999999996,
+   "w_upper": 0.19999999999999996,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "station_engine_pusher",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.88,
+   "band_lo": 0.82,
+   "band_hi": 0.92,
+   "w_lower": 0.06000000000000005,
+   "w_upper": 0.040000000000000036,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_engine_tractor",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.07,
+   "band_lo": 0.05,
+   "band_hi": 0.1,
+   "w_lower": 0.020000000000000004,
+   "w_upper": 0.03,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_payload_pusher",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.1,
+   "band_lo": 0.06,
+   "band_hi": 0.15,
+   "w_lower": 0.04000000000000001,
+   "w_upper": 0.04999999999999999,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_payload_tractor",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.3,
+   "band_lo": 0.25,
+   "band_hi": 0.35,
+   "w_lower": 0.04999999999999999,
+   "w_upper": 0.04999999999999999,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_avionics",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.21,
+   "band_lo": 0.15,
+   "band_hi": 0.3,
+   "w_lower": 0.06,
+   "w_upper": 0.09,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_fuselage",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.45,
+   "band_lo": 0.4,
+   "band_hi": 0.5,
+   "w_lower": 0.04999999999999999,
+   "w_upper": 0.04999999999999999,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_systems",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.45,
+   "band_lo": 0.4,
+   "band_hi": 0.5,
+   "w_lower": 0.04999999999999999,
+   "w_upper": 0.04999999999999999,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_flight_controls",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.55,
+   "band_lo": 0.45,
+   "band_hi": 0.65,
+   "w_lower": 0.10000000000000003,
+   "w_upper": 0.09999999999999998,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "station_nose_gear",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.1,
+   "band_lo": 0.06,
+   "band_hi": 0.15,
+   "w_lower": 0.04000000000000001,
+   "w_upper": 0.04999999999999999,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "rotation_angle_deg_pusher",
+   "kind": "ledger",
+   "units": "deg",
+   "nominal": 10.0,
+   "band_lo": 10.0,
+   "band_hi": 15.0,
+   "w_lower": 0.0,
+   "w_upper": 5.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "nose_down_deg",
+   "kind": "ledger",
+   "units": "deg",
+   "nominal": 2.0,
+   "band_lo": 1.0,
+   "band_hi": 3.0,
+   "w_lower": 1.0,
+   "w_upper": 1.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "station_nose_gear_min",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.04,
+   "band_lo": 0.03,
+   "band_hi": 0.06,
+   "w_lower": 0.010000000000000002,
+   "w_upper": 0.019999999999999997,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "sponson_length_per_tyre",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 3.6,
+   "band_lo": 3.0,
+   "band_hi": 4.8,
+   "w_lower": 0.6000000000000001,
+   "w_upper": 1.1999999999999997,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "sponson_depth_per_tyre",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 1.2,
+   "band_lo": 1.1,
+   "band_hi": 1.4,
+   "w_lower": 0.09999999999999987,
+   "w_upper": 0.19999999999999996,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "sponson_interference_q",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 1.5,
+   "band_lo": 1.3,
+   "band_hi": 1.5,
+   "w_lower": 0.19999999999999996,
+   "w_upper": 0.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "sponson_weight_per_wetted",
+   "kind": "ledger",
+   "units": "lb/ft^2",
+   "nominal": 1.4,
+   "band_lo": 1.0,
+   "band_hi": 1.8,
+   "w_lower": 0.3999999999999999,
+   "w_upper": 0.40000000000000013,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "nose_tyre_scale",
+   "kind": "ledger",
+   "units": "-",
+   "nominal": 0.8,
+   "band_lo": 0.6,
+   "band_hi": 1.0,
+   "w_lower": 0.20000000000000007,
+   "w_upper": 0.19999999999999996,
+   "clip_lo": 0.0,
+   "clip_hi": 1.0
+  },
+  {
+   "name": "prop_hub_offset_ft",
+   "kind": "ledger",
+   "units": "ft",
+   "nominal": 0.0,
+   "band_lo": 0.0,
+   "band_hi": 2.0,
+   "w_lower": 0.0,
+   "w_upper": 2.0,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "engine_sfc_mult",
+   "kind": "engine",
+   "units": "SFC of every engine table entry, on top of the ledger's SFC allowance",
+   "nominal": 1.0,
+   "band_lo": 0.9,
+   "band_hi": 1.1,
+   "w_lower": 0.1,
+   "w_upper": 0.1,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  },
+  {
+   "name": "engine_power_mult",
+   "kind": "engine",
+   "units": "full-throttle shaft power of the engine table (form: the engine's, Built.power_band)",
+   "nominal": 1.0,
+   "band_lo": 0.9,
+   "band_hi": 1.1,
+   "w_lower": 0.1,
+   "w_upper": 0.1,
+   "clip_lo": 0.0,
+   "clip_hi": "inf"
+  }
+ ],
+ "one_at_a_time": {
+  "h": 1.0,
+  "nominal": {
+   "R5_hours": 10.812508943444783,
+   "takeoff_ft": 751.2966010671876,
+   "landing_ft": 1359.6497670864728
+  },
+  "rows": [
+   {
+    "name": "cbhp_cruise",
+    "kind": "ledger",
+    "nominal": 0.5,
+    "value_at_lower": 0.45,
+    "value_at_upper": 0.6,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "cbhp_loiter",
+    "kind": "ledger",
+    "nominal": 0.6,
+    "value_at_lower": 0.5,
+    "value_at_upper": 0.75,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "eta_p",
+    "kind": "ledger",
+    "nominal": 0.8,
+    "value_at_lower": 0.75,
+    "value_at_upper": 0.85,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "prop_real_to_ideal",
+    "kind": "ledger",
+    "nominal": 0.85,
+    "value_at_lower": 0.8,
+    "value_at_upper": 0.9,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.161192342709292,
+     "at_upper": 11.4424815630281,
+     "direction": -1,
+     "effect": -0.6513166007354911
+    },
+    "takeoff_ft": {
+     "at_lower": 771.4178787197362,
+     "at_upper": 735.1856889634146,
+     "direction": -1,
+     "effect": 20.121277652548656
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "static_ct_over_cp",
+    "kind": "ledger",
+    "nominal": 2.5,
+    "value_at_lower": 2.0,
+    "value_at_upper": 2.8,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "airfoil_cl_max",
+    "kind": "ledger",
+    "nominal": 1.41777,
+    "value_at_lower": 1.3,
+    "value_at_upper": 1.7,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.655929157213341,
+     "at_upper": 10.97356811588606,
+     "direction": -1,
+     "effect": -0.15657978623144153
+    },
+    "takeoff_ft": {
+     "at_lower": 788.6888304712185,
+     "at_upper": 678.9466815722816,
+     "direction": -1,
+     "effect": 37.3922294040309
+    },
+    "landing_ft": {
+     "at_lower": 1376.3630862627556,
+     "at_upper": 1325.2399251373483,
+     "direction": -1,
+     "effect": 16.713319176282766
+    }
+   },
+   {
+    "name": "airfoil_cm0",
+    "kind": "ledger",
+    "nominal": -0.0911291,
+    "value_at_lower": -0.1,
+    "value_at_upper": -0.04,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "wing_t_c",
+    "kind": "ledger",
+    "nominal": 0.15,
+    "value_at_lower": 0.12,
+    "value_at_upper": 0.18,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.804857313796337,
+     "at_upper": 10.740782895255501,
+     "direction": 1,
+     "effect": -0.07172604818928185
+    },
+    "takeoff_ft": {
+     "at_lower": 762.0786031133231,
+     "at_upper": 743.2904440421242,
+     "direction": -1,
+     "effect": 10.782002046135517
+    },
+    "landing_ft": {
+     "at_lower": 1363.3078482954759,
+     "at_upper": 1356.8288942650145,
+     "direction": -1,
+     "effect": 3.6580812090030577
+    }
+   },
+   {
+    "name": "flap_span_fraction",
+    "kind": "ledger",
+    "nominal": 0.6,
+    "value_at_lower": 0.5,
+    "value_at_upper": 0.7,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 775.5117859919106,
+     "at_upper": 729.509225206469,
+     "direction": -1,
+     "effect": 24.215184924723076
+    },
+    "landing_ft": {
+     "at_lower": 1382.2428104556918,
+     "at_upper": 1339.6959347299894,
+     "direction": -1,
+     "effect": 22.593043369219004
+    }
+   },
+   {
+    "name": "takeoff_flap_fraction",
+    "kind": "ledger",
+    "nominal": 0.6,
+    "value_at_lower": 0.4,
+    "value_at_upper": 0.8,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 808.1861342542257,
+     "at_upper": 704.3739486773921,
+     "direction": -1,
+     "effect": 56.88953318703818
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "laminar_fraction_wing",
+    "kind": "ledger",
+    "nominal": 0.15,
+    "value_at_lower": 0.1,
+    "value_at_upper": 0.5,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.646501876020798,
+     "at_upper": 12.08548301159139,
+     "direction": -1,
+     "effect": -0.16600706742398508
+    },
+    "takeoff_ft": {
+     "at_lower": 751.5234357594427,
+     "at_upper": 749.7487129722424,
+     "direction": -1,
+     "effect": 0.22683469225512454
+    },
+    "landing_ft": {
+     "at_lower": 1359.5832177076861,
+     "at_upper": 1360.117214551303,
+     "direction": 1,
+     "effect": 0.46744746483022936
+    }
+   },
+   {
+    "name": "laminar_fraction_fuselage",
+    "kind": "ledger",
+    "nominal": 0.0,
+    "value_at_lower": 0.0,
+    "value_at_upper": 0.2,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.981166297423382,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.0810903271513,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.7134424734857,
+     "direction": 1,
+     "effect": 0.06367538701283593
+    }
+   },
+   {
+    "name": "sensor_drag_area_ft2",
+    "kind": "ledger",
+    "nominal": 0.4,
+    "value_at_lower": 0.2,
+    "value_at_upper": 0.8,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 11.027954962297027,
+     "at_upper": 10.400945045764502,
+     "direction": 1,
+     "effect": -0.41156389768028134
+    },
+    "takeoff_ft": {
+     "at_lower": 750.9997719762591,
+     "at_upper": 751.8977794131043,
+     "direction": 1,
+     "effect": 0.6011783459167646
+    },
+    "landing_ft": {
+     "at_lower": 1359.73758386911,
+     "at_upper": 1359.474430723245,
+     "direction": -1,
+     "effect": 0.08781678263721915
+    }
+   },
+   {
+    "name": "fuselage_fineness",
+    "kind": "ledger",
+    "nominal": 8.0,
+    "value_at_lower": 6.0,
+    "value_at_upper": 10.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.040900811598052,
+     "at_upper": 11.216969252996032,
+     "direction": -1,
+     "effect": -0.7716081318467314
+    },
+    "takeoff_ft": {
+     "at_lower": 777.6855964825139,
+     "at_upper": 737.0597438081326,
+     "direction": -1,
+     "effect": 26.38899541532635
+    },
+    "landing_ft": {
+     "at_lower": 1367.8379142985295,
+     "at_upper": 1355.0011796868475,
+     "direction": -1,
+     "effect": 8.18814721205672
+    }
+   },
+   {
+    "name": "fuselage_fill",
+    "kind": "ledger",
+    "nominal": 0.8,
+    "value_at_lower": 0.75,
+    "value_at_upper": 0.85,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 11.054987489449026,
+     "at_upper": 10.57405463084711,
+     "direction": 1,
+     "effect": -0.23845431259767302
+    },
+    "takeoff_ft": {
+     "at_lower": 742.5557868157234,
+     "at_upper": 760.3109752901178,
+     "direction": 1,
+     "effect": 9.0143742229302
+    },
+    "landing_ft": {
+     "at_lower": 1356.8186675180148,
+     "at_upper": 1362.5180562219925,
+     "direction": 1,
+     "effect": 2.868289135519717
+    }
+   },
+   {
+    "name": "fuselage_kf",
+    "kind": "ledger",
+    "nominal": 0.008,
+    "value_at_lower": 0.005,
+    "value_at_upper": 0.015,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "tail_height_over_df",
+    "kind": "ledger",
+    "nominal": 0.4,
+    "value_at_lower": 0.09999999999999998,
+    "value_at_upper": 0.9,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "composite_factor",
+    "kind": "ledger",
+    "nominal": 0.95,
+    "value_at_lower": 0.9,
+    "value_at_upper": 1.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 11.760971217785606,
+     "at_upper": 9.911272361757884,
+     "direction": 1,
+     "effect": -0.9012365816868986
+    },
+    "takeoff_ft": {
+     "at_lower": 696.7646888198655,
+     "at_upper": 815.0180515911144,
+     "direction": 1,
+     "effect": 63.72145052392682
+    },
+    "landing_ft": {
+     "at_lower": 1340.6796625777424,
+     "at_upper": 1379.5542063869916,
+     "direction": 1,
+     "effect": 19.90443930051879
+    }
+   },
+   {
+    "name": "empty_weight_factor",
+    "kind": "ledger",
+    "nominal": 1.0,
+    "value_at_lower": 0.95,
+    "value_at_upper": 1.05,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 11.392674278990862,
+     "at_upper": 10.258397610202191,
+     "direction": 1,
+     "effect": -0.5541113332425915
+    },
+    "takeoff_ft": {
+     "at_lower": 716.8021198612216,
+     "at_upper": 788.9512253089989,
+     "direction": 1,
+     "effect": 37.65462424181135
+    },
+    "landing_ft": {
+     "at_lower": 1347.8872174222156,
+     "at_upper": 1371.6718404790586,
+     "direction": 1,
+     "effect": 12.022073392585753
+    }
+   },
+   {
+    "name": "avionics_uninstalled_lb",
+    "kind": "ledger",
+    "nominal": 60.0,
+    "value_at_lower": 40.0,
+    "value_at_upper": 100.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 11.067678404182,
+     "at_upper": 10.3610370721175,
+     "direction": 1,
+     "effect": -0.45147187132728384
+    },
+    "takeoff_ft": {
+     "at_lower": 735.6835178201504,
+     "at_upper": 781.5610165985036,
+     "direction": 1,
+     "effect": 30.26441553131599
+    },
+    "landing_ft": {
+     "at_lower": 1354.421125468609,
+     "at_upper": 1369.374069344669,
+     "direction": 1,
+     "effect": 9.724302258196076
+    }
+   },
+   {
+    "name": "main_gear_length_in",
+    "kind": "ledger",
+    "nominal": 30.0,
+    "value_at_lower": 24.0,
+    "value_at_upper": 40.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "nose_gear_length_in",
+    "kind": "ledger",
+    "nominal": 30.0,
+    "value_at_lower": 24.0,
+    "value_at_upper": 40.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "gust_ude_fps",
+    "kind": "ledger",
+    "nominal": 30.0,
+    "value_at_lower": 30.0,
+    "value_at_upper": 50.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.245419530427817,
+     "direction": 1,
+     "effect": -0.5670894130169657
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 789.8802875692543,
+     "direction": 1,
+     "effect": 38.58368650206671
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1371.9586747847188,
+     "direction": 1,
+     "effect": 12.308907698246003
+    }
+   },
+   {
+    "name": "wing_tank_chord_fraction",
+    "kind": "ledger",
+    "nominal": 0.45,
+    "value_at_lower": 0.4,
+    "value_at_upper": 0.5,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "wing_tank_span_fraction",
+    "kind": "ledger",
+    "nominal": 0.8,
+    "value_at_lower": 0.7,
+    "value_at_upper": 0.85,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "rolling_mu",
+    "kind": "ledger",
+    "nominal": 0.03,
+    "value_at_lower": 0.03,
+    "value_at_upper": 0.05,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 767.507086230961,
+     "direction": 1,
+     "effect": 16.210485163773455
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "braking_mu",
+    "kind": "ledger",
+    "nominal": 0.5,
+    "value_at_lower": 0.3,
+    "value_at_upper": 0.5,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1483.1839785554669,
+     "at_upper": 1359.6497670864728,
+     "direction": -1,
+     "effect": 123.53421146899404
+    }
+   },
+   {
+    "name": "free_roll_s",
+    "kind": "ledger",
+    "nominal": 2.0,
+    "value_at_lower": 1.0,
+    "value_at_upper": 3.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1275.7695843997537,
+     "at_upper": 1443.529949773192,
+     "direction": 1,
+     "effect": 83.88018268671908
+    }
+   },
+   {
+    "name": "flap_deflection_takeoff_deg",
+    "kind": "ledger",
+    "nominal": 30.0,
+    "value_at_lower": 20.0,
+    "value_at_upper": 40.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 746.156630124782,
+     "at_upper": 757.3082989102608,
+     "direction": 1,
+     "effect": 6.011697843073193
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "flap_deflection_landing_deg",
+    "kind": "ledger",
+    "nominal": 60.0,
+    "value_at_lower": 60.0,
+    "value_at_upper": 70.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1358.0297215724831,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "strut_width_in",
+    "kind": "ledger",
+    "nominal": 3.0,
+    "value_at_lower": 2.0,
+    "value_at_upper": 4.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.1626975411565,
+     "at_upper": 751.431011372052,
+     "direction": 1,
+     "effect": 0.1344103048644456
+    },
+    "landing_ft": {
+     "at_lower": 1359.6892787809813,
+     "at_upper": 1359.610275472303,
+     "direction": -1,
+     "effect": 0.03951169450851921
+    }
+   },
+   {
+    "name": "rotation_angle_deg",
+    "kind": "ledger",
+    "nominal": 15.0,
+    "value_at_lower": 10.0,
+    "value_at_upper": 15.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "main_gear_station_guess",
+    "kind": "ledger",
+    "nominal": 0.4,
+    "value_at_lower": 0.3,
+    "value_at_upper": 0.5,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.726945048660172,
+     "at_upper": 10.90123836461646,
+     "direction": -1,
+     "effect": -0.08556389478461135
+    },
+    "takeoff_ft": {
+     "at_lower": 756.7869546679873,
+     "at_upper": 745.7283994198644,
+     "direction": -1,
+     "effect": 5.490353600799722
+    },
+    "landing_ft": {
+     "at_lower": 1361.4308134653688,
+     "at_upper": 1357.8237146778588,
+     "direction": -1,
+     "effect": 1.7810463788960078
+    }
+   },
+   {
+    "name": "tail_cl_max_trim",
+    "kind": "ledger",
+    "nominal": 0.5,
+    "value_at_lower": 0.4,
+    "value_at_upper": 0.7,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "tail_cl_max_rotation",
+    "kind": "ledger",
+    "nominal": 1.0,
+    "value_at_lower": 0.8,
+    "value_at_upper": 1.2,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_engine_pusher",
+    "kind": "ledger",
+    "nominal": 0.88,
+    "value_at_lower": 0.82,
+    "value_at_upper": 0.92,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_engine_tractor",
+    "kind": "ledger",
+    "nominal": 0.07,
+    "value_at_lower": 0.05,
+    "value_at_upper": 0.1,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_payload_pusher",
+    "kind": "ledger",
+    "nominal": 0.1,
+    "value_at_lower": 0.06,
+    "value_at_upper": 0.15,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_payload_tractor",
+    "kind": "ledger",
+    "nominal": 0.3,
+    "value_at_lower": 0.25,
+    "value_at_upper": 0.35,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_avionics",
+    "kind": "ledger",
+    "nominal": 0.21,
+    "value_at_lower": 0.15,
+    "value_at_upper": 0.3,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_fuselage",
+    "kind": "ledger",
+    "nominal": 0.45,
+    "value_at_lower": 0.4,
+    "value_at_upper": 0.5,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_systems",
+    "kind": "ledger",
+    "nominal": 0.45,
+    "value_at_lower": 0.4,
+    "value_at_upper": 0.5,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_flight_controls",
+    "kind": "ledger",
+    "nominal": 0.55,
+    "value_at_lower": 0.45,
+    "value_at_upper": 0.65,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_nose_gear",
+    "kind": "ledger",
+    "nominal": 0.1,
+    "value_at_lower": 0.06,
+    "value_at_upper": 0.15,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "rotation_angle_deg_pusher",
+    "kind": "ledger",
+    "nominal": 10.0,
+    "value_at_lower": 10.0,
+    "value_at_upper": 15.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.513619099336573,
+     "direction": 1,
+     "effect": -0.29888984410820996
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 771.0841971061826,
+     "direction": 1,
+     "effect": 19.787596038995048
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1365.9811034762058,
+     "direction": 1,
+     "effect": 6.331336389732996
+    }
+   },
+   {
+    "name": "nose_down_deg",
+    "kind": "ledger",
+    "nominal": 2.0,
+    "value_at_lower": 1.0,
+    "value_at_upper": 3.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "station_nose_gear_min",
+    "kind": "ledger",
+    "nominal": 0.04,
+    "value_at_lower": 0.03,
+    "value_at_upper": 0.06,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": true,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "sponson_length_per_tyre",
+    "kind": "ledger",
+    "nominal": 3.6,
+    "value_at_lower": 3.0,
+    "value_at_upper": 4.8,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.948188524794606,
+     "at_upper": 10.466736693601465,
+     "direction": 1,
+     "effect": -0.3457722498433178
+    },
+    "takeoff_ft": {
+     "at_lower": 742.5073342635526,
+     "at_upper": 769.7161942012576,
+     "direction": 1,
+     "effect": 18.419593134070055
+    },
+    "landing_ft": {
+     "at_lower": 1356.7209332085904,
+     "at_upper": 1365.5719149372283,
+     "direction": 1,
+     "effect": 5.922147850755437
+    }
+   },
+   {
+    "name": "sponson_depth_per_tyre",
+    "kind": "ledger",
+    "nominal": 1.2,
+    "value_at_lower": 1.1,
+    "value_at_upper": 1.4,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.976209430972725,
+     "at_upper": 10.449170857668085,
+     "direction": 1,
+     "effect": -0.36333808577669835
+    },
+    "takeoff_ft": {
+     "at_lower": 746.7587477172398,
+     "at_upper": 760.6398406592589,
+     "direction": 1,
+     "effect": 9.343239592071313
+    },
+    "landing_ft": {
+     "at_lower": 1358.2162237207426,
+     "at_upper": 1362.522595415,
+     "direction": 1,
+     "effect": 2.8728283285272482
+    }
+   },
+   {
+    "name": "sponson_interference_q",
+    "kind": "ledger",
+    "nominal": 1.5,
+    "value_at_lower": 1.3,
+    "value_at_upper": 1.5,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.904623715875735,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.181917356579,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6835970524273,
+     "at_upper": 1359.6497670864728,
+     "direction": -1,
+     "effect": 0.033829965954510044
+    }
+   },
+   {
+    "name": "sponson_weight_per_wetted",
+    "kind": "ledger",
+    "nominal": 1.4,
+    "value_at_lower": 1.0,
+    "value_at_upper": 1.8,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 11.056660189523981,
+     "at_upper": 10.572899161889085,
+     "direction": 1,
+     "effect": -0.23960978155569812
+    },
+    "takeoff_ft": {
+     "at_lower": 736.3615285302378,
+     "at_upper": 766.9377785553461,
+     "direction": 1,
+     "effect": 15.641177488158519
+    },
+    "landing_ft": {
+     "at_lower": 1354.651368415059,
+     "at_upper": 1364.7403603713249,
+     "direction": 1,
+     "effect": 5.090593284852048
+    }
+   },
+   {
+    "name": "nose_tyre_scale",
+    "kind": "ledger",
+    "nominal": 0.8,
+    "value_at_lower": 0.6,
+    "value_at_upper": 1.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 10.812508943444783,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.1682252796984,
+     "at_upper": 751.4623401520133,
+     "direction": 1,
+     "effect": 0.16573908482575916
+    },
+    "landing_ft": {
+     "at_lower": 1359.6876443214576,
+     "at_upper": 1359.6010948979977,
+     "direction": -1,
+     "effect": 0.037877234984762254
+    }
+   },
+   {
+    "name": "prop_hub_offset_ft",
+    "kind": "ledger",
+    "nominal": 0.0,
+    "value_at_lower": 0.0,
+    "value_at_upper": 2.0,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.812508943444783,
+     "at_upper": 11.184453511731734,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 728.6840911439581,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1352.1055269596302,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "engine_sfc_mult",
+    "kind": "engine",
+    "nominal": 1.0,
+    "value_at_lower": 0.9,
+    "value_at_upper": 1.1,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 12.69484530654171,
+     "at_upper": 9.272901687935024,
+     "direction": 1,
+     "effect": -1.5396072555097593
+    },
+    "takeoff_ft": {
+     "at_lower": 751.2966010671876,
+     "at_upper": 751.2966010671876,
+     "direction": 0,
+     "effect": 0.0
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   },
+   {
+    "name": "engine_power_mult",
+    "kind": "engine",
+    "nominal": 1.0,
+    "value_at_lower": 0.9,
+    "value_at_upper": 1.1,
+    "clipped_lower": false,
+    "clipped_upper": false,
+    "inert": false,
+    "R5_hours": {
+     "at_lower": 10.752126609510569,
+     "at_upper": 10.832429319179344,
+     "direction": -1,
+     "effect": -0.060382333934214216
+    },
+    "takeoff_ft": {
+     "at_lower": 788.4290769579011,
+     "at_upper": 751.2966010671876,
+     "direction": -1,
+     "effect": 37.13247589071352
+    },
+    "landing_ft": {
+     "at_lower": 1359.6497670864728,
+     "at_upper": 1359.6497670864728,
+     "direction": 0,
+     "effect": 0.0
+    }
+   }
+  ]
+ },
+ "directions": {
+  "R5": {
+   "cbhp_cruise": 0,
+   "cbhp_loiter": 0,
+   "eta_p": 0,
+   "prop_real_to_ideal": -1,
+   "static_ct_over_cp": 0,
+   "airfoil_cl_max": -1,
+   "airfoil_cm0": 0,
+   "wing_t_c": 1,
+   "flap_span_fraction": 0,
+   "takeoff_flap_fraction": 0,
+   "laminar_fraction_wing": -1,
+   "laminar_fraction_fuselage": 0,
+   "sensor_drag_area_ft2": 1,
+   "fuselage_fineness": -1,
+   "fuselage_fill": 1,
+   "fuselage_kf": 0,
+   "tail_height_over_df": 0,
+   "composite_factor": 1,
+   "empty_weight_factor": 1,
+   "avionics_uninstalled_lb": 1,
+   "main_gear_length_in": 0,
+   "nose_gear_length_in": 0,
+   "gust_ude_fps": 1,
+   "wing_tank_chord_fraction": 0,
+   "wing_tank_span_fraction": 0,
+   "rolling_mu": 0,
+   "braking_mu": 0,
+   "free_roll_s": 0,
+   "flap_deflection_takeoff_deg": 0,
+   "flap_deflection_landing_deg": 0,
+   "strut_width_in": 0,
+   "rotation_angle_deg": 0,
+   "main_gear_station_guess": -1,
+   "tail_cl_max_trim": 0,
+   "tail_cl_max_rotation": 0,
+   "station_engine_pusher": 0,
+   "station_engine_tractor": 0,
+   "station_payload_pusher": 0,
+   "station_payload_tractor": 0,
+   "station_avionics": 0,
+   "station_fuselage": 0,
+   "station_systems": 0,
+   "station_flight_controls": 0,
+   "station_nose_gear": 0,
+   "rotation_angle_deg_pusher": 1,
+   "nose_down_deg": 0,
+   "station_nose_gear_min": 0,
+   "sponson_length_per_tyre": 1,
+   "sponson_depth_per_tyre": 1,
+   "sponson_interference_q": 0,
+   "sponson_weight_per_wetted": 1,
+   "nose_tyre_scale": 0,
+   "prop_hub_offset_ft": 0,
+   "engine_sfc_mult": 1,
+   "engine_power_mult": -1
+  },
+  "TO": {
+   "cbhp_cruise": 0,
+   "cbhp_loiter": 0,
+   "eta_p": 0,
+   "prop_real_to_ideal": -1,
+   "static_ct_over_cp": 0,
+   "airfoil_cl_max": -1,
+   "airfoil_cm0": 0,
+   "wing_t_c": -1,
+   "flap_span_fraction": -1,
+   "takeoff_flap_fraction": -1,
+   "laminar_fraction_wing": -1,
+   "laminar_fraction_fuselage": 0,
+   "sensor_drag_area_ft2": 1,
+   "fuselage_fineness": -1,
+   "fuselage_fill": 1,
+   "fuselage_kf": 0,
+   "tail_height_over_df": 0,
+   "composite_factor": 1,
+   "empty_weight_factor": 1,
+   "avionics_uninstalled_lb": 1,
+   "main_gear_length_in": 0,
+   "nose_gear_length_in": 0,
+   "gust_ude_fps": 1,
+   "wing_tank_chord_fraction": 0,
+   "wing_tank_span_fraction": 0,
+   "rolling_mu": 1,
+   "braking_mu": 0,
+   "free_roll_s": 0,
+   "flap_deflection_takeoff_deg": 1,
+   "flap_deflection_landing_deg": 0,
+   "strut_width_in": 1,
+   "rotation_angle_deg": 0,
+   "main_gear_station_guess": -1,
+   "tail_cl_max_trim": 0,
+   "tail_cl_max_rotation": 0,
+   "station_engine_pusher": 0,
+   "station_engine_tractor": 0,
+   "station_payload_pusher": 0,
+   "station_payload_tractor": 0,
+   "station_avionics": 0,
+   "station_fuselage": 0,
+   "station_systems": 0,
+   "station_flight_controls": 0,
+   "station_nose_gear": 0,
+   "rotation_angle_deg_pusher": 1,
+   "nose_down_deg": 0,
+   "station_nose_gear_min": 0,
+   "sponson_length_per_tyre": 1,
+   "sponson_depth_per_tyre": 1,
+   "sponson_interference_q": 0,
+   "sponson_weight_per_wetted": 1,
+   "nose_tyre_scale": 1,
+   "prop_hub_offset_ft": 0,
+   "engine_sfc_mult": 0,
+   "engine_power_mult": -1
+  },
+  "LD": {
+   "cbhp_cruise": 0,
+   "cbhp_loiter": 0,
+   "eta_p": 0,
+   "prop_real_to_ideal": 0,
+   "static_ct_over_cp": 0,
+   "airfoil_cl_max": -1,
+   "airfoil_cm0": 0,
+   "wing_t_c": -1,
+   "flap_span_fraction": -1,
+   "takeoff_flap_fraction": 0,
+   "laminar_fraction_wing": 1,
+   "laminar_fraction_fuselage": 1,
+   "sensor_drag_area_ft2": -1,
+   "fuselage_fineness": -1,
+   "fuselage_fill": 1,
+   "fuselage_kf": 0,
+   "tail_height_over_df": 0,
+   "composite_factor": 1,
+   "empty_weight_factor": 1,
+   "avionics_uninstalled_lb": 1,
+   "main_gear_length_in": 0,
+   "nose_gear_length_in": 0,
+   "gust_ude_fps": 1,
+   "wing_tank_chord_fraction": 0,
+   "wing_tank_span_fraction": 0,
+   "rolling_mu": 0,
+   "braking_mu": -1,
+   "free_roll_s": 1,
+   "flap_deflection_takeoff_deg": 0,
+   "flap_deflection_landing_deg": 0,
+   "strut_width_in": -1,
+   "rotation_angle_deg": 0,
+   "main_gear_station_guess": -1,
+   "tail_cl_max_trim": 0,
+   "tail_cl_max_rotation": 0,
+   "station_engine_pusher": 0,
+   "station_engine_tractor": 0,
+   "station_payload_pusher": 0,
+   "station_payload_tractor": 0,
+   "station_avionics": 0,
+   "station_fuselage": 0,
+   "station_systems": 0,
+   "station_flight_controls": 0,
+   "station_nose_gear": 0,
+   "rotation_angle_deg_pusher": 1,
+   "nose_down_deg": 0,
+   "station_nose_gear_min": 0,
+   "sponson_length_per_tyre": 1,
+   "sponson_depth_per_tyre": 1,
+   "sponson_interference_q": -1,
+   "sponson_weight_per_wetted": 1,
+   "nose_tyre_scale": -1,
+   "prop_hub_offset_ft": 0,
+   "engine_sfc_mult": 0,
+   "engine_power_mult": 0
+  }
+ },
+ "inert_variables": [
+  "cbhp_cruise",
+  "cbhp_loiter",
+  "eta_p",
+  "static_ct_over_cp",
+  "airfoil_cm0",
+  "fuselage_kf",
+  "tail_height_over_df",
+  "main_gear_length_in",
+  "nose_gear_length_in",
+  "wing_tank_chord_fraction",
+  "wing_tank_span_fraction",
+  "rotation_angle_deg",
+  "tail_cl_max_trim",
+  "tail_cl_max_rotation",
+  "station_engine_pusher",
+  "station_engine_tractor",
+  "station_payload_pusher",
+  "station_payload_tractor",
+  "station_avionics",
+  "station_fuselage",
+  "station_systems",
+  "station_flight_controls",
+  "station_nose_gear",
+  "nose_down_deg",
+  "station_nose_gear_min"
+ ],
+ "n_variables": 55,
+ "n_act": 30,
+ "h_hat": {
+  "R5": {
+   "h_hat": 0.4039306640625,
+   "status": "bracketed",
+   "limit": 1094.206392745432,
+   "worst_at_h_hat": {
+    "h": 0.4039306640625,
+    "moved": {
+     "prop_real_to_ideal": 0.829803466796875,
+     "airfoil_cl_max": 1.3701990856933595,
+     "wing_t_c": 0.162117919921875,
+     "laminar_fraction_wing": 0.129803466796875,
+     "sensor_drag_area_ft2": 0.5615722656250001,
+     "fuselage_fineness": 7.192138671875,
+     "fuselage_fill": 0.820196533203125,
+     "composite_factor": 0.9701965332031249,
+     "empty_weight_factor": 1.020196533203125,
+     "avionics_uninstalled_lb": 76.1572265625,
+     "gust_ude_fps": 38.07861328125,
+     "main_gear_station_guess": 0.35960693359375,
+     "rotation_angle_deg_pusher": 12.0196533203125,
+     "sponson_length_per_tyre": 4.084716796875,
+     "sponson_depth_per_tyre": 1.2807861328124999,
+     "sponson_weight_per_wetted": 1.561572265625,
+     "engine_sfc_mult": 1.04039306640625,
+     "engine_power_mult": 0.95960693359375
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 7.999953958598663,
+    "not_flyable": null
+   },
+   "first_failing_h": 0.40411376953125,
+   "worst_at_first_failing_h": {
+    "h": 0.40411376953125,
+    "moved": {
+     "prop_real_to_ideal": 0.8297943115234375,
+     "airfoil_cl_max": 1.3701775213623046,
+     "wing_t_c": 0.1621234130859375,
+     "laminar_fraction_wing": 0.1297943115234375,
+     "sensor_drag_area_ft2": 0.5616455078125,
+     "fuselage_fineness": 7.1917724609375,
+     "fuselage_fill": 0.8202056884765625,
+     "composite_factor": 0.9702056884765625,
+     "empty_weight_factor": 1.0202056884765625,
+     "avionics_uninstalled_lb": 76.16455078125,
+     "gust_ude_fps": 38.082275390625,
+     "main_gear_station_guess": 0.359588623046875,
+     "rotation_angle_deg_pusher": 12.02056884765625,
+     "sponson_length_per_tyre": 4.0849365234375,
+     "sponson_depth_per_tyre": 1.28082275390625,
+     "sponson_weight_per_wetted": 1.5616455078125,
+     "engine_sfc_mult": 1.040411376953125,
+     "engine_power_mult": 0.959588623046875
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 7.998660811880407,
+    "not_flyable": null
+   },
+   "sampling": [
+    {
+     "h": 0.4039306640625,
+     "seed": 20261122,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1094.2026648857695,
+     "worst_sampled": 1016.5195084016068,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 999.4643780597653,
+     "n_beating_search": 0,
+     "most_beating": null
+    },
+    {
+     "h": 1.0,
+     "seed": 20261123,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1494.6770870538905,
+     "worst_sampled": 1214.0320220120225,
+     "worst_sampled_kind": "random",
+     "worst_random": 1214.0320220120225,
+     "n_beating_search": 0,
+     "most_beating": null
+    }
+   ],
+   "hours": 8.0
+  },
+  "TO": {
+   "h_hat": 1.1561279296875,
+   "status": "bracketed",
+   "limit": 2500.0,
+   "worst_at_h_hat": {
+    "h": 1.1561279296875,
+    "moved": {
+     "prop_real_to_ideal": 0.7921936035156251,
+     "airfoil_cl_max": 1.2816128137207032,
+     "wing_t_c": 0.115316162109375,
+     "flap_span_fraction": 0.7156127929687499,
+     "takeoff_flap_fraction": 0.3687744140625,
+     "laminar_fraction_wing": 0.092193603515625,
+     "sensor_drag_area_ft2": 0.8624511718750001,
+     "fuselage_fineness": 5.687744140625,
+     "fuselage_fill": 0.857806396484375,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0578063964843751,
+     "avionics_uninstalled_lb": 106.2451171875,
+     "gust_ude_fps": 53.12255859375,
+     "rolling_mu": 0.05312255859375001,
+     "flap_deflection_takeoff_deg": 41.561279296875,
+     "strut_width_in": 4.1561279296875,
+     "main_gear_station_guess": 0.28438720703125,
+     "rotation_angle_deg_pusher": 15.7806396484375,
+     "sponson_length_per_tyre": 4.987353515624999,
+     "sponson_depth_per_tyre": 1.4312255859374998,
+     "sponson_weight_per_wetted": 1.862451171875,
+     "nose_tyre_scale": 1.0,
+     "engine_power_mult": 0.88438720703125
+    },
+    "n_evals": 622,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 2,
+    "takeoff_ft": 2499.8600077102706,
+    "landing_ft": 1479.8243087964868,
+    "not_flyable": null
+   },
+   "first_failing_h": 1.15631103515625,
+   "worst_at_first_failing_h": {
+    "h": 1.15631103515625,
+    "moved": {
+     "prop_real_to_ideal": 0.7921844482421876,
+     "airfoil_cl_max": 1.2815912493896484,
+     "wing_t_c": 0.1153106689453125,
+     "flap_span_fraction": 0.715631103515625,
+     "takeoff_flap_fraction": 0.36873779296875003,
+     "laminar_fraction_wing": 0.09218444824218751,
+     "sensor_drag_area_ft2": 0.8625244140625,
+     "fuselage_fineness": 5.6873779296875,
+     "fuselage_fill": 0.8578155517578124,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0578155517578125,
+     "avionics_uninstalled_lb": 106.25244140625,
+     "gust_ude_fps": 53.126220703125,
+     "rolling_mu": 0.053126220703125004,
+     "flap_deflection_takeoff_deg": 41.5631103515625,
+     "strut_width_in": 4.15631103515625,
+     "main_gear_station_guess": 0.28436889648437497,
+     "rotation_angle_deg_pusher": 15.78155517578125,
+     "sponson_length_per_tyre": 4.9875732421875,
+     "sponson_depth_per_tyre": 1.43126220703125,
+     "sponson_weight_per_wetted": 1.8625244140625001,
+     "nose_tyre_scale": 1.0,
+     "engine_power_mult": 0.884368896484375
+    },
+    "n_evals": 622,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 2,
+    "takeoff_ft": 2500.876562606679,
+    "landing_ft": 1479.8468030882773,
+    "not_flyable": null
+   },
+   "sampling": [
+    {
+     "h": 1.0,
+     "seed": 20261132,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1879.8221120768198,
+     "worst_sampled": 1032.085353038934,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 1025.356646885702,
+     "n_beating_search": 0,
+     "most_beating": null
+    },
+    {
+     "h": 1.1561279296875,
+     "seed": 20261133,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 2499.8600077102706,
+     "worst_sampled": 1079.0762536600348,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 1015.755918696881,
+     "n_beating_search": 0,
+     "most_beating": null
+    }
+   ]
+  },
+  "LD": {
+   "h_hat": 1.6051025390625,
+   "status": "bracketed",
+   "limit": 2500.0,
+   "worst_at_h_hat": {
+    "h": 1.6051025390625,
+    "moved": {
+     "airfoil_cl_max": 1.2287370739746095,
+     "wing_t_c": 0.10184692382812499,
+     "flap_span_fraction": 0.43948974609375,
+     "laminar_fraction_wing": 0.711785888671875,
+     "laminar_fraction_fuselage": 0.3210205078125,
+     "sensor_drag_area_ft2": 0.0789794921875,
+     "fuselage_fineness": 4.789794921875,
+     "fuselage_fill": 0.8802551269531249,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.080255126953125,
+     "avionics_uninstalled_lb": 124.2041015625,
+     "gust_ude_fps": 62.10205078125,
+     "braking_mu": 0.17897949218749998,
+     "free_roll_s": 3.6051025390625,
+     "strut_width_in": 1.3948974609375,
+     "main_gear_station_guess": 0.23948974609374996,
+     "rotation_angle_deg_pusher": 18.0255126953125,
+     "sponson_length_per_tyre": 5.526123046875,
+     "sponson_depth_per_tyre": 1.5210205078124999,
+     "sponson_interference_q": 1.1789794921875,
+     "sponson_weight_per_wetted": 2.042041015625,
+     "nose_tyre_scale": 0.4789794921874999
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 2046.246104245767,
+    "landing_ft": 2499.945926507461,
+    "not_flyable": null
+   },
+   "first_failing_h": 1.60528564453125,
+   "worst_at_first_failing_h": {
+    "h": 1.60528564453125,
+    "moved": {
+     "airfoil_cl_max": 1.2287155096435547,
+     "wing_t_c": 0.1018414306640625,
+     "flap_span_fraction": 0.439471435546875,
+     "laminar_fraction_wing": 0.7118499755859374,
+     "laminar_fraction_fuselage": 0.32105712890625004,
+     "sensor_drag_area_ft2": 0.07894287109374998,
+     "fuselage_fineness": 4.7894287109375,
+     "fuselage_fill": 0.8802642822265624,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0802642822265627,
+     "avionics_uninstalled_lb": 124.21142578125,
+     "gust_ude_fps": 62.105712890625,
+     "braking_mu": 0.17894287109374996,
+     "free_roll_s": 3.60528564453125,
+     "strut_width_in": 1.39471435546875,
+     "main_gear_station_guess": 0.23947143554687497,
+     "rotation_angle_deg_pusher": 18.02642822265625,
+     "sponson_length_per_tyre": 5.5263427734374995,
+     "sponson_depth_per_tyre": 1.52105712890625,
+     "sponson_interference_q": 1.1789428710937502,
+     "sponson_weight_per_wetted": 2.0421142578125,
+     "nose_tyre_scale": 0.47894287109374994
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 2046.5988340245833,
+    "landing_ft": 2500.276138872452,
+    "not_flyable": null
+   },
+   "sampling": [
+    {
+     "h": 1.0,
+     "seed": 20261142,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1816.926522023868,
+     "worst_sampled": 1663.9240342647738,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 1610.750375500118,
+     "n_beating_search": 0,
+     "most_beating": null
+    },
+    {
+     "h": 1.6051025390625,
+     "seed": 20261143,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 2499.945926507461,
+     "worst_sampled": 2019.2274983005796,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 1820.7288661064404,
+     "n_beating_search": 0,
+     "most_beating": null
+    }
+   ]
+  },
+  "R5_reserve_usable": {
+   "h_hat": 0.5313720703125,
+   "status": "bracketed",
+   "limit": 1159.858776310158,
+   "worst_at_h_hat": {
+    "h": 0.5313720703125,
+    "moved": {
+     "prop_real_to_ideal": 0.823431396484375,
+     "airfoil_cl_max": 1.355190311279297,
+     "wing_t_c": 0.16594116210937498,
+     "laminar_fraction_wing": 0.123431396484375,
+     "sensor_drag_area_ft2": 0.612548828125,
+     "fuselage_fineness": 6.937255859375,
+     "fuselage_fill": 0.826568603515625,
+     "composite_factor": 0.976568603515625,
+     "empty_weight_factor": 1.026568603515625,
+     "avionics_uninstalled_lb": 81.2548828125,
+     "gust_ude_fps": 40.62744140625,
+     "main_gear_station_guess": 0.34686279296875,
+     "rotation_angle_deg_pusher": 12.6568603515625,
+     "sponson_length_per_tyre": 4.237646484375,
+     "sponson_depth_per_tyre": 1.3062744140625,
+     "sponson_weight_per_wetted": 1.612548828125,
+     "engine_sfc_mult": 1.05313720703125,
+     "engine_power_mult": 0.94686279296875
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 8.000647596196215,
+    "not_flyable": null
+   },
+   "first_failing_h": 0.53155517578125,
+   "worst_at_first_failing_h": {
+    "h": 0.53155517578125,
+    "moved": {
+     "prop_real_to_ideal": 0.8234222412109375,
+     "airfoil_cl_max": 1.3551687469482423,
+     "wing_t_c": 0.1659466552734375,
+     "laminar_fraction_wing": 0.1234222412109375,
+     "sensor_drag_area_ft2": 0.6126220703125,
+     "fuselage_fineness": 6.9368896484375,
+     "fuselage_fill": 0.8265777587890625,
+     "composite_factor": 0.9765777587890625,
+     "empty_weight_factor": 1.0265777587890625,
+     "avionics_uninstalled_lb": 81.26220703125,
+     "gust_ude_fps": 40.631103515625,
+     "main_gear_station_guess": 0.346844482421875,
+     "rotation_angle_deg_pusher": 12.65777587890625,
+     "sponson_length_per_tyre": 4.2378662109375,
+     "sponson_depth_per_tyre": 1.30631103515625,
+     "sponson_weight_per_wetted": 1.6126220703125,
+     "engine_sfc_mult": 1.053155517578125,
+     "engine_power_mult": 0.946844482421875
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 7.999294371616372,
+    "not_flyable": null
+   },
+   "sampling": [
+    {
+     "h": 0.5313720703125,
+     "seed": 20261152,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1159.804060438257,
+     "worst_sampled": 1048.908706143292,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 1014.7065896084274,
+     "n_beating_search": 0,
+     "most_beating": null
+    },
+    {
+     "h": 1.0,
+     "seed": 20261153,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1494.6770870538905,
+     "worst_sampled": 1185.4575388008473,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 1108.163312745601,
+     "n_beating_search": 0,
+     "most_beating": null
+    }
+   ],
+   "hours": 8.0
+  },
+  "R5_guarantee": {
+   "h_hat": 1.05084228515625,
+   "status": "bracketed",
+   "limit": 1094.206392745432,
+   "worst_at_h_hat": {
+    "h": 1.05084228515625,
+    "moved": {
+     "prop_real_to_ideal": 0.7974578857421876,
+     "airfoil_cl_max": 1.2940123040771485,
+     "wing_t_c": 0.1184747314453125,
+     "laminar_fraction_wing": 0.0974578857421875,
+     "sensor_drag_area_ft2": 0.8203369140625001,
+     "fuselage_fineness": 5.8983154296875,
+     "fuselage_fill": 0.8525421142578125,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0525421142578126,
+     "avionics_uninstalled_lb": 102.03369140625,
+     "gust_ude_fps": 51.016845703125,
+     "main_gear_station_guess": 0.294915771484375,
+     "rotation_angle_deg_pusher": 15.25421142578125,
+     "sponson_length_per_tyre": 4.861010742187499,
+     "sponson_depth_per_tyre": 1.4101684570312498,
+     "sponson_weight_per_wetted": 1.8203369140625,
+     "engine_sfc_mult": 1.105084228515625,
+     "engine_power_mult": 0.894915771484375
+    },
+    "n_evals": 622,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 2,
+    "hours": 3.500776381798139,
+    "not_flyable": null
+   },
+   "first_failing_h": 1.051025390625,
+   "worst_at_first_failing_h": {
+    "h": 1.051025390625,
+    "moved": {
+     "prop_real_to_ideal": 0.7974487304687501,
+     "airfoil_cl_max": 1.2939907397460937,
+     "wing_t_c": 0.11846923828125,
+     "laminar_fraction_wing": 0.09744873046875001,
+     "sensor_drag_area_ft2": 0.82041015625,
+     "fuselage_fineness": 5.89794921875,
+     "fuselage_fill": 0.8525512695312499,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.05255126953125,
+     "avionics_uninstalled_lb": 102.041015625,
+     "gust_ude_fps": 51.0205078125,
+     "main_gear_station_guess": 0.29489746093749997,
+     "rotation_angle_deg_pusher": 15.255126953125,
+     "sponson_length_per_tyre": 4.86123046875,
+     "sponson_depth_per_tyre": 1.410205078125,
+     "sponson_weight_per_wetted": 1.8204101562500001,
+     "engine_sfc_mult": 1.1051025390625,
+     "engine_power_mult": 0.8948974609375
+    },
+    "n_evals": 622,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 2,
+    "hours": 3.499441261609265,
+    "not_flyable": null
+   },
+   "sampling": [
+    {
+     "h": 1.0,
+     "seed": 20261162,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1055.9780768486428,
+     "worst_sampled": 833.9619202493055,
+     "worst_sampled_kind": "corner of top 5",
+     "worst_random": 777.9082278331178,
+     "n_beating_search": 0,
+     "most_beating": null
+    },
+    {
+     "h": 1.05084228515625,
+     "seed": 20261163,
+     "n_random": 200,
+     "n_corner_points": 32,
+     "search_value": 1094.1141435255702,
+     "worst_sampled": 849.7635893429616,
+     "worst_sampled_kind": "random",
+     "worst_random": 849.7635893429616,
+     "n_beating_search": 0,
+     "most_beating": null
+    }
+   ],
+   "hours": 3.5
+  },
+  "R7": {
+   "h_hat": 1.1561279296875,
+   "status": "min of take-off and landing"
+  }
+ },
+ "worst_case_curve": [
+  {
+   "h": 0.0,
+   "R5": {
+    "h": 0.0,
+    "moved": {},
+    "n_evals": 312,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 10.812508943444783,
+    "not_flyable": null
+   },
+   "TO": {
+    "h": 0.0,
+    "moved": {},
+    "n_evals": 312,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 751.2966010671876,
+    "landing_ft": 1359.6497670864728,
+    "not_flyable": null
+   },
+   "LD": {
+    "h": 0.0,
+    "moved": {},
+    "n_evals": 321,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 751.2966010671876,
+    "landing_ft": 1359.6497670864728,
+    "not_flyable": null
+   }
+  },
+  {
+   "h": 0.25,
+   "R5": {
+    "h": 0.25,
+    "moved": {
+     "prop_real_to_ideal": 0.8375,
+     "airfoil_cl_max": 1.3883275,
+     "wing_t_c": 0.1575,
+     "laminar_fraction_wing": 0.1375,
+     "sensor_drag_area_ft2": 0.5,
+     "fuselage_fineness": 7.5,
+     "fuselage_fill": 0.8125,
+     "composite_factor": 0.9624999999999999,
+     "empty_weight_factor": 1.0125,
+     "avionics_uninstalled_lb": 70.0,
+     "main_gear_station_guess": 0.375,
+     "rotation_angle_deg_pusher": 11.25,
+     "sponson_length_per_tyre": 3.9,
+     "sponson_depth_per_tyre": 1.25,
+     "sponson_weight_per_wetted": 1.5,
+     "engine_sfc_mult": 1.025,
+     "engine_power_mult": 0.975
+    },
+    "n_evals": 622,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 2,
+    "hours": 9.058836773785819,
+    "not_flyable": null
+   },
+   "TO": {
+    "h": 0.25,
+    "moved": {
+     "prop_real_to_ideal": 0.8375,
+     "airfoil_cl_max": 1.3883275,
+     "wing_t_c": 0.1425,
+     "flap_span_fraction": 0.575,
+     "takeoff_flap_fraction": 0.55,
+     "laminar_fraction_wing": 0.1375,
+     "sensor_drag_area_ft2": 0.5,
+     "fuselage_fineness": 7.5,
+     "fuselage_fill": 0.8125,
+     "composite_factor": 0.9624999999999999,
+     "empty_weight_factor": 1.0125,
+     "avionics_uninstalled_lb": 70.0,
+     "gust_ude_fps": 35.0,
+     "rolling_mu": 0.035,
+     "flap_deflection_takeoff_deg": 32.5,
+     "strut_width_in": 3.25,
+     "main_gear_station_guess": 0.375,
+     "rotation_angle_deg_pusher": 11.25,
+     "sponson_length_per_tyre": 3.9,
+     "sponson_depth_per_tyre": 1.25,
+     "sponson_weight_per_wetted": 1.5,
+     "nose_tyre_scale": 0.8500000000000001,
+     "engine_power_mult": 0.975
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 873.2397518955173,
+    "landing_ft": 1389.8897497100802,
+    "not_flyable": null
+   },
+   "LD": {
+    "h": 0.25,
+    "moved": {
+     "airfoil_cl_max": 1.3883275,
+     "wing_t_c": 0.1425,
+     "flap_span_fraction": 0.575,
+     "laminar_fraction_wing": 0.2375,
+     "laminar_fraction_fuselage": 0.05,
+     "sensor_drag_area_ft2": 0.35000000000000003,
+     "fuselage_fineness": 7.5,
+     "fuselage_fill": 0.8125,
+     "composite_factor": 0.9624999999999999,
+     "empty_weight_factor": 1.0125,
+     "avionics_uninstalled_lb": 70.0,
+     "gust_ude_fps": 35.0,
+     "braking_mu": 0.45,
+     "free_roll_s": 2.25,
+     "strut_width_in": 2.75,
+     "main_gear_station_guess": 0.375,
+     "rotation_angle_deg_pusher": 11.25,
+     "sponson_length_per_tyre": 3.9,
+     "sponson_depth_per_tyre": 1.25,
+     "sponson_interference_q": 1.45,
+     "sponson_weight_per_wetted": 1.5,
+     "nose_tyre_scale": 0.75
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 831.7950068256425,
+    "landing_ft": 1435.447768851202,
+    "not_flyable": null
+   }
+  },
+  {
+   "h": 0.5,
+   "R5": {
+    "h": 0.5,
+    "moved": {
+     "prop_real_to_ideal": 0.825,
+     "airfoil_cl_max": 1.358885,
+     "wing_t_c": 0.16499999999999998,
+     "laminar_fraction_wing": 0.125,
+     "sensor_drag_area_ft2": 0.6000000000000001,
+     "fuselage_fineness": 7.0,
+     "fuselage_fill": 0.825,
+     "composite_factor": 0.975,
+     "empty_weight_factor": 1.025,
+     "avionics_uninstalled_lb": 80.0,
+     "gust_ude_fps": 40.0,
+     "main_gear_station_guess": 0.35,
+     "rotation_angle_deg_pusher": 12.5,
+     "sponson_length_per_tyre": 4.2,
+     "sponson_depth_per_tyre": 1.2999999999999998,
+     "sponson_weight_per_wetted": 1.6,
+     "engine_sfc_mult": 1.05,
+     "engine_power_mult": 0.95
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 7.3279005936999635,
+    "not_flyable": null
+   },
+   "TO": {
+    "h": 0.5,
+    "moved": {
+     "prop_real_to_ideal": 0.825,
+     "airfoil_cl_max": 1.358885,
+     "wing_t_c": 0.135,
+     "flap_span_fraction": 0.55,
+     "takeoff_flap_fraction": 0.5,
+     "laminar_fraction_wing": 0.125,
+     "sensor_drag_area_ft2": 0.6000000000000001,
+     "fuselage_fineness": 7.0,
+     "fuselage_fill": 0.825,
+     "composite_factor": 0.975,
+     "empty_weight_factor": 1.025,
+     "avionics_uninstalled_lb": 80.0,
+     "gust_ude_fps": 40.0,
+     "rolling_mu": 0.04,
+     "flap_deflection_takeoff_deg": 35.0,
+     "strut_width_in": 3.5,
+     "main_gear_station_guess": 0.35,
+     "rotation_angle_deg_pusher": 12.5,
+     "sponson_length_per_tyre": 4.2,
+     "sponson_depth_per_tyre": 1.2999999999999998,
+     "sponson_weight_per_wetted": 1.6,
+     "nose_tyre_scale": 0.9,
+     "engine_power_mult": 0.95
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 1054.9797165437446,
+    "landing_ft": 1426.1436621417995,
+    "not_flyable": null
+   },
+   "LD": {
+    "h": 0.5,
+    "moved": {
+     "airfoil_cl_max": 1.358885,
+     "wing_t_c": 0.135,
+     "flap_span_fraction": 0.55,
+     "laminar_fraction_wing": 0.32499999999999996,
+     "laminar_fraction_fuselage": 0.1,
+     "sensor_drag_area_ft2": 0.30000000000000004,
+     "fuselage_fineness": 7.0,
+     "fuselage_fill": 0.825,
+     "composite_factor": 0.975,
+     "empty_weight_factor": 1.025,
+     "avionics_uninstalled_lb": 80.0,
+     "gust_ude_fps": 40.0,
+     "braking_mu": 0.4,
+     "free_roll_s": 2.5,
+     "strut_width_in": 2.5,
+     "main_gear_station_guess": 0.35,
+     "rotation_angle_deg_pusher": 12.5,
+     "sponson_length_per_tyre": 4.2,
+     "sponson_depth_per_tyre": 1.2999999999999998,
+     "sponson_interference_q": 1.4,
+     "sponson_weight_per_wetted": 1.6,
+     "nose_tyre_scale": 0.7
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 939.3853314682609,
+    "landing_ft": 1530.5898505196917,
+    "not_flyable": null
+   }
+  },
+  {
+   "h": 0.75,
+   "R5": {
+    "h": 0.75,
+    "moved": {
+     "prop_real_to_ideal": 0.8125,
+     "airfoil_cl_max": 1.3294425,
+     "wing_t_c": 0.1725,
+     "laminar_fraction_wing": 0.1125,
+     "sensor_drag_area_ft2": 0.7000000000000001,
+     "fuselage_fineness": 6.5,
+     "fuselage_fill": 0.8375,
+     "composite_factor": 0.9875,
+     "empty_weight_factor": 1.0375,
+     "avionics_uninstalled_lb": 90.0,
+     "gust_ude_fps": 45.0,
+     "main_gear_station_guess": 0.325,
+     "rotation_angle_deg_pusher": 13.75,
+     "sponson_length_per_tyre": 4.5,
+     "sponson_depth_per_tyre": 1.3499999999999999,
+     "sponson_weight_per_wetted": 1.7,
+     "engine_sfc_mult": 1.075,
+     "engine_power_mult": 0.925
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 5.628746482265376,
+    "not_flyable": null
+   },
+   "TO": {
+    "h": 0.75,
+    "moved": {
+     "prop_real_to_ideal": 0.8125,
+     "airfoil_cl_max": 1.3294425,
+     "wing_t_c": 0.1275,
+     "flap_span_fraction": 0.525,
+     "takeoff_flap_fraction": 0.45,
+     "laminar_fraction_wing": 0.1125,
+     "sensor_drag_area_ft2": 0.7000000000000001,
+     "fuselage_fineness": 6.5,
+     "fuselage_fill": 0.8375,
+     "composite_factor": 0.9875,
+     "empty_weight_factor": 1.0375,
+     "avionics_uninstalled_lb": 90.0,
+     "gust_ude_fps": 45.0,
+     "rolling_mu": 0.045,
+     "flap_deflection_takeoff_deg": 37.5,
+     "strut_width_in": 3.75,
+     "main_gear_station_guess": 0.325,
+     "rotation_angle_deg_pusher": 13.75,
+     "sponson_length_per_tyre": 4.5,
+     "sponson_depth_per_tyre": 1.3499999999999999,
+     "sponson_weight_per_wetted": 1.7,
+     "nose_tyre_scale": 0.95,
+     "engine_power_mult": 0.925
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 1346.1693666583283,
+    "landing_ft": 1470.1062648800366,
+    "not_flyable": null
+   },
+   "LD": {
+    "h": 0.75,
+    "moved": {
+     "airfoil_cl_max": 1.3294425,
+     "wing_t_c": 0.1275,
+     "flap_span_fraction": 0.525,
+     "laminar_fraction_wing": 0.4125,
+     "laminar_fraction_fuselage": 0.15000000000000002,
+     "sensor_drag_area_ft2": 0.25,
+     "fuselage_fineness": 6.5,
+     "fuselage_fill": 0.8375,
+     "composite_factor": 0.9875,
+     "empty_weight_factor": 1.0375,
+     "avionics_uninstalled_lb": 90.0,
+     "gust_ude_fps": 45.0,
+     "braking_mu": 0.35,
+     "free_roll_s": 2.75,
+     "strut_width_in": 2.25,
+     "main_gear_station_guess": 0.325,
+     "rotation_angle_deg_pusher": 13.75,
+     "sponson_length_per_tyre": 4.5,
+     "sponson_depth_per_tyre": 1.3499999999999999,
+     "sponson_interference_q": 1.35,
+     "sponson_weight_per_wetted": 1.7,
+     "nose_tyre_scale": 0.65
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 1088.2574120381992,
+    "landing_ft": 1653.8898471777259,
+    "not_flyable": null
+   }
+  },
+  {
+   "h": 1.0,
+   "R5": {
+    "h": 1.0,
+    "moved": {
+     "prop_real_to_ideal": 0.8,
+     "airfoil_cl_max": 1.3,
+     "wing_t_c": 0.12,
+     "laminar_fraction_wing": 0.1,
+     "sensor_drag_area_ft2": 0.8,
+     "fuselage_fineness": 6.0,
+     "fuselage_fill": 0.85,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.05,
+     "avionics_uninstalled_lb": 100.0,
+     "gust_ude_fps": 50.0,
+     "main_gear_station_guess": 0.3,
+     "rotation_angle_deg_pusher": 15.0,
+     "sponson_length_per_tyre": 4.8,
+     "sponson_depth_per_tyre": 1.4,
+     "sponson_weight_per_wetted": 1.8,
+     "engine_sfc_mult": 1.1,
+     "engine_power_mult": 0.9
+    },
+    "n_evals": 622,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 2,
+    "hours": 3.8733948776920406,
+    "not_flyable": null
+   },
+   "TO": {
+    "h": 1.0,
+    "moved": {
+     "prop_real_to_ideal": 0.8,
+     "airfoil_cl_max": 1.3,
+     "wing_t_c": 0.12,
+     "flap_span_fraction": 0.7,
+     "takeoff_flap_fraction": 0.4,
+     "laminar_fraction_wing": 0.1,
+     "sensor_drag_area_ft2": 0.8,
+     "fuselage_fineness": 6.0,
+     "fuselage_fill": 0.85,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.05,
+     "avionics_uninstalled_lb": 100.0,
+     "gust_ude_fps": 50.0,
+     "rolling_mu": 0.05,
+     "flap_deflection_takeoff_deg": 40.0,
+     "strut_width_in": 4.0,
+     "main_gear_station_guess": 0.3,
+     "rotation_angle_deg_pusher": 15.0,
+     "sponson_length_per_tyre": 4.8,
+     "sponson_depth_per_tyre": 1.4,
+     "sponson_weight_per_wetted": 1.8,
+     "nose_tyre_scale": 1.0,
+     "engine_power_mult": 0.9
+    },
+    "n_evals": 622,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 2,
+    "takeoff_ft": 1879.8221120768198,
+    "landing_ft": 1461.4998445530202,
+    "not_flyable": null
+   },
+   "LD": {
+    "h": 1.0,
+    "moved": {
+     "airfoil_cl_max": 1.3,
+     "wing_t_c": 0.12,
+     "flap_span_fraction": 0.5,
+     "laminar_fraction_wing": 0.5,
+     "laminar_fraction_fuselage": 0.2,
+     "sensor_drag_area_ft2": 0.2,
+     "fuselage_fineness": 6.0,
+     "fuselage_fill": 0.85,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.05,
+     "avionics_uninstalled_lb": 100.0,
+     "gust_ude_fps": 50.0,
+     "braking_mu": 0.3,
+     "free_roll_s": 3.0,
+     "strut_width_in": 2.0,
+     "main_gear_station_guess": 0.3,
+     "rotation_angle_deg_pusher": 15.0,
+     "sponson_length_per_tyre": 4.8,
+     "sponson_depth_per_tyre": 1.4,
+     "sponson_interference_q": 1.3,
+     "sponson_weight_per_wetted": 1.8,
+     "nose_tyre_scale": 0.6
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 1292.8452156099065,
+    "landing_ft": 1816.926522023868,
+    "not_flyable": null
+   }
+  },
+  {
+   "h": 1.5,
+   "R5": {
+    "h": 1.5,
+    "moved": {
+     "prop_real_to_ideal": 0.7750000000000001,
+     "airfoil_cl_max": 1.2411150000000002,
+     "wing_t_c": 0.195,
+     "laminar_fraction_wing": 0.07500000000000001,
+     "sensor_drag_area_ft2": 1.0,
+     "fuselage_fineness": 5.0,
+     "fuselage_fill": 0.875,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0750000000000002,
+     "avionics_uninstalled_lb": 120.0,
+     "gust_ude_fps": 60.0,
+     "main_gear_station_guess": 0.24999999999999997,
+     "rotation_angle_deg_pusher": 17.5,
+     "sponson_length_per_tyre": 5.3999999999999995,
+     "sponson_depth_per_tyre": 1.5,
+     "sponson_weight_per_wetted": 2.0,
+     "engine_sfc_mult": 1.15,
+     "engine_power_mult": 0.85
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 0.0,
+    "not_flyable": "mission not flyable: cannot climb to the mission altitude: no rate of climb at 16000 ft"
+   },
+   "TO": {
+    "h": 1.5,
+    "moved": {
+     "prop_real_to_ideal": 0.7750000000000001,
+     "airfoil_cl_max": 1.2411150000000002,
+     "wing_t_c": 0.105,
+     "flap_span_fraction": 0.75,
+     "takeoff_flap_fraction": 0.30000000000000004,
+     "laminar_fraction_wing": 0.07500000000000001,
+     "sensor_drag_area_ft2": 1.0,
+     "fuselage_fineness": 5.0,
+     "fuselage_fill": 0.875,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0750000000000002,
+     "avionics_uninstalled_lb": 120.0,
+     "gust_ude_fps": 60.0,
+     "rolling_mu": 0.060000000000000005,
+     "flap_deflection_takeoff_deg": 45.0,
+     "strut_width_in": 4.5,
+     "main_gear_station_guess": 0.24999999999999997,
+     "rotation_angle_deg_pusher": 17.5,
+     "sponson_length_per_tyre": 5.3999999999999995,
+     "sponson_depth_per_tyre": 1.5,
+     "sponson_weight_per_wetted": 2.0,
+     "nose_tyre_scale": 1.0,
+     "engine_power_mult": 0.85
+    },
+    "n_evals": 622,
+    "n_unflyable": 402,
+    "unflyable_reasons": {
+     "no climb gradient after lift-off": {
+      "example": "no climb gradient after lift-off",
+      "count": 402
+     }
+    },
+    "sweeps": 2,
+    "takeoff_ft": "inf",
+    "landing_ft": 1526.9928778264753,
+    "not_flyable": "no climb gradient after lift-off"
+   },
+   "LD": {
+    "h": 1.5,
+    "moved": {
+     "airfoil_cl_max": 1.2411150000000002,
+     "wing_t_c": 0.105,
+     "flap_span_fraction": 0.45,
+     "laminar_fraction_wing": 0.6749999999999999,
+     "laminar_fraction_fuselage": 0.30000000000000004,
+     "sensor_drag_area_ft2": 0.09999999999999998,
+     "fuselage_fineness": 5.0,
+     "fuselage_fill": 0.875,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0750000000000002,
+     "avionics_uninstalled_lb": 120.0,
+     "gust_ude_fps": 60.0,
+     "braking_mu": 0.19999999999999996,
+     "free_roll_s": 3.5,
+     "strut_width_in": 1.5,
+     "main_gear_station_guess": 0.24999999999999997,
+     "rotation_angle_deg_pusher": 17.5,
+     "sponson_length_per_tyre": 5.3999999999999995,
+     "sponson_depth_per_tyre": 1.5,
+     "sponson_interference_q": 1.2000000000000002,
+     "sponson_weight_per_wetted": 2.0,
+     "nose_tyre_scale": 0.49999999999999994
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 1861.3352361650832,
+    "landing_ft": 2328.2854035847563,
+    "not_flyable": null
+   }
+  },
+  {
+   "h": 2.0,
+   "R5": {
+    "h": 2.0,
+    "moved": {
+     "prop_real_to_ideal": 0.7500000000000001,
+     "airfoil_cl_max": 1.1822300000000001,
+     "wing_t_c": 0.21,
+     "laminar_fraction_wing": 0.05000000000000002,
+     "sensor_drag_area_ft2": 1.2000000000000002,
+     "fuselage_fineness": 4.0,
+     "fuselage_fill": 0.8999999999999999,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.1,
+     "avionics_uninstalled_lb": 140.0,
+     "gust_ude_fps": 70.0,
+     "main_gear_station_guess": 0.19999999999999996,
+     "rotation_angle_deg_pusher": 20.0,
+     "sponson_length_per_tyre": 6.0,
+     "sponson_depth_per_tyre": 1.5999999999999999,
+     "sponson_weight_per_wetted": 2.2,
+     "engine_sfc_mult": 1.2,
+     "engine_power_mult": 0.8
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 0.0,
+    "not_flyable": "mission not flyable: cannot climb to the mission altitude: no rate of climb at 7000 ft"
+   },
+   "TO": {
+    "h": 2.0,
+    "moved": {
+     "prop_real_to_ideal": 0.7500000000000001,
+     "airfoil_cl_max": 1.1822300000000001,
+     "wing_t_c": 0.09,
+     "flap_span_fraction": 0.4,
+     "takeoff_flap_fraction": 0.20000000000000007,
+     "laminar_fraction_wing": 0.05000000000000002,
+     "sensor_drag_area_ft2": 1.2000000000000002,
+     "fuselage_fineness": 4.0,
+     "fuselage_fill": 0.8999999999999999,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.1,
+     "avionics_uninstalled_lb": 140.0,
+     "gust_ude_fps": 70.0,
+     "rolling_mu": 0.07,
+     "flap_deflection_takeoff_deg": 50.0,
+     "strut_width_in": 5.0,
+     "main_gear_station_guess": 0.19999999999999996,
+     "rotation_angle_deg_pusher": 20.0,
+     "sponson_length_per_tyre": 6.0,
+     "sponson_depth_per_tyre": 1.5999999999999999,
+     "sponson_weight_per_wetted": 2.2,
+     "nose_tyre_scale": 1.0,
+     "engine_power_mult": 0.8
+    },
+    "n_evals": 521,
+    "n_unflyable": 493,
+    "unflyable_reasons": {
+     "take-off: thrust below rolling resistance, ground roll (#) has no solution, field length unbounded (math domain error)": {
+      "example": "take-off: thrust below rolling resistance, ground roll (17.99) has no solution, field length unbounded (math domain error)",
+      "count": 357
+     },
+     "no climb gradient after lift-off": {
+      "example": "no climb gradient after lift-off",
+      "count": 136
+     }
+    },
+    "sweeps": 1,
+    "takeoff_ft": "inf",
+    "landing_ft": 1804.2026336635474,
+    "not_flyable": "take-off: thrust below rolling resistance, ground roll (17.99) has no solution, field length unbounded (math domain error)"
+   },
+   "LD": {
+    "h": 2.0,
+    "moved": {
+     "airfoil_cl_max": 1.1822300000000001,
+     "wing_t_c": 0.09,
+     "flap_span_fraction": 0.4,
+     "laminar_fraction_wing": 0.85,
+     "laminar_fraction_fuselage": 0.4,
+     "sensor_drag_area_ft2": 0.0,
+     "fuselage_fineness": 4.0,
+     "fuselage_fill": 0.8999999999999999,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.1,
+     "avionics_uninstalled_lb": 140.0,
+     "gust_ude_fps": 70.0,
+     "braking_mu": 0.09999999999999998,
+     "free_roll_s": 4.0,
+     "strut_width_in": 1.0,
+     "main_gear_station_guess": 0.19999999999999996,
+     "rotation_angle_deg_pusher": 20.0,
+     "sponson_length_per_tyre": 6.0,
+     "sponson_depth_per_tyre": 1.5999999999999999,
+     "sponson_interference_q": 1.1,
+     "sponson_weight_per_wetted": 2.2,
+     "nose_tyre_scale": 0.3999999999999999
+    },
+    "n_evals": 557,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "takeoff_ft": 3243.0370465571846,
+    "landing_ft": 3666.5500673203937,
+    "not_flyable": null
+   }
+  },
+  {
+   "h": 3.0,
+   "R5": {
+    "h": 3.0,
+    "moved": {
+     "prop_real_to_ideal": 0.7000000000000002,
+     "airfoil_cl_max": 1.0644600000000002,
+     "wing_t_c": 0.24,
+     "laminar_fraction_wing": 2.7755575615628914e-17,
+     "sensor_drag_area_ft2": 1.6,
+     "fuselage_fineness": 2.0,
+     "fuselage_fill": 0.9499999999999998,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.1500000000000001,
+     "avionics_uninstalled_lb": 180.0,
+     "gust_ude_fps": 90.0,
+     "main_gear_station_guess": 0.09999999999999992,
+     "rotation_angle_deg_pusher": 25.0,
+     "sponson_length_per_tyre": 7.199999999999999,
+     "sponson_depth_per_tyre": 1.7999999999999998,
+     "sponson_weight_per_wetted": 2.6000000000000005,
+     "engine_sfc_mult": 1.3,
+     "engine_power_mult": 0.7
+    },
+    "n_evals": 521,
+    "n_unflyable": 0,
+    "unflyable_reasons": {},
+    "sweeps": 1,
+    "hours": 0.0,
+    "not_flyable": "mission not flyable: cannot climb to the mission altitude: no rate of climb at 0 ft"
+   },
+   "TO": {
+    "h": 3.0,
+    "moved": {
+     "prop_real_to_ideal": 0.7000000000000002,
+     "airfoil_cl_max": 1.0644600000000002,
+     "wing_t_c": 0.06,
+     "flap_span_fraction": 0.30000000000000004,
+     "takeoff_flap_fraction": 1.1102230246251565e-16,
+     "laminar_fraction_wing": 2.7755575615628914e-17,
+     "sensor_drag_area_ft2": 1.6,
+     "fuselage_fineness": 2.0,
+     "fuselage_fill": 0.9499999999999998,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.1500000000000001,
+     "avionics_uninstalled_lb": 180.0,
+     "gust_ude_fps": 90.0,
+     "rolling_mu": 0.09000000000000001,
+     "flap_deflection_takeoff_deg": 60.0,
+     "strut_width_in": 6.0,
+     "main_gear_station_guess": 0.09999999999999992,
+     "rotation_angle_deg_pusher": 25.0,
+     "sponson_length_per_tyre": 7.199999999999999,
+     "sponson_depth_per_tyre": 1.7999999999999998,
+     "sponson_weight_per_wetted": 2.6000000000000005,
+     "nose_tyre_scale": 1.0,
+     "engine_power_mult": 0.7
+    },
+    "n_evals": 521,
+    "n_unflyable": 521,
+    "unflyable_reasons": {
+     "no climb gradient after lift-off": {
+      "example": "no climb gradient after lift-off",
+      "count": 470
+     },
+     "take-off: thrust below rolling resistance, ground roll (#) has no solution, field length unbounded (math domain error)": {
+      "example": "take-off: thrust below rolling resistance, ground roll (17.99) has no solution, field length unbounded (math domain error)",
+      "count": 51
+     }
+    },
+    "sweeps": 1,
+    "takeoff_ft": "inf",
+    "landing_ft": 2592.8859561439212,
+    "not_flyable": "no climb gradient after lift-off"
+   },
+   "LD": {
+    "h": 3.0,
+    "moved": {
+     "airfoil_cl_max": 1.0644600000000002,
+     "wing_t_c": 0.06,
+     "flap_span_fraction": 0.30000000000000004,
+     "laminar_fraction_wing": 1.0,
+     "laminar_fraction_fuselage": 0.6000000000000001,
+     "sensor_drag_area_ft2": 0.0,
+     "fuselage_fineness": 2.0,
+     "fuselage_fill": 0.9499999999999998,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.1500000000000001,
+     "avionics_uninstalled_lb": 180.0,
+     "gust_ude_fps": 90.0,
+     "braking_mu": 0.0,
+     "free_roll_s": 5.0,
+     "strut_width_in": 0.0,
+     "main_gear_station_guess": 0.09999999999999992,
+     "rotation_angle_deg_pusher": 25.0,
+     "sponson_length_per_tyre": 7.199999999999999,
+     "sponson_depth_per_tyre": 1.7999999999999998,
+     "sponson_interference_q": 0.9000000000000001,
+     "sponson_weight_per_wetted": 2.6000000000000005,
+     "nose_tyre_scale": 0.19999999999999984
+    },
+    "n_evals": 557,
+    "n_unflyable": 533,
+    "unflyable_reasons": {
+     "landing does not close: braking_mu <= #, no braking force": {
+      "example": "landing does not close: braking_mu <= 0, no braking force",
+      "count": 533
+     }
+    },
+    "sweeps": 1,
+    "takeoff_ft": "inf",
+    "landing_ft": "inf",
+    "not_flyable": "landing does not close: braking_mu <= 0, no braking force"
+   }
+  }
+ ],
+ "clipping": {
+  "at_h_1": [],
+  "at_h_max": [
+   {
+    "name": "takeoff_flap_fraction",
+    "h": 3.0,
+    "lower_clipped": false,
+    "upper_clipped": true,
+    "lower_end": 1.1102230246251565e-16,
+    "upper_end": 1.0
+   },
+   {
+    "name": "laminar_fraction_wing",
+    "h": 3.0,
+    "lower_clipped": false,
+    "upper_clipped": true,
+    "lower_end": 2.7755575615628914e-17,
+    "upper_end": 1.0
+   },
+   {
+    "name": "sensor_drag_area_ft2",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": false,
+    "lower_end": 0.0,
+    "upper_end": 1.6
+   },
+   {
+    "name": "fuselage_kf",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": false,
+    "lower_end": 0.0,
+    "upper_end": 0.028999999999999998
+   },
+   {
+    "name": "tail_height_over_df",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": true,
+    "lower_end": 0.0,
+    "upper_end": 1.0
+   },
+   {
+    "name": "composite_factor",
+    "h": 3.0,
+    "lower_clipped": false,
+    "upper_clipped": true,
+    "lower_end": 0.8000000000000002,
+    "upper_end": 1.0
+   },
+   {
+    "name": "braking_mu",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": false,
+    "lower_end": 0.0,
+    "upper_end": 0.5
+   },
+   {
+    "name": "free_roll_s",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": false,
+    "lower_end": 0.0,
+    "upper_end": 5.0
+   },
+   {
+    "name": "tail_cl_max_trim",
+    "h": 3.0,
+    "lower_clipped": false,
+    "upper_clipped": true,
+    "lower_end": 0.20000000000000007,
+    "upper_end": 1.0
+   },
+   {
+    "name": "station_payload_pusher",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": false,
+    "lower_end": 0.0,
+    "upper_end": 0.24999999999999997
+   },
+   {
+    "name": "station_nose_gear",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": false,
+    "lower_end": 0.0,
+    "upper_end": 0.24999999999999997
+   },
+   {
+    "name": "nose_down_deg",
+    "h": 3.0,
+    "lower_clipped": true,
+    "upper_clipped": false,
+    "lower_end": 0.0,
+    "upper_end": 5.0
+   },
+   {
+    "name": "nose_tyre_scale",
+    "h": 3.0,
+    "lower_clipped": false,
+    "upper_clipped": true,
+    "lower_end": 0.19999999999999984,
+    "upper_end": 1.0
+   }
+  ]
+ },
+ "exclusions": [
+  "Headwind strength (R19, 25 kt fixed) and Oswald efficiency e are outside the horizon (Eder, 2026-11-22)",
+  "ISA temperature deviation is not varied (sea level and 20,000 ft are ISA)",
+  "The engine control law is not varied (the table's throttle schedule is taken as is)",
+  "The shape of the part-power SFC curve is not varied (only a uniform multiplier on every table entry)",
+  "Trim drag (downwash and tail height) is not modelled"
+ ],
+ "runtime_s": 3553.5074388980865,
+ "inputs": {
+  "commit": "f2cd5c8023f2c0fe0102a34163cde2686c5c8b45",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/robustness",
+  "command": "python -m prelim.p9_r1 robustness --design runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json --ledger data/task12/ledger_r1b.yaml --out runs/task12/pd/2026-11-29/p9b/robustness",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Not yet Fable-reviewed (rulings PD-22 and PD-25)",
+  "note": "full info_gap.study of r1; worst-case search is the corrected one"
+ }
+}
