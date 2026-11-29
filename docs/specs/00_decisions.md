@@ -720,3 +720,33 @@ Stage 1 (S3M-8) and that an independent neutral point is needed.
   acceptance 1 or 2 fails again, the work stops and is reported. P9b and the P9 re-run are made on Opus 5.5 now, as
   PD-22 and PD-25; Fable 5.1 reviews them later with P5, P7, P8 and P9, and every new report is marked "not yet
   Fable-reviewed". Nothing was run for this entry. Override: a finding of that review re-opens P9b with the same code.
+- **PD-29 (2026-11-29, package P9b: where the main gear stows; supersedes PD-27).** An agent's assumption under PD-28
+  and PD-3 (sizes and details may change; the configuration keeps a retractable tricycle gear in sponsons), not an
+  owner ruling; run on Opus 5.5 under PD-28, not yet Fable-reviewed. PD-27's text above is kept as written. Study
+  (`prelim/p9b_gear.py`, record `runs/task12/pd/2026-11-29/p9b/study/study.json`): eleven candidates, each a rule that
+  measures its ledger entries on a record, checked against P3's gear boxes and costed through P9's routes (PD-26 item 3,
+  no band added), on r0 as built with every P9 finding and on a lightest design (Stage 1 at 8 h) measured again on
+  itself until converged: PD-27 as recorded; (a) the main gear in the fuselage; (b) a fixed main gear with closed wheel
+  fairings (Raymer Table 12.5, p. 287, faired wheel; x 1.2 and no open-well term, p. 286-288); (c) the sponson re-shaped
+  (length, width and depth apart, centre placed: PD-27's rule at 0.4, the least wetted area, the least frontal area,
+  and the shape that climbs highest at corner C2 among the grid's Pareto front of wetted area and drag); (d) shorter
+  legs (P4's 9 in propeller clearance), alone and with a re-shaped sponson, the wing, and an aft fold. The criterion
+  was fixed in the code before the run (fit, R8, P4's ground rows on the last lightest design, then the largest
+  climbing h at C2, ties to the lighter). Choice: **candidate c3**: the sponson is P3's ellipsoid with its width 0.85
+  and its depth 1.15 of Stage 1's sponson depth, its centre 0.45 of its length ahead of the main wheel, the gear folding
+  forward as P3's; its length is the least (to 0.001 of Stage 1's) that holds P3's three boxes per side with 1.0 in,
+  measured on each record (entries `sponson_width_factor`, `sponson_depth_factor`,
+  `sponson_centre_ahead_of_main_wheel_over_length`, `main_gear_fold` as chosen; `sponson_length_factor` measured). With
+  it, for every candidate alike, the half track follows Raymer's 63 deg overturn rule (p. 232) at the positions and
+  loadings of P4's route (`main_gear_half_track_factor`, measured), because P9's lightest design with PD-27's sponson
+  failed P4's overturn row by Stage 1's track. Reasons: of the eligible candidates its lightest design climbs to
+  20,000 ft at C2 up to the largest h, above the brief's 1.05; the long, slender sponson trades a larger wetted area
+  (weight) for a much smaller form factor ((12.31) at its fineness). Rejected, by the criterion: (a) and the wing do not
+  hold the gear (the fuselage at the wheel station is taken by the wing carry-through, the bays and the stowed nose
+  gear; the wing is about half as deep as the tyre); (b) is not retractable (R8, and PD-3), although it climbs best of
+  all; the least-frontal shape holds the gear on no length of its lightest design; shorter legs with a re-shaped
+  sponson climbs higher than c3 but did not converge in three passes (the wing's loft factor) and its overturn row
+  fails on its last design; the others climb less. A fixed gear or a fuselage bay would be a change of configuration
+  (PD-3) that only the owner can make. The numbers are in `docs/validation/2026-11-29_task12_pd_p9b.md`, generated from
+  the record; none is typed here. Override: the owner's choice of another candidate of the table (or of R8) replaces
+  the rule with the same code; a gear design with its own stowage replaces it as PD-27 said.

@@ -58,3 +58,17 @@ def test_the_report_is_generated_from_the_record_and_marked_not_reviewed():
     text = REPORT.read_text()
     assert text == p9b_report.report_text(STUDY)
     assert gb.REVIEW in "\n".join(text.splitlines()[:4])
+
+
+def test_the_committed_r1b_ledger_is_what_the_code_writes_from_its_inputs_record():
+    if not gb.LEDGER_R1B.exists():
+        pytest.skip("no r1b ledger committed yet")
+    head = gb.LEDGER_R1B.read_text().splitlines()[2]
+    src = head.split("measurement ")[1].split(".json")[0] + ".json"
+    assert gb.LEDGER_R1B.read_text() == gb.ledger_r1b_text(p9.REPO / src)
+    from conceptual import uav
+    L, e = uav.load_ledger(gb.LEDGER_R1B)
+    L1, e1 = uav.load_ledger(p9.LEDGER_R1)
+    banded = lambda x: {k: (q["value"], tuple(q["band"])) for k, q in x.items() if "band" in q}
+    assert banded(e) == banded(e1)
+    assert "sponson_size_factor" not in L and L["main_gear_stowage"] == "sponsons"

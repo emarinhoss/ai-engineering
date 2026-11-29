@@ -1,0 +1,471 @@
+{
+ "concept": "pusher",
+ "W_S": 13.0,
+ "A": 8.0,
+ "W0_lb": 3374.365967310482,
+ "We_lb": 1991.3093649344073,
+ "fuel_lb": 883.0550754563584,
+ "payload_lb": 500.0,
+ "bhp_sl": 450.0,
+ "engine": {
+  "weight_lb": 212.0,
+  "length_in": 40.42486784058915,
+  "diameter_in": 19.733032855696628,
+  "in_range": true,
+  "fixed": "RR_M250_B17F"
+ },
+ "engine_source": "Rolls-Royce brochure 'M250 turboprop' VCOM13797, December 2009, supplied by the owner 2026-11-23 (not committed: maker's copyright). p. 2: Power 450 shp, width 19.4 in, length 45 in, weight 212 lb, certification 1971. p. 4 'Performance', sea level static rating, delivered shp / measured gas temperature (C) / SFC lb/shp-hr (max), two columns headed 'B17C' and 'B17F, F/C, F/2'. Cross-checked with FAA TCDS E10CE Rev 15 (1 Sep 2000, drs.faa.gov): B17F, F/1, F/2 take-off and max continuous 450 shp at sea level, dry weight 212 lb (F/1 215 lb) including basic engine, fuel pump and filter, ignition and fuel control system (gearbox, starter-generator and exhaust not stated); prop drive 16.399:1 and 2030 rpm (inherited 'same as preceding model'); length x width x height 44.924 x 18.784 x 22.596 in; Jet A/A-1, JP-4/5/8.",
+ "cbhp_used": {
+  "cruise": 0.6975767162105756,
+  "loiter": 0.8611125557257265
+ },
+ "power_required_hp": {
+  "climb_sl": 209.8576169434123,
+  "ceiling": 262.20188233067415,
+  "takeoff": 147.0277725994309,
+  "turn_at_loiter": 227.42132598514104,
+  "cruise_at_altitude": 197.6985744512476
+ },
+ "power_ok": true,
+ "propeller_diameter_ft": 6.908669027395361,
+ "propeller_points": {
+  "climb_sea_level": {
+   "V_kt": 96.1848961050093,
+   "shaft_hp": 450.0,
+   "eta_p": 0.7121026910748225,
+   "throttle": 1.0,
+   "J": 0.6945304016883754,
+   "C_P": 0.17082069926109875
+  },
+  "cruise_out": {
+   "V_kt": 132.4774528142425,
+   "shaft_hp": 117.56492981167337,
+   "eta_p": 0.8116973944713495,
+   "throttle": 0.5777981491201823,
+   "J": 0.9565911306623202,
+   "C_P": 0.08370737334594203
+  },
+  "loiter": {
+   "V_kt": 91.07319193113429,
+   "shaft_hp": 73.47521380330379,
+   "eta_p": 0.7836879233867144,
+   "throttle": 0.3746951864851735,
+   "J": 0.6576198876995928,
+   "C_P": 0.05231506677508662
+  },
+  "cruise_back": {
+   "V_kt": 123.83360690648186,
+   "shaft_hp": 92.35653974970614,
+   "eta_p": 0.8129838069351665,
+   "throttle": 0.45782257048832464,
+   "J": 0.8941757825821474,
+   "C_P": 0.06575875446999468
+  }
+ },
+ "gear_length_in": 70.1205751576,
+ "gear_drag_area_ft2": 1.0866222076807313,
+ "ht_volume_scale": 1.6533724879935454,
+ "e": 0.8105923299393963,
+ "K": 0.04908600082108922,
+ "CD0": {
+  "mission_altitude": 0.02059537805433326,
+  "sea_level": 0.019206857803512244,
+  "takeoff": 0.06479315201009725,
+  "landing": 0.10619315201009726
+ },
+ "CL_max": {
+  "clean": 1.275993,
+  "landing": 2.055993,
+  "takeoff": 1.743993
+ },
+ "CL_alpha_wing": 5.294541508434173,
+ "gusts": {
+  "sea_level/takeoff_weight": 2.588564140187567,
+  "sea_level/zero_fuel_weight": 2.926366230227776,
+  "mission_altitude/takeoff_weight": 2.8971650144519607,
+  "mission_altitude/zero_fuel_weight": 3.3915537565351634
+ },
+ "n_gust": 3.3915537565351634,
+ "n_limit": 3.8,
+ "n_negative_gust": -1.3915537565351634,
+ "Nz_ultimate": 5.699999999999999,
+ "q_design_psf": 40.96504126405404,
+ "V_c_eas_kt": {
+  "sea_level": 110.0,
+  "mission_altitude": 110.0
+ },
+ "V_c_rule": "per_design",
+ "fastest_step_eas_kt": 98.8742014671771,
+ "vc_placard": {
+  "used_kt": 110.0,
+  "rule_kt": 110.0,
+  "exact": true,
+  "steps": [
+   {
+    "vc_kt": 110.0,
+    "rule_kt": 110.0
+   }
+  ]
+ },
+ "components_lb": {
+  "wing": 407.4322869240761,
+  "horizontal_tail": 94.1089536206184,
+  "vertical_tail": 28.985891544019353,
+  "fuselage": 238.48052013393448,
+  "main_gear": 221.35717196062302,
+  "nose_gear": 97.60505097848242,
+  "installed_engine": 296.79999999999995,
+  "sponsons": 182.38827310113118,
+  "fuel_system": 79.21942905292421,
+  "flight_controls": 69.52127201495549,
+  "hydraulics": 3.374365967310482,
+  "avionics": 96.54637556475544,
+  "electrical": 175.48977407157673
+ },
+ "unchoked_fuel_share": 0.7366246557981325,
+ "mission": [
+  {
+   "segment": "takeoff",
+   "W_start": 3374.365967310482,
+   "W_end": 3350.891172998249,
+   "V_kt": 0.0,
+   "speed_floor_fraction": 0.0,
+   "cbhp_mean": 0.6259945149928751,
+   "turbine_unchoked_fraction": 0.0,
+   "V_top_kt": 0.0,
+   "leg_time_h": 0.0,
+   "unchoked_fuel_lb": 0.0,
+   "burned_lb": 23.474794312232916,
+   "ground_speed_kt": null
+  },
+  {
+   "segment": "climb",
+   "W_start": 3350.891172998249,
+   "W_end": 3309.393048568606,
+   "V_kt": 0.0,
+   "speed_floor_fraction": 0.0,
+   "cbhp_mean": 0.610478769281417,
+   "turbine_unchoked_fraction": 0.0,
+   "V_top_kt": 0.0,
+   "leg_time_h": 0.0,
+   "unchoked_fuel_lb": 0.0,
+   "burned_lb": 41.49812442964321,
+   "ground_speed_kt": null
+  },
+  {
+   "segment": "cruise_out",
+   "W_start": 3309.393048568606,
+   "W_end": 3158.319041153683,
+   "V_kt": 132.4774528142425,
+   "speed_floor_fraction": 0.0,
+   "cbhp_mean": 0.6975767162105756,
+   "turbine_unchoked_fraction": 0.0,
+   "V_top_kt": 135.41077148114638,
+   "leg_time_h": 1.861227794213978,
+   "unchoked_fuel_lb": 0.0,
+   "burned_lb": 151.07400741492302,
+   "ground_speed_kt": 107.45602031347194
+  },
+  {
+   "segment": "loiter",
+   "W_start": 3158.319041153683,
+   "W_end": 2694.713317492277,
+   "V_kt": 91.07319193113429,
+   "speed_floor_fraction": 1.0,
+   "cbhp_mean": 0.8611125557257265,
+   "turbine_unchoked_fraction": 1.0,
+   "V_top_kt": 94.48851006361585,
+   "leg_time_h": 8.0,
+   "unchoked_fuel_lb": 463.60572366140605,
+   "burned_lb": 463.60572366140605,
+   "ground_speed_kt": null
+  },
+  {
+   "segment": "cruise_back",
+   "W_start": 2694.713317492277,
+   "W_end": 2554.0654687520173,
+   "V_kt": 123.83360690648186,
+   "speed_floor_fraction": 0.0,
+   "cbhp_mean": 0.7584830942026461,
+   "turbine_unchoked_fraction": 1.0,
+   "V_top_kt": 124.7330959565768,
+   "leg_time_h": 2.0236628080967605,
+   "unchoked_fuel_lb": 140.64784874025963,
+   "burned_lb": 140.64784874025963,
+   "ground_speed_kt": 98.83075918717624
+  },
+  {
+   "segment": "landing",
+   "W_start": 2554.0654687520173,
+   "W_end": 2541.295141408257,
+   "V_kt": 0.0,
+   "speed_floor_fraction": 0.0,
+   "cbhp_mean": 0.0,
+   "turbine_unchoked_fraction": 0.0,
+   "V_top_kt": 0.0,
+   "leg_time_h": 0.0,
+   "unchoked_fuel_lb": 0.0,
+   "burned_lb": 12.770327343760073,
+   "ground_speed_kt": null
+  }
+ ],
+ "wing": {
+  "area": 259.5666128700371,
+  "aspect_ratio": 8.0,
+  "taper": 0.45,
+  "span": 45.56899058526858,
+  "root_chord": 7.85672251470148,
+  "tip_chord": 3.535525131615666,
+  "mac": 5.969302968066296,
+  "mac_y": 9.951848518621874
+ },
+ "horizontal_tail": {
+  "area": 133.34660098481473,
+  "aspect_ratio": 4.0,
+  "taper": 0.5,
+  "span": 23.095159751325795,
+  "root_chord": 7.698386583775265,
+  "tip_chord": 3.8491932918876324,
+  "mac": 5.987634009602984,
+  "mac_y": 5.132257722516843,
+  "le_slope": 0.3333333333333333
+ },
+ "vertical_tail": {
+  "area": 35.181875001254085,
+  "height": 7.264489830805817,
+  "root_chord": 6.457324294049615,
+  "mac": 5.0223633398163665,
+  "le_slope": 0.4444444444444444,
+  "mac_y": 3.228662147024808
+ },
+ "fuselage": {
+  "length": 28.311679867044337,
+  "diameter": 3.538959983380542,
+  "s_wet": 272.52741374396123,
+  "extension_ft": 1.975876210782321,
+  "length_with_extension_ft": 30.287556077826657,
+  "added_skin_ft2": 12.891727972261151,
+  "shaft_lb": 9.879381053911604,
+  "added_weight_lb": 20.012074765016024
+ },
+ "tail_arm_ft": 13.44804793684606,
+ "layout": {
+  "x_le": 9.966881151083676,
+  "x_ac": 11.45920689310025,
+  "x_np": 13.307855877862488,
+  "cg_full": 12.657282460341582,
+  "cg_empty": 12.764568701770132,
+  "sm_full": 0.10898649658113331,
+  "sm_empty": 0.09101350341886721,
+  "x_ht": 25.80539993138676,
+  "x_vt": 25.660609330918767,
+  "x_main": 14.8044287270903,
+  "h_cg": 7.6128612548236045,
+  "dah_da": 0.5520452817641666,
+  "Cma_fus": 0.203261183542859,
+  "CLa_h": 3.7157746015755544,
+  "trim": {
+   "cruise_out_start": {
+    "CL_wing": 0.4024648925221513,
+    "CL_tail": 0.008725039887901713
+   },
+   "cruise_out_end": {
+    "CL_wing": 0.384092344062416,
+    "CL_tail": 0.005826140783209434
+   },
+   "loiter_start": {
+    "CL_wing": 0.8127153698614245,
+    "CL_tail": 0.09821614083790103
+   },
+   "loiter_end": {
+    "CL_wing": 0.6934178915934527,
+    "CL_tail": 0.07968701641635506
+   },
+   "cruise_back_start": {
+    "CL_wing": 0.3750585873041082,
+    "CL_tail": 0.007603954047043758
+   },
+   "cruise_back_end": {
+    "CL_wing": 0.3554827819249392,
+    "CL_tail": 0.004497521554097621
+   }
+  },
+  "trim_ok": true,
+  "rotation": {
+   "V_kt": 41.292194696557,
+   "CL_wing": 0.568,
+   "Cm_without_tail": -0.8907397929452471,
+   "CL_tail_needed": -0.9387798030894352,
+   "main_wheel_load_lb": 3173.6616187741147
+  },
+  "rotation_ok": true,
+  "nose_load": {
+   "full": 0.1570474186647646,
+   "empty": 0.1492002461011032
+  },
+  "prop_clearance_in": 16.25104108342172,
+  "gear_track": {
+   "half_track_ft": 4.780505729393503,
+   "fuselage_half_width_ft": 1.769479991690271,
+   "retracts_into": "sponsons",
+   "wing_depth_at_wheel_in": 12.510134777462811,
+   "tyre_diameter_in": 19.466469166634194,
+   "wheel_under_wing_chord": true,
+   "fits_wing": false,
+   "sponson_length_ft": 13.669111317945951,
+   "sponson_depth_ft": 2.6279733374956162,
+   "sponson_width_ft": 1.2653204958312227,
+   "fits": true
+  },
+  "nose_station": 0.04,
+  "cm_wing": -0.07290328
+ },
+ "stations": {
+  "fuselage": {
+   "weight": 238.48052013393448,
+   "x": 14.129833549546825
+  },
+  "nose_gear": {
+   "weight": 97.60505097848242,
+   "x": 1.1324671946817735
+  },
+  "installed_engine": {
+   "weight": 296.79999999999995,
+   "x": 24.914278282999017
+  },
+  "flight_controls": {
+   "weight": 69.52127201495549,
+   "x": 15.571423926874386
+  },
+  "hydraulics": {
+   "weight": 3.374365967310482,
+   "x": 12.740255940169952
+  },
+  "avionics": {
+   "weight": 96.54637556475544,
+   "x": 7.175
+  },
+  "electrical": {
+   "weight": 175.48977407157673,
+   "x": 12.740255940169952
+  },
+  "payload": {
+   "weight": 500.0,
+   "x": 4.313124999999999
+  },
+  "wing": {
+   "weight": 407.4322869240761,
+   "x": 12.354602338310194
+  },
+  "horizontal_tail": {
+   "weight": 94.1089536206184,
+   "x": 25.80539993138676
+  },
+  "vertical_tail": {
+   "weight": 28.985891544019353,
+   "x": 25.660609330918767
+  },
+  "fuel_system": {
+   "weight": 79.21942905292421,
+   "x": 12.354602338310194
+  },
+  "sponsons": {
+   "weight": 182.38827310113118,
+   "x": 12.354602338310194
+  },
+  "main_gear": {
+   "weight": 221.35717196062302,
+   "x": 14.8044287270903
+  }
+ },
+ "performance": {
+  "V_stall_clean_kt": 54.85607982593094,
+  "V_stall_landing_kt": 43.21535635300983,
+  "takeoff_ft": 720.1371580708776,
+  "takeoff": {
+   "V_stall": 79.19702173954074,
+   "V_TO": 87.11672391349482,
+   "ground_roll": 277.48205083055075,
+   "rotation": 87.11672391349482,
+   "transition": 355.538383326832,
+   "climb": 0.0,
+   "total": 720.1371580708776
+  },
+  "landing_ft": 1359.5508931437437,
+  "landing": {
+   "V_stall": 72.93931060617352,
+   "approach": 921.3475722567617,
+   "flare": 65.46341268427412,
+   "free_roll": 167.76041439419907,
+   "braking": 204.9794938085088,
+   "total": 1359.5508931437437,
+   "far_field_length": 2265.011787977477
+  },
+  "roc_sl_fpm": 2484.6164482396684,
+  "v_best_climb_kt": 95.89584616112323,
+  "service_ceiling_ft": 31515.836121616303,
+  "service_ceiling_above_table_top": false,
+  "engine_table_top_ft": 35000.0,
+  "vmax_alt_kt": 173.6549564644265,
+  "vmax_alt_kt_eas": 126.79933038878082,
+  "vmax_sl_kt_eas": 192.54941256918858
+ },
+ "fuel_volume_ft3": {
+  "needed": 17.61899896614314,
+  "available": 64.00637032769275
+ },
+ "empty_fraction_comparison": {
+  "table_3_1": 0.5194706505082756,
+  "table_3_1_metal": 0.5468112110613428,
+  "table_6_2": 0.5028846913995766,
+  "build_up": 0.5901284520485988,
+  "build_up_metal": 0.6317354783434159,
+  "crew_items_furnishings": 0.03893712198685792,
+  "build_up_metal_with_crew_items": 0.6706726003302739,
+  "table_15_2_approximate": 0.6296222088500283
+ },
+ "vn": {
+  "V_corner_eas_kt": 106.93633987163201,
+  "gust_sea_level_takeoff_weight": {
+   "V_cruise_eas_kt": 110.0,
+   "V_dive_eas_kt": 165.0,
+   "n_cruise": 2.589342682258529,
+   "n_dive": 2.192007011693897,
+   "n_cruise_neg": -0.589342682258529,
+   "n_dive_neg": -0.19200701169389678
+  },
+  "gust_sea_level_zero_fuel_weight": {
+   "V_cruise_eas_kt": 110.0,
+   "V_dive_eas_kt": 165.0,
+   "n_cruise": 2.9272193619708817,
+   "n_dive": 2.4454145214781615,
+   "n_cruise_neg": -0.9272193619708817,
+   "n_dive_neg": -0.4454145214781615
+  },
+  "gust_mission_altitude_takeoff_weight": {
+   "V_cruise_eas_kt": 110.0,
+   "V_dive_eas_kt": 165.0,
+   "n_cruise": 2.8788502162448832,
+   "n_dive": 2.409137662183663,
+   "n_cruise_neg": -0.8788502162448832,
+   "n_dive_neg": -0.4091376621836629
+  },
+  "gust_mission_altitude_zero_fuel_weight": {
+   "V_cruise_eas_kt": 110.0,
+   "V_dive_eas_kt": 165.0,
+   "n_cruise": 3.3700514571443994,
+   "n_dive": 2.7775385928582996,
+   "n_cruise_neg": -1.3700514571443994,
+   "n_dive_neg": -0.7775385928582996
+  }
+ },
+ "operating_limits": {},
+ "speeds_by_altitude": [],
+ "s_wet_drag_ft2": {
+  "wing": 477.8584097214867,
+  "fuselage": 270.78295120477793,
+  "horizontal_tail": 258.6023898869183,
+  "vertical_tail": 63.40674271849061,
+  "sponsons": 123.89525135347445
+ }
+}
