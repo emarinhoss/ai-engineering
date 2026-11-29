@@ -1,0 +1,4383 @@
+{
+ "inputs": {
+  "commit": "3f8c9abc4dc1aad8abfbc798a78fc9a6518aabcc",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/p8_r1",
+  "command": "python -m prelim.p8_envelope p8 --design runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json --ledger data/task12/ledger_r1b.yaml --reruns runs/task12/pd/2026-11-29/p9b/reruns/reruns.json --out runs/task12/pd/2026-11-29/p9b/p8_r1",
+  "seed": null,
+  "seed_note": "no random numbers are drawn in P8",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "matplotlib": "3.11.2",
+  "files": {
+   "r0_design": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+   "r0_ledger": "runs/task12/pd/2026-11-29/p9b/pass3/r1/ledger.yaml",
+   "p0": "runs/task12/pd/2026-11-27/p0/p0.json",
+   "p2b": "runs/task12/pd/2026-11-27/p2b/p2.json",
+   "p4b": "runs/task12/pd/2026-11-29/p9b/p8_r1/p4b_r1.json",
+   "p5": "runs/task12/pd/2026-11-29/p9b/p8_r1/p5_r1.json",
+   "p6": "runs/task12/pd/2026-11-27/p6/p6.json",
+   "choices": "data/task12/pd_p8_choices.yaml",
+   "engine_table": "runs/task12/pd/2026-11-27/p0/r0/m250_table.json"
+  },
+  "sha256": {
+   "r0_design": "4a8cd75f8f0a0b23a0d9b45433bbe7955913c47d5419546dc542fbe3c7ee68e0",
+   "r0_ledger": "cbc205d381aba76daf0781de5cfb0e14022f03ca4d3d7602d4a9d1ae9473d74a",
+   "p0": "e101940806c58d5455915a73fe11aa2ff8947885d86055f76f0c7712e93b4e77",
+   "p2b": "ee57a987e59e1d3d5bbe456a1a4d195af1500a8a05f2a3842222e3143cf20f03",
+   "p4b": "443b9f768747bf3c2066d9ed3c7df13094d2d885f7ca726275df2ae562cce715",
+   "p5": "95df7b1f9f6bcd9edd3638cdabd17b93eeaed855a5cde2b0bf425da9fe6d0ee4",
+   "p6": "53d20ada72702017dbc5bbeb65802b46cbcbdb6f2ea98dbe881dc33f7ffb632d",
+   "choices": "4ec4873feb8089701afe7b6816ad8b6d362386b88ce53b0d8f38428552486519",
+   "engine_table": "48e24462bb6468bffc72974469f0ac92aefd047d80eecee0fc6c190aa05316a7"
+  },
+  "tree_unchanged_during_run": true
+ },
+ "review": "Not yet Fable-reviewed (ruling PD-22)",
+ "evidence_class": "A requirement, not a verification (spec P8).",
+ "choices": {
+  "why": "Spec P8 and rulings B-4 and B-9d: R18 holds only if the autopilot keeps the aircraft at or below V_C in level flight at every altitude, and a gust criterion above V_C is set. P8 writes that requirement with one table, EP-1 to EP-9, each row with a number and the record it comes from. It is a requirement on a system this repository does not design (PD-11): no control law, no simulation, no dynamic stability, no lateral-directional analysis.",
+  "records": {
+   "r0": "runs/task12/pd/2026-11-27/p0/r0",
+   "p0": "runs/task12/pd/2026-11-27/p0/p0.json",
+   "p2b": "runs/task12/pd/2026-11-27/p2b/p2.json",
+   "p4b": "runs/task12/pd/2026-11-28/p4b/p4b.json",
+   "p5": "runs/task12/pd/2026-11-28/p5/p5.json",
+   "p6": "runs/task12/pd/2026-11-27/p6/p6.json"
+  },
+  "weights": {
+   "flown": [
+    "takeoff",
+    "zero_fuel",
+    "payload_off_with_ballast",
+    "payload_off_full_fuel_with_ballast"
+   ]
+  },
+  "ep2_power_limit": {
+   "rule": "At each altitude and flown weight, the shaft power for level flight at V_C: drag of r0's polar (CD0 build-up at the speed, K of the record) times the true speed, over r0's App. L propeller efficiency (owner ruling G-4), as Stage 1's own level-speed code does it. The engine's full-throttle shaft power at that speed and altitude is P0's table (r0/m250_table.json) through r0's engine model. Excess = full-throttle power less the limit. Where the full-throttle power is below the limit, level flight does not reach V_C and no limit is needed there.",
+   "altitudes_source": "P5's operating-limit altitudes (p5.json sources.choices.operating_limit.altitudes_ft)",
+   "every_weight": "judgement: the limit that holds at every flown weight is the smallest of the per-weight limits (the lightest weight needs the least power at V_C)",
+   "coding_check": "the shaft power for level flight at r0's recorded level top speed (sea level and 20,000 ft, take-off weight) equals the full-throttle power within the tolerance",
+   "coding_check_tolerance_relative": 0.001,
+   "p6_second_reading": {
+    "altitudes_ft": [
+     0,
+     10000,
+     20000,
+     23000
+    ],
+    "weight": "payload_off_with_ballast",
+    "rule": "P6's representative blade (its blade ledger, twist and sections as prelim/p6_propeller.aircraft sets them), constant speed: the shaft power whose thrust equals the drag at V_C, by fixed-point iteration hp = D V/(550 eta_P6(hp)) from the App. L limit. P6 failed its validation (row 5) and its numbers are not used in r1: this is a labelled second reading with no weight in the requirement.",
+    "tolerance_hp": 0.05,
+    "max_iterations": 8
+   }
+  },
+  "ep3_overspeed": {
+   "limits_source": "P5 row 3 limits (p5.json row3.limits): +3.8 and the gust limit -1.7",
+   "altitude_limit_ft": 23000,
+   "readings": {
+    "ruled_rule": "The spec's reading: the gust speed of the ruled rule at the speed (30 ft/s at V_C falling linearly to 15 ft/s at V_D, Raymer p. 339, PD-8). The largest speed not above V_D at which the gust load factor stays inside the limits.",
+    "held_at_vc_gust": "judgement (PD-24 item 1): the gust held at the V_C value, 30 ft/s, at the excursion speed. A gust met while the aircraft overspeeds in level flight is the gust of level flight, not of a dive. This is P5 row 4's \"gust held at 30 ft/s above V_C\"."
+   },
+   "stated": "held_at_vc_gust",
+   "stated_why": "Under the ruled rule the product of gust speed and speed, U V, is stationary at V_C and falls above it; only the lift slope's rise with Mach number lifts the gust load factor, slightly, above its V_C value. So the spec's reading may bound nothing below V_D; the record shows whether it does. The requirement takes the held reading, and reports the spec's reading beside it."
+  },
+  "ep4_dive": {
+   "start_altitudes_ft": [
+    10000,
+    20000,
+    23000
+   ],
+   "weights": [
+    "takeoff",
+    "zero_fuel"
+   ],
+   "descent_angles_deg": [
+    5,
+    10,
+    20,
+    30,
+    45
+   ],
+   "power": [
+    "idle",
+    "full"
+   ],
+   "idle_rule": "judgement: idle is zero propeller thrust (no windmilling drag and no residual thrust are credited)",
+   "full_rule": "full-throttle shaft power of P0's table through r0's engine model, thrust by r0's App. L propeller at the speed",
+   "path": "Point mass on a straight path at a constant descent angle gamma, entered at V_C at the start altitude (no pushover): (W/g) dV/dt = T - D + W sin(gamma), dh/dt = -V sin(gamma), lift W cos(gamma), drag of r0's polar at the speed and altitude. Stops at V_D (EAS), at sea level, or at the time limit.",
+   "time_limit_s": 600.0,
+   "solver": "scipy.integrate.solve_ivp, method DOP853, rtol 1e-9, atol 1e-9, max_step 1 s; the stops are events"
+  },
+  "ep5_load_factor": {
+   "command_margin_source": "judgement (PD-24 item 2): the ledger's margin_gust_g (0.1 g) on both sides of the R9 limits",
+   "r16": "ledger turn_bank_deg: n = 1/cos(bank); available if inside the positive command limit and below the stall-limited load factor at the loiter speed, 20,000 ft and the loiter start weight"
+  },
+  "ep6_low_speed": {
+   "rule": "1.3 V_stall clean (ledger speed_over_stall, R17) at the current weight, V_stall = sqrt(2 W/(rho_0 S CL_max)) in EAS",
+   "cl_max": "r0's 1.35 (design_pusher.json CL_max.clean) and P2's measured 1.276 (p2.json wing.measured.clean), the r1 value"
+  },
+  "ep8_altitude": {
+   "protection_altitude_limit": "judgement (PD-24 item 3): the protection holds the aircraft at or below R12's 23,000 ft (ledger ceiling_ft). It is the highest altitude any requirement needs, so the highest at which R-f's declared engine assumptions are used. The service ceiling of r0 is above it."
+  }
+ },
+ "rebuild_check": {
+  "fuel_lb": {
+   "record": 1094.206392745432,
+   "rebuilt": 1094.206392745432
+  },
+  "power_climb_sl_hp": {
+   "record": 230.61666099265156,
+   "rebuilt": 230.61666099265156
+  },
+  "power_ceiling_hp": {
+   "record": 285.7992930811853,
+   "rebuilt": 285.7992930811853
+  },
+  "power_takeoff_hp": {
+   "record": 163.01982032427088,
+   "rebuilt": 163.01982032427088
+  },
+  "power_turn_at_loiter_hp": {
+   "record": 247.32923892172835,
+   "rebuilt": 247.32923892172835
+  },
+  "power_cruise_at_altitude_hp": {
+   "record": 214.97549072226658,
+   "rebuilt": 214.97549072226658
+  }
+ },
+ "r0": {
+  "V_C_kt": 110.0,
+  "V_D_kt": 165.0,
+  "S_ft2": 283.8444322822613,
+  "weights": {
+   "takeoff": 3689.9776196693974,
+   "zero_fuel": 2595.7712269239655,
+   "payload_off_with_ballast": 2566.7712269239655,
+   "payload_off_full_fuel_with_ballast": 3660.9776196693974
+  }
+ },
+ "ep2": {
+  "V_C_kt": 110.0,
+  "points": [
+   {
+    "V_tas_kt": 109.99778413855566,
+    "CD0": 0.018525099382634386,
+    "drag_lb": 272.88355982931074,
+    "shaft_hp": 112.98604773956284,
+    "full_hp": 450.0,
+    "altitude_ft": 0.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 337.0139522604372,
+    "throttle": 0.2510801060879174
+   },
+   {
+    "V_tas_kt": 109.99778413855566,
+    "CD0": 0.018525099382634386,
+    "drag_lb": 243.848672440773,
+    "shaft_hp": 100.5408030188111,
+    "full_hp": 450.0,
+    "altitude_ft": 0.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 349.4591969811889,
+    "throttle": 0.22342400670846913
+   },
+   {
+    "V_tas_kt": 109.99778413855566,
+    "CD0": 0.018525099382634386,
+    "drag_lb": 243.21666017369193,
+    "shaft_hp": 100.27098649416403,
+    "full_hp": 450.0,
+    "altitude_ft": 0.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 349.72901350583595,
+    "throttle": 0.22282441443147563
+   },
+   {
+    "V_tas_kt": 109.99778413855566,
+    "CD0": 0.018525099382634386,
+    "drag_lb": 271.98363621075276,
+    "shaft_hp": 112.59885553894814,
+    "full_hp": 450.0,
+    "altitude_ft": 0.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 337.40114446105184,
+    "throttle": 0.25021967897544034
+   },
+   {
+    "V_tas_kt": 114.13165983028314,
+    "CD0": 0.01868245336911584,
+    "drag_lb": 274.7132246018444,
+    "shaft_hp": 118.04932173713948,
+    "full_hp": 420.1667822864726,
+    "altitude_ft": 2500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 302.11746054933315,
+    "throttle": 0.2809582449491513
+   },
+   {
+    "V_tas_kt": 114.13165983028314,
+    "CD0": 0.01868245336911584,
+    "drag_lb": 245.67833721330658,
+    "shaft_hp": 105.13001235998998,
+    "full_hp": 420.1667822864726,
+    "altitude_ft": 2500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 315.03676992648263,
+    "throttle": 0.2502101945991333
+   },
+   {
+    "V_tas_kt": 114.13165983028314,
+    "CD0": 0.01868245336911584,
+    "drag_lb": 245.04632494622552,
+    "shaft_hp": 104.8499165928094,
+    "full_hp": 420.1667822864726,
+    "altitude_ft": 2500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 315.3168656936632,
+    "throttle": 0.2495435646345836
+   },
+   {
+    "V_tas_kt": 114.13165983028314,
+    "CD0": 0.01868245336911584,
+    "drag_lb": 273.81330098328635,
+    "shaft_hp": 117.64738245185056,
+    "full_hp": 420.1667822864726,
+    "altitude_ft": 2500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 302.51939983462205,
+    "throttle": 0.28000162652467314
+   },
+   {
+    "V_tas_kt": 118.49691963335394,
+    "CD0": 0.018843879499888652,
+    "drag_lb": 276.59023904199796,
+    "shaft_hp": 123.43515319508212,
+    "full_hp": 381.41730459552366,
+    "altitude_ft": 5000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 257.9821514004415,
+    "throttle": 0.3236223205079269
+   },
+   {
+    "V_tas_kt": 118.49691963335394,
+    "CD0": 0.018843879499888652,
+    "drag_lb": 247.5553516534602,
+    "shaft_hp": 110.0149483899553,
+    "full_hp": 381.41730459552366,
+    "altitude_ft": 5000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 271.40235620556837,
+    "throttle": 0.28843722365093355
+   },
+   {
+    "V_tas_kt": 118.49691963335394,
+    "CD0": 0.018843879499888652,
+    "drag_lb": 246.92333938637915,
+    "shaft_hp": 109.72399154059816,
+    "full_hp": 381.41730459552366,
+    "altitude_ft": 5000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 271.6933130549255,
+    "throttle": 0.2876743928987586
+   },
+   {
+    "V_tas_kt": 118.49691963335394,
+    "CD0": 0.018843879499888652,
+    "drag_lb": 275.69031542344,
+    "shaft_hp": 123.01763226387492,
+    "full_hp": 381.41730459552366,
+    "altitude_ft": 5000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 258.39967233164873,
+    "throttle": 0.3225276640091873
+   },
+   {
+    "V_tas_kt": 123.11094358791253,
+    "CD0": 0.01900951316396468,
+    "drag_lb": 278.5161774124332,
+    "shaft_hp": 129.17014504458396,
+    "full_hp": 345.7446643392748,
+    "altitude_ft": 7500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 216.57451929469082,
+    "throttle": 0.3735998219710224
+   },
+   {
+    "V_tas_kt": 123.11094358791253,
+    "CD0": 0.01900951316396468,
+    "drag_lb": 249.4812900238954,
+    "shaft_hp": 115.22018124505266,
+    "full_hp": 345.7446643392748,
+    "altitude_ft": 7500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 230.52448309422212,
+    "throttle": 0.3332522324393373
+   },
+   {
+    "V_tas_kt": 123.11094358791253,
+    "CD0": 0.01900951316396468,
+    "drag_lb": 248.8492777568144,
+    "shaft_hp": 114.91773738806155,
+    "full_hp": 345.7446643392748,
+    "altitude_ft": 7500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 230.82692695121324,
+    "throttle": 0.33237747170349463
+   },
+   {
+    "V_tas_kt": 123.11094358791253,
+    "CD0": 0.01900951316396468,
+    "drag_lb": 277.6162537938752,
+    "shaft_hp": 128.73614468166647,
+    "full_hp": 345.7446643392748,
+    "altitude_ft": 7500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 217.0085196576083,
+    "throttle": 0.372344559322944
+   },
+   {
+    "V_tas_kt": 127.99276256674095,
+    "CD0": 0.01917949038531046,
+    "drag_lb": 280.4926213588735,
+    "shaft_hp": 135.28357640003475,
+    "full_hp": 312.9485618091949,
+    "altitude_ft": 10000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 177.66498540916018,
+    "throttle": 0.43228694076094615
+   },
+   {
+    "V_tas_kt": 127.99276256674095,
+    "CD0": 0.01917949038531046,
+    "drag_lb": 251.4577339703357,
+    "shaft_hp": 120.77276311088627,
+    "full_hp": 312.9485618091949,
+    "altitude_ft": 10000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 192.17579869830865,
+    "throttle": 0.38591889482630554
+   },
+   {
+    "V_tas_kt": 127.99276256674095,
+    "CD0": 0.01917949038531046,
+    "drag_lb": 250.8257217032547,
+    "shaft_hp": 120.45815802454318,
+    "full_hp": 312.9485618091949,
+    "altitude_ft": 10000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 192.49040378465173,
+    "throttle": 0.38491360154576026
+   },
+   {
+    "V_tas_kt": 127.99276256674095,
+    "CD0": 0.01917949038531046,
+    "drag_lb": 279.5926977403155,
+    "shaft_hp": 134.83212955733697,
+    "full_hp": 312.9485618091949,
+    "altitude_ft": 10000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 178.11643225185796,
+    "throttle": 0.4308443815106722
+   },
+   {
+    "V_tas_kt": 133.16324913324908,
+    "CD0": 0.019353946479755794,
+    "drag_lb": 282.52114429304174,
+    "shaft_hp": 141.80771576035843,
+    "full_hp": 282.9819502342829,
+    "altitude_ft": 12500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 141.17423447392449,
+    "throttle": 0.5011192962765108
+   },
+   {
+    "V_tas_kt": 133.16324913324908,
+    "CD0": 0.019353946479755794,
+    "drag_lb": 253.486256904504,
+    "shaft_hp": 126.70251896051755,
+    "full_hp": 282.9819502342829,
+    "altitude_ft": 12500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 156.27943127376537,
+    "throttle": 0.4477406380711546
+   },
+   {
+    "V_tas_kt": 133.16324913324908,
+    "CD0": 0.019353946479755794,
+    "drag_lb": 252.85424463742294,
+    "shaft_hp": 126.37502542920666,
+    "full_hp": 282.9819502342829,
+    "altitude_ft": 12500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 156.60692480507626,
+    "throttle": 0.4465833433000932
+   },
+   {
+    "V_tas_kt": 133.16324913324908,
+    "CD0": 0.019353946479755794,
+    "drag_lb": 281.62122067448377,
+    "shaft_hp": 141.3377793911836,
+    "full_hp": 282.9819502342829,
+    "altitude_ft": 12500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 141.64417084309932,
+    "throttle": 0.4994586378183095
+   },
+   {
+    "V_tas_kt": 138.64533455433363,
+    "CD0": 0.019533014306464768,
+    "drag_lb": 284.6032910612915,
+    "shaft_hp": 148.77817483581495,
+    "full_hp": 255.59278177377638,
+    "altitude_ft": 15000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 106.81460693796143,
+    "throttle": 0.5820906748747607
+   },
+   {
+    "V_tas_kt": 138.64533455433363,
+    "CD0": 0.019533014306464768,
+    "drag_lb": 255.5684036727537,
+    "shaft_hp": 133.04237485814852,
+    "full_hp": 255.59278177377638,
+    "altitude_ft": 15000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 122.55040691562786,
+    "throttle": 0.5205247735669762
+   },
+   {
+    "V_tas_kt": 138.64533455433363,
+    "CD0": 0.019533014306464768,
+    "drag_lb": 254.93639140567262,
+    "shaft_hp": 132.70120742116643,
+    "full_hp": 255.59278177377638,
+    "altitude_ft": 15000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 122.89157435260995,
+    "throttle": 0.5191899649913411
+   },
+   {
+    "V_tas_kt": 138.64533455433363,
+    "CD0": 0.019533014306464768,
+    "drag_lb": 283.7033674427335,
+    "shaft_hp": 148.28862236469627,
+    "full_hp": 255.59278177377638,
+    "altitude_ft": 15000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 107.30415940908011,
+    "throttle": 0.5801753137768406
+   },
+   {
+    "V_tas_kt": 144.46425613469688,
+    "CD0": 0.019716822008130575,
+    "drag_lb": 286.7405516682728,
+    "shaft_hp": 156.23430844430524,
+    "full_hp": 230.51200008082293,
+    "altitude_ft": 17500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 74.27769163651769,
+    "throttle": 0.6777708249007679
+   },
+   {
+    "V_tas_kt": 144.46425613469688,
+    "CD0": 0.019716822008130575,
+    "drag_lb": 257.70566427973506,
+    "shaft_hp": 139.82872879261075,
+    "full_hp": 230.51200008082293,
+    "altitude_ft": 17500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 90.68327128821218,
+    "throttle": 0.60660064874533
+   },
+   {
+    "V_tas_kt": 144.46425613469688,
+    "CD0": 0.019716822008130575,
+    "drag_lb": 257.073652012654,
+    "shaft_hp": 139.4730378626564,
+    "full_hp": 230.51200008082293,
+    "altitude_ft": 17500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 91.03896221816652,
+    "throttle": 0.6050576013992932
+   },
+   {
+    "V_tas_kt": 144.46425613469688,
+    "CD0": 0.019716822008130575,
+    "drag_lb": 285.84062804971484,
+    "shaft_hp": 155.72392133297967,
+    "full_hp": 230.51200008082293,
+    "altitude_ft": 17500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 74.78807874784326,
+    "throttle": 0.6755566793849309
+   },
+   {
+    "V_tas_kt": 150.6478397994526,
+    "CD0": 0.01990549010626828,
+    "drag_lb": 288.93432750187185,
+    "shaft_hp": 164.21966655719555,
+    "full_hp": 207.60187589866487,
+    "altitude_ft": 20000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 43.38220934146932,
+    "throttle": 0.7910317083905102
+   },
+   {
+    "V_tas_kt": 150.6478397994526,
+    "CD0": 0.01990549010626828,
+    "drag_lb": 259.8994401133341,
+    "shaft_hp": 147.10186955603254,
+    "full_hp": 207.60187589866487,
+    "altitude_ft": 20000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 60.50000634263233,
+    "throttle": 0.7085767839007209
+   },
+   {
+    "V_tas_kt": 150.6478397994526,
+    "CD0": 0.01990549010626828,
+    "drag_lb": 259.267427846253,
+    "shaft_hp": 146.73073481837358,
+    "full_hp": 207.60187589866487,
+    "altitude_ft": 20000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 60.871141080291295,
+    "throttle": 0.7067890604707067
+   },
+   {
+    "V_tas_kt": 150.6478397994526,
+    "CD0": 0.01990549010626828,
+    "drag_lb": 288.03440388331387,
+    "shaft_hp": 163.6871248390264,
+    "full_hp": 207.60187589866487,
+    "altitude_ft": 20000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 43.91475105963846,
+    "throttle": 0.7884665017137213
+   },
+   {
+    "V_tas_kt": 157.22682376912377,
+    "CD0": 0.020099127782658963,
+    "drag_lb": 291.18588809496214,
+    "shaft_hp": 172.7825052218412,
+    "full_hp": 186.87692323638262,
+    "altitude_ft": 22500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 14.094418014541418,
+    "throttle": 0.9245791413383169
+   },
+   {
+    "V_tas_kt": 157.22682376912377,
+    "CD0": 0.020099127782658963,
+    "drag_lb": 262.1510007064244,
+    "shaft_hp": 154.90644972870047,
+    "full_hp": 186.87692323638262,
+    "altitude_ft": 22500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 31.970473507682158,
+    "throttle": 0.8289223037600937
+   },
+   {
+    "V_tas_kt": 157.22682376912377,
+    "CD0": 0.020099127782658963,
+    "drag_lb": 261.5189884393433,
+    "shaft_hp": 154.51887271756067,
+    "full_hp": 186.87692323638262,
+    "altitude_ft": 22500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 32.358050518821955,
+    "throttle": 0.8268483344094235
+   },
+   {
+    "V_tas_kt": 157.22682376912377,
+    "CD0": 0.020099127782658963,
+    "drag_lb": 290.28596447640416,
+    "shaft_hp": 172.226376856312,
+    "full_hp": 186.87692323638262,
+    "altitude_ft": 22500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 14.650546380070637,
+    "throttle": 0.9216032342230988
+   },
+   {
+    "V_tas_kt": 158.59300014535995,
+    "CD0": 0.020138460205932844,
+    "drag_lb": 291.64323366905137,
+    "shaft_hp": 174.56898202329145,
+    "full_hp": 183.11309255264547,
+    "altitude_ft": 23000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 8.544110529354015,
+    "throttle": 0.9533397071162589
+   },
+   {
+    "V_tas_kt": 158.59300014535995,
+    "CD0": 0.020138460205932844,
+    "drag_lb": 262.6083462805136,
+    "shaft_hp": 156.5354061693816,
+    "full_hp": 183.11309255264547,
+    "altitude_ft": 23000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 26.57768638326388,
+    "throttle": 0.8548564386480298
+   },
+   {
+    "V_tas_kt": 158.59300014535995,
+    "CD0": 0.020138460205932844,
+    "drag_lb": 261.9763340134326,
+    "shaft_hp": 156.14441343301925,
+    "full_hp": 183.11309255264547,
+    "altitude_ft": 23000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 26.968679119626216,
+    "throttle": 0.8527211858874992
+   },
+   {
+    "V_tas_kt": 158.59300014535995,
+    "CD0": 0.020138460205932844,
+    "drag_lb": 290.74331005049345,
+    "shaft_hp": 174.0079537930083,
+    "full_hp": 183.11309255264547,
+    "altitude_ft": 23000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": true,
+    "excess_hp": 9.105138759637157,
+    "throttle": 0.9502758725074811
+   },
+   {
+    "V_tas_kt": 164.23523028182484,
+    "CD0": 0.020297828133052514,
+    "drag_lb": 293.4963159368904,
+    "shaft_hp": 181.97636370815795,
+    "full_hp": 167.97698342680064,
+    "altitude_ft": 25000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": false,
+    "excess_hp": -13.999380281357304,
+    "throttle": 1.0833410625418083
+   },
+   {
+    "V_tas_kt": 164.23523028182484,
+    "CD0": 0.020297828133052514,
+    "drag_lb": 264.46142854835267,
+    "shaft_hp": 163.29201932947015,
+    "full_hp": 167.97698342680064,
+    "altitude_ft": 25000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 4.684964097330493,
+    "throttle": 0.972109487849137
+   },
+   {
+    "V_tas_kt": 164.23523028182484,
+    "CD0": 0.020297828133052514,
+    "drag_lb": 263.82941628127156,
+    "shaft_hp": 162.8869150611076,
+    "full_hp": 167.97698342680064,
+    "altitude_ft": 25000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": true,
+    "excess_hp": 5.0900683656930426,
+    "throttle": 0.969697822512028
+   },
+   {
+    "V_tas_kt": 164.23523028182484,
+    "CD0": 0.020297828133052514,
+    "drag_lb": 292.59639231833245,
+    "shaft_hp": 181.39509258253125,
+    "full_hp": 167.97698342680064,
+    "altitude_ft": 25000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": false,
+    "excess_hp": -13.418109155730605,
+    "throttle": 1.079880641275939
+   },
+   {
+    "V_tas_kt": 171.7107936672884,
+    "CD0": 0.020501662121997007,
+    "drag_lb": 295.866436182053,
+    "shaft_hp": 191.86071575746428,
+    "full_hp": 150.8159686723244,
+    "altitude_ft": 27500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": false,
+    "excess_hp": -41.044747085139875,
+    "throttle": 1.2721512015370016
+   },
+   {
+    "V_tas_kt": 171.7107936672884,
+    "CD0": 0.020501662121997007,
+    "drag_lb": 266.83154879351525,
+    "shaft_hp": 172.31362707558824,
+    "full_hp": 150.8159686723244,
+    "altitude_ft": 27500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": false,
+    "excess_hp": -21.49765840326384,
+    "throttle": 1.142542322225649
+   },
+   {
+    "V_tas_kt": 171.7107936672884,
+    "CD0": 0.020501662121997007,
+    "drag_lb": 266.1995365264342,
+    "shaft_hp": 171.88981459726477,
+    "full_hp": 150.8159686723244,
+    "altitude_ft": 27500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": false,
+    "excess_hp": -21.073845924940372,
+    "throttle": 1.1397321922238035
+   },
+   {
+    "V_tas_kt": 171.7107936672884,
+    "CD0": 0.020501662121997007,
+    "drag_lb": 294.9665125634951,
+    "shaft_hp": 191.2526081336431,
+    "full_hp": 150.8159686723244,
+    "altitude_ft": 27500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": false,
+    "excess_hp": -40.43663946131869,
+    "throttle": 1.26811908458563
+   },
+   {
+    "V_tas_kt": 179.69545472424204,
+    "CD0": 0.02071067089474205,
+    "drag_lb": 298.2967272550229,
+    "shaft_hp": 202.5017031555453,
+    "full_hp": 135.37068727808514,
+    "altitude_ft": 30000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reaches_V_C": false,
+    "excess_hp": -67.13101587746016,
+    "throttle": 1.4959051123051206
+   },
+   {
+    "V_tas_kt": 179.69545472424204,
+    "CD0": 0.02071067089474205,
+    "drag_lb": 269.26183986648516,
+    "shaft_hp": 182.0324963630552,
+    "full_hp": 135.37068727808514,
+    "altitude_ft": 30000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reaches_V_C": false,
+    "excess_hp": -46.66180908497006,
+    "throttle": 1.3446965515445384
+   },
+   {
+    "V_tas_kt": 179.69545472424204,
+    "CD0": 0.02071067089474205,
+    "drag_lb": 268.62982759940405,
+    "shaft_hp": 181.58868805303695,
+    "full_hp": 135.37068727808514,
+    "altitude_ft": 30000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reaches_V_C": false,
+    "excess_hp": -46.218000774951804,
+    "throttle": 1.341418084699596
+   },
+   {
+    "V_tas_kt": 179.69545472424204,
+    "CD0": 0.02071067089474205,
+    "drag_lb": 297.39680363646494,
+    "shaft_hp": 201.8649123255899,
+    "full_hp": 135.37068727808514,
+    "altitude_ft": 30000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reaches_V_C": false,
+    "excess_hp": -66.49422504750476,
+    "throttle": 1.491201059730967
+   }
+  ],
+  "schedule": [
+   {
+    "altitude_ft": 0.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 100.27098649416403,
+    "full_hp": 450.0,
+    "excess_hp": 349.72901350583595,
+    "throttle": 0.22282441443147563,
+    "per_weight_hp": {
+     "takeoff": 112.98604773956284,
+     "zero_fuel": 100.5408030188111,
+     "payload_off_with_ballast": 100.27098649416403,
+     "payload_off_full_fuel_with_ballast": 112.59885553894814
+    }
+   },
+   {
+    "altitude_ft": 2500.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 104.8499165928094,
+    "full_hp": 420.1667822864726,
+    "excess_hp": 315.3168656936632,
+    "throttle": 0.2495435646345836,
+    "per_weight_hp": {
+     "takeoff": 118.04932173713948,
+     "zero_fuel": 105.13001235998998,
+     "payload_off_with_ballast": 104.8499165928094,
+     "payload_off_full_fuel_with_ballast": 117.64738245185056
+    }
+   },
+   {
+    "altitude_ft": 5000.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 109.72399154059816,
+    "full_hp": 381.41730459552366,
+    "excess_hp": 271.6933130549255,
+    "throttle": 0.2876743928987586,
+    "per_weight_hp": {
+     "takeoff": 123.43515319508212,
+     "zero_fuel": 110.0149483899553,
+     "payload_off_with_ballast": 109.72399154059816,
+     "payload_off_full_fuel_with_ballast": 123.01763226387492
+    }
+   },
+   {
+    "altitude_ft": 7500.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 114.91773738806155,
+    "full_hp": 345.7446643392748,
+    "excess_hp": 230.82692695121324,
+    "throttle": 0.33237747170349463,
+    "per_weight_hp": {
+     "takeoff": 129.17014504458396,
+     "zero_fuel": 115.22018124505266,
+     "payload_off_with_ballast": 114.91773738806155,
+     "payload_off_full_fuel_with_ballast": 128.73614468166647
+    }
+   },
+   {
+    "altitude_ft": 10000.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 120.45815802454318,
+    "full_hp": 312.9485618091949,
+    "excess_hp": 192.49040378465173,
+    "throttle": 0.38491360154576026,
+    "per_weight_hp": {
+     "takeoff": 135.28357640003475,
+     "zero_fuel": 120.77276311088627,
+     "payload_off_with_ballast": 120.45815802454318,
+     "payload_off_full_fuel_with_ballast": 134.83212955733697
+    }
+   },
+   {
+    "altitude_ft": 12500.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 126.37502542920666,
+    "full_hp": 282.9819502342829,
+    "excess_hp": 156.60692480507626,
+    "throttle": 0.4465833433000932,
+    "per_weight_hp": {
+     "takeoff": 141.80771576035843,
+     "zero_fuel": 126.70251896051755,
+     "payload_off_with_ballast": 126.37502542920666,
+     "payload_off_full_fuel_with_ballast": 141.3377793911836
+    }
+   },
+   {
+    "altitude_ft": 15000.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 132.70120742116643,
+    "full_hp": 255.59278177377638,
+    "excess_hp": 122.89157435260995,
+    "throttle": 0.5191899649913411,
+    "per_weight_hp": {
+     "takeoff": 148.77817483581495,
+     "zero_fuel": 133.04237485814852,
+     "payload_off_with_ballast": 132.70120742116643,
+     "payload_off_full_fuel_with_ballast": 148.28862236469627
+    }
+   },
+   {
+    "altitude_ft": 17500.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 139.4730378626564,
+    "full_hp": 230.51200008082293,
+    "excess_hp": 91.03896221816652,
+    "throttle": 0.6050576013992932,
+    "per_weight_hp": {
+     "takeoff": 156.23430844430524,
+     "zero_fuel": 139.82872879261075,
+     "payload_off_with_ballast": 139.4730378626564,
+     "payload_off_full_fuel_with_ballast": 155.72392133297967
+    }
+   },
+   {
+    "altitude_ft": 20000.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 146.73073481837358,
+    "full_hp": 207.60187589866487,
+    "excess_hp": 60.871141080291295,
+    "throttle": 0.7067890604707067,
+    "per_weight_hp": {
+     "takeoff": 164.21966655719555,
+     "zero_fuel": 147.10186955603254,
+     "payload_off_with_ballast": 146.73073481837358,
+     "payload_off_full_fuel_with_ballast": 163.6871248390264
+    }
+   },
+   {
+    "altitude_ft": 22500.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 154.51887271756067,
+    "full_hp": 186.87692323638262,
+    "excess_hp": 32.358050518821955,
+    "throttle": 0.8268483344094235,
+    "per_weight_hp": {
+     "takeoff": 172.7825052218412,
+     "zero_fuel": 154.90644972870047,
+     "payload_off_with_ballast": 154.51887271756067,
+     "payload_off_full_fuel_with_ballast": 172.226376856312
+    }
+   },
+   {
+    "altitude_ft": 23000.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 156.14441343301925,
+    "full_hp": 183.11309255264547,
+    "excess_hp": 26.968679119626216,
+    "throttle": 0.8527211858874992,
+    "per_weight_hp": {
+     "takeoff": 174.56898202329145,
+     "zero_fuel": 156.5354061693816,
+     "payload_off_with_ballast": 156.14441343301925,
+     "payload_off_full_fuel_with_ballast": 174.0079537930083
+    }
+   },
+   {
+    "altitude_ft": 25000.0,
+    "limit_needed": true,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": 162.8869150611076,
+    "full_hp": 167.97698342680064,
+    "excess_hp": 5.0900683656930426,
+    "throttle": 0.969697822512028,
+    "per_weight_hp": {
+     "takeoff": 181.97636370815795,
+     "zero_fuel": 163.29201932947015,
+     "payload_off_with_ballast": 162.8869150611076,
+     "payload_off_full_fuel_with_ballast": 181.39509258253125
+    }
+   },
+   {
+    "altitude_ft": 27500.0,
+    "limit_needed": false,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": null,
+    "full_hp": 150.8159686723244,
+    "excess_hp": null,
+    "throttle": null,
+    "per_weight_hp": {
+     "takeoff": 191.86071575746428,
+     "zero_fuel": 172.31362707558824,
+     "payload_off_with_ballast": 171.88981459726477,
+     "payload_off_full_fuel_with_ballast": 191.2526081336431
+    }
+   },
+   {
+    "altitude_ft": 30000.0,
+    "limit_needed": false,
+    "weight": "payload_off_with_ballast",
+    "limit_hp": null,
+    "full_hp": 135.37068727808514,
+    "excess_hp": null,
+    "throttle": null,
+    "per_weight_hp": {
+     "takeoff": 202.5017031555453,
+     "zero_fuel": 182.0324963630552,
+     "payload_off_with_ballast": 181.58868805303695,
+     "payload_off_full_fuel_with_ballast": 201.8649123255899
+    }
+   }
+  ],
+  "crossover_ft": {
+   "takeoff": 23763.835261178094,
+   "zero_fuel": 25452.574063992255,
+   "payload_off_with_ballast": 25491.928805506308,
+   "payload_off_full_fuel_with_ballast": 23814.46380462628
+  },
+  "crossover_lowest_ft": 23763.835261178094,
+  "crossover_highest_ft": 25491.928805506308,
+  "check": {
+   "points": [
+    {
+     "altitude_ft": 0.0,
+     "V_eas_kt": 188.60386525644233,
+     "shaft_hp": 449.9744660244985,
+     "full_hp": 450.0,
+     "deviation": -5.6742167781065334e-05
+    },
+    {
+     "altitude_ft": 20000.0,
+     "V_eas_kt": 123.20398427760806,
+     "shaft_hp": 212.33872055495277,
+     "full_hp": 212.33995390219118,
+     "deviation": -5.8083616188975284e-06
+    }
+   ],
+   "worst": 5.6742167781065334e-05,
+   "tolerance": 0.001,
+   "verdict": "pass"
+  },
+  "p6_second_reading": {
+   "label": "second reading, no weight: P6 failed its validation (row 5) and its numbers are not used in r1",
+   "p6_used_in_r1": false,
+   "p6_row5_verdict": "fail",
+   "weight": "payload_off_with_ballast",
+   "points": [
+    {
+     "altitude_ft": 0.0,
+     "drag_lb": 243.21666017369193,
+     "app_l_hp": 100.27098649416403,
+     "p6_hp": 108.96710293798135,
+     "p6_eta": 0.7534296698309684,
+     "difference": 0.08672614828940017,
+     "iterations": [
+      {
+       "hp": 100.27098649416403,
+       "eta": 0.7321897004768695,
+       "thrust_lb": 217.49741538314083,
+       "next_hp": 112.12811152018385
+      },
+      {
+       "hp": 112.12811152018385,
+       "eta": 0.7597825089834702,
+       "thrust_lb": 252.38235961662213,
+       "next_hp": 108.0559863096119
+      },
+      {
+       "hp": 108.0559863096119,
+       "eta": 0.7513854116149699,
+       "thrust_lb": 240.52863570225156,
+       "next_hp": 109.26356450352566
+      },
+      {
+       "hp": 109.26356450352566,
+       "eta": 0.7539829485439139,
+       "thrust_lb": 244.05745937841618,
+       "next_hp": 108.88714200705664
+      },
+      {
+       "hp": 108.88714200705664,
+       "eta": 0.7531830109110526,
+       "thrust_lb": 242.95861964401206,
+       "next_hp": 109.00278843211449
+      },
+      {
+       "hp": 109.00278843211449,
+       "eta": 0.7534296698309684,
+       "thrust_lb": 243.29631087987477,
+       "next_hp": 108.96710293798135
+      }
+     ]
+    },
+    {
+     "altitude_ft": 10000.0,
+     "drag_lb": 250.8257217032547,
+     "app_l_hp": 120.45815802454318,
+     "p6_hp": 121.39693433806046,
+     "p6_eta": 0.8115413069367282,
+     "difference": 0.007793380945821937,
+     "iterations": [
+      {
+       "hp": 120.45815802454318,
+       "eta": 0.8106574985673283,
+       "thrust_lb": 248.6150086929776,
+       "next_hp": 121.52928570318949
+      },
+      {
+       "hp": 121.52928570318949,
+       "eta": 0.8116877445648685,
+       "thrust_lb": 251.144490352556,
+       "next_hp": 121.37503296127241
+      },
+      {
+       "hp": 121.37503296127241,
+       "eta": 0.8115413069367282,
+       "thrust_lb": 250.78046991276094,
+       "next_hp": 121.39693433806046
+      }
+     ]
+    },
+    {
+     "altitude_ft": 20000.0,
+     "drag_lb": 259.267427846253,
+     "app_l_hp": 146.73073481837358,
+     "p6_hp": 142.49650175564443,
+     "p6_eta": 0.8411385377942333,
+     "difference": -0.028857165255598116,
+     "iterations": [
+      {
+       "hp": 146.73073481837358,
+       "eta": 0.8416815437167668,
+       "thrust_lb": 267.1438138737084,
+       "next_hp": 142.40457097140512
+      },
+      {
+       "hp": 142.40457097140512,
+       "eta": 0.8411237479276602,
+       "thrust_lb": 259.095607184882,
+       "next_hp": 142.4990073373181
+      },
+      {
+       "hp": 142.4990073373181,
+       "eta": 0.8411385377942333,
+       "thrust_lb": 259.27198666494536,
+       "next_hp": 142.49650175564443
+      }
+     ]
+    },
+    {
+     "altitude_ft": 23000.0,
+     "drag_lb": 261.9763340134326,
+     "app_l_hp": 156.14441343301925,
+     "p6_hp": 150.76490006762808,
+     "p6_eta": 0.8456812414782796,
+     "difference": -0.034452166728967226,
+     "iterations": [
+      {
+       "hp": 156.14441343301925,
+       "eta": 0.8458435185016432,
+       "thrust_lb": 271.37609902984343,
+       "next_hp": 150.73597547498707
+      },
+      {
+       "hp": 150.73597547498707,
+       "eta": 0.8456812414782796,
+       "thrust_lb": 261.9260732515475,
+       "next_hp": 150.76490006762808
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "ep3": {
+  "limits": {
+   "positive": 3.8,
+   "negative_gust": -1.7,
+   "negative_manoeuvre": -1.8
+  },
+  "U_held_fps": 30.0,
+  "points": [
+   {
+    "altitude_ft": 0.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 0.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 0.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 0.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 151.80911872759995,
+    "excursion_kt": 41.80911872759995,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 0.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 0.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 150.85662461607092,
+    "excursion_kt": 40.85662461607091,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 0.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 0.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 147.16665807533806,
+    "excursion_kt": 37.166658075338084,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 146.21615607511924,
+    "excursion_kt": 36.21615607511925,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 2500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 142.77146774657592,
+    "excursion_kt": 32.77146774657592,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 141.82318356044806,
+    "excursion_kt": 31.823183560448054,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 5000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 138.6126107737548,
+    "excursion_kt": 28.61261077375479,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 137.6667969785145,
+    "excursion_kt": 27.666796978514505,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 7500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 134.67925514574915,
+    "excursion_kt": 24.67925514574916,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 133.73619502739604,
+    "excursion_kt": 23.73619502739605,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 10000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 130.96065133182148,
+    "excursion_kt": 20.960651331821488,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 130.02066330940625,
+    "excursion_kt": 20.020663309406256,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 12500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 164.79641316129727,
+    "excursion_kt": 54.79641316129728,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 161.99676430802228,
+    "excursion_kt": 51.99676430802228,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 127.44610610022562,
+    "excursion_kt": 17.44610610022562,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 126.50954883009331,
+    "excursion_kt": 16.509548830093305,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 15000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 161.1022980817361,
+    "excursion_kt": 51.1022980817361,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 158.46839840893094,
+    "excursion_kt": 48.46839840893094,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 124.12495195817317,
+    "excursion_kt": 14.12495195817318,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 123.19223022343249,
+    "excursion_kt": 13.192230223432498,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 17500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 157.58109976665148,
+    "excursion_kt": 47.58109976665147,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 155.09890357524822,
+    "excursion_kt": 45.09890357524822,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 120.98651142507188,
+    "excursion_kt": 10.986511425071887,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 120.05808292828155,
+    "excursion_kt": 10.058082928281554,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 20000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 154.2195730209693,
+    "excursion_kt": 44.21957302096931,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 151.8745412686568,
+    "excursion_kt": 41.8745412686568,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 118.02005522157572,
+    "excursion_kt": 8.020055221575728,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 117.096438412163,
+    "excursion_kt": 7.096438412162996,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 22500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 151.00407547203963,
+    "excursion_kt": 41.004075472039624,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 151.2458416702911,
+    "excursion_kt": 41.24584167029109,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 117.44645144551966,
+    "excursion_kt": 7.446451445519664,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 116.52386515278162,
+    "excursion_kt": 6.523865152781636,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 23000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 150.3772656753417,
+    "excursion_kt": 40.37726567534172,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 148.78107342248867,
+    "excursion_kt": 38.78107342248868,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 115.2147533167654,
+    "excursion_kt": 5.214753316765398,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 114.29653639705587,
+    "excursion_kt": 4.296536397055879,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 25000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 147.9204765411824,
+    "excursion_kt": 37.92047654118242,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 145.80366006466897,
+    "excursion_kt": 35.80366006466897,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 112.55961762925187,
+    "excursion_kt": 2.5596176292518784,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 111.64746889276071,
+    "excursion_kt": 1.647468892760713,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 27500.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 144.95405590468695,
+    "excursion_kt": 34.954055904686946,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "takeoff",
+    "W_lb": 3689.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 142.92674671022493,
+    "excursion_kt": 32.92674671022493,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 110.86920893784902,
+    "excursion_kt": 0.8692089378490354,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "zero_fuel",
+    "W_lb": 2595.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 110.0434350360545,
+    "excursion_kt": 0.04343503605450724,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "ruled_rule",
+    "V_eas_kt": 109.13811469574136,
+    "excursion_kt": -0.8618853042586342,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "payload_off_with_ballast",
+    "W_lb": 2566.7712269239655,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 109.13811469574136,
+    "excursion_kt": -0.8618853042586342,
+    "limited_by": "negative"
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "ruled_rule",
+    "V_eas_kt": 165.0,
+    "excursion_kt": 55.00000000000001,
+    "limited_by": null
+   },
+   {
+    "altitude_ft": 30000.0,
+    "weight": "payload_off_full_fuel_with_ballast",
+    "W_lb": 3660.9776196693974,
+    "reading": "held_at_vc_gust",
+    "V_eas_kt": 142.0893915459147,
+    "excursion_kt": 32.08939154591472,
+    "limited_by": "negative"
+   }
+  ],
+  "schedule": {
+   "ruled_rule": [
+    {
+     "altitude_ft": 0.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 2500.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 5000.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 7500.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 10000.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 12500.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 15000.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 17500.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 20000.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 22500.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 23000.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 25000.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 27500.0,
+     "excursion_kt": 55.00000000000001,
+     "weight": "takeoff",
+     "limited_by": null
+    },
+    {
+     "altitude_ft": 30000.0,
+     "excursion_kt": -0.8618853042586342,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    }
+   ],
+   "held_at_vc_gust": [
+    {
+     "altitude_ft": 0.0,
+     "excursion_kt": 40.85662461607091,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 2500.0,
+     "excursion_kt": 36.21615607511925,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 5000.0,
+     "excursion_kt": 31.823183560448054,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 7500.0,
+     "excursion_kt": 27.666796978514505,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 10000.0,
+     "excursion_kt": 23.73619502739605,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 12500.0,
+     "excursion_kt": 20.020663309406256,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 15000.0,
+     "excursion_kt": 16.509548830093305,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 17500.0,
+     "excursion_kt": 13.192230223432498,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 20000.0,
+     "excursion_kt": 10.058082928281554,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 22500.0,
+     "excursion_kt": 7.096438412162996,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 23000.0,
+     "excursion_kt": 6.523865152781636,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 25000.0,
+     "excursion_kt": 4.296536397055879,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 27500.0,
+     "excursion_kt": 1.647468892760713,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    },
+    {
+     "altitude_ft": 30000.0,
+     "excursion_kt": -0.8618853042586342,
+     "weight": "payload_off_with_ballast",
+     "limited_by": "negative"
+    }
+   ]
+  },
+  "stated_reading": "held_at_vc_gust",
+  "altitude_limit_ft": 23000.0,
+  "stated_excursion_kt": 6.523865152781636,
+  "binding": {
+   "altitude_ft": 23000.0,
+   "excursion_kt": 6.523865152781636,
+   "weight": "payload_off_with_ballast",
+   "limited_by": "negative"
+  },
+  "stated_excursion_floor_kt": 6.5,
+  "stated_at_sea_level_kt": 40.85662461607091,
+  "ruled_rule_smallest_up_to_limit_kt": 55.00000000000001,
+  "V_D_minus_V_C_kt": 55.00000000000001,
+  "ruled_rule_largest_rise_above_V_C": 0.0010829228252933198,
+  "ruled_rule_n_up_at_V_C_binding_case": 3.542446382200689
+ },
+ "ep4": {
+  "cases": [
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 509.2908276552675,
+    "height_lost_ft": 10000.0,
+    "V_end_eas_kt": 126.82252944884904,
+    "V_largest_eas_kt": 126.82252944884904,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 46.6150914112912,
+    "height_lost_ft": 2207.6045350814093,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 20.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 13.343856654827219,
+    "height_lost_ft": 1229.0598415614986,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 30.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 8.030126980266942,
+    "height_lost_ft": 1079.0834930476394,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 45.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.272674012160633,
+    "height_lost_ft": 1001.0165223643471,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 26.43541240920462,
+    "height_lost_ft": 634.7617914011753,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 10.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 15.214817137088263,
+    "height_lost_ft": 719.4061197643077,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 20.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 8.413791815107938,
+    "height_lost_ft": 777.9391802228201,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 30.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.9343017056599106,
+    "height_lost_ft": 800.0278961467429,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 45.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 4.278904222958584,
+    "height_lost_ft": 814.3996168636131,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 9989.598157335386,
+    "V_end_eas_kt": 105.47710955953664,
+    "V_largest_eas_kt": 110.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 208.5071412404611,
+    "height_lost_ft": 10000.0,
+    "V_end_eas_kt": 160.47864565838117,
+    "V_largest_eas_kt": 160.47864565838117,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 20.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 15.808824457012129,
+    "height_lost_ft": 1462.9259740463767,
+    "V_end_eas_kt": 164.99999999999997,
+    "V_largest_eas_kt": 164.99999999999997,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 30.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 8.846972004690558,
+    "height_lost_ft": 1191.6962756766898,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 45.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.615999968354739,
+    "height_lost_ft": 1067.705908081336,
+    "V_end_eas_kt": 164.99999999999997,
+    "V_largest_eas_kt": 164.99999999999997,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 23.008675109473575,
+    "height_lost_ft": 556.904766090338,
+    "V_end_eas_kt": 164.99999999999997,
+    "V_largest_eas_kt": 164.99999999999997,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 13.872227309743941,
+    "height_lost_ft": 659.7160720406173,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 20.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 7.956557623077664,
+    "height_lost_ft": 738.371574488554,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 30.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.699871905204397,
+    "height_lost_ft": 770.5153989342143,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 45.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 4.156930018131689,
+    "height_lost_ft": 792.7727937967029,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 13278.164582298026,
+    "V_end_eas_kt": 125.50662778197744,
+    "V_largest_eas_kt": 125.50662778197744,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 54.896725766452384,
+    "height_lost_ft": 3034.3314450502694,
+    "V_end_eas_kt": 165.00000000000003,
+    "V_largest_eas_kt": 165.00000000000003,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 20.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 15.488026285478334,
+    "height_lost_ft": 1670.5664412761507,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 30.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 9.301350694552458,
+    "height_lost_ft": 1464.5228949092561,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 45.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 6.1010640568225005,
+    "height_lost_ft": 1357.566410545107,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 61.25468064593217,
+    "height_lost_ft": 1738.1430497575493,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 10.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 24.51180067480354,
+    "height_lost_ft": 1357.8832765475272,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 20.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 11.529976305263212,
+    "height_lost_ft": 1248.0581330525856,
+    "V_end_eas_kt": 165.00000000000003,
+    "V_largest_eas_kt": 165.00000000000003,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 30.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 7.711466639326558,
+    "height_lost_ft": 1217.4017979315286,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 45.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.373907932395695,
+    "height_lost_ft": 1198.0794135978722,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 11396.94367155864,
+    "V_end_eas_kt": 103.89866445040836,
+    "V_largest_eas_kt": 110.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 381.0729034259236,
+    "height_lost_ft": 20000.0,
+    "V_end_eas_kt": 160.5154260209603,
+    "V_largest_eas_kt": 160.5154260209603,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 20.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 18.427125781628433,
+    "height_lost_ft": 1995.2378968952034,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 30.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 10.268812879253591,
+    "height_lost_ft": 1620.0453451345566,
+    "V_end_eas_kt": 164.99999999999997,
+    "V_largest_eas_kt": 164.99999999999997,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 45.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 6.506270482641976,
+    "height_lost_ft": 1449.4131942469394,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 77.25063958192567,
+    "height_lost_ft": 2245.047849819468,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 25.404916781101065,
+    "height_lost_ft": 1419.4252052008233,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 20.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 11.648203618759554,
+    "height_lost_ft": 1265.8279295651773,
+    "V_end_eas_kt": 165.00000000000003,
+    "V_largest_eas_kt": 165.00000000000003,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 30.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 7.759647204954056,
+    "height_lost_ft": 1228.2051736421272,
+    "V_end_eas_kt": 165.00000000000003,
+    "V_largest_eas_kt": 165.00000000000003,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 45.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.399784504609333,
+    "height_lost_ft": 1205.9957327297416,
+    "V_end_eas_kt": 164.99999999999997,
+    "V_largest_eas_kt": 164.99999999999997,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 13824.500276111921,
+    "V_end_eas_kt": 125.04364721647227,
+    "V_largest_eas_kt": 125.04364721647227,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 57.546489889150116,
+    "height_lost_ft": 3336.998669264067,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 20.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 16.19546567536901,
+    "height_lost_ft": 1835.2835121295393,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 30.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 9.722835989670868,
+    "height_lost_ft": 1608.7378493160759,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 45.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 6.376438294537163,
+    "height_lost_ft": 1491.1742920469405,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 81.92540853666584,
+    "height_lost_ft": 2447.4961646750817,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 10.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 27.989956507136114,
+    "height_lost_ft": 1628.514611952167,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 20.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 12.552417805532125,
+    "height_lost_ft": 1427.3171034109946,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 30.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 8.281045871750594,
+    "height_lost_ft": 1373.5569586978563,
+    "V_end_eas_kt": 164.99999999999997,
+    "V_largest_eas_kt": 164.99999999999997,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 45.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.722901805165677,
+    "height_lost_ft": 1340.7145956522327,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 11877.748800076939,
+    "V_end_eas_kt": 103.44180595254234,
+    "V_largest_eas_kt": 110.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 427.7915948621848,
+    "height_lost_ft": 23000.0,
+    "V_end_eas_kt": 160.51556788076854,
+    "V_largest_eas_kt": 160.51556788076854,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 20.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 19.284924852525364,
+    "height_lost_ft": 2193.0186110108734,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 30.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 10.738635513319112,
+    "height_lost_ft": 1780.00697448961,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 45.0,
+    "power": "idle",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 6.80161404451364,
+    "height_lost_ft": 1592.2857380185378,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 135.54816530878801,
+    "height_lost_ft": 4154.263938475262,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 30.380100078865986,
+    "height_lost_ft": 1783.8784391470108,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 20.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 12.9165686679007,
+    "height_lost_ft": 1474.407164103679,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 30.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 8.433339411436384,
+    "height_lost_ft": 1402.3004754024878,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 45.0,
+    "power": "full",
+    "reached_V_D": true,
+    "end": "V_D",
+    "time_s": 5.798236404348385,
+    "height_lost_ft": 1360.6311033216225,
+    "V_end_eas_kt": 165.0,
+    "V_largest_eas_kt": 165.0,
+    "weight": "zero_fuel"
+   }
+  ],
+  "by_angle": [
+   {
+    "power": "idle",
+    "descent_deg": 5.0,
+    "cases": 6,
+    "reached": 0,
+    "shortest_time_s": null,
+    "least_height_lost_ft": null,
+    "largest_height_lost_ft": null
+   },
+   {
+    "power": "idle",
+    "descent_deg": 10.0,
+    "cases": 6,
+    "reached": 3,
+    "shortest_time_s": 46.6150914112912,
+    "least_height_lost_ft": 2207.6045350814093,
+    "largest_height_lost_ft": 3336.998669264067
+   },
+   {
+    "power": "idle",
+    "descent_deg": 20.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 13.343856654827219,
+    "least_height_lost_ft": 1229.0598415614986,
+    "largest_height_lost_ft": 2193.0186110108734
+   },
+   {
+    "power": "idle",
+    "descent_deg": 30.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 8.030126980266942,
+    "least_height_lost_ft": 1079.0834930476394,
+    "largest_height_lost_ft": 1780.00697448961
+   },
+   {
+    "power": "idle",
+    "descent_deg": 45.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 5.272674012160633,
+    "least_height_lost_ft": 1001.0165223643471,
+    "largest_height_lost_ft": 1592.2857380185378
+   },
+   {
+    "power": "full",
+    "descent_deg": 5.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 23.008675109473575,
+    "least_height_lost_ft": 556.904766090338,
+    "largest_height_lost_ft": 4154.263938475262
+   },
+   {
+    "power": "full",
+    "descent_deg": 10.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 13.872227309743941,
+    "least_height_lost_ft": 659.7160720406173,
+    "largest_height_lost_ft": 1783.8784391470108
+   },
+   {
+    "power": "full",
+    "descent_deg": 20.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 7.956557623077664,
+    "least_height_lost_ft": 738.371574488554,
+    "largest_height_lost_ft": 1474.407164103679
+   },
+   {
+    "power": "full",
+    "descent_deg": 30.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 5.699871905204397,
+    "least_height_lost_ft": 770.5153989342143,
+    "largest_height_lost_ft": 1402.3004754024878
+   },
+   {
+    "power": "full",
+    "descent_deg": 45.0,
+    "cases": 6,
+    "reached": 6,
+    "shortest_time_s": 4.156930018131689,
+    "least_height_lost_ft": 792.7727937967029,
+    "largest_height_lost_ft": 1360.6311033216225
+   }
+  ],
+  "shortest_time_s": 4.156930018131689,
+  "shortest_case": {
+   "start_altitude_ft": 10000.0,
+   "W_lb": 2595.7712269239655,
+   "descent_deg": 45.0,
+   "power": "full",
+   "reached_V_D": true,
+   "end": "V_D",
+   "time_s": 4.156930018131689,
+   "height_lost_ft": 792.7727937967029,
+   "V_end_eas_kt": 165.0,
+   "V_largest_eas_kt": 165.0,
+   "weight": "zero_fuel"
+  },
+  "least_height_lost_ft": 556.904766090338,
+  "least_height_case": {
+   "start_altitude_ft": 10000.0,
+   "W_lb": 2595.7712269239655,
+   "descent_deg": 5.0,
+   "power": "full",
+   "reached_V_D": true,
+   "end": "V_D",
+   "time_s": 23.008675109473575,
+   "height_lost_ft": 556.904766090338,
+   "V_end_eas_kt": 164.99999999999997,
+   "V_largest_eas_kt": 164.99999999999997,
+   "weight": "zero_fuel"
+  },
+  "not_reached": [
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 509.2908276552675,
+    "height_lost_ft": 10000.0,
+    "V_end_eas_kt": 126.82252944884904,
+    "V_largest_eas_kt": 126.82252944884904,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 9989.598157335386,
+    "V_end_eas_kt": 105.47710955953664,
+    "V_largest_eas_kt": 110.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 10000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 208.5071412404611,
+    "height_lost_ft": 10000.0,
+    "V_end_eas_kt": 160.47864565838117,
+    "V_largest_eas_kt": 160.47864565838117,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 13278.164582298026,
+    "V_end_eas_kt": 125.50662778197744,
+    "V_largest_eas_kt": 125.50662778197744,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 11396.94367155864,
+    "V_end_eas_kt": 103.89866445040836,
+    "V_largest_eas_kt": 110.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 20000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 381.0729034259236,
+    "height_lost_ft": 20000.0,
+    "V_end_eas_kt": 160.5154260209603,
+    "V_largest_eas_kt": 160.5154260209603,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 3689.9776196693974,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 13824.500276111921,
+    "V_end_eas_kt": 125.04364721647227,
+    "V_largest_eas_kt": 125.04364721647227,
+    "weight": "takeoff"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 5.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "time limit",
+    "time_s": 600.0,
+    "height_lost_ft": 11877.748800076939,
+    "V_end_eas_kt": 103.44180595254234,
+    "V_largest_eas_kt": 110.0,
+    "weight": "zero_fuel"
+   },
+   {
+    "start_altitude_ft": 23000.0,
+    "W_lb": 2595.7712269239655,
+    "descent_deg": 10.0,
+    "power": "idle",
+    "reached_V_D": false,
+    "end": "ground",
+    "time_s": 427.7915948621848,
+    "height_lost_ft": 23000.0,
+    "V_end_eas_kt": 160.51556788076854,
+    "V_largest_eas_kt": 160.51556788076854,
+    "weight": "zero_fuel"
+   }
+  ],
+  "closed_form_check": {
+   "time_s": 6.216199415677257,
+   "closed_form_time_s": 6.216199415677257,
+   "height_lost_ft": 777.0249269596607,
+   "closed_form_height_ft": 777.0249269596569,
+   "deviation": 4.884981308350689e-15,
+   "tolerance": 1e-06,
+   "verdict": "pass"
+  }
+ },
+ "ep5": {
+  "positive_limit": 3.8,
+  "negative_limit": -1.8,
+  "margin_g": 0.1,
+  "positive_command": 3.6999999999999997,
+  "negative_command": -1.7,
+  "n_r16": 1.1547005383792515,
+  "bank_deg": 30.0,
+  "loiter_V_tas_kt": 90.18323572330175,
+  "loiter_W_start_lb": 3461.203801977094,
+  "stall_limited_n_at_loiter": {
+   "r0": 1.536175046404941,
+   "p2_measured_r1": 1.536175046404941
+  },
+  "cl_max": {
+   "r0": 1.275993,
+   "p2_measured_r1": 1.275993
+  },
+  "r16_available": true,
+  "negative_corner_below_V_C": {
+   "takeoff": true,
+   "zero_fuel": true
+  },
+  "negative_corner_kt": {
+   "takeoff": 93.43446274925269,
+   "zero_fuel": 78.36613604005197
+  },
+  "positive_corner_kt": {
+   "takeoff": 106.93633987163201,
+   "zero_fuel": 89.69054363265525
+  }
+ },
+ "ep6": {
+  "factor": 1.3,
+  "cl_max": {
+   "r0": 1.275993,
+   "p2_measured_r1": 1.275993
+  },
+  "weights": {
+   "takeoff": 3689.9776196693974,
+   "zero_fuel": 2595.7712269239655,
+   "payload_off_with_ballast": 2566.7712269239655,
+   "payload_off_full_fuel_with_ballast": 3660.9776196693974
+  },
+  "points": {
+   "r0": {
+    "takeoff": {
+     "V_stall_kt": 54.85607982593094,
+     "floor_kt": 71.31290377371022
+    },
+    "zero_fuel": {
+     "V_stall_kt": 46.00935123691539,
+     "floor_kt": 59.81215660799001
+    },
+    "payload_off_with_ballast": {
+     "V_stall_kt": 45.75162074809001,
+     "floor_kt": 59.477106972517014
+    },
+    "payload_off_full_fuel_with_ballast": {
+     "V_stall_kt": 54.64009419560072,
+     "floor_kt": 71.03212245428094
+    }
+   },
+   "p2_measured_r1": {
+    "takeoff": {
+     "V_stall_kt": 54.85607982593094,
+     "floor_kt": 71.31290377371022
+    },
+    "zero_fuel": {
+     "V_stall_kt": 46.00935123691539,
+     "floor_kt": 59.81215660799001
+    },
+    "payload_off_with_ballast": {
+     "V_stall_kt": 45.75162074809001,
+     "floor_kt": 59.477106972517014
+    },
+    "payload_off_full_fuel_with_ballast": {
+     "V_stall_kt": 54.64009419560072,
+     "floor_kt": 71.03212245428094
+    }
+   }
+  },
+  "check": {
+   "V_stall_takeoff_kt": 54.85607982593094,
+   "record_kt": 54.85607982593094,
+   "deviation": 0.0,
+   "tolerance": 1e-09,
+   "verdict": "pass"
+  }
+ },
+ "rows": [
+  {
+   "id": "EP-1",
+   "title": "Speed hold",
+   "text": "The protection holds the speed at or below V_C = {V_C} kt EAS at every altitude and every weight, in climb, level flight and descent (R18). V_D = {V_D} kt EAS. The fastest mission sub-step is {fastest} kt EAS, below V_C.",
+   "numbers": [
+    {
+     "name": "V_C",
+     "value": 110.0,
+     "unit": "kt EAS",
+     "record": "r0_design",
+     "key": "V_c_eas_kt.sea_level",
+     "fmt": ".1f"
+    },
+    {
+     "name": "V_D",
+     "value": 165.0,
+     "unit": "kt EAS",
+     "record": "p5",
+     "key": "r0.V_D_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "fastest",
+     "value": 97.46910376354532,
+     "unit": "kt EAS",
+     "record": "r0_design",
+     "key": "fastest_step_eas_kt",
+     "fmt": ".2f"
+    }
+   ],
+   "headline": "V_C",
+   "sources": [
+    "p5",
+    "r0_design"
+   ],
+   "statement": "The protection holds the speed at or below V_C = 110.0 kt EAS at every altitude and every weight, in climb, level flight and descent (R18). V_D = 165.0 kt EAS. The fastest mission sub-step is 97.47 kt EAS, below V_C."
+  },
+  {
+   "id": "EP-2",
+   "title": "Power limit schedule",
+   "text": "In level flight the shaft power is limited to the power that holds V_C: {lim_sl} hp at sea level, {lim_20} hp at 20,000 ft and {lim_23} hp at 23,000 ft (lightest flown weight; schedule S-2). The engine's excess above the limit is {exc_sl} hp at sea level and {exc_20} hp at 20,000 ft. Above {cross_lo} ft ({cross_lo_w}) to {cross_hi} ft ({cross_hi_w}) full throttle does not reach V_C and no limit is needed. Without the limit the level top speed is {vmax_sl} kt EAS at sea level and {vmax_20} kt EAS at 20,000 ft. Second reading, no weight (P6 failed its validation): P6's blade needs {p6_sl} hp at sea level.",
+   "numbers": [
+    {
+     "name": "lim_sl",
+     "value": 100.27098649416403,
+     "unit": "hp",
+     "record": "p8",
+     "key": "ep2.schedule.0.limit_hp",
+     "fmt": ".1f"
+    },
+    {
+     "name": "lim_20",
+     "value": 146.73073481837358,
+     "unit": "hp",
+     "record": "p8",
+     "key": "ep2.schedule.8.limit_hp",
+     "fmt": ".1f"
+    },
+    {
+     "name": "lim_23",
+     "value": 156.14441343301925,
+     "unit": "hp",
+     "record": "p8",
+     "key": "ep2.schedule.10.limit_hp",
+     "fmt": ".1f"
+    },
+    {
+     "name": "exc_sl",
+     "value": 349.72901350583595,
+     "unit": "hp",
+     "record": "p8",
+     "key": "ep2.schedule.0.excess_hp",
+     "fmt": ".1f"
+    },
+    {
+     "name": "exc_20",
+     "value": 60.871141080291295,
+     "unit": "hp",
+     "record": "p8",
+     "key": "ep2.schedule.8.excess_hp",
+     "fmt": ".1f"
+    },
+    {
+     "name": "cross_lo",
+     "value": 23763.835261178094,
+     "unit": "ft",
+     "record": "p8",
+     "key": "ep2.crossover_lowest_ft",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "cross_hi",
+     "value": 25491.928805506308,
+     "unit": "ft",
+     "record": "p8",
+     "key": "ep2.crossover_highest_ft",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "vmax_sl",
+     "value": 188.60386525644233,
+     "unit": "kt EAS",
+     "record": "r0_design",
+     "key": "performance.vmax_sl_kt_eas",
+     "fmt": ".1f"
+    },
+    {
+     "name": "vmax_20",
+     "value": 123.20398427760806,
+     "unit": "kt EAS",
+     "record": "r0_design",
+     "key": "performance.vmax_alt_kt_eas",
+     "fmt": ".1f"
+    },
+    {
+     "name": "p6_sl",
+     "value": 108.96710293798135,
+     "unit": "hp",
+     "record": "p8",
+     "key": "ep2.p6_second_reading.points.0.p6_hp",
+     "fmt": ".1f"
+    }
+   ],
+   "headline": "lim_sl",
+   "sources": [
+    "p8",
+    "r0_design"
+   ],
+   "statement": "In level flight the shaft power is limited to the power that holds V_C: 100.3 hp at sea level, 146.7 hp at 20,000 ft and 156.1 hp at 23,000 ft (lightest flown weight; schedule S-2). The engine's excess above the limit is 349.7 hp at sea level and 60.9 hp at 20,000 ft. Above 23,764 ft (take-off weight) to 25,492 ft (payload off with ballast) full throttle does not reach V_C and no limit is needed. Without the limit the level top speed is 188.6 kt EAS at sea level and 123.2 kt EAS at 20,000 ft. Second reading, no weight (P6 failed its validation): P6's blade needs 109.0 hp at sea level."
+  },
+  {
+   "id": "EP-3",
+   "title": "Overspeed margin",
+   "text": "The protection may let the speed exceed V_C by at most {exc} kt EAS at and below {alt} ft (computed {exc_full} kt, rounded down; {exc_20} kt at 20,000 ft, {exc_sl} kt at sea level; schedule S-3), so that a {U} ft/s gust met at that speed stays inside +{npos} and {nneg} (PD-24 item 1). With the ruled rule's own gust speed at the speed (the spec's reading) nothing binds up to V_D at and below {alt} ft: the smallest excursion is {ruled} kt, against V_D - V_C = {vdvc} kt.",
+   "numbers": [
+    {
+     "name": "exc",
+     "value": 6.5,
+     "unit": "kt",
+     "record": "p8",
+     "key": "ep3.stated_excursion_floor_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "exc_full",
+     "value": 6.523865152781636,
+     "unit": "kt",
+     "record": "p8",
+     "key": "ep3.stated_excursion_kt",
+     "fmt": ".3f"
+    },
+    {
+     "name": "alt",
+     "value": 23000.0,
+     "unit": "ft",
+     "record": "p8",
+     "key": "ep3.altitude_limit_ft",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "exc_20",
+     "value": 10.058082928281554,
+     "unit": "kt",
+     "record": "p8",
+     "key": "ep3.schedule.held_at_vc_gust.8.excursion_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "exc_sl",
+     "value": 40.85662461607091,
+     "unit": "kt",
+     "record": "p8",
+     "key": "ep3.stated_at_sea_level_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "U",
+     "value": 30.0,
+     "unit": "ft/s",
+     "record": "p8",
+     "key": "ep3.U_held_fps",
+     "fmt": ".0f"
+    },
+    {
+     "name": "npos",
+     "value": 3.8,
+     "unit": "-",
+     "record": "p5",
+     "key": "row3.limits.positive",
+     "fmt": ".1f"
+    },
+    {
+     "name": "nneg",
+     "value": -1.7,
+     "unit": "-",
+     "record": "p5",
+     "key": "row3.limits.negative_gust",
+     "fmt": ".1f"
+    },
+    {
+     "name": "ruled",
+     "value": 55.00000000000001,
+     "unit": "kt",
+     "record": "p8",
+     "key": "ep3.ruled_rule_smallest_up_to_limit_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "vdvc",
+     "value": 55.00000000000001,
+     "unit": "kt",
+     "record": "p8",
+     "key": "ep3.V_D_minus_V_C_kt",
+     "fmt": ".1f"
+    }
+   ],
+   "headline": "exc",
+   "sources": [
+    "p5",
+    "p8"
+   ],
+   "statement": "The protection may let the speed exceed V_C by at most 6.5 kt EAS at and below 23,000 ft (computed 6.524 kt, rounded down; 10.1 kt at 20,000 ft, 40.9 kt at sea level; schedule S-3), so that a 30 ft/s gust met at that speed stays inside +3.8 and -1.7 (PD-24 item 1). With the ruled rule's own gust speed at the speed (the spec's reading) nothing binds up to V_D at and below 23,000 ft: the smallest excursion is 55.0 kt, against V_D - V_C = 55.0 kt."
+  },
+  {
+   "id": "EP-4",
+   "title": "Dive margin",
+   "text": "If the speed hold fails, a dive entered at V_C reaches V_D in as little as {t_min} s (45 deg path: {t_full45} s at full power, {t_idle45} s at idle; schedule S-4), and the least height lost on the way is {h_min} ft. At idle on a 5 deg path V_D is reached in {idle5} of {idle5_n} cases. The protection must stop the acceleration within that time.",
+   "numbers": [
+    {
+     "name": "t_min",
+     "value": 4.156930018131689,
+     "unit": "s",
+     "record": "p8",
+     "key": "ep4.shortest_time_s",
+     "fmt": ".1f"
+    },
+    {
+     "name": "t_full45",
+     "value": 4.156930018131689,
+     "unit": "s",
+     "record": "p8",
+     "key": "ep4.by_angle.9.shortest_time_s",
+     "fmt": ".1f"
+    },
+    {
+     "name": "t_idle45",
+     "value": 5.272674012160633,
+     "unit": "s",
+     "record": "p8",
+     "key": "ep4.by_angle.4.shortest_time_s",
+     "fmt": ".1f"
+    },
+    {
+     "name": "h_min",
+     "value": 556.904766090338,
+     "unit": "ft",
+     "record": "p8",
+     "key": "ep4.least_height_lost_ft",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "idle5",
+     "value": 0,
+     "unit": "-",
+     "record": "p8",
+     "key": "ep4.by_angle.0.reached",
+     "fmt": "d"
+    },
+    {
+     "name": "idle5_n",
+     "value": 6,
+     "unit": "-",
+     "record": "p8",
+     "key": "ep4.by_angle.0.cases",
+     "fmt": "d"
+    }
+   ],
+   "headline": "t_min",
+   "sources": [
+    "p8"
+   ],
+   "statement": "If the speed hold fails, a dive entered at V_C reaches V_D in as little as 4.2 s (45 deg path: 4.2 s at full power, 5.3 s at idle; schedule S-4), and the least height lost on the way is 557 ft. At idle on a 5 deg path V_D is reached in 0 of 6 cases. The protection must stop the acceleration within that time."
+  },
+  {
+   "id": "EP-5",
+   "title": "Load-factor command limits",
+   "text": "Commanded load factor between {neg_cmd} and +{pos_cmd}: the R9 limits +{pos} and {neg} less the record's {m} g margin (PD-24 item 2). The R16 turn, n = {n16}, stays available: the stall allows {stall_r0} at the loiter speed and 20,000 ft ({stall_r1} with P2's C_L,max). The negative limit is reachable below V_C (negative corner {negc} kt EAS at take-off weight), so the protection must hold it.",
+   "numbers": [
+    {
+     "name": "neg_cmd",
+     "value": -1.7,
+     "unit": "-",
+     "record": "p8",
+     "key": "ep5.negative_command",
+     "fmt": ".1f"
+    },
+    {
+     "name": "pos_cmd",
+     "value": 3.6999999999999997,
+     "unit": "-",
+     "record": "p8",
+     "key": "ep5.positive_command",
+     "fmt": ".1f"
+    },
+    {
+     "name": "pos",
+     "value": 3.8,
+     "unit": "-",
+     "record": "r0_ledger",
+     "key": "requirements.limit_load_factor.value",
+     "fmt": ".1f"
+    },
+    {
+     "name": "neg",
+     "value": -1.8,
+     "unit": "-",
+     "record": "r0_ledger",
+     "key": "requirements.negative_load_factor.value",
+     "fmt": ".1f"
+    },
+    {
+     "name": "m",
+     "value": 0.1,
+     "unit": "g",
+     "record": "r0_ledger",
+     "key": "requirements.margin_gust_g.value",
+     "fmt": ".1f"
+    },
+    {
+     "name": "n16",
+     "value": 1.1547005383792515,
+     "unit": "-",
+     "record": "p8",
+     "key": "ep5.n_r16",
+     "fmt": ".3f"
+    },
+    {
+     "name": "stall_r0",
+     "value": 1.536175046404941,
+     "unit": "-",
+     "record": "p8",
+     "key": "ep5.stall_limited_n_at_loiter.r0",
+     "fmt": ".3f"
+    },
+    {
+     "name": "stall_r1",
+     "value": 1.536175046404941,
+     "unit": "-",
+     "record": "p8",
+     "key": "ep5.stall_limited_n_at_loiter.p2_measured_r1",
+     "fmt": ".3f"
+    },
+    {
+     "name": "negc",
+     "value": 93.43446274925269,
+     "unit": "kt EAS",
+     "record": "p5",
+     "key": "row3.manoeuvre.takeoff.negative_corner_kt",
+     "fmt": ".1f"
+    }
+   ],
+   "headline": "pos_cmd",
+   "sources": [
+    "p5",
+    "p8",
+    "r0_ledger"
+   ],
+   "statement": "Commanded load factor between -1.7 and +3.7: the R9 limits +3.8 and -1.8 less the record's 0.1 g margin (PD-24 item 2). The R16 turn, n = 1.155, stays available: the stall allows 1.536 at the loiter speed and 20,000 ft (1.536 with P2's C_L,max). The negative limit is reachable below V_C (negative corner 93.4 kt EAS at take-off weight), so the protection must hold it."
+  },
+  {
+   "id": "EP-6",
+   "title": "Low-speed protection",
+   "text": "No commanded speed below {k} V_stall clean at the current weight (R17). With r0's C_L,max {cl0}: {to0} kt EAS at take-off weight, {zf0} kt at zero-fuel weight, {ob0} kt payload off with ballast. With P2's measured {cl1}, the r1 value: {to1}, {zf1} and {ob1} kt EAS (schedule S-6).",
+   "numbers": [
+    {
+     "name": "k",
+     "value": 1.3,
+     "unit": "-",
+     "record": "r0_ledger",
+     "key": "requirements.speed_over_stall.value",
+     "fmt": ".1f"
+    },
+    {
+     "name": "cl0",
+     "value": 1.275993,
+     "unit": "-",
+     "record": "r0_design",
+     "key": "CL_max.clean",
+     "fmt": ".3f"
+    },
+    {
+     "name": "cl1",
+     "value": 1.275993,
+     "unit": "-",
+     "record": "p2b",
+     "key": "wing.measured.clean",
+     "fmt": ".3f"
+    },
+    {
+     "name": "to0",
+     "value": 71.31290377371022,
+     "unit": "kt EAS",
+     "record": "p8",
+     "key": "ep6.points.r0.takeoff.floor_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "zf0",
+     "value": 59.81215660799001,
+     "unit": "kt EAS",
+     "record": "p8",
+     "key": "ep6.points.r0.zero_fuel.floor_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "ob0",
+     "value": 59.477106972517014,
+     "unit": "kt EAS",
+     "record": "p8",
+     "key": "ep6.points.r0.payload_off_with_ballast.floor_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "to1",
+     "value": 71.31290377371022,
+     "unit": "kt EAS",
+     "record": "p8",
+     "key": "ep6.points.p2_measured_r1.takeoff.floor_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "zf1",
+     "value": 59.81215660799001,
+     "unit": "kt EAS",
+     "record": "p8",
+     "key": "ep6.points.p2_measured_r1.zero_fuel.floor_kt",
+     "fmt": ".1f"
+    },
+    {
+     "name": "ob1",
+     "value": 59.477106972517014,
+     "unit": "kt EAS",
+     "record": "p8",
+     "key": "ep6.points.p2_measured_r1.payload_off_with_ballast.floor_kt",
+     "fmt": ".1f"
+    }
+   ],
+   "headline": "to0",
+   "sources": [
+    "p2b",
+    "p8",
+    "r0_design",
+    "r0_ledger"
+   ],
+   "statement": "No commanded speed below 1.3 V_stall clean at the current weight (R17). With r0's C_L,max 1.276: 71.3 kt EAS at take-off weight, 59.8 kt at zero-fuel weight, 59.5 kt payload off with ballast. With P2's measured 1.276, the r1 value: 71.3, 59.8 and 59.5 kt EAS (schedule S-6)."
+  },
+  {
+   "id": "EP-7",
+   "title": "Gust criterion above V_C",
+   "text": "Between V_C and V_D the gust is {U_C} ft/s at V_C falling linearly to {U_D} ft/s at V_D (PD-8, the ruled rule). At V_D the structure is cleared to the manoeuvre limit +{man} and to the ruled gust, worst {gup} / {gdn} payload on ({obup} payload off with ballast). It is not cleared to a {U_C} ft/s gust at V_D: {hup} / {hdn}.",
+   "numbers": [
+    {
+     "name": "U_C",
+     "value": 30.0,
+     "unit": "ft/s",
+     "record": "p5",
+     "key": "row3.points.0.U_de_fps",
+     "fmt": ".0f"
+    },
+    {
+     "name": "U_D",
+     "value": 15.0,
+     "unit": "ft/s",
+     "record": "p5",
+     "key": "row3.points.1.U_de_fps",
+     "fmt": ".0f"
+    },
+    {
+     "name": "man",
+     "value": 3.8,
+     "unit": "-",
+     "record": "p5",
+     "key": "row3.manoeuvre.takeoff.positive_at_V_D",
+     "fmt": ".1f"
+    },
+    {
+     "name": "gup",
+     "value": 2.876127792763639,
+     "unit": "-",
+     "record": "p5",
+     "key": "row3.points.10.n_up",
+     "fmt": ".3f"
+    },
+    {
+     "name": "gdn",
+     "value": -0.8761277927636391,
+     "unit": "-",
+     "record": "p5",
+     "key": "row3.points.10.n_down",
+     "fmt": ".3f"
+    },
+    {
+     "name": "obup",
+     "value": 2.8911361072462194,
+     "unit": "-",
+     "record": "p5",
+     "key": "row5.cases.payload_off_with_ballast.points.4.n_up",
+     "fmt": ".3f"
+    },
+    {
+     "name": "hup",
+     "value": 4.752255585527278,
+     "unit": "-",
+     "record": "p5",
+     "key": "row4.cases.ruled_held_30.points.10.n_up",
+     "fmt": ".3f"
+    },
+    {
+     "name": "hdn",
+     "value": -2.752255585527278,
+     "unit": "-",
+     "record": "p5",
+     "key": "row4.cases.ruled_held_30.points.10.n_down",
+     "fmt": ".3f"
+    }
+   ],
+   "headline": "U_D",
+   "sources": [
+    "p5"
+   ],
+   "statement": "Between V_C and V_D the gust is 30 ft/s at V_C falling linearly to 15 ft/s at V_D (PD-8, the ruled rule). At V_D the structure is cleared to the manoeuvre limit +3.8 and to the ruled gust, worst 2.876 / -0.876 payload on (2.891 payload off with ballast). It is not cleared to a 30 ft/s gust at V_D: 4.752 / -2.752."
+  },
+  {
+   "id": "EP-8",
+   "title": "Altitude limits",
+   "text": "The protection holds the aircraft at or below {alt} ft, R12's ceiling requirement (PD-24 item 3; R12 asks for the service ceiling {marg} ft above it; r0's service ceiling is {ceil} ft, P0's engine-cycle value {cyc_lo} to {cyc_hi} ft). The engine's maximum operating altitude and its in-flight relight envelope are declared assumptions with no source value (R-f); the mission altitude is {mis} ft.",
+   "numbers": [
+    {
+     "name": "alt",
+     "value": 23000.0,
+     "unit": "ft",
+     "record": "r0_ledger",
+     "key": "requirements.ceiling_ft.value",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "marg",
+     "value": 500.0,
+     "unit": "ft",
+     "record": "r0_ledger",
+     "key": "requirements.margin_ceiling_ft.value",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "ceil",
+     "value": 30183.670413443906,
+     "unit": "ft",
+     "record": "r0_design",
+     "key": "performance.service_ceiling_ft",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "cyc_lo",
+     "value": 30407.13719357882,
+     "unit": "ft",
+     "record": "p0",
+     "key": "acceptance.3.reference.min",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "cyc_hi",
+     "value": 30432.458065824903,
+     "unit": "ft",
+     "record": "p0",
+     "key": "acceptance.3.reference.max",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "mis",
+     "value": 20000.0,
+     "unit": "ft",
+     "record": "r0_ledger",
+     "key": "requirements.mission_altitude_ft.value",
+     "fmt": ",.0f"
+    }
+   ],
+   "headline": "alt",
+   "sources": [
+    "p0",
+    "r0_design",
+    "r0_ledger"
+   ],
+   "statement": "The protection holds the aircraft at or below 23,000 ft, R12's ceiling requirement (PD-24 item 3; R12 asks for the service ceiling 500 ft above it; r0's service ceiling is 30,184 ft, P0's engine-cycle value 30,407 to 30,432 ft). The engine's maximum operating altitude and its in-flight relight envelope are declared assumptions with no source value (R-f); the mission altitude is 20,000 ft."
+  },
+  {
+   "id": "EP-9",
+   "title": "Payload-off operating limit",
+   "text": "Payload off, the aircraft flies only with at least {bal} lb of ballast at the payload station (P4b; PD-13). At {W} lb the ruled gust at V_C and V_D stays inside: {up} / {dn}. The gust speed limit stays at V_D up to {clear} ft and falls below V_C from {below} ft ({vbelow} kt EAS), above EP-8's altitude limit. Payload off without ballast is not flown.",
+   "numbers": [
+    {
+     "name": "bal",
+     "value": 471.0,
+     "unit": "lb",
+     "record": "p4b",
+     "key": "candidates.r1.measures.payload_off.ballast_every_loading_lb",
+     "fmt": ".0f"
+    },
+    {
+     "name": "W",
+     "value": 2566.7712269239655,
+     "unit": "lb",
+     "record": "p5",
+     "key": "weights.payload_off_with_ballast",
+     "fmt": ",.1f"
+    },
+    {
+     "name": "up",
+     "value": 3.4655386341666268,
+     "unit": "-",
+     "record": "p5",
+     "key": "row5.cases.payload_off_with_ballast.largest_up",
+     "fmt": ".3f"
+    },
+    {
+     "name": "dn",
+     "value": -1.4655386341666268,
+     "unit": "-",
+     "record": "p5",
+     "key": "row5.cases.payload_off_with_ballast.lowest_down",
+     "fmt": ".3f"
+    },
+    {
+     "name": "clear",
+     "value": 27500.0,
+     "unit": "ft",
+     "record": "p5",
+     "key": "row5.cases.payload_off_with_ballast.operating_limit.12.altitude_ft",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "below",
+     "value": 30000.0,
+     "unit": "ft",
+     "record": "p5",
+     "key": "row5.cases.payload_off_with_ballast.lowest_altitude_limited_below_V_C_ft",
+     "fmt": ",.0f"
+    },
+    {
+     "name": "vbelow",
+     "value": 109.13811469574136,
+     "unit": "kt EAS",
+     "record": "p5",
+     "key": "row5.cases.payload_off_with_ballast.operating_limit.13.V_eas_kt",
+     "fmt": ".1f"
+    }
+   ],
+   "headline": "bal",
+   "sources": [
+    "p4b",
+    "p5"
+   ],
+   "statement": "Payload off, the aircraft flies only with at least 471 lb of ballast at the payload station (P4b; PD-13). At 2,566.8 lb the ruled gust at V_C and V_D stays inside: 3.466 / -1.466. The gust speed limit stays at V_D up to 27,500 ft and falls below V_C from 30,000 ft (109.1 kt EAS), above EP-8's altitude limit. Payload off without ballast is not flown."
+  }
+ ],
+ "acceptance": [
+  {
+   "row": 1,
+   "what": "no row is blank: EP-1 to EP-9 each have a statement, numbers and a record",
+   "blank_rows": [],
+   "verdict": "pass"
+  },
+  {
+   "row": 2,
+   "what": "every number equals the value at its record and key",
+   "n_numbers": 68,
+   "wrong": [],
+   "verdict": "pass"
+  },
+  {
+   "row": 3,
+   "what": "EP-3 consistent with P5: the load factor at V_C plus the allowed excursion, recomputed with P5's code",
+   "V_eas_kt": 116.52386515278162,
+   "binding": {
+    "altitude_ft": 23000.0,
+    "excursion_kt": 6.523865152781636,
+    "weight": "payload_off_with_ballast",
+    "limited_by": "negative"
+   },
+   "n_up": 3.6999999999999673,
+   "n_down": -1.6999999999999673,
+   "distance_to_limit": 3.26405569239796e-14,
+   "largest_excess_over_limits": -3.26405569239796e-14,
+   "p5_V_C_points_largest_deviation": 0.0,
+   "ruled_rule_clears_to_V_D_up_to_altitude_limit": true,
+   "verdict": "pass"
+  },
+  {
+   "row": 4,
+   "what": "EP-7 consistent with P5: the gust load factors at V_D recomputed with P5's code",
+   "largest_deviation": 0.0,
+   "tolerance": 1e-09,
+   "verdict": "pass"
+  },
+  {
+   "row": 5,
+   "what": "EP-5 keeps R16's turn, n = 1.155, inside the command limit and below the stall at loiter",
+   "n_r16": 1.1547005383792515,
+   "positive_command": 3.6999999999999997,
+   "stall_limited_n": {
+    "r0": 1.536175046404941,
+    "p2_measured_r1": 1.536175046404941
+   },
+   "verdict": "pass"
+  },
+  {
+   "row": 6,
+   "what": "coding check: power for level flight at r0's level top speed equals full throttle",
+   "worst": 5.6742167781065334e-05,
+   "tolerance": 0.001,
+   "verdict": "pass"
+  },
+  {
+   "row": 7,
+   "what": "coding check: the dive integration against its closed form with no force",
+   "worst": 4.884981308350689e-15,
+   "tolerance": 1e-06,
+   "verdict": "pass"
+  },
+  {
+   "row": 8,
+   "what": "coding check: V_stall at take-off weight and r0's C_L,max equals r0's recorded value",
+   "worst": 0.0,
+   "tolerance": 1e-09,
+   "verdict": "pass"
+  }
+ ],
+ "r1": {
+  "empty_weight_change_lb": 0.0,
+  "ep2_limit_hp": {
+   "sea_level": [
+    100.27098649416403,
+    100.27098649416403
+   ],
+   "20000_ft": [
+    146.73073481837358,
+    146.73073481837358
+   ]
+  },
+  "ep2_crossover_ft": [
+   [
+    23763.835261178094,
+    25491.928805506308
+   ],
+   [
+    23763.835261178094,
+    25491.928805506308
+   ]
+  ],
+  "ep3_excursion_kt": [
+   6.523865152781636,
+   6.523865152781636
+  ],
+  "ep6_floor_r1_kt": {
+   "takeoff": 71.31290377371022,
+   "zero_fuel": 59.81215660799001,
+   "payload_off_with_ballast": 59.477106972517014,
+   "payload_off_full_fuel_with_ballast": 71.03212245428094
+  },
+  "ep6_floor_r0_kt": {
+   "takeoff": 71.31290377371022,
+   "zero_fuel": 59.81215660799001,
+   "payload_off_with_ballast": 59.477106972517014,
+   "payload_off_full_fuel_with_ballast": 71.03212245428094
+  },
+  "not_changed": "r1's drag (longer aft body, PD-21) and wing are not in these numbers; r0's polar is used."
+ },
+ "tree_at_end": {
+  "commit": "3f8c9abc4dc1aad8abfbc798a78fc9a6518aabcc",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/p8_r1"
+ },
+ "runtime_s": 87.45806002616882
+}
