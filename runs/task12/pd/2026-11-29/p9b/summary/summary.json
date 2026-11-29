@@ -1,0 +1,625 @@
+{
+ "inputs": {
+  "commit": "447232dc70f885bae654e21a4c063f52262009a7",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/summary",
+  "command": "python -m prelim.p9r1_report summary",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Not yet Fable-reviewed (rulings PD-22, PD-25 and PD-28)",
+  "records": {
+   "study": "runs/task12/pd/2026-11-29/p9b/study/study.json",
+   "pass0": "runs/task12/pd/2026-11-29/p9b/pass0/inputs.json",
+   "reruns": "runs/task12/pd/2026-11-29/p9b/reruns/reruns.json",
+   "robustness": "runs/task12/pd/2026-11-29/p9b/robustness/robustness.json",
+   "built": "runs/task12/pd/2026-11-29/p9b/built/built.json",
+   "cd0": "runs/task12/pd/2026-11-29/p9b/cd0/cd0.json",
+   "p8": "runs/task12/pd/2026-11-29/p9b/p8_r1/p8.json",
+   "compliance": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+   "vn": "runs/task12/pd/2026-11-29/p9b/checks/vn.json",
+   "stage3": "runs/task12/pd/2026-11-29/p9b/checks/perf.json",
+   "gatea": "runs/task12/pd/2026-11-29/p9b/gatea/gateA.json",
+   "passes": [
+    "runs/task12/pd/2026-11-29/p9b/pass1/pass.json",
+    "runs/task12/pd/2026-11-29/p9b/pass2/pass.json",
+    "runs/task12/pd/2026-11-29/p9b/pass3/pass.json"
+   ]
+  },
+  "tree_unchanged_during_run": true
+ },
+ "table": [
+  {
+   "field": "W0_lb",
+   "label": "take-off weight W0",
+   "unit": "lb",
+   "r0": 3517.248566154491,
+   "r0_with_findings": 3660.9654909540204,
+   "lightest_8h": 3689.9754631954193,
+   "findings_change": 143.71692479952935,
+   "resize_change": 29.009972241398827,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "We_lb",
+   "label": "empty weight",
+   "unit": "lb",
+   "r0": 1918.5605815190427,
+   "r0_with_findings": 2062.2787512738723,
+   "lightest_8h": 2095.768568618594,
+   "findings_change": 143.71816975482966,
+   "resize_change": 33.489817344721814,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "fuel_needed_at_record_loiter_lb",
+   "label": "mission fuel at the record's sized loiter",
+   "unit": "lb",
+   "r0": 1098.6872071122207,
+   "r0_with_findings": 1103.7461408990741,
+   "lightest_8h": 1094.2058883408345,
+   "findings_change": 5.0589337868534585,
+   "resize_change": -9.540252558239672,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "hours_on_station",
+   "label": "hours on station on the record's fuel",
+   "unit": "h",
+   "r0": 11.000008142816982,
+   "r0_with_findings": 10.910465889783831,
+   "lightest_8h": 10.812508943444783,
+   "findings_change": -0.08954225303315155,
+   "resize_change": -0.09795694633904795,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "takeoff_ft",
+   "label": "take-off over 50 ft",
+   "unit": "ft",
+   "r0": 710.9570170858435,
+   "r0_with_findings": 771.2053748486294,
+   "lightest_8h": 751.2966010671876,
+   "findings_change": 60.24835776278587,
+   "resize_change": -19.908773781441823,
+   "caused_by": [
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "landing_ft",
+   "label": "landing over 50 ft",
+   "unit": "ft",
+   "r0": 1348.6316573288618,
+   "r0_with_findings": 1372.7148129336292,
+   "lightest_8h": 1359.6497670864728,
+   "findings_change": 24.0831556047674,
+   "resize_change": -13.065045847156398,
+   "caused_by": [
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "V_stall_clean_kt",
+   "label": "clean stall speed, sea level",
+   "unit": "kt",
+   "r0": 53.331270061214234,
+   "r0_with_findings": 55.96557260988807,
+   "lightest_8h": 54.85606379660256,
+   "findings_change": 2.634302548673837,
+   "resize_change": -1.1095088132855082,
+   "caused_by": [
+    "P2 section maximum lift",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "service_ceiling_ft",
+   "label": "service ceiling",
+   "unit": "ft",
+   "r0": 30438.519617273414,
+   "r0_with_findings": 30085.09051442161,
+   "lightest_8h": 30183.683464601927,
+   "findings_change": -353.4291028518055,
+   "resize_change": 98.59295018031844,
+   "caused_by": [
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "power_margin",
+   "label": "power margin",
+   "unit": "-",
+   "r0": 0.37526518797982455,
+   "r0_with_findings": 0.3609541350086072,
+   "lightest_8h": 0.36489098131168474,
+   "findings_change": -0.014311052971217375,
+   "resize_change": 0.003936846303077557,
+   "caused_by": [
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "gear_length_in",
+   "label": "main gear length",
+   "unit": "in",
+   "r0": 66.0807485949136,
+   "r0_with_findings": 70.6384531726558,
+   "lightest_8h": 70.66568633474174,
+   "findings_change": 4.5577045777422,
+   "resize_change": 0.027233162085934737,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "n_limit",
+   "label": "limit load factor used",
+   "unit": "-",
+   "r0": 3.8,
+   "r0_with_findings": 3.8,
+   "lightest_8h": 3.8,
+   "findings_change": 0.0,
+   "resize_change": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "CD0.mission_altitude",
+   "label": "CD0 at 20,000 ft",
+   "unit": "-",
+   "r0": 0.022082132455811965,
+   "r0_with_findings": 0.020107912544745046,
+   "lightest_8h": 0.019921309853134235,
+   "findings_change": -0.001974219911066919,
+   "resize_change": -0.00018660269161081128,
+   "caused_by": [
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "CD0.sea_level",
+   "label": "CD0 at sea level",
+   "unit": "-",
+   "r0": 0.020634251710758018,
+   "r0_with_findings": 0.01874197327794816,
+   "lightest_8h": 0.018548905980031814,
+   "findings_change": -0.001892278432809858,
+   "resize_change": -0.000193067297916346,
+   "caused_by": [
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "CL_max.clean",
+   "label": "wing C_L,max clean",
+   "unit": "-",
+   "r0": 1.35,
+   "r0_with_findings": 1.275993,
+   "lightest_8h": 1.275993,
+   "findings_change": -0.07400700000000016,
+   "resize_change": 0.0,
+   "caused_by": [
+    "P2 section maximum lift"
+   ]
+  },
+  {
+   "field": "CL_max.takeoff",
+   "label": "wing C_L,max take-off",
+   "unit": "-",
+   "r0": 1.818,
+   "r0_with_findings": 1.743993,
+   "lightest_8h": 1.743993,
+   "findings_change": -0.07400700000000016,
+   "resize_change": 0.0,
+   "caused_by": [
+    "P2 section maximum lift"
+   ]
+  },
+  {
+   "field": "CL_max.landing",
+   "label": "wing C_L,max landing",
+   "unit": "-",
+   "r0": 2.13,
+   "r0_with_findings": 2.055993,
+   "lightest_8h": 2.055993,
+   "findings_change": -0.07400699999999993,
+   "resize_change": 0.0,
+   "caused_by": [
+    "P2 section maximum lift"
+   ]
+  },
+  {
+   "field": "layout.x_le",
+   "label": "wing leading edge (Stage 1's layout)",
+   "unit": "ft",
+   "r0": 9.16334521208995,
+   "r0_with_findings": 10.279407175918042,
+   "lightest_8h": 10.26118794694601,
+   "findings_change": 1.1160619638280913,
+   "resize_change": -0.018219228972032653,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "P3 payload and avionics stations",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft",
+    "P4 Multhopp's fuselage term"
+   ]
+  },
+  {
+   "field": "layout.x_main",
+   "label": "main wheels (Stage 1's layout)",
+   "unit": "ft",
+   "r0": 14.045394776423587,
+   "r0_with_findings": 15.122964848959572,
+   "lightest_8h": 15.210079388690772,
+   "findings_change": 1.0775700725359858,
+   "resize_change": 0.08711453973119987,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "P3 payload and avionics stations",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft",
+    "P4 Multhopp's fuselage term"
+   ]
+  },
+  {
+   "field": "layout.sm_full",
+   "label": "static margin, full fuel (Stage 1's layout)",
+   "unit": "MAC",
+   "r0": 0.11256023232198988,
+   "r0_with_findings": 0.10853198365745365,
+   "lightest_8h": 0.10926622090695201,
+   "findings_change": -0.00402824866453623,
+   "resize_change": 0.0007342372494983651,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft",
+    "P4 Multhopp's fuselage term"
+   ]
+  },
+  {
+   "field": "layout.sm_empty",
+   "label": "static margin, empty fuel (Stage 1's layout)",
+   "unit": "MAC",
+   "r0": 0.08743976767800903,
+   "r0_with_findings": 0.09146801634254555,
+   "lightest_8h": 0.09073377909304782,
+   "findings_change": 0.004028248664536521,
+   "resize_change": -0.0007342372494977267,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft",
+    "P4 Multhopp's fuselage term"
+   ]
+  },
+  {
+   "field": "layout.prop_clearance_in",
+   "label": "propeller clearance at rotation",
+   "unit": "in",
+   "r0": 14.443216152475072,
+   "r0_with_findings": 16.468173679814903,
+   "lightest_8h": 16.606011396480014,
+   "findings_change": 2.024957527339831,
+   "resize_change": 0.13783771666511058,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P3 loft wetted areas",
+    "P3 payload and avionics stations",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft",
+    "P4 Multhopp's fuselage term"
+   ]
+  },
+  {
+   "field": "rotation_tail_cl",
+   "label": "tail lift coefficient at rotation",
+   "unit": "-",
+   "r0": -0.9676499194523929,
+   "r0_with_findings": -0.9624977227791335,
+   "lightest_8h": -0.9315694231841782,
+   "findings_change": 0.0051521966732593905,
+   "resize_change": 0.030928299594955244,
+   "caused_by": [
+    "P1 integrated climb",
+    "P2 section maximum lift",
+    "P2 section moment",
+    "P3 loft wetted areas",
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft",
+    "P4 Multhopp's fuselage term"
+   ]
+  },
+  {
+   "field": "components_lb.wing",
+   "label": "weight: wing",
+   "unit": "lb",
+   "r0": 429.40320116390194,
+   "r0_with_findings": 437.9127993219962,
+   "lightest_8h": 455.8720655566779,
+   "findings_change": 8.509598158094263,
+   "resize_change": 17.959266234681706,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.horizontal_tail",
+   "label": "weight: horizontal tail",
+   "unit": "lb",
+   "r0": 97.21188295713078,
+   "r0_with_findings": 97.92374793972331,
+   "lightest_8h": 106.3376704075915,
+   "findings_change": 0.7118649825925303,
+   "resize_change": 8.41392246786819,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.vertical_tail",
+   "label": "weight: vertical tail",
+   "unit": "lb",
+   "r0": 30.826758977639656,
+   "r0_with_findings": 31.043824510889085,
+   "lightest_8h": 33.10093098447918,
+   "findings_change": 0.21706553324942846,
+   "resize_change": 2.0571064735900926,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.fuselage",
+   "label": "weight: fuselage",
+   "unit": "lb",
+   "r0": 224.57576663665466,
+   "r0_with_findings": 252.05791427473756,
+   "lightest_8h": 253.28693443892965,
+   "findings_change": 27.482147638082893,
+   "resize_change": 1.229020164192093,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.main_gear",
+   "label": "weight: main gear",
+   "unit": "lb",
+   "r0": 223.0415692069999,
+   "r0_with_findings": 236.36898768521237,
+   "lightest_8h": 237.8436415930932,
+   "findings_change": 13.32741847821248,
+   "resize_change": 1.4746539078808212,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.nose_gear",
+   "label": "weight: nose gear",
+   "unit": "lb",
+   "r0": 95.03648485965546,
+   "r0_with_findings": 102.85159301348139,
+   "lightest_8h": 103.34575336919049,
+   "findings_change": 7.815108153825932,
+   "resize_change": 0.49416035570909855,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.installed_engine",
+   "label": "weight: installed engine",
+   "unit": "lb",
+   "r0": 296.79999999999995,
+   "r0_with_findings": 296.79999999999995,
+   "lightest_8h": 296.79999999999995,
+   "findings_change": 0.0,
+   "resize_change": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "components_lb.sponsons",
+   "label": "weight: sponsons",
+   "unit": "lb",
+   "r0": 80.21150508517158,
+   "r0_with_findings": 154.72442324480724,
+   "lightest_8h": 155.57919033100384,
+   "findings_change": 74.51291815963566,
+   "resize_change": 0.8547670861966026,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.fuel_system",
+   "label": "weight: fuel system",
+   "unit": "lb",
+   "r0": 92.83657367756321,
+   "r0_with_findings": 92.83657367756321,
+   "lightest_8h": 92.56151721955372,
+   "findings_change": 0.0,
+   "resize_change": -0.2750564580094874,
+   "caused_by": []
+  },
+  {
+   "field": "components_lb.flight_controls",
+   "label": "weight: flight controls",
+   "unit": "lb",
+   "r0": 66.25638167082005,
+   "r0_with_findings": 77.25471339715692,
+   "lightest_8h": 78.64275862145979,
+   "findings_change": 10.998331726336872,
+   "resize_change": 1.3880452243028714,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.hydraulics",
+   "label": "weight: hydraulics",
+   "unit": "lb",
+   "r0": 3.517248566154491,
+   "r0_with_findings": 3.6609654909540206,
+   "lightest_8h": 3.6899754631954194,
+   "findings_change": 0.14371692479952936,
+   "resize_change": 0.029009972241398785,
+   "caused_by": [
+    "PD-29 gear stowage",
+    "PD-21 tails with straight trailing edges",
+    "PD-21 aft fuselage and shaft"
+   ]
+  },
+  {
+   "field": "components_lb.avionics",
+   "label": "weight: avionics",
+   "unit": "lb",
+   "r0": 96.54637556475544,
+   "r0_with_findings": 96.54637556475544,
+   "lightest_8h": 96.54637556475544,
+   "findings_change": 0.0,
+   "resize_change": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "components_lb.electrical",
+   "label": "weight: electrical",
+   "unit": "lb",
+   "r0": 182.29683315259558,
+   "r0_with_findings": 182.29683315259558,
+   "lightest_8h": 182.16175506866415,
+   "findings_change": 0.0,
+   "resize_change": -0.1350780839314325,
+   "caused_by": []
+  }
+ ],
+ "acceptance": [
+  {
+   "row": 1,
+   "what": "R5 guarantee horizon and R7 horizon each at least 1 on r1 (spec 7.4)",
+   "value": {
+    "R5_guarantee": 1.05084228515625,
+    "R7": 1.1561279296875
+   },
+   "threshold": 1.0,
+   "verdict": "pass"
+  },
+  {
+   "row": 2,
+   "what": "no compliance row fails",
+   "value": {
+    "failed": [],
+    "rows": 30,
+    "not_tested": 11
+   },
+   "verdict": "pass"
+  },
+  {
+   "row": 3,
+   "what": "r1 minus r0 field by field with the finding that caused each change",
+   "value": {
+    "fields": 35
+   },
+   "verdict": "tabulated"
+  },
+  {
+   "row": 4,
+   "what": "step doubling changes W0 by less than 0.5 %",
+   "value": {
+    "cruise_and_loiter": 0.0003167566390313777,
+    "cruise_loiter_and_climb": 0.00031357207521277164
+   },
+   "threshold": 0.005,
+   "verdict": "pass"
+  }
+ ],
+ "stopped": false,
+ "tree_at_end": {
+  "commit": "447232dc70f885bae654e21a4c063f52262009a7",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/summary"
+ },
+ "runtime_s": 0.07448196411132812
+}
