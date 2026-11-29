@@ -148,12 +148,14 @@ def report_text(summary_path):
     w("## In short")
     w("")
     w(f"- **r1 exists.** Sized as r0 was (ruling B-2b: W/S 13, A 8, 450 shp, h_T {p9.H_T:g}, seed {rob['inputs']['seed']}, "
-      f"{rob['inputs']['n_samples']} samples) in {len(ps)} passes: L_sized {f(row1['L_sized_h'], '.3f')} h, W0 "
+      f"{rob['inputs']['n_samples']} samples) in {len(ps)} passes: L_sized {f(row1['L_sized_h'], '.4f')} h, W0 "
       f"{f(d1['W0_lb'], ',.1f')} lb (r0: {f(r0row['L_sized_h'], '.3f')} h, {f(r0d['W0_lb'], ',.1f')} lb).")
     w(f"- Acceptance: " + "; ".join(f"{a['row']} **{a['verdict']}**" for a in s["acceptance"]) + ".")
     w(f"- R5 guarantee horizon **{f(hh['R5_guarantee'], '.4f')}**, R7 **{f(hh['R7'], '.4f')}** (r0: "
       f"{f(r0ig['h_hat']['R5_guarantee']['h_hat'], '.4f')}, {f(r0ig['h_hat']['R7']['h_hat'], '.4f')}); the guarantee is above 1 "
-      f"by {f(hh['R5_guarantee'] - 1.0, '.4f')}, R7 by {f(hh['R7'] - 1.0, '.4f')}.")
+      f"by {f(hh['R5_guarantee'] - 1.0, '.4f')}, R7 by {f(hh['R7'] - 1.0, '.4f')}. Labelled sensitivity (not a band): with the "
+      "parasite drag held 10 % higher the R5 guarantee is " + f(cd0['cases']['plus_10_percent']['h_hat']['R5_guarantee'], '.4f')
+      + ", 10 % lower " + f(cd0['cases']['minus_10_percent']['h_hat']['R5_guarantee'], '.4f') + " (section 5).")
     p4_ = rr["p4"]
     lit = [k for k in ("overturn",) if p4_["rows"].get(k) == "fail"]
     g4 = rr["p3"]["gates"]["4"]
@@ -174,7 +176,7 @@ def report_text(summary_path):
     w(f"| 2 | {acc[2]['what']} | {len(acc[2]['value']['failed'])} of {acc[2]['value']['rows']} fail"
       + (f" ({'; '.join(acc[2]['value']['failed'])})" if acc[2]['value']['failed'] else "")
       + f"; {acc[2]['value']['not_tested']} not tested | **{acc[2]['verdict']}** |")
-    w(f"| 3 | {acc[3]['what']} | {acc[3]['value']['fields']} fields (section 5) | **{acc[3]['verdict']}** |")
+    w(f"| 3 | {acc[3]['what']} | {acc[3]['value']['fields']} fields (section 6) | **{acc[3]['verdict']}** |")
     w(f"| 4 | {acc[4]['what']} | " + ", ".join(f"{k} {f(100 * v, '+.3f')} %" for k, v in acc[4]["value"].items() if v is not None)
       + f" | **{acc[4]['verdict']}** |")
     w("")
