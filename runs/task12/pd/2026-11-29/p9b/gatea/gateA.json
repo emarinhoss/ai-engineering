@@ -1,0 +1,691 @@
+{
+ "inputs": {
+  "commit": "930e6cd95620a00d948b773ac30c71fdf7d1bedd",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/gatea",
+  "command": "python -m prelim.p9r1_report gatea",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Not yet Fable-reviewed (rulings PD-22, PD-25 and PD-28)",
+  "tree_unchanged_during_run": true
+ },
+ "design": "runs/task12/pd/2026-11-29/p9b/pass3/r1/",
+ "items": [
+  {
+   "id": "A1",
+   "item": "Every requirement traces to a number with its margin",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "compliance rows",
+     "value": 30,
+     "units": "",
+     "arithmetic": "count of rows"
+    },
+    {
+     "name": "rows pass",
+     "value": 19,
+     "units": "",
+     "arithmetic": "count of verdict pass"
+    },
+    {
+     "name": "rows fail",
+     "value": 0,
+     "units": "",
+     "arithmetic": "count of verdict fail"
+    },
+    {
+     "name": "rows not tested",
+     "value": 11,
+     "units": "",
+     "arithmetic": "count of verdict not tested"
+    },
+    {
+     "name": "R5 guarantee horizon",
+     "value": 1.05084228515625,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/robustness/info_gap.json",
+     "key": [
+      "h_hat",
+      "R5_guarantee",
+      "h_hat"
+     ]
+    },
+    {
+     "name": "worst endurance at h = 1",
+     "value": 3.8733948776920406,
+     "units": "h",
+     "source": "runs/task12/pd/2026-11-29/p9b/robustness/info_gap.json",
+     "key": [
+      "worst_case_curve",
+      4,
+      "R5",
+      "hours"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": ""
+  },
+  {
+   "id": "A2",
+   "item": "Weight closes; fractions sum below 1; fit against build-up reported and explained",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "empty weight",
+     "value": 2095.7691344168434,
+     "units": "lb",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "We_lb"
+     ]
+    },
+    {
+     "name": "fuel",
+     "value": 1094.206392745432,
+     "units": "lb",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "fuel_lb"
+     ]
+    },
+    {
+     "name": "payload",
+     "value": 500.0,
+     "units": "lb",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "payload_lb"
+     ]
+    },
+    {
+     "name": "W0",
+     "value": 3689.9776196693974,
+     "units": "lb",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "W0_lb"
+     ]
+    },
+    {
+     "name": "sum of the 13 components",
+     "value": 2095.7691344168434,
+     "units": "lb",
+     "arithmetic": "sum of components_lb"
+    },
+    {
+     "name": "empty + fuel + payload",
+     "value": 3689.9755271622753,
+     "units": "lb",
+     "arithmetic": "We + fuel + payload"
+    },
+    {
+     "name": "empty fraction",
+     "value": 0.5679625597850139,
+     "units": "",
+     "arithmetic": "We / W0"
+    },
+    {
+     "name": "fuel fraction",
+     "value": 0.2965346962845447,
+     "units": "",
+     "arithmetic": "fuel / W0"
+    },
+    {
+     "name": "empty fraction, build_up",
+     "value": 0.5679625597850139,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "empty_fraction_comparison",
+      "build_up"
+     ]
+    },
+    {
+     "name": "empty fraction, table_3_1",
+     "value": 0.5111770372222563,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "empty_fraction_comparison",
+      "table_3_1"
+     ]
+    },
+    {
+     "name": "empty fraction, table_6_2",
+     "value": 0.486518299358047,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "empty_fraction_comparison",
+      "table_6_2"
+     ]
+    },
+    {
+     "name": "empty fraction, table_15_2_approximate",
+     "value": 0.6182157201084862,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "empty_fraction_comparison",
+      "table_15_2_approximate"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": ""
+  },
+  {
+   "id": "A3",
+   "item": "Fuel closes for every segment, with the 6 % allowance",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "W at start of mission",
+     "value": 3689.9776196693974,
+     "units": "lb",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "mission",
+      0,
+      "W_start"
+     ]
+    },
+    {
+     "name": "W at end of mission",
+     "value": 2657.7074378340844,
+     "units": "lb",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "mission",
+      5,
+      "W_end"
+     ]
+    },
+    {
+     "name": "fuel on board",
+     "value": 1094.206392745432,
+     "units": "lb",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "fuel_lb"
+     ]
+    },
+    {
+     "name": "fuel burned over six segments",
+     "value": 1032.270181835313,
+     "units": "lb",
+     "arithmetic": "W start - W end"
+    },
+    {
+     "name": "1.06 x burned",
+     "value": 1094.206392745432,
+     "units": "lb",
+     "arithmetic": "1.06 x fuel burned"
+    }
+   ],
+   "read_error": null,
+   "note": ""
+  },
+  {
+   "id": "A4",
+   "item": "Static margin in R13 full and empty; trim with authority; rotation possible",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "compliance row 15: R13 static margin, full",
+     "value": 0.10926620870451591,
+     "units": "MAC",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      14,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 16: R13 static margin, empty",
+     "value": 0.09073379129548492,
+     "units": "MAC",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      15,
+      "value"
+     ]
+    },
+    {
+     "name": "largest tail CL over the mission legs",
+     "value": 0.09734218108003226,
+     "units": "",
+     "arithmetic": "max of layout.trim CL_tail"
+    },
+    {
+     "name": "compliance row 30: nose rotation",
+     "value": 0.9315704341947524,
+     "units": "tail CL",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      29,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 30: nose rotation",
+     "value": 1.0,
+     "units": "tail CL",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      29,
+      "limit"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": ""
+  },
+  {
+   "id": "A5",
+   "item": "Structure sized for the larger of manoeuvre and gust at both altitudes",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "n_limit",
+     "value": 3.8,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "n_limit"
+     ]
+    },
+    {
+     "name": "gust load factor, mission altitude, zero-fuel weight",
+     "value": 3.445794569246406,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "n_gust"
+     ]
+    },
+    {
+     "name": "negative gust load factor",
+     "value": -1.4457945692464058,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "n_negative_gust"
+     ]
+    },
+    {
+     "name": "ultimate load factor",
+     "value": 5.699999999999999,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "Nz_ultimate"
+     ]
+    },
+    {
+     "name": "gust sea_level/takeoff_weight",
+     "value": 2.5643555320862896,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "gusts",
+      "sea_level/takeoff_weight"
+     ]
+    },
+    {
+     "name": "gust sea_level/zero_fuel_weight",
+     "value": 2.945204443748894,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "gusts",
+      "sea_level/zero_fuel_weight"
+     ]
+    },
+    {
+     "name": "gust mission_altitude/takeoff_weight",
+     "value": 2.878260033703021,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "gusts",
+      "mission_altitude/takeoff_weight"
+     ]
+    },
+    {
+     "name": "gust mission_altitude/zero_fuel_weight",
+     "value": 3.445794569246406,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+     "key": [
+      "gusts",
+      "mission_altitude/zero_fuel_weight"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": ""
+  },
+  {
+   "id": "A6",
+   "item": "Installed power at 20,000 ft meets climb and ceiling; production engine within the rubber engine's band; fixed-engine re-size recorded",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "compliance row 23: engine power",
+     "value": 285.7984174554501,
+     "units": "hp",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      22,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 23: engine power",
+     "value": 450.0,
+     "units": "hp",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      22,
+      "limit"
+     ]
+    },
+    {
+     "name": "compliance row 13: R12 sea-level",
+     "value": 2232.314335972596,
+     "units": "ft/min",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      12,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 14: R12 service ceiling",
+     "value": 30183.719045071484,
+     "units": "ft",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      13,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 14: R12 service ceiling",
+     "value": 23500.0,
+     "units": "ft",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      13,
+      "limit"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": "The ceiling row value 31,738 ft is Stage 1's, read above the 30,000 ft engine-table top; ruling B-9c quotes the engine-cycle value 30,407 to 30,432 ft with that caveat. R12 is met by every value."
+  },
+  {
+   "id": "A7",
+   "item": "Every assumption has a source and a band; out-of-calibration uses listed",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "ledger entries",
+     "value": 132,
+     "units": "",
+     "arithmetic": "requirements + assumptions"
+    },
+    {
+     "name": "entries without a source",
+     "value": 0,
+     "units": "",
+     "arithmetic": "count"
+    },
+    {
+     "name": "requirements without a band",
+     "value": 19,
+     "units": "",
+     "arithmetic": "count"
+    },
+    {
+     "name": "assumptions without a band",
+     "value": 60,
+     "units": "",
+     "arithmetic": "count"
+    },
+    {
+     "name": "info-gap variables",
+     "value": 55,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/robustness/info_gap.json",
+     "key": [
+      "n_variables"
+     ]
+    },
+    {
+     "name": "info-gap active variables",
+     "value": 30,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/robustness/info_gap.json",
+     "key": [
+      "n_act"
+     ]
+    },
+    {
+     "name": "info-gap inert variables",
+     "value": 25,
+     "units": "",
+     "arithmetic": "length of inert_variables"
+    }
+   ],
+   "read_error": null,
+   "note": "Unbanded entries are as at earlier rounds, which passed A7."
+  },
+  {
+   "id": "A8",
+   "item": "Every Raymer equation used has a passing printed-value test",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [],
+   "read_error": null,
+   "note": "The reviewer's run is not a record and is not quoted as a value. The last earlier record is runs/task12/stage1/2026-11-25/test_report.txt."
+  },
+  {
+   "id": "A9",
+   "item": "Concept choice justified by its scoring table; rejected concept kept",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "score, pusher",
+     "value": 4.107467585952915,
+     "units": "",
+     "source": "runs/task12/stage1/2026-11-25/concept_scores.json",
+     "key": [
+      "score",
+      "pusher"
+     ]
+    },
+    {
+     "name": "score, tractor",
+     "value": 3.95,
+     "units": "",
+     "source": "runs/task12/stage1/2026-11-25/concept_scores.json",
+     "key": [
+      "score",
+      "tractor"
+     ]
+    },
+    {
+     "name": "W0, pusher (superseded sizes)",
+     "value": 3004.514933159471,
+     "units": "lb",
+     "source": "runs/task12/stage1/2026-11-25/concept_scores.json",
+     "key": [
+      "table",
+      0,
+      "pusher"
+     ]
+    },
+    {
+     "name": "W0, tractor (superseded sizes)",
+     "value": 2715.2816765986163,
+     "units": "lb",
+     "source": "runs/task12/stage1/2026-11-25/concept_scores.json",
+     "key": [
+      "table",
+      0,
+      "tractor"
+     ]
+    },
+    {
+     "name": "weight of the W0 criterion",
+     "value": 0.4,
+     "units": "",
+     "source": "runs/task12/stage1/2026-11-25/concept_scores.json",
+     "key": [
+      "table",
+      0,
+      "weight"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": "Scores are those of the 2026-11-25 package, not of the W/S 13, A 8 sizes."
+  },
+  {
+   "id": "A10",
+   "item": "Layout fits: tanks, payload bay, gear, CG range",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "compliance row 24: fuel fits",
+     "value": 21.83191470862184,
+     "units": "ft^3",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      23,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 24: fuel fits",
+     "value": 73.48532517174095,
+     "units": "ft^3",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      23,
+      "limit"
+     ]
+    },
+    {
+     "name": "compliance row 25: nose-wheel load, full",
+     "value": 0.15494201079047792,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      24,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 26: nose-wheel load, empty",
+     "value": 0.14671070647855183,
+     "units": "",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      25,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 27: main gear stows",
+     "value": 4.920753830234628,
+     "units": "ft",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      26,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 28: propeller clearance",
+     "value": 16.6060017523844,
+     "units": "in",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      27,
+      "value"
+     ]
+    },
+    {
+     "name": "compliance row 28: propeller clearance",
+     "value": 8.95,
+     "units": "in",
+     "source": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+     "key": [
+      "rows",
+      27,
+      "limit"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": ""
+  },
+  {
+   "id": "A11",
+   "item": "Every risk names how Stage 3 will measure it",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [],
+   "read_error": null,
+   "note": "No value is read: the item is a list in the package, not a number."
+  },
+  {
+   "id": "A12",
+   "item": "Defaults R10 to R15 confirmed or changed by the owner",
+   "status": "values on r1; verdict for the reviewer",
+   "values": [
+    {
+     "name": "ledger loiter_h",
+     "value": 10.8125,
+     "units": "h",
+     "source": "runs/task12/pd/2026-11-29/p9b/pass3/r1/ledger.yaml",
+     "key": [
+      "requirements",
+      "loiter_h",
+      "value"
+     ]
+    }
+   ],
+   "read_error": null,
+   "note": ""
+  }
+ ],
+ "tree_at_end": {
+  "commit": "930e6cd95620a00d948b773ac30c71fdf7d1bedd",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/gatea"
+ },
+ "runtime_s": 0.13797426223754883
+}
