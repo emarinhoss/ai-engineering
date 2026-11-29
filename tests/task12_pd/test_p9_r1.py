@@ -274,7 +274,7 @@ def test_climb_at_agrees_with_the_integrated_climb_on_whether_the_member_can_be_
         climbs = st.climb_at(built, th)["rate_at_mission_altitude_fpm"] > 0.0
         flyable = info_gap.transit_power_ratio(built, th)[1] is None
         assert climbs == flyable, h
-    assert set(st.r1_entries(L1)) == {n for g in st.GROUPS.values() for n in g}
+    assert set(st.r1_entries(L1)) == {n for g in st.GROUPS.values() for n in g} - set(st.GROUPS["PD-29 gear stowage"])
 
 
 def test_a_member_keeps_its_own_values_over_held_ledger_values():

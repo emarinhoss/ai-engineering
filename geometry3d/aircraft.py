@@ -54,11 +54,14 @@ def build(d, L, A):
                                         L["vt_taper"] * vt["root_chord"], vt.get("le_slope", lo["fin_le_slope"]), vertical=True)
     gt = lay["gear_track"]
     sl, sd = gt["sponson_length_ft"], gt["sponson_depth_ft"]
+    sw = gt.get("sponson_width_ft", sd)          # P9b: a sponson may be narrower or wider than deep
     fa, fb, fc = lo["sponson_semi_axes_over_size"]
-    xs = lay["x_main"] - lo["sponson_centre_ahead_of_main_wheel_over_length"] * sl
+    # P9b: a ledger may place the sponson centre another share of its length ahead of the main wheel
+    ahead = L.get("sponson_centre_ahead_of_main_wheel_over_length", lo["sponson_centre_ahead_of_main_wheel_over_length"])
+    xs = lay["x_main"] - ahead * sl
     zs = z_w - lo["sponson_centre_below_wing_over_depth"] * sd
     for side, sign in (("left", -1.0), ("right", 1.0)):
-        m["sponson_" + side] = Ellipsoid((xs, sign * gt["half_track_ft"], zs), fa * sl, fb * sd, fc * sd)
+        m["sponson_" + side] = Ellipsoid((xs, sign * gt["half_track_ft"], zs), fa * sl, fb * sw, fc * sd)
     r_t = lo["turret_radius_ft"]
     m["turret"] = Ellipsoid((d["stations"]["payload"]["x"], 0.0, -R), r_t, r_t, r_t)
     m["spinner"] = Ellipsoid((L_f, 0.0, 0.0), lo["spinner_length_over_diameter"] * 2 * r_spin, r_spin, r_spin)
@@ -169,9 +172,10 @@ def arrangement(m, d, L, A):
         boxes["nose_gear_" + k] = dict(b, **{"in": "fuselage"})
     axle = m["ground_z"] + 0.5 * m["tyre_main"]["diameter"]
     legs = {"nose": {"leg_ft": leg_n, "pivot_x": st["nose_gear"]["x"], "stowed_axle_x": ax_n}}
+    fold = +1 if L.get("main_gear_fold", "forward") == "aft" else -1     # P3: forward; P9b also tries aft
     for side in ("left", "right"):
         sp = m["sponson_" + side]
-        leg_m, ax_m, mb = stowed_gear((lay["x_main"], sp.centre[1], sp.centre[2]), axle, m["tyre_main"], strut, gap, -1)
+        leg_m, ax_m, mb = stowed_gear((lay["x_main"], sp.centre[1], sp.centre[2]), axle, m["tyre_main"], strut, gap, fold)
         for k, b in mb.items():
             boxes[f"main_gear_{side}_{k}"] = dict(b, **{"in": "sponson_" + side})
         legs["main_" + side] = {"leg_ft": leg_m, "pivot_x": lay["x_main"], "stowed_axle_x": ax_m}

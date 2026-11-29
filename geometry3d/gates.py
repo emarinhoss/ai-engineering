@@ -60,13 +60,14 @@ def stage1_areas(d, L):
     """The wetted areas the Stage 1 drag build-up uses (conceptual/uav.py, _geometry and _sponsons), computed
     again from the record: wing S_exposed (1.977 + 0.52 t/c) with S_exposed = S - c_root d_f (7.11); tails the
     same on their whole area; fuselage as recorded (7.12 with the fill factor); sponsons 2 x 3.4 x fill x
-    length x depth."""
+    length x the mean of width and depth (the depth when the record has no width, as every record before P9b)."""
     w, gt = d["wing"], d["layout"]["gear_track"]
     k_w, k_t = 1.977 + 0.52 * L["wing_t_c"], 1.977 + 0.52 * L["tail_t_c"]
     return {"wing": (w["area"] - w["root_chord"] * d["fuselage"]["diameter"]) * k_w,
             "fuselage": d["fuselage"]["s_wet"], "horizontal_tail": d["horizontal_tail"]["area"] * k_t,
             "vertical_tail": d["vertical_tail"]["area"] * k_t,
-            "sponsons": 2 * 3.4 * L["fuselage_fill"] * gt["sponson_length_ft"] * gt["sponson_depth_ft"]}
+            "sponsons": 2 * 3.4 * L["fuselage_fill"] * gt["sponson_length_ft"]
+            * 0.5 * (gt.get("sponson_width_ft", gt["sponson_depth_ft"]) + gt["sponson_depth_ft"])}
 
 
 def gate3_wetted(m, parts, d, L):

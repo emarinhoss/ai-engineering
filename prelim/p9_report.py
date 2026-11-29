@@ -121,7 +121,9 @@ def one_at_a_time(log):
     b0 = info_gap.Built(p9.R0 / "design_pusher.json")
     out = {}
     for name, keys in st.GROUPS.items():
-        out[name] = st.built_values(b0, {k: ent[k] for k in keys})
+        if not any(k in ent for k in keys):            # the group's entries are not in this ledger (PD-27 or PD-29)
+            continue
+        out[name] = st.built_values(b0, {k: ent[k] for k in keys if k in ent})
         log(f"{name}: W0 {out[name]['W0_lb']:.1f} lb, hours {out[name]['hours_on_station']:.3f} h")
     return out
 

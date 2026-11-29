@@ -122,7 +122,11 @@ def measured_entry(name, value, where):
             "sponson_size_factor": "scale of the sponson that holds the retracted main gear (PD-27, P3 finding P3-9)",
             "fuselage_cm_alpha_factor": "Multhopp's fuselage moment slope on the loft over (16.22)'s (P4 finding P4-1)",
             "fuselage_extension_ft": "aft-fuselage extension behind the Table 6.3 body, 1.0 ft between the tails and the propeller plane (PD-21)",
-            "fuselage_added_skin_ft2": "loft skin the extension adds (PD-21, P4b's route for (15.49))"}.get(
+            "fuselage_added_skin_ft2": "loft skin the extension adds (PD-21, P4b's route for (15.49))",
+            # P9b (PD-29): the re-shaped sponson's length, the track and the gear length measured on the loft
+            "sponson_length_factor": "sponson length over Stage 1's, the least that holds the folded main gear (PD-29)",
+            "main_gear_half_track_factor": "half track over Stage 1's: the 63 deg overturn rule at P4's positions (PD-29)",
+            "main_gear_length_factor": "main gear length over Stage 1's rule: P4's 9 in propeller clearance (PD-29)"}.get(
         name, f"loft wetted area over Stage 1's for the {name.removeprefix('loft_wetted_factor_').replace('_', ' ')} (P3 gate 3)")
     return {"value": value, "units": units, "confidence": "computed", "source": f"P9 (decision PD-26): {what}; measured in {where}"}
 
@@ -144,9 +148,12 @@ def change_value(text, name, value, note):
     return new
 
 
-def ledger_r1_text(inputs, inputs_path):
+def ledger_r1_text(inputs, inputs_path, measured=None, extra=None, writer="python -m prelim.p9_r1 ledger"):
     """data/task12/ledger_r1.yaml: the Gate B ledger, airfoil_cl_max and airfoil_cm0 at P2's values (bands as they
-    are), and the r1 entries: the fixed ones and those measured on the loft (inputs: {name: value}, from inputs_path)."""
+    are), and the r1 entries: the fixed ones and those measured on the loft (inputs: {name: value}, from inputs_path).
+    P9b (PD-29) passes its own measured entries (measured: {name: kind}, default MEASURED) and its stowage entries
+    (extra: {name: ledger entry}), appended after them."""
+    measured = MEASURED if measured is None else measured
     text = LEDGER_GATE_B.read_text()
     f = {x["id"]: x for x in findings()}
     for name, fid in (("airfoil_cl_max", "P2-1"), ("airfoil_cm0", "P2-3")):
@@ -157,9 +164,11 @@ def ledger_r1_text(inputs, inputs_path):
     lines = ["  # --- preliminary design r1 (P9, decision PD-26): entries without a band, so not info-gap variables ---"]
     for name, q in fixed_entries().items():
         lines.append(entry_line(name, q))
-    for name in MEASURED:
+    for name in measured:
         lines.append(entry_line(name, measured_entry(name, float(inputs[name]), f"{where} key values.{name}")))
-    head = ("# r1 ledger of Task 12 preliminary design P9 (decision PD-26). Written by `python -m prelim.p9_r1 ledger` from\n"
+    for name, q in (extra or {}).items():
+        lines.append(entry_line(name, q))
+    head = (f"# r1 ledger of Task 12 preliminary design P9 (decision PD-26). Written by `{writer}` from\n"
             "# data/task12/ledger.yaml (the Gate B ledger, not edited), data/task12/pd_p9_findings.yaml and the loft\n"
             f"# measurement {where}. Do not edit by hand: tests/task12_pd/test_p9_r1.py writes it again and compares.\n")
     return head + text.rstrip("\n") + "\n" + "\n".join(lines) + "\n"
@@ -376,10 +385,11 @@ def sponson_position_sensitivity(d, L, A, extension, fractions=(0.2, 0.4)):
     return out
 
 
-def compare_inputs(used, measured):
-    """Each measured entry against the value r1 was sized with: relative for ratios, absolute (ft) for lengths."""
+def compare_inputs(used, measured, kinds=None):
+    """Each measured entry against the value r1 was sized with: relative for ratios, absolute (ft) for lengths.
+    kinds: {name: "ratio" or "length"}, default MEASURED (P9b passes its own)."""
     rows, ok = {}, True
-    for name, kind in MEASURED.items():
+    for name, kind in (MEASURED if kinds is None else kinds).items():
         u, v = used[name], measured[name]
         diff = v - u if kind == "length" else v / u - 1.0
         tol = TOL_LENGTH_FT if kind == "length" else TOL_RATIO

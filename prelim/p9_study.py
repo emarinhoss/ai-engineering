@@ -48,15 +48,20 @@ GROUPS = {"P1 integrated climb": ("climb_model",),
           "P3 tank volume": ("tank_volume_factor",),
           "P3 payload and avionics stations": ("station_payload_ft", "station_avionics_ft"),
           "PD-27 sponson": ("sponson_size_factor",),
+          # P9b (PD-29 supersedes PD-27): where the main gear stows; a ledger holds one of the two groups
+          "PD-29 gear stowage": ("main_gear_stowage", "sponson_length_factor", "sponson_width_factor", "sponson_depth_factor",
+                                 "sponson_centre_ahead_of_main_wheel_over_length", "main_gear_fold", "main_gear_length_factor",
+                                 "fixed_gear_tyre_drag_per_area", "fixed_gear_interference"),
           "PD-21 tails with straight trailing edges": ("tail_trailing_edges",),
           "PD-21 aft fuselage and shaft": ("fuselage_extension_ft", "fuselage_added_skin_ft2", "shaft_lb_per_ft"),
           "P4 Multhopp's fuselage term": ("fuselage_cm_alpha_factor",)}
 
 
 def r1_entries(L):
-    """{entry: value} of every r1 ledger entry that carries an applied finding (PD-26 item 1)."""
+    """{entry: value} of every r1 ledger entry that carries an applied finding (PD-26 item 1). A ledger of P9b (PD-29)
+    has no PD-27 sponson_size_factor and its stowage entries instead; an entry the ledger does not hold is left out."""
     names = {n for g in GROUPS.values() for n in g}
-    return {k: L[k] for k in sorted(names)}
+    return {k: L[k] for k in sorted(names) if k in L}
 
 
 # ---- P3 on r1 -----------------------------------------------------------------------------------------------------
@@ -313,8 +318,11 @@ def cmd_built(out, design, log):
     res["r0_worst_points"] = {"as_recorded": worst_point_hours(b0, worst0, {}), "with_findings": worst_point_hours(b0, worst0, entries)}
     res["one_at_a_time"] = {}
     for name, keys in GROUPS.items():
-        v = built_values(b0, {k: entries[k] for k in keys})
-        v["worst_points"] = worst_point_hours(b0, worst0, {k: entries[k] for k in keys})
+        held = {k: entries[k] for k in keys if k in entries}
+        if not held:                                  # the group's entries are not in this ledger (PD-27 or PD-29)
+            continue
+        v = built_values(b0, held)
+        v["worst_points"] = worst_point_hours(b0, worst0, held)
         res["one_at_a_time"][name] = v
         log(f"{name}: W0 {v['W0_lb'] - res['r0_built']['W0_lb']:+.2f} lb, hours {v['hours_on_station'] - res['r0_built']['hours_on_station']:+.3f} h, "
             f"worst point at h_T {v['worst_points']['h_T']['hours']:.3f} h")
@@ -487,7 +495,9 @@ def cmd_diagnose(out, pass_path, log):
         res["attribution_corner"] = worst["label"]
         res["attribution"] = {}
         for gname, keys in GROUPS.items():
-            ov = dict({"climb_model": "integrated"}, **{k: ent[k] for k in keys})
+            if not any(k in ent for k in keys):        # the group's entries are not in this ledger (PD-27 or PD-29)
+                continue
+            ov = dict({"climb_model": "integrated"}, **{k: ent[k] for k in keys if k in ent})
             led = R1 if set(keys) & {"airfoil_cl_max", "airfoil_cm0"} else GB      # nominal of a banded entry moves with it
             res["attribution"][gname] = dict(climb_at(b0, member(worst["moved"], 1.0, ov, led)),
                                              climb_limit_h=climb_limit_h(b0, worst["moved"], ov, led), ledger=str(led.relative_to(REPO)))
@@ -517,7 +527,10 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--reruns")
     ap.add_argument("--robustness")
+    ap.add_argument("--ledger", help="r1's ledger (default data/task12/ledger_r1.yaml; P9b: data/task12/ledger_r1b.yaml)")
     a = ap.parse_args(argv)
+    if a.ledger:
+        p9.LEDGER_R1 = REPO / a.ledger
     out = (REPO / a.out).resolve()
     design = (REPO / a.design).resolve() if a.design else None
     t0, lines = time.time(), []

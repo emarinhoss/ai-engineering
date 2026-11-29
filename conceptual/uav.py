@@ -113,12 +113,16 @@ def _polar(geom, L, V, atm, bhp):
          "ff": aero.form_factor_wing(L["tail_t_c"], 0.3, M), "q": L["tail_interference_q"],
          "s_wet": wet["vertical_tail"]},
     ]
-    if geom["s_wet_sponsons"] > 0.0:
+    # P9b candidate (b): with a fixed main gear the "sponsons" are its wheel fairings, whose drag is Table 12.5's
+    # faired-wheel value in fixed_gear_dq; only their weight comes from their wetted area
+    if geom["s_wet_sponsons"] > 0.0 and L.get("main_gear_stowage", "sponsons") != "fixed":
         comps.append({"name": "sponsons",
                       "cf": aero.cf_component(atm["rho"], V, geom["sponson_length"], atm["mu"], M, k, 0.0),
-                      "ff": aero.form_factor_fuselage(geom["sponson_length"] / geom["sponson_depth"]),
+                      # fineness on the equivalent diameter of the section (the depth when it is round)
+                      "ff": aero.form_factor_fuselage(geom["sponson_length"]
+                                                      / math.sqrt(geom["sponson_depth"] * geom["sponson_width"])),
                       "q": L["sponson_interference_q"], "s_wet": wet["sponsons"]})
-    misc = aero.misc_engine_drag_area(bhp) + L["sensor_drag_area_ft2"]
+    misc = aero.misc_engine_drag_area(bhp) + L["sensor_drag_area_ft2"] + geom.get("fixed_gear_dq", 0.0)
     CD0, parts = aero.cd0_buildup(comps, w.area, misc_d_q=misc, leakage_fraction=L["leakage_fraction"])
     return CD0, parts
 
@@ -164,14 +168,18 @@ def drag_areas(g, L):
 def _sponsons(W0, L):
     """Two main-gear sponsons (Gate A round 3): bodies sized on the Table 11.1 main tyre, wetted
     area by (7.12) with the fuselage fill factor."""
-    if L.get("no_sponsons"):                                     # reference trade only
-        return {"sponson_length": 0.0, "sponson_depth": 0.0, "s_wet_sponsons": 0.0}
+    # no_sponsons: reference trade only; main_gear_stowage "fuselage": P9b's candidate with the mains in the body
+    if L.get("no_sponsons") or L.get("main_gear_stowage", "sponsons") == "fuselage":
+        return {"sponson_length": 0.0, "sponson_depth": 0.0, "sponson_width": 0.0, "s_wet_sponsons": 0.0}
     tyre_ft = geo.main_tyre_in(L["main_wheel_load_fraction"] * W0)["diameter"] / 12.0
     k = L.get("sponson_size_factor", 1.0)        # PD-27: the whole sponson scaled to hold the retracted gear; 1 on r0
-    length = k * L["sponson_length_per_tyre"] * tyre_ft
-    depth = k * L["sponson_depth_per_tyre"] * tyre_ft
-    return {"sponson_length": length, "sponson_depth": depth,
-            "s_wet_sponsons": 2.0 * 3.4 * L["fuselage_fill"] * length * depth}
+    # P9b: length, width and depth may be scaled apart; each defaults to the one factor of PD-27
+    length = L.get("sponson_length_factor", k) * L["sponson_length_per_tyre"] * tyre_ft
+    depth = L.get("sponson_depth_factor", k) * L["sponson_depth_per_tyre"] * tyre_ft
+    width = L.get("sponson_width_factor", k) * L["sponson_depth_per_tyre"] * tyre_ft
+    # (7.12): 3.4 times the mean of the top and side areas (fill factor times length times width, or depth)
+    return {"sponson_length": length, "sponson_depth": depth, "sponson_width": width,
+            "s_wet_sponsons": 2.0 * 3.4 * L["fuselage_fill"] * length * 0.5 * (width + depth)}
 
 
 def _cl_max(L):
@@ -197,19 +205,33 @@ def _gear_length_in(geom, L, D_prop, concept):
         # h cos(th) - dx sin(th); its lowest tip must clear by 9 in
         need_ft = ((r + clear + dx * math.sin(th)) / math.cos(th) - geom["d_f"] / 2.0
                    - L.get("prop_hub_offset_ft", 0.0))                 # raised thrust line
-    return max(L["main_gear_length_in"], 12.0 * need_ft)
+    # P9b candidate (d): the legs shortened by a factor measured on the loft with P4's clearance rule; 1 before P9b
+    return L.get("main_gear_length_factor", 1.0) * max(L["main_gear_length_in"], 12.0 * need_ft)
 
 
-def _gear_drag_area(W0, L, gear_in):
+def _gear_drag_area(W0, L, gear_in, mains=True):
     """Gear-down D/q (ft^2): tyres (Table 11.1 size) and struts times the D/q-per-area values of
     Raymer's gear-drag table (DR-1 p. 572), times 1.2 interference and 1.07 open wells (p. 286-288).
-    Two mains and one nose wheel; the nose tyre at 80 % of main size (p. 233: 60-100 %)."""
+    Two mains and one nose wheel; the nose tyre at 80 % of main size (p. 233: 60-100 %).
+    mains=False: the nose gear alone (P9b: a fixed main gear is in the clean polar instead)."""
     main = geo.main_tyre_in(L["main_wheel_load_fraction"] * W0)
     a_main = main["diameter"] * main["width"] / 144.0
-    a_tyres = 2 * a_main + L["nose_tyre_scale"] ** 2 * a_main
-    a_struts = 3 * gear_in * L["strut_width_in"] / 144.0
+    n_main = 2 if mains else 0
+    a_tyres = n_main * a_main + L["nose_tyre_scale"] ** 2 * a_main
+    a_struts = (n_main + 1) * gear_in * L["strut_width_in"] / 144.0
     return L["gear_interference"] * (L["tyre_drag_per_area"] * a_tyres
                                      + L["strut_drag_per_area"] * a_struts)
+
+
+def _fixed_main_gear_drag_area(W0, L, gear_in):
+    """P9b candidate (b): D/q (ft^2) of two fixed main legs in cruise, Raymer Table 12.5 (p. 287): each wheel and
+    tyre with a fairing at fixed_gear_tyre_drag_per_area of its frontal area, each strut streamlined at the
+    ledger's strut value, the sum times 1.2 for mutual interference and no open-well term (p. 286-288)."""
+    main = geo.main_tyre_in(L["main_wheel_load_fraction"] * W0)
+    a_tyres = 2 * main["diameter"] * main["width"] / 144.0
+    a_struts = 2 * gear_in * L["strut_width_in"] / 144.0
+    return L["fixed_gear_interference"] * (L["fixed_gear_tyre_drag_per_area"] * a_tyres
+                                           + L["strut_drag_per_area"] * a_struts)
 
 
 def _flap_cd0(L, deflection_deg):
@@ -513,12 +535,16 @@ def _build(W0, concept, W_S, A, L, fuel_guess, engine=None, mission=True):
     bhp = 0.1 * W0 if engine is None else engine["bhp"]
     model = None if engine is None else engine.get("model")
     h_alt, h_ceil = L["mission_altitude_ft"], L["ceiling_ft"]
+    fixed = L.get("main_gear_stowage", "sponsons") == "fixed"
     for _ in range(3):        # the misc engine drag and the propeller depend on bhp
-        CD0_sl, _ = _polar(geom, L, 180.0, sl, bhp)
-        CD0_alt, _ = _polar(geom, L, 250.0, alt, bhp)
         D_prop = _prop_diameter_ft(bhp, L)                                             # (10.24)
         gear_in = _gear_length_in(geom, L, D_prop, concept)
-        gear_dq = _gear_drag_area(W0, L, gear_in)
+        # P9b: a fixed main gear is in the clean polar (faired wheels and struts); the gear-down increment is then
+        # the nose gear's alone. Neither depends on the polar, so they come first (the order changes nothing else)
+        geom["fixed_gear_dq"] = _fixed_main_gear_drag_area(W0, L, gear_in) if fixed else 0.0
+        gear_dq = _gear_drag_area(W0, L, gear_in, mains=not fixed)
+        CD0_sl, _ = _polar(geom, L, 180.0, sl, bhp)
+        CD0_alt, _ = _polar(geom, L, 250.0, alt, bhp)
         CD0_to = CD0_sl + gear_dq / S + _flap_cd0(L, L["flap_deflection_takeoff_deg"])
         CD0_land = CD0_sl + gear_dq / S + _flap_cd0(L, L["flap_deflection_landing_deg"])
         V_lt, _ = _cruise_speed(W0, S, alt["rho"], CD0_alt, K, clmax["clean"], L, "loiter")
@@ -885,6 +911,8 @@ def layout(d, L):
     # track for the overturn limit, and where the main wheels retract
     half = max(overturn_track(s["x_main"], s["x_nose"], cg_, h_cg, L["overturn_max_deg"])
                for cg_ in (s["cg_full"], s["cg_empty"]))           # the more critical CG
+    # P9b (PD-29): the same rule at the positions and loadings of P4's route, as a ratio measured on the loft; 1 before
+    half *= L.get("main_gear_half_track_factor", 1.0)
     tyre = geo.main_tyre_in(L["main_wheel_load_fraction"] * d["W0"])
     y = min(half, w.span / 2.0)
     chord_y = w.root_chord * (1.0 - (1.0 - w.taper) * y / (w.span / 2.0))
@@ -903,6 +931,7 @@ def layout(d, L):
     s["gear_track"]["retracts_into"] = "sponsons"
     s["gear_track"]["sponson_length_ft"] = g["sponson_length"]
     s["gear_track"]["sponson_depth_ft"] = g["sponson_depth"]
+    s["gear_track"]["sponson_width_ft"] = g["sponson_width"]
     s["gear_track"]["fits"] = (d["gear_length_in"] / 12.0 <= g["sponson_length"]
                                and tyre["diameter"] / 12.0 <= g["sponson_depth"])
     # propeller clearance: pusher rotated about the main wheel by its rotation angle; tractor with
