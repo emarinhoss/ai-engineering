@@ -1,0 +1,67 @@
+{
+ "inputs": {
+  "commit": "069e178e80129c4ed583b3f6a1644d1b8f9ecfbd",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/cd0",
+  "command": "python -m prelim.p9_r1 cd0 --design runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json --ledger data/task12/ledger_r1b.yaml --out runs/task12/pd/2026-11-29/p9b/cd0",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Not yet Fable-reviewed (rulings PD-22 and PD-25)",
+  "design": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+  "seed": 20261122,
+  "n_samples": 200,
+  "processes": 4,
+  "tree_unchanged_during_run": true
+ },
+ "label": "a sensitivity, not a band (PD-26 item 9): the parasite drag of r1 as built held 10 % higher and lower through P1's route (leakage_fraction), in every rebuild of the full info-gap study",
+ "cases": {
+  "plus_10_percent": {
+   "cd0_factor": 1.1,
+   "leakage_fraction": 0.15500000000000025,
+   "h_hat": {
+    "R5": 0.3277587890625,
+    "TO": 1.1455078125,
+    "LD": 1.6065673828125,
+    "R5_reserve_usable": 0.4588623046875,
+    "R5_guarantee": 0.9818115234375,
+    "R7": 1.1455078125
+   },
+   "nominal": {
+    "R5_hours": 10.251224500896909,
+    "takeoff_ft": 752.0518262157768,
+    "landing_ft": 1359.4300331190168
+   },
+   "file": "runs/task12/pd/2026-11-29/p9b/cd0/info_gap_plus_10_percent.json",
+   "runtime_s": 3411.702470302582
+  },
+  "minus_10_percent": {
+   "cd0_factor": 0.9,
+   "leakage_fraction": -0.05499999999999994,
+   "h_hat": {
+    "R5": 0.48284912109375,
+    "TO": 1.16656494140625,
+    "LD": 1.60345458984375,
+    "R5_reserve_usable": 0.60845947265625,
+    "R5_guarantee": 1.125,
+    "R7": 1.16656494140625
+   },
+   "nominal": {
+    "R5_hours": 11.421189207730617,
+    "takeoff_ft": 750.5571020682669,
+    "landing_ft": 1359.870124164003
+   },
+   "file": "runs/task12/pd/2026-11-29/p9b/cd0/info_gap_minus_10_percent.json",
+   "runtime_s": 3327.5022237300873
+  }
+ },
+ "tree_at_end": {
+  "commit": "069e178e80129c4ed583b3f6a1644d1b8f9ecfbd",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-29/p9b/cd0"
+ },
+ "runtime_s": 6739.307690382004
+}
