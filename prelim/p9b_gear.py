@@ -757,6 +757,8 @@ def cmd_inputs(out, log):
 def ledger_r1b_text(inputs_path):
     """data/task12/ledger_r1b.yaml: P9's r1 ledger (PD-26) with PD-29's stowage in place of PD-27's sponson."""
     rec = p9.load(inputs_path)
+    if "rule" not in rec:                               # a sizing pass's record: the rule is the study's choice
+        rec["chosen"], rec["rule"] = chosen()
     path = Path(inputs_path)
     where = str(path.relative_to(REPO)) if path.is_absolute() and path.is_relative_to(REPO) else str(path)
     kinds = measured_kinds(rec["rule"])
