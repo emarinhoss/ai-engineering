@@ -743,7 +743,7 @@ Stage 1 (S3M-8) and that an independent neutral point is needed.
   20,000 ft at C2 up to the largest h, above the brief's 1.05; the long, slender sponson trades a larger wetted area
   (weight) for a much smaller form factor ((12.31) at its fineness). Rejected, by the criterion: (a) and the wing do not
   hold the gear (the fuselage at the wheel station is taken by the wing carry-through, the bays and the stowed nose
-  gear; the wing is about half as deep as the tyre); (b) is not retractable (R8, and PD-3), although it climbs best of
+  gear; the wing between the spars at the half track is shallower than the tyre); (b) is not retractable (R8, and PD-3), although it climbs best of
   all; the least-frontal shape holds the gear on no length of its lightest design; shorter legs with a re-shaped
   sponson climbs higher than c3 but did not converge in three passes (the wing's loft factor) and its overturn row
   fails on its last design; the others climb less. A fixed gear or a fuselage bay would be a change of configuration
