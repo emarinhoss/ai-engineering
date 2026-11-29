@@ -115,9 +115,11 @@ def test_resized_design_equals_gate_b_in_every_field_but_the_ceiling(resized):
     c = p0.compare_fields(old, rec, p0.TOL_FIELDS, skip=(p0.CEILING_FIELD,))
     assert c["different"] == [] and c["removed"] == [] and c["n_compared"] > 300
     assert [s["path"] for s in c["skipped"]] == [p0.CEILING_FIELD]
-    # the two B-9c fields are the only additions: the Gate B record was made before commit 5bb3f81 stored them
-    assert sorted(a["path"] for a in c["added"]) == ["performance.engine_table_top_ft",
+    # the two B-9c fields are the only additions: the Gate B record was made before commit 5bb3f81 stored them; and
+    # P9b's sponson width (equal to the depth on every record before P9b, PD-29)
+    assert sorted(a["path"] for a in c["added"]) == ["layout.gear_track.sponson_width_ft", "performance.engine_table_top_ft",
                                                      "performance.service_ceiling_above_table_top"]
+    assert rec["layout"]["gear_track"]["sponson_width_ft"] == rec["layout"]["gear_track"]["sponson_depth_ft"]
 
 
 def test_ceiling_flag_is_stored_false_and_the_ceiling_is_lower_than_the_clamped_one(resized):

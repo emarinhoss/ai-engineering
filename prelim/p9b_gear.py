@@ -2,10 +2,10 @@
 
 Not yet Fable-reviewed (rulings PD-22, PD-25 and PD-28).
 
-    python -m prelim.p9b_gear study --out runs/task12/pd/2026-11-28/p9b/study     # the candidates, their fit and cost
-    python -m prelim.p9b_gear inputs --out runs/task12/pd/2026-11-28/p9b/pass0    # r1's loft inputs, chosen stowage
-    python -m prelim.p9b_gear ledger --inputs runs/task12/pd/2026-11-28/p9b/pass0/inputs.json   # data/task12/ledger_r1b.yaml
-    python -m prelim.p9b_gear size --out runs/task12/pd/2026-11-28/p9b/pass1      # r1 sized, its inputs measured again
+    python -m prelim.p9b_gear study --out runs/task12/pd/2026-11-29/p9b/study     # the candidates, their fit and cost
+    python -m prelim.p9b_gear inputs --out runs/task12/pd/2026-11-29/p9b/pass0    # r1's loft inputs, chosen stowage
+    python -m prelim.p9b_gear ledger --inputs runs/task12/pd/2026-11-29/p9b/pass0/inputs.json   # data/task12/ledger_r1b.yaml
+    python -m prelim.p9b_gear size --out runs/task12/pd/2026-11-29/p9b/pass1      # r1 sized, its inputs measured again
 
 What it does. P9 found that the sponson of PD-27 (P3's ellipsoid scaled as a whole until it holds the folded main gear)
 costs so much weight and drag that the lightest W/S 13, A 8 design cannot climb to 20,000 ft at the sizing's cliff
@@ -578,7 +578,14 @@ def evaluate(name, c, ref, folder, b0, base, corner, detail, log=log_none):
            "r0_with_findings_climb_limit_h": st.climb_limit_h(b0, corner["moved"], e, p9.LEDGER_R1), "passes": []}
     for n in range(1, p9.MAX_PASSES + 1):
         light, dn, Ln = lightest(name, f"pass{n}", ent, folder, corner, A)
-        new, det = measure(dn, Ln, A, Ln["fuselage_extension_ft"], Ln["fuselage_cm_alpha_factor"], c["rule"])
+        try:
+            new, det = measure(dn, Ln, A, Ln["fuselage_extension_ft"], Ln["fuselage_cm_alpha_factor"], c["rule"])
+        except ValueError as err:                      # the candidate's shape holds the gear on no length here
+            light.update(entries=ent, measured_on_it=None, comparison={}, converged=False,
+                         fit={"fits": False, "note": f"measured on this design: {err}"})
+            out["passes"].append(light)
+            log(f"  {name} pass {n}: W0 {light['W0_lb']:.1f} lb; {err}")
+            break
         rows, ok = p9.compare_inputs(ent, new, kinds_of(ent))
         light.update(entries=ent, measured_on_it=new, detail_measured_on_it=det, comparison=rows, converged=ok,
                      fit=fits_on(name, c, dn, Ln, A, Ln["fuselage_extension_ft"], ent, detail))
@@ -682,7 +689,7 @@ def cmd_study(out, log):
 
 
 # ---- r1 with the chosen stowage (PD-29): its inputs, its ledger, its sizing ----------------------------------------
-STUDY = REPO / "runs/task12/pd/2026-11-28/p9b/study/study.json"
+STUDY = REPO / "runs/task12/pd/2026-11-29/p9b/study/study.json"
 CHOSEN_FIXED = ("main_gear_stowage", "sponson_width_factor", "sponson_depth_factor",
                 "sponson_centre_ahead_of_main_wheel_over_length", "main_gear_fold")
 
