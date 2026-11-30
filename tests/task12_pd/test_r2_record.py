@@ -102,14 +102,16 @@ def test_r1_is_untouched():
     assert p9.sha256(r2.R1) == a1["inputs"]["sha256"]["design"]
 
 
-def test_su2_job_specs_are_written_again_from_p2s_record_and_none_passes_the_schema_as_it_stands():
+def test_su2_job_specs_are_written_from_p2s_record_and_pass_the_schema_after_the_owner_ruling():
+    """Owner ruling of 2026-11-30 on O-1 ("widen + validate first"): the schema has a high-Reynolds range, so the job
+    specs pass it; none is run, and the low-Reynolds batch waits for the validation (tests/task12_o1/)."""
     from designs import make_task12_polars as mk
     j = json.loads(mk.OUT.read_text())
-    assert j["n_jobs"] == len(j["jobs"]) == len(mk.cases()) and j["n_valid"] == sum(x["schema_valid"] for x in j["jobs"]) == 0
-    assert j["fields_refused"] == ["alpha_deg", "reynolds"]
+    assert j["n_jobs"] == len(j["jobs"]) == j["n_valid"] == sum(x["schema_valid"] for x in j["jobs"])
+    assert j["fields_refused"] == []
     for x in j["jobs"]:
         assert x["params"]["family"] == "airfoil2d" and (x["params"]["camber_pct"], x["params"]["thickness_pct"]) == (4.0, 15.0)
-        assert any(e.startswith("reynolds:") for e in x["schema_errors"])
+        assert x["schema_errors"] == [] and x["params"]["transition"] == "NONE"
     assert min(x["params"]["reynolds"] for x in j["jobs"]) < 3.0e6            # the low-Reynolds points are among them
 
 
