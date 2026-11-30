@@ -278,6 +278,7 @@ def facts():
          "sponson_nose_ft": sp["sponson_centre"][0] - sp["sponson"]["a"], "sponson_tail_ft": sp["sponson_centre"][0] + sp["sponson"]["a"],
          "sponson_y_ft": abs(sp["sponson_centre"][1]), "wing_le_ft": p4["x_le_p4_ft"],
          "payload_x_ft": g4["payload_bay"]["centroid_x_ft"],
+         "turret_x_ft": (g4["boxes"]["turret"]["lo"][0], g4["boxes"]["turret"]["hi"][0]),
          "ep3_kt": load("p8_r1")["ep3"]["stated_excursion_floor_kt"], "ep3_full_kt": load("p8_r1")["ep3"]["stated_excursion_kt"],
          "ep3_forecast_kt": load("p8")["r1"]["ep3_excursion_kt"][1], "ep3_r0_kt": load("p8")["ep3"]["stated_excursion_kt"],
          "p6": {a["row"]: a for a in load("p6")["acceptance"] if a["group"] == "validation"},
@@ -318,7 +319,7 @@ def not_run():
         ("VSPAERO on r1; a converged VSPAERO on r0", "not run on r1. On r0 it ran at three mesh levels and did not converge (support only, no verdict)",
          f"{tick('p4')} `vspaero`"),
         ("A fourth sizing pass (review F-1)", "not run, by owner ruling PD-30: Gate C item GC-1", f"`{DECISIONS}` PD-30"),
-        ("The forward sponsons' term in the neutral point, their clash with the sensor turret, directional stability (review F-3)",
+        ("The forward sponsons' term in the neutral point, their masking of the sensor turret, directional stability (review F-3)",
          "not computed. The review sized the first with an unrecorded probe, which is not a result and is not quoted here: Gate C item GC-9",
          f"`{REVIEW}` section 1"),
         ("Raymer Table 14.4 against the printed page (review F-2)", "not verified: the book could not be opened in the review or in this session. "
@@ -473,8 +474,10 @@ def report_text():
     w(f"On the loft ({tick('reruns')} `p3.loft`, arithmetic on its values): each sponson is an ellipsoid from {f(F['sponson_nose_ft'], '.2f')} ft "
       f"to {f(F['sponson_tail_ft'], '.2f')} ft from the nose, {f(F['sponson_y_ft'], '.2f')} ft off the centre line. The wing's root leading edge on "
       f"P4's route is at {f(F['wing_le_ft'], '.2f')} ft, so the sponsons reach {f(F['wing_le_ft'] - F['sponson_nose_ft'], '.1f')} ft ahead of it; "
-      f"the payload bay's centroid is at {f(F['payload_x_ft'], '.2f')} ft. The propeller plane is at {f(lf['propeller_plane_x_ft'], '.2f')} ft. "
-      "Review finding F-3 is about this (section 6).")
+      f"the sensor turret's box spans {f(F['turret_x_ft'][0], '.2f')} to {f(F['turret_x_ft'][1], '.2f')} ft on the centre line, so the sponson noses begin "
+      f"{f(F['sponson_nose_ft'] - F['turret_x_ft'][1], '.1f')} ft behind it; the payload bay's centroid is at {f(F['payload_x_ft'], '.2f')} ft. "
+      f"The propeller plane is at {f(lf['propeller_plane_x_ft'], '.2f')} ft. Review finding F-3 is about this (section 6). "
+      "The arrangement drawing shows the main-gear boxes but not the sponsons' outline round them.")
     w("")
     # ---- 2
     w("## 2. Requirements on r1")
@@ -632,7 +635,7 @@ def report_text():
       f"({f(F['clearance_in'], '.4f')} in, {f(F['overturn_deg'], '.4f')} deg). By the plain gates c1 would have been chosen "
       f"(climbing h {f(F['c1_h'], '.4f')} against {f(F['c3_h'], '.4f')}) | **open: GC-1.** Dated note on PD-29 made in PD-30. No fourth pass (PD-30) |")
     w("| F-2 | Raymer Table 14.4 (P7's material values) is not verified against the printed page | **open: GC-8** |")
-    w("| F-3 | The forward sponsons: their term is not in P4's neutral point, their noses sit beside the sensor turret's station, and "
+    w("| F-3 | The forward sponsons: their term is not in P4's neutral point, their noses begin just behind the sensor turret and to each side of it, and "
       "directional stability is unchecked | **open: GC-9** |")
     w("| F-4 | The r1 report said \"gate 3 pass\" without naming the comparison | fixed in the review (commit `ed0b7bd`) |")
     w(f"| F-5 | The sponson's drag gain rests on one empirical form-factor formula, Raymer (12.31), and r1 fails the guarantee with 10 % more parasite drag "
@@ -888,11 +891,14 @@ def owner_items():
         "**Asked of the owner.** Open the book at Table 14.4 and confirm the two rows, or let a session that has the PDF do it. Until then P7's report keeps its \"page check open\" paragraph."]))
     items.append(("GC-9", "Review finding F-3: three checks missing on the forward sponsons", [
         f"**What.** r1's sponsons run from {f(F['sponson_nose_ft'], '.2f')} ft to {f(F['sponson_tail_ft'], '.2f')} ft from the nose, {f(F['sponson_y_ft'], '.2f')} ft off the centre line; "
-        f"the wing's root leading edge is at {f(F['wing_le_ft'], '.2f')} ft and the payload bay's centroid at {f(F['payload_x_ft'], '.2f')} ft (arithmetic on {tick('reruns')} `p3.loft`, `p4`). "
+        f"the wing's root leading edge is at {f(F['wing_le_ft'], '.2f')} ft, the sensor turret's box spans {f(F['turret_x_ft'][0], '.2f')} to {f(F['turret_x_ft'][1], '.2f')} ft "
+        f"and the payload bay's centroid is at {f(F['payload_x_ft'], '.2f')} ft (arithmetic on {tick('reruns')} `p3.loft`, `p3.gates.4`, `p4`). "
         "Three consequences have no check:",
         f"1. **Pitch.** A body ahead of the wing is destabilising. P4's Multhopp integral covers the fuselage only. r1's static margins on that route are {f(F['sm']['full'], '.4f')} and "
         f"{f(F['sm']['empty'], '.4f')} in a band of 0.05 to 0.15. The review sized the missing term with an unrecorded probe and expects no change of the R13 verdict; a probe is not a result.",
-        "2. **The sensor.** The sponson noses are at the turret's station. They will mask part of its sideways view. R1 to R19 state no field of regard.",
+        f"2. **The sensor.** The sponson noses begin {f(F['sponson_nose_ft'] - F['turret_x_ft'][1], '.1f')} ft behind the turret's box and {f(F['sponson_y_ft'], '.1f')} ft out on each side "
+        "(the review says \"at the sensor turret's station\"; the record puts them just behind it). They will mask part of the turret's view to the side and rear. "
+        "How much was not computed. R1 to R19 state no field of regard.",
         "3. **Yaw.** Side area ahead of the centre of gravity reduces directional stability. PD-11 excludes lateral-directional analysis; nothing was computed.",
         "**Also noted by the review:** the sponson's weight is a fairing's weight per area, and a pod this far ahead of the wing that also takes landing loads will weigh more.",
         "**Options.** (a) Accept the sponsons with the three points stated as open. (b) Ask for the pitch term to be added to P4's route and recorded (a small run on r1; the other two stay stated). "
