@@ -54,3 +54,14 @@ def test_the_report_is_generated_from_the_summary_and_marked_not_reviewed():
     text = REPORT.read_text()
     assert text == rep.report_text(SUMMARY)
     assert rep.REVIEW in "\n".join(text.splitlines()[:4])
+
+
+def test_the_report_names_both_comparisons_of_gate_3(s):
+    """Review 2026-11-30, F-4: the pass printed for gate 3 is against r1's own build-up; the record's verdict against
+    Stage 1's areas is printed beside it, with the components that fail it."""
+    g3 = json.loads((p9.REPO / s["inputs"]["records"]["reruns"]).read_text())["p3"]["gates"]["3"]
+    line = next(x for x in REPORT.read_text().splitlines() if x.startswith("- **P3's gates on r1's loft:**"))
+    assert f"gate 3 {g3['verdict_against_r1_build_up']}" in line
+    assert f"the loft against Stage 1's (7.11)/(7.12) areas, is {g3['verdict']} on r1" in line
+    for name in g3["failing"]:
+        assert name in line

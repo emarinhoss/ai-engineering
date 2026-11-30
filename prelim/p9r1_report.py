@@ -321,7 +321,12 @@ def report_text(summary_path):
     g3 = rr["p3"]["gates"]
     w(f"- **P3's gates on r1's loft:** " + ", ".join(
         f"gate {k} {g3[k].get('verdict_against_r1_build_up', g3[k]['verdict']) if k == '3' else g3[k]['verdict']}" for k in sorted(g3, key=int))
-      + (f" (gate 3 against r1's build-up fails for {', '.join(g3['3']['failing_against_r1_build_up'])})" if g3["3"]["failing_against_r1_build_up"] else "") + ".")
+      + (f" (gate 3 against r1's build-up fails for {', '.join(g3['3']['failing_against_r1_build_up'])})" if g3["3"]["failing_against_r1_build_up"] else "") + "."
+      # review 2026-11-30, F-4: the two comparisons of gate 3 are named, with the record's own verdict against Stage 1's areas
+      + (" Gate 3 here is the loft against r1's drag build-up, which carries the loft's factors (a check that the passes "
+         f"converged; Gate C item C2). P3's own gate 3, the loft against Stage 1's (7.11)/(7.12) areas, is {g3['3']['verdict']} on r1"
+         + (" for " + ", ".join(f"{k} ({f(100 * g3['3']['components'][k]['loft_over_stage1'], '+.1f')} %)" for k in g3["3"]["failing"])
+            if g3["3"]["failing"] else "") + "." if "verdict_against_r1_build_up" in g3["3"] else ""))
     w(f"- **P4's route on r1:** wing leading edge {f(p4['x_le_p4_ft'], '.3f')} ft against Stage 1's {f(p4['x_le_stage1_ft'], '.3f')} ft; "
       f"static margin full {f(p4['static_margin']['full'], '.4f')}, empty {f(p4['static_margin']['empty'], '.4f')}; extension the tails "
       f"need {f(p4['extension_needed_ft'], '.3f')} ft against {f(p4['extension_used_ft'], '.3f')} ft used; Multhopp over (16.22) "
