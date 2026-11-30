@@ -28,6 +28,19 @@ Written 2026-11-30. All numbers below are copied from the committed run records 
   review, it runs P10 on Fable.
 - **Last recorded test run:** at commit 28ad9c4, `tests/task12` and `tests/task12_pd` gave 812 passed, 1 xfailed.
 
+- **Fable review done, 2026-11-30:** `docs/reviews/2026-11-30_task12_pd_p5_p9b_review.md` (P5, P7, P8, P9, P9b; PD-23 to
+  PD-29). r1 still passes P9's four acceptance rows. No number changed and nothing was re-recorded. No blocking finding.
+  Four must-fix items before Gate C:
+  - F-1: candidate c3 was eligible only "at its limit", and r1 fails P3 gate 4 and P4's overturn row by the same
+    convergence tolerance (0.9961 in against 1.0 in; 63.0006 deg against 63). This needs an owner ruling or a fourth
+    pass, and a dated note on PD-29. By the plain gates c1 would have been chosen.
+  - F-2: Table 14.4 is still not checked against the printed page (the book could not be opened).
+  - F-3: PD-29's sponsons reach about 5.7 ft ahead of the wing. Their pitch term is not in P4's neutral point, and they
+    sit beside the sensor turret.
+  - F-4: the r1 report said "gate 3 pass" without naming the comparison. Fixed in the generator; the report was
+    regenerated from the same summary record.
+- **P10 has not been started.**
+
 **r1 against r0** (`docs/validation/2026-11-29_task12_pd_p9_r1.md`):
 
 | | r0 | r1 |
