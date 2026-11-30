@@ -1,0 +1,25 @@
+# The owner's Gate C rulings (Éder, 2026-11-30) that change r2's ledger, as data. Decisions PD-31 to PD-36,
+# docs/specs/00_decisions.md section 9. prelim/r2_resize.py reads this file and writes data/task12/ledger_r2.yaml;
+# nothing here is a result.
+target_h: 1.05          # GC-2: the R5 sizing target h_T stays ruling B-2b's 1.05 (PD-32)
+
+bands:                  # each accepted band: [low, high], the ruling, and where the band comes from
+  tail_interference_q:  {band: [1.04, 1.05],  ruling: "GC-3 (PD-33)", basis: "P1's band audit, runs/task12/pd/2026-11-27/p1/p1.json ledger.audit.rows.31.proposed_band"}
+  cl_ground:            {band: [0.0, 0.1],    ruling: "GC-3 (PD-33)", basis: "P1's band audit, runs/task12/pd/2026-11-27/p1/p1.json ledger.audit.rows.44.proposed_band"}
+  tyre_drag_per_area:   {band: [0.13, 0.25],  ruling: "GC-3 (PD-33)", basis: "P1's band audit, runs/task12/pd/2026-11-27/p1/p1.json ledger.audit.rows.46.proposed_band"}
+  gear_interference:    {band: [1.2, 1.284],  ruling: "GC-3 (PD-33)", basis: "P1's band audit, runs/task12/pd/2026-11-27/p1/p1.json ledger.audit.rows.48.proposed_band"}
+  flap_cp_fraction:     {band: [0.44, 0.45],  ruling: "GC-3 (PD-33)", basis: "P1's band audit, runs/task12/pd/2026-11-27/p1/p1.json ledger.audit.rows.55.proposed_band"}
+  shaft_lb_per_ft:      {band: [2.0, 10.0],   ruling: "GC-6 (PD-33)", basis: "PD-21's band, runs/task12/pd/2026-11-28/p4b/p4b.json shaft_lb_per_ft.band"}
+
+cd0_factor:             # GC-2: a +-10 % band on the parasite drag, carried by a multiplier on the build-up (PD-32)
+  value: 1.0
+  band: [0.9, 1.1]
+
+recentred:              # F-8: the band moves with the value and keeps its old relative width (PD-33)
+  airfoil_cl_max: "ends = r1's value times the Gate B band end over the Gate B value (1.3/1.5 and 1.7/1.5), computed in code"
+
+sponson_pitch_term: multhopp_3_7     # GC-9: the two sponsons' (3.7) term in P4's neutral point (PD-34)
+
+padded:                 # GC-1: sized with the measured value plus PD-26's ratio tolerance (PD-31)
+  - sponson_length_factor
+  - main_gear_half_track_factor

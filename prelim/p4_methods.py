@@ -111,6 +111,23 @@ def fuselage_moment(width, length, x_le, chord, x_tail, dah_da, upwash, n=2000):
     return {"ahead_of_wing_ft3": ahead, "behind_wing_ft3": behind, "total_ft3": ahead + behind}
 
 
+def sponsons_moment(sp, x_main, wing, x_le, x_tail, dah_da, upwash):
+    """Multhopp's (3.7) for the two main-gear sponsons, (1/q) dM/d(alpha) in ft^3 per radian, nose-up: the same strip
+    integral as the fuselage's, on a sponson's width, which TM 1036 (printed p. 12) gives for the "pure nacelle
+    moment". sp: one sponson as an ellipsoid, {"a", "b": semi-axes along x and y, "y": its span station,
+    "centre_ahead_of_main_ft": its centre ahead of the main wheels}; it rides with the main wheels at x_main. Its
+    width at x is 2 b sqrt(1 - ((x - x_centre)/a)^2). The upwash is taken in chords of the wing at the sponson's span
+    station (straight taper from root to tip; the leading edge is unswept, so it is at x_le there too). Not
+    included: the report's order-of-magnitude wing term (3.10) and the fuselage's cross-flow on the sponsons (no
+    factor is given). Gate C action A-6 recorded this term on r1 (prelim/gatec_actions.sponson_terms)."""
+    xc = x_main - sp["centre_ahead_of_main_ft"]
+    chord = wing["root_chord"] + (wing["tip_chord"] - wing["root_chord"]) * 2.0 * sp["y"] / wing["span"]
+    width = lambda x: 2.0 * sp["b"] * np.sqrt(np.clip(1.0 - ((np.asarray(x, dtype=float) - xc) / sp["a"]) ** 2, 0.0, None))
+    one = fuselage_moment(width, xc + sp["a"], x_le, chord, x_tail, dah_da, upwash)
+    return {"one": one, "both_ft3": 2.0 * one["total_ft3"], "local_chord_ft": chord, "centre_x_ft": xc,
+            "nose_ahead_of_leading_edge_ft": x_le - (xc - sp["a"])}
+
+
 # ---- neutral point (Raymer (16.8)-(16.10), p. 417) -----------------------------------------------------------
 def cm_alpha(X_cg, CLa_w, X_acw, Cma_fus, tail, X_ach, Fp=0.0, dap=1.0, X_p=0.0):
     """C_m_alpha of (16.8), p. 417. X are stations over the mean chord; tail = eta_h (S_h/S) C_L_alpha_h
@@ -314,6 +331,10 @@ def stability(d, L, lay, body, src, upwash=None, prop=None, Cma_fus=None):
         fm = fuselage_moment(lambda x: 2.0 * body.lines(x)[0], body.length, lay["x_le"], w["root_chord"], x_h, dah, G)
         Cma_fus = fm["total_ft3"] / (S * mac)
         out["fuselage_moment"] = fm
+        if lay.get("sponsons"):                    # r2 (owner ruling GC-9, decision PD-34): the two sponsons' (3.7) term
+            sm = sponsons_moment(lay["sponsons"], lay["x_main"], w, lay["x_le"], x_h, dah, G)
+            Cma_fus += sm["both_ft3"] / (S * mac)
+            out["sponsons_moment"] = sm
     out["Cma_fus_per_rad"] = Cma_fus
     args = (d["CL_alpha_wing"], x_ac / mac, Cma_fus, tail, x_h / mac)
     out["x_np_power_off_ft"] = mac * neutral_point(*args)

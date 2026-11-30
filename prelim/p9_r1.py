@@ -294,6 +294,13 @@ def p4_base_layout(c):
     """The record's own layout as P4 takes it, the tails with straight trailing edges (PD-21) at the record's arm."""
     lay = m.base_layout(c["d"], c["p3"])
     lay["tail_te_straight"] = c["L"].get("tail_trailing_edges", "tapered") == "straight"
+    # r2 (owner ruling GC-9, decision PD-34): a ledger that names the sponsons' pitch term gives the layout its
+    # sponson (the loft's ellipsoid, placed from the main wheels), and prelim/p4_methods.stability adds Multhopp's
+    # (3.7) for the two. A ledger without the entry (r1 and before) leaves the neutral point as P4 had it.
+    if c["L"].get("sponson_pitch_term", "none") == "multhopp_3_7":
+        s = c["model"]["sponson_left"]
+        lay["sponsons"] = {"a": float(s.a), "b": float(s.b), "y": abs(float(s.centre[1])),
+                           "centre_ahead_of_main_ft": c["d"]["layout"]["x_main"] - float(s.centre[0])}
     return lay
 
 

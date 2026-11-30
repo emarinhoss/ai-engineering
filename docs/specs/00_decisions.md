@@ -772,3 +772,105 @@ Stage 1 (S3M-8) and that an independent neutral point is needed.
   Without it the choice would have been c1, the least-wetted shape, the best candidate that passes the plain gates
   (climbing h 1.2107 against c3's 1.3601, same record). r1 carries the same two misses. Nothing was run for this
   entry. Override: the owner's decision at Gate C; option (b) re-opens P9 with the same code and one more pass.
+
+### Owner rulings at Gate C (Éder, 2026-11-30; brief docs/reviews/2026-11-30_task12_gateC.md, independent review docs/reviews/2026-11-30_task12_gateC_independent_review.md)
+
+These six entries record the owner's rulings on GC-1 to GC-10 and on review findings F-2 and F-8. They are owner
+rulings, not an agent's assumptions, except where an entry says "agent's choice under the ruling". They were written
+before the re-size was run; r2's numbers are in `docs/validation/2026-11-30_task12_pd_p9_r2.md`, generated from the
+records under `runs/task12/pd/2026-11-30/r2/`, and none is typed here. The rulings' values that enter r2's ledger are
+data in `data/task12/pd_r2_rulings.yaml`.
+
+- **PD-31 (2026-11-30, owner ruling on GC-1: the two rows r1 misses by the convergence tolerance, and the sizing rule
+  for the re-size).** (1) On the current r1, the main-wheel fit is closed by action A-1's recorded run
+  (`runs/task12/pd/2026-11-30/gatec/a1_clearance/clearance.json`: both main-wheel boxes inside at exactly 1.0 in;
+  refined clearance 1.0055 in). Gate 4's recorded verdict in the re-run record is not rewritten; this ruling is what
+  closes the row. (2) On the current r1, the overturn angle of 63.0006 deg against 63 deg
+  (`runs/task12/pd/2026-11-29/p9b/reruns/reruns.json` `p4.envelope.payload_on.overturn_max_deg`) is accepted under
+  PD-26's convergence tolerance. (3) In the re-size, the sponson length and the track are sized with the measured
+  value plus the tolerance, so that the converged design passes both gates outright and not "at its limit". Agent's
+  choice under the ruling, how (3) is applied: the two measured ratios `sponson_length_factor` and
+  `main_gear_half_track_factor` enter r2's ledger multiplied by 1 + 0.005, PD-26 item 2's tolerance for a ratio;
+  convergence is judged, as before, between the value measured on the sized design and the measured value that design
+  was sized from, so a converged design was sized with at least what it measures on itself. Each pass records both
+  values and that comparison. P3's gate 4 and P4's overturn row are then judged on r2 with no tolerance and no "at its
+  limit" clause; gate 4's inside test at exactly the required clearance (A-1's run) is repeated on r2. Not changed:
+  PD-26's tolerances and its limit of three passes; PD-29's choice of candidate c3. Override: none needed for r1; a
+  row that still fails on r2 is reported as failed.
+- **PD-32 (2026-11-30, owner ruling on GC-2: a band of +-10 % on CD0).** The robustness study gets a CD0 band of
+  +-10 %, and r2 is sized so that the R5 guarantee and R7 horizons are at least 1 with it acting. The owner left the
+  carrier to the agent: `leakage_fraction`, as P1 names it, or a clearer multiplier. Agent's choice under the ruling:
+  a new ledger entry `cd0_factor`, value 1.0, band 0.9 to 1.1, that multiplies the parasite-drag build-up of (12.24)
+  in `conceptual/uav._polar`. Reasons: (a) it acts at the same place as P1's route and equals it to rounding (P1's
+  +10 % is `leakage_fraction` 1.10 x 1.05 - 1; a test compares the two on r1); (b) `leakage_fraction` keeps its
+  meaning, Raymer's 5 % for leaks and protuberances, where a band on it would run from -5.5 % to +15.5 % and call a
+  negative number a leak; (c) the entry reads as what it is in every worst-point table. A ledger without the entry
+  has the factor 1, so every earlier record rebuilds unchanged. As P1's route, the factor does not multiply the
+  landing gear's and the flaps' drag at take-off and landing, which have their own ledger entries. The R5 sizing
+  target stays h_T 1.05 (ruling B-2b): no reason was found to change it. The band is now inside the horizon, so the
+  margin of 0.05 above 1 is again a margin over every banded quantity and no longer has to cover CD0; a higher target
+  would add weight for an uncertainty the bands already carry, and a lower one would undo B-2b. Override: another
+  band width, or `leakage_fraction` as the carrier, is a ledger change and a re-size with the same code.
+- **PD-33 (2026-11-30, owner rulings on GC-3, GC-6 and review finding F-8: seven bands).** (1) GC-3: all five of P1's
+  proposed bands are accepted: `tail_interference_q` 1.04 to 1.05, `cl_ground` 0 to 0.1, `tyre_drag_per_area` 0.13 to
+  0.25, `gear_interference` 1.2 to 1.284, `flap_cp_fraction` 0.44 to 0.45 (`runs/task12/pd/2026-11-27/p1/p1.json`
+  `ledger.audit`). Each has the ledger value at one end. (2) GC-6: the shaft's assumed weight of 5 lb/ft is accepted
+  for preliminary design, and its band of 2 to 10 lb/ft (PD-21) is added to the robustness study. The shaft stays a
+  named risk: it, its bearings and supports, its critical speed and the tail cone round it are not designed. (3)
+  F-8: the band of `airfoil_cl_max` is re-centred on P2's measured 1.41777 with the old relative width. The old band,
+  1.3 to 1.7 about 1.5, is -13.33 % and +13.33 % (exactly 2/15 each side); the new ends are 1.41777 x 1.3/1.5 and
+  1.41777 x 1.7/1.5, computed by `prelim/r2_resize.cl_max_band` from the two ledgers: 1.228734 and 1.606806 (a test
+  holds both). The low end is below the old 1.3, so the study now explores a lower section maximum lift than r1's
+  did. P2's caveat stands: the lowest measured Reynolds number is above the loiter's stall Reynolds number at
+  altitude. All seven bands act in r2's sizing and in its info-gap study; the nine other entries of P1's audit that
+  need a band and have no proposal stay without one, except `leakage_fraction`, whose question PD-32 answers.
+  Override: a band changed or withdrawn is a ledger change and a re-size.
+- **PD-34 (2026-11-30, owner ruling on GC-9: the forward sponsons).** (1) The sponsons' pitch term, action A-6's
+  reading of Multhopp's (3.7) (NACA TM 1036, printed p. 12; `runs/task12/pd/2026-11-30/gatec/a4_a6_stability/stability.json`),
+  is included in P4's fuselage-inclusive neutral point for the re-size, so that r2's static margins and ballast
+  include it. The (3.10) estimate is reported on r2 as a sensitivity, read as an upper estimate, and is not in the
+  neutral point. (2) The masking of the sensor turret by the sponsons and directional stability are carried as named
+  open risks; neither was computed (PD-11 excludes lateral-directional analysis; R1 to R19 state no field of regard).
+  Agent's choice under the ruling, how (1) is applied: a ledger entry `sponson_pitch_term: multhopp_3_7` makes
+  `prelim/p4_methods.stability` add the two sponsons' (3.7) integral to the fuselage's
+  (`prelim/p4_methods.sponsons_moment`; the sponson is the loft's ellipsoid, rides with the main wheels, and takes
+  the upwash in chords of the wing at its span station, as A-6 did; a test reproduces A-6's margins on r1). Every
+  consumer of P4's neutral point then carries it: P4's wing placement, R13's row, the envelope, P4b's payload-off
+  ballast, and, through the measured ratio `fuselage_cm_alpha_factor` (now the bodies' moment slope over (16.22)'s),
+  Stage 1's own wing placement in the sizing. Still not applied, because the source gives no factor: the increase of
+  the sponsons' moment by the fuselage's cross-flow. A ledger without the entry (r1 and before) is unchanged.
+  Override: a shorter sponson or another gear is a new choice under PD-29 (GC-9's options c and d were not taken).
+- **PD-35 (2026-11-30, owner rulings that confirm: GC-4, GC-5, GC-7, GC-8, GC-10 with O-1, O-3 and C13).** (1) GC-4:
+  the ruled gust rule is kept (PD-8 confirmed: 30 ft/s to V_C falling to 15 ft/s at V_D). The result with CS-23's
+  gust speeds stays a named risk; its weight cost is recorded on r0 only. (2) GC-5: flight with the payload off
+  needs ballast, and that is an operating limit, not a sizing case (PD-13 confirmed). The ballast is stated again on
+  r2. (3) GC-7: the main gear stays retractable, in sponsons (R8 and PD-3 confirmed). The fixed faired gear is not
+  studied further. (4) GC-8, review finding F-2 and action A-7: **closed by the owner's page check.** On 2026-11-30
+  Éder checked Raymer Table 14.4 (p. 368-369) against the printed page and reported that the values match: the
+  high-strength graphite/epoxy rows at 60 % fibre volume, 0 deg laminate: density 0.056 lb/in^3, F_tu and F_cu
+  180 x 10^3 psi, E_t and E_c 21.0 x 10^6 psi; +-45 deg laminate: density 0.056 lb/in^3, F_su 65.5 x 10^3 psi, E_t and
+  E_c 2.34 x 10^6 psi, G_LT 5.52 x 10^6 psi. These are the values in `data/task12/pd_p7_choices.yaml` (a test
+  compares them). No number changes. The check is recorded as data in `data/task12/pd_p7_page_check.yaml`, which P7's
+  report and the P10 documents print; `pd_p7_choices.yaml` itself is left byte for byte as P7's record hashed it,
+  with its paragraph of 2026-11-28 that says the page could not be opened then. (5) O-1: the owner will start the
+  Colab notebook so that the 2D SU2 section polars can run, low-Reynolds points included. The job specs are prepared
+  in the Drive queue's format; nothing waits for them and they are a non-blocking cross-check (PD-1, PD-6). (6)
+  O-3: no maker's part-power engine curve or propeller map is supplied; the item is carried. (7) C13: decisions PD-1
+  to PD-30 are confirmed as amended by PD-31 to PD-36. Nothing was run for this entry.
+- **PD-36 (2026-11-30, Gate C outcome: pass with actions; the action is the re-size to a new design of record r2).**
+  The owner's outcome at Gate C on r1 is "pass with actions" (spec section 4). The action is one re-size, to r2, with
+  PD-31 to PD-34 in the ledger, and every check of P9 repeated on r2. r1's records, ledger and reports stay as they
+  are. Agent's choices under the ruling, fixed before the run: (a) the route is the P9 re-run's
+  (`prelim/p9_r1.size_cell`: the one cell W/S 13, A 8 at 450 shp, per-design V_C, h_T 1.05, seed 20261122, 200
+  samples, the start corner sets of the Gate B re-size re-scaled in r2's ledger; PD-29's stowage and measuring rule;
+  PD-26 item 2's passes and tolerances, at most three), in `prelim/r2_resize.py`; (b) the first measurement (pass 0)
+  is made on r1 itself, the design nearest to r2, not on r0's sizes; (c) r2's ledger is
+  `data/task12/ledger_r2.yaml`, written by code from the Gate B ledger, P9's findings, the rulings file and the
+  measurement record; (d) on r2: P3's gates, P4's route with the sponson term (R13, overturn, tipback, ballast), P5
+  rows 1 to 3, P7 rows 1 to 4, P8 rows 1 to 8, the compliance matrix by action A-5's code, the full info-gap study,
+  step doubling, and gate 4's inside test and the (3.10) sensitivity by the Gate C actions' code; (e) the CD0 +-10 %
+  sensitivity of PD-26 item 9 is not repeated as two held studies, because +10 % is now inside the horizon: what is
+  reported instead is the nominal effect of the two band ends on r2 as built and the band's one-at-a-time share in
+  the study's record; (f) P9's four acceptance rows are judged on r2 by the spec's rules, with r2 minus r1
+  tabulated; (g) if acceptance 1 or 2 fails on r2, the work stops and is reported, and nothing is loosened. P10's
+  report and the Gate C brief are generated again for r2. Override: the owner's.

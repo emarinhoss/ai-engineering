@@ -124,7 +124,9 @@ def _polar(geom, L, V, atm, bhp):
                       "q": L["sponson_interference_q"], "s_wet": wet["sponsons"]})
     misc = aero.misc_engine_drag_area(bhp) + L["sensor_drag_area_ft2"] + geom.get("fixed_gear_dq", 0.0)
     CD0, parts = aero.cd0_buildup(comps, w.area, misc_d_q=misc, leakage_fraction=L["leakage_fraction"])
-    return CD0, parts
+    # r2 (owner ruling GC-2, decision PD-32): a multiplier on the whole build-up, nominal 1, whose ledger band is the
+    # CD0 band of the robustness study. A ledger without the entry (every record before r2) has the factor 1.
+    return L.get("cd0_factor", 1.0) * CD0, parts
 
 
 def _geometry(W0, W_S, A, concept, L):

@@ -1,0 +1,16 @@
+# The owner's check of Raymer Table 14.4 against the printed page (decision PD-35 item 4, docs/specs/00_decisions.md
+# section 9). Closes review finding F-2, Gate C item GC-8 and action A-7. No number changes.
+# data/task12/pd_p7_choices.yaml is not edited: P7's record holds its sha256, and its `page_check` paragraph says what
+# was true on 2026-11-28. prelim/p7_report.py and the P10 documents print this file beside that paragraph.
+checked_by: "Éder (owner)"
+date: "2026-11-30"
+source: "Raymer, Aircraft Design: A Conceptual Approach, 2nd ed. (1992), Table 14.4, p. 368-369, the printed page"
+result: "the values match"
+closes: ["review finding F-2", "Gate C item GC-8", "Gate C action A-7"]
+rows:                   # as the owner reported them; a test compares each with pd_p7_choices.yaml `material`
+  caps_0_deg:   {density_lb_in3: 0.056, F_tu_L_psi: 180.0e+3, F_cu_L_psi: 180.0e+3, E_t_L_psi: 21.0e+6, E_c_L_psi: 21.0e+6}
+  web_pm45_deg: {density_lb_in3: 0.056, F_su_LT_psi: 65.5e+3, E_t_L_psi: 2.34e+6, E_c_L_psi: 2.34e+6, G_LT_psi: 5.52e+6}
+material: "high-strength graphite/epoxy, fibre volume 60 %"
+statement: >-
+  Closed by the owner's page check: on 2026-11-30 Éder checked Table 14.4 (p. 368-369) against the printed page and
+  reported that the values match (decision PD-35). The paragraph above is kept as written on 2026-11-28.
