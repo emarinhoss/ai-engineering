@@ -415,17 +415,20 @@ def start_corner_sets():
             [{"label": c["label"] + " (r1 ledger)", "moved": rs.scaled_corner(c["moved"], H_T)} for c in sets["cliff"]])
 
 
-def size_cell(folder, log=print):
+def size_cell(folder, log=print, cell=None, sets=None, name="r1"):
     """measurement/robust_sizing.run_target's procedure on the one cell (W/S 13, A 8, 450 shp, per-design V_C) from
     the start corner sets: the L_sized bisection against the sets, the mode searches at h_T on the design, a violating
     worst point added to its set, at most robust_sizing.MAX_CURVE_ITER iterations. Writes each iteration's record and
-    the final one in folder/r1. Returns the result (design None if the cell has no compliant design)."""
+    the final one in folder/r1. Returns the result (design None if the cell has no compliant design).
+    The return to Stage 1 (prelim/stage1_return.py) passes another cell (power, W/S, A), its own start corner sets
+    (endurance, cliff) and the name of the final folder and of the corners it adds; the defaults are r1's."""
+    power, w_s, aspect = cell or (POWER, W_S, ASPECT)
     need = uav.load_ledger()[0]["r5_robust_hours"]
-    E, C = start_corner_sets()
+    E, C = sets or start_corner_sets()
     cache, iterations, final = {}, [], None
     for it in range(1, rs.MAX_CURVE_ITER + 1):
         t0 = time.time()
-        rows, best = rs.curve_search(POWER, E, C, need, cache, (W_S,), (ASPECT,), log=log, vc_rule=rs.VC_RULE)
+        rows, best = rs.curve_search(power, E, C, need, cache, (w_s,), (aspect,), log=log, vc_rule=rs.VC_RULE)
         rec_it = {"iteration": it, "n_endurance_corners": len(E), "n_cliff_corners": len(C), "candidates": rows,
                   "winner": rs.summary_of(best) if best else None}
         iterations.append(rec_it)
@@ -433,12 +436,12 @@ def size_cell(folder, log=print):
             log(f"iteration {it}: no compliant design: {rows[0]['status'] or rows[0]['failed']}")
             final = None
             break
-        rec = cache[(POWER, W_S, ASPECT, round(best["L_sized_h"], 6), rs.VC_RULE)][0][2]
+        rec = cache[(power, w_s, aspect, round(best["L_sized_h"], 6), rs.VC_RULE)][0][2]
         path = rs.write_record_rec(best, folder / f"iteration{it}", rec)
         worst = rs.mode_worst_at(path, need, H_T)
         violating = [k for k in ("endurance", "cliff") if rs.violates_rec(k, worst[k], need)]
         added = [k for k, sets, lab in (("endurance", E, "E"), ("cliff", C, "C"))
-                 if k in violating and rs.add_corner(sets, f"{lab}{len(sets) + 1}(r1 it{it})", worst[k]["moved"])]
+                 if k in violating and rs.add_corner(sets, f"{lab}{len(sets) + 1}({name} it{it})", worst[k]["moved"])]
         rec_it.update(worst_at_target=worst, violating_modes=violating, corners_added=added, converged=not added,
                       search_s=time.time() - t0)
         log(f"iteration {it}: L_sized {best['L_sized_h']:.4f} h, W0 {best['W0_lb']:.1f} lb, worst endurance at h_T "
@@ -447,12 +450,12 @@ def size_cell(folder, log=print):
         final = (it, best, path)
         if not added:
             break
-    out = {"need_h": need, "h_T": H_T, "cell": {"P_hp": POWER, "W_S": W_S, "A": ASPECT}, "iterations": iterations,
+    out = {"need_h": need, "h_T": H_T, "cell": {"P_hp": power, "W_S": w_s, "A": aspect}, "iterations": iterations,
            "corner_sets": {"endurance": E, "cliff": C}}
     if final is None:
         return dict(out, design=None)
     it, best, path = final
-    r1 = folder / "r1"
+    r1 = folder / name
     r1.mkdir(parents=True, exist_ok=True)
     for f in ("design_pusher.json", "ledger.yaml", rs.engine_table_file(), "robust_candidate.json"):
         shutil.copyfile(path.parent / f, r1 / f)
