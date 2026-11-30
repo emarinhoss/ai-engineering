@@ -750,3 +750,25 @@ Stage 1 (S3M-8) and that an independent neutral point is needed.
   (PD-3) that only the owner can make. The numbers are in `docs/validation/2026-11-29_task12_pd_p9b.md`, generated from
   the record; none is typed here. Override: the owner's choice of another candidate of the table (or of R8) replaces
   the rule with the same code; a gear design with its own stowage replaces it as PD-27 said.
+- **PD-30 (2026-11-30, owner ruling: P10 runs now, and review finding F-1 goes to Gate C as a decision).** An owner
+  ruling (Éder, 2026-11-30), not an agent's assumption: "Run P10 now with F-1 as a Gate C item." Background: the Fable
+  review of P5, P7, P8, P9 and P9b asked for by PD-22, PD-25 and PD-28 is done
+  (`docs/reviews/2026-11-30_task12_pd_p5_p9b_review.md`): r1 passes P9's four acceptance rows, no number changed, and
+  its finding F-1 needs "an owner ruling or a closing pass". The ruling: no fourth sizing pass is made now. P10 (the
+  preliminary-design report and the Gate C brief) is written on r1 as recorded
+  (`runs/task12/pd/2026-11-29/p9b/pass3/r1/`), and F-1 is put to the owner at Gate C as a decision between two
+  options: (a) accept the two rows that r1 misses by PD-26's convergence tolerance, which are P3's gate 4 at the
+  main-wheel boxes (clearance 0.99609 in against 1.0 in) and P4's overturn row (63.00061 deg against 63 deg), both
+  read from `runs/task12/pd/2026-11-29/p9b/reruns/reruns.json`; or (b) order a fourth pass with the sponson length and
+  the track factor measured on r1, which the review estimates lengthens the sponson by about 0.1 in (its arithmetic,
+  not a run) and which needs a full re-record of r1 and of every check made on it. Until the owner decides, both rows
+  stay reported as failed, with their numbers; nothing is tuned and r1 is not edited. **Dated note on PD-29, asked for
+  by the review (F-1); PD-29's text above is kept as written.** PD-29 says candidate c3 was chosen "by the criterion".
+  To be exact: on its last lightest design c3 fails two of the criterion's own gates, the fit (clearance 0.99609 in
+  against 1.0 in) and the overturn row (63.00017 deg against 63 deg), and is eligible only through the criterion's
+  clause that a row placed at its limit by one of the candidate's measured rules passes "at its limit" when the design
+  converged under PD-26 item 2's tolerances (`runs/task12/pd/2026-11-29/p9b/study/study.json`, `criterion` and
+  `results.c3_best_climbing.lightest_8h`). The clause was in the code before the recorded run (review section 4).
+  Without it the choice would have been c1, the least-wetted shape, the best candidate that passes the plain gates
+  (climbing h 1.2107 against c3's 1.3601, same record). r1 carries the same two misses. Nothing was run for this
+  entry. Override: the owner's decision at Gate C; option (b) re-opens P9 with the same code and one more pass.
