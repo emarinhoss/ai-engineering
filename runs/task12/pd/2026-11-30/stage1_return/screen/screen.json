@@ -1,0 +1,1880 @@
+{
+ "inputs": {
+  "commit": "9b49c1ae84de925c58a3cddabd4ab4bf06edfc56",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/stage1_return/screen",
+  "command": "python -m prelim.stage1_return screen --out runs/task12/pd/2026-11-30/stage1_return/screen",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Built on Fable 5.2 under the owner's ruling of 2026-11-30 (back to the Stage 1 grid; spec P9, 'If 1 or 2 fails')",
+  "ledger": "data/task12/ledger_r2.yaml",
+  "ledger_sha256": "8eed250ec407e5d306dbf004f54acad618cdab97b13e5da7e7921607e8b34538",
+  "start_sets": "runs/task12/pd/2026-11-30/r2/pass1/pass.json",
+  "start_sets_sha256": "a094aec731e289df0953e1068de9e37cef60b92567386fc08bdc8b07a5213652",
+  "gate_b_grid": "runs/task12/stage3/2026-11-26/m250_bands_resize/curve.json",
+  "gate_b_grid_sha256": "364b4e6536c3d0d4eb9825c8a5118201c0861ec0f3702ab2589ee875d446cce5",
+  "h_T": 1.05,
+  "vc_rule": "per_design",
+  "seed": 20261122,
+  "n_samples": 200,
+  "tree_unchanged_during_run": true
+ },
+ "cells": [
+  [
+   450.0,
+   13.0,
+   7.0
+  ],
+  [
+   450.0,
+   13.0,
+   8.0
+  ],
+  [
+   450.0,
+   13.0,
+   9.0
+  ],
+  [
+   450.0,
+   13.0,
+   10.0
+  ],
+  [
+   450.0,
+   14.0,
+   7.0
+  ],
+  [
+   450.0,
+   14.0,
+   8.0
+  ],
+  [
+   450.0,
+   14.0,
+   9.0
+  ],
+  [
+   450.0,
+   14.0,
+   10.0
+  ],
+  [
+   450.0,
+   15.0,
+   7.0
+  ],
+  [
+   450.0,
+   15.0,
+   8.0
+  ],
+  [
+   450.0,
+   15.0,
+   9.0
+  ],
+  [
+   450.0,
+   15.0,
+   10.0
+  ],
+  [
+   450.0,
+   16.0,
+   7.0
+  ],
+  [
+   450.0,
+   16.0,
+   8.0
+  ],
+  [
+   450.0,
+   16.0,
+   9.0
+  ],
+  [
+   450.0,
+   16.0,
+   10.0
+  ],
+  [
+   450.0,
+   17.0,
+   7.0
+  ],
+  [
+   450.0,
+   17.0,
+   8.0
+  ],
+  [
+   450.0,
+   17.0,
+   9.0
+  ],
+  [
+   450.0,
+   17.0,
+   10.0
+  ]
+ ],
+ "corner_sets": {
+  "endurance": [
+   {
+    "label": "E1@h1.05 (r1 ledger)",
+    "moved": {
+     "eta_p": 0.7475,
+     "airfoil_cl_max": 1.2192821999999999,
+     "wing_t_c": 0.1185,
+     "laminar_fraction_wing": 0.0975,
+     "sensor_drag_area_ft2": 0.8200000000000001,
+     "fuselage_fineness": 5.9,
+     "fuselage_fill": 0.8525,
+     "avionics_uninstalled_lb": 102.0,
+     "gust_ude_fps": 51.0,
+     "main_gear_station_guess": 0.295,
+     "rotation_angle_deg_pusher": 15.25,
+     "sponson_length_per_tyre": 2.9699999999999998,
+     "sponson_depth_per_tyre": 1.41,
+     "sponson_weight_per_wetted": 1.82,
+     "engine_sfc_mult": 1.105,
+     "engine_power_mult": 1.105
+    }
+   },
+   {
+    "label": "E2(P450 h1.05 it1) (r1 ledger)",
+    "moved": {
+     "prop_real_to_ideal": 0.7975000000000001,
+     "airfoil_cl_max": 1.2192821999999999,
+     "wing_t_c": 0.1185,
+     "laminar_fraction_wing": 0.0975,
+     "sensor_drag_area_ft2": 0.8200000000000001,
+     "fuselage_fineness": 5.9,
+     "fuselage_fill": 0.8525,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0525,
+     "avionics_uninstalled_lb": 102.0,
+     "gust_ude_fps": 51.0,
+     "main_gear_station_guess": 0.295,
+     "rotation_angle_deg_pusher": 15.25,
+     "sponson_length_per_tyre": 2.9699999999999998,
+     "sponson_depth_per_tyre": 1.41,
+     "sponson_weight_per_wetted": 1.82,
+     "engine_sfc_mult": 1.105,
+     "engine_power_mult": 0.895
+    }
+   },
+   {
+    "label": "E3(P450 h1.05 it2) (r1 ledger)",
+    "moved": {
+     "prop_real_to_ideal": 0.7975000000000001,
+     "airfoil_cl_max": 1.2192821999999999,
+     "wing_t_c": 0.1185,
+     "laminar_fraction_wing": 0.0975,
+     "sensor_drag_area_ft2": 0.8200000000000001,
+     "fuselage_fineness": 5.9,
+     "fuselage_fill": 0.8525,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0525,
+     "avionics_uninstalled_lb": 102.0,
+     "gust_ude_fps": 51.0,
+     "main_gear_station_guess": 0.295,
+     "rotation_angle_deg_pusher": 15.25,
+     "sponson_length_per_tyre": 2.9699999999999998,
+     "sponson_depth_per_tyre": 1.41,
+     "sponson_weight_per_wetted": 1.82,
+     "engine_sfc_mult": 1.105,
+     "engine_power_mult": 0.895
+    }
+   },
+   {
+    "label": "E4(r1 it1)",
+    "moved": {
+     "prop_real_to_ideal": 0.7975000000000001,
+     "airfoil_cl_max": 1.2192821999999999,
+     "wing_t_c": 0.1185,
+     "laminar_fraction_wing": 0.0975,
+     "sensor_drag_area_ft2": 0.8200000000000001,
+     "fuselage_fineness": 5.9,
+     "fuselage_fill": 0.8525,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0525,
+     "avionics_uninstalled_lb": 102.0,
+     "gust_ude_fps": 51.0,
+     "main_gear_station_guess": 0.295,
+     "rotation_angle_deg_pusher": 15.25,
+     "sponson_length_per_tyre": 4.859999999999999,
+     "sponson_depth_per_tyre": 1.41,
+     "sponson_weight_per_wetted": 1.82,
+     "shaft_lb_per_ft": 10.25,
+     "cd0_factor": 1.105,
+     "engine_sfc_mult": 1.105,
+     "engine_power_mult": 0.895
+    }
+   }
+  ],
+  "cliff": [
+   {
+    "label": "C1@h1.05 (r1 ledger)",
+    "moved": {
+     "eta_p": 0.7475,
+     "airfoil_cl_max": 1.2192821999999999,
+     "wing_t_c": 0.1185,
+     "laminar_fraction_wing": 0.0975,
+     "sensor_drag_area_ft2": 0.8200000000000001,
+     "fuselage_fineness": 5.9,
+     "fuselage_fill": 0.8525,
+     "avionics_uninstalled_lb": 102.0,
+     "gust_ude_fps": 51.0,
+     "main_gear_station_guess": 0.295,
+     "rotation_angle_deg_pusher": 15.25,
+     "sponson_length_per_tyre": 2.9699999999999998,
+     "sponson_depth_per_tyre": 1.41,
+     "sponson_weight_per_wetted": 1.82,
+     "engine_sfc_mult": 0.895,
+     "engine_power_mult": 0.895
+    }
+   },
+   {
+    "label": "C2(P450 h1.05 it1) (r1 ledger)",
+    "moved": {
+     "prop_real_to_ideal": 0.7975000000000001,
+     "airfoil_cl_max": 1.2192821999999999,
+     "wing_t_c": 0.1185,
+     "laminar_fraction_wing": 0.0975,
+     "sensor_drag_area_ft2": 0.8200000000000001,
+     "fuselage_fineness": 5.9,
+     "fuselage_fill": 0.8525,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0525,
+     "avionics_uninstalled_lb": 102.0,
+     "gust_ude_fps": 51.0,
+     "main_gear_station_guess": 0.295,
+     "rotation_angle_deg_pusher": 15.25,
+     "sponson_length_per_tyre": 2.9699999999999998,
+     "sponson_depth_per_tyre": 1.41,
+     "sponson_weight_per_wetted": 1.82,
+     "engine_sfc_mult": 0.895,
+     "engine_power_mult": 0.895
+    }
+   },
+   {
+    "label": "C3(r1 it1)",
+    "moved": {
+     "prop_real_to_ideal": 0.7975000000000001,
+     "airfoil_cl_max": 1.2192821999999999,
+     "wing_t_c": 0.1185,
+     "laminar_fraction_wing": 0.0975,
+     "sensor_drag_area_ft2": 0.8200000000000001,
+     "fuselage_fineness": 5.9,
+     "fuselage_fill": 0.8525,
+     "composite_factor": 1.0,
+     "empty_weight_factor": 1.0525,
+     "avionics_uninstalled_lb": 102.0,
+     "gust_ude_fps": 51.0,
+     "main_gear_station_guess": 0.295,
+     "rotation_angle_deg_pusher": 15.25,
+     "sponson_length_per_tyre": 4.859999999999999,
+     "sponson_depth_per_tyre": 1.41,
+     "sponson_weight_per_wetted": 1.82,
+     "shaft_lb_per_ft": 10.25,
+     "cd0_factor": 1.105,
+     "engine_sfc_mult": 0.895,
+     "engine_power_mult": 0.895
+    }
+   }
+  ]
+ },
+ "need_h": 3.5,
+ "rows": [
+  {
+   "P_hp": 450.0,
+   "W_S": 13.0,
+   "A": 7.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 8.97 h, too heavy (not flyable or not closing) from 9.00 h",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.0,
+     "guess_lb": 4654.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.5,
+     "guess_lb": 4454.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.75,
+     "guess_lb": 4554.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.875,
+     "guess_lb": 4604.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.9375,
+     "guess_lb": 4629.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.96875,
+     "guess_lb": 4641.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      4.069134406115821,
+      2.571347799765616,
+      2.571347799765616,
+      1.5690486559944237
+     ],
+     "ratio_C": [
+      0.6953084191721128,
+      0.8663365167286021,
+      0.9859897593560152
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 19000 ft",
+     "ratio": "inf"
+    },
+    {
+     "L_h": 10.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.030698274462273
+    },
+    {
+     "L_h": 9.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0003151680467302
+    },
+    {
+     "L_h": 8.5,
+     "class": "small",
+     "hours_E": [
+      4.460938858339199,
+      2.9007087351532417,
+      2.9007087351532417,
+      1.8534466918959789
+     ],
+     "ratio_C": [
+      0.6983880759450408,
+      0.8682369618635707,
+      0.987320088626152
+     ]
+    },
+    {
+     "L_h": 8.75,
+     "class": "small",
+     "hours_E": [
+      4.633186834024203,
+      3.029649865793513,
+      3.029649865793513,
+      1.9397476835908387
+     ],
+     "ratio_C": [
+      0.7043386427205791,
+      0.8751879062264447,
+      0.9938924584400841
+     ]
+    },
+    {
+     "L_h": 8.875,
+     "class": "small",
+     "hours_E": [
+      4.718731460110989,
+      3.0939716062207867,
+      3.0939716062207867,
+      1.980327095317188
+     ],
+     "ratio_C": [
+      0.707315880334039,
+      0.8786645794508934,
+      0.9971209064008169
+     ]
+    },
+    {
+     "L_h": 8.9375,
+     "class": "small",
+     "hours_E": [
+      4.761782480836596,
+      3.125681004059061,
+      3.125681004059061,
+      1.9994668884658242
+     ],
+     "ratio_C": [
+      0.7088122392553795,
+      0.8804119894328727,
+      0.9987232463374036
+     ]
+    },
+    {
+     "L_h": 8.96875,
+     "class": "small",
+     "hours_E": [
+      4.783201598575191,
+      3.1409905491759376,
+      3.1409905491759376,
+      2.0099411552034496
+     ],
+     "ratio_C": [
+      0.709566180426393,
+      0.8812831637388632,
+      0.9995192172423722
+     ]
+    }
+   ],
+   "runtime_s": 259.2235245704651
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 13.0,
+   "A": 8.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 9.66 h, too heavy (not flyable or not closing) from 9.69 h",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.0,
+     "guess_lb": 4654.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.5,
+     "guess_lb": 4854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.75,
+     "guess_lb": 4954.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.625,
+     "guess_lb": 4904.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.6875,
+     "guess_lb": 4929.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.65625,
+     "guess_lb": 4916.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      4.0324281287949635,
+      2.5809381126821553,
+      2.5809381126821553,
+      1.6795768445285362
+     ],
+     "ratio_C": [
+      0.6669367732022778,
+      0.8347066507923863,
+      0.9554147756314872
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft",
+     "ratio": "inf"
+    },
+    {
+     "L_h": 10.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0079735111029682
+    },
+    {
+     "L_h": 9.0,
+     "class": "small",
+     "hours_E": [
+      4.710011781238706,
+      3.1005083429664824,
+      3.1005083429664824,
+      2.071477016502699
+     ],
+     "ratio_C": [
+      0.6892879139619099,
+      0.8612140115796008,
+      0.9820950315977202
+     ]
+    },
+    {
+     "L_h": 9.5,
+     "class": "small",
+     "hours_E": [
+      5.048885528429115,
+      3.3555295249067902,
+      3.3555295249067902,
+      2.248410396122266
+     ],
+     "ratio_C": [
+      0.7007171707426939,
+      0.8747066636191515,
+      0.9952180123964636
+     ]
+    },
+    {
+     "L_h": 9.75,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0016592981354657
+    },
+    {
+     "L_h": 9.625,
+     "class": "small",
+     "hours_E": [
+      5.133479180723097,
+      3.4188816753787217,
+      3.4188816753787217,
+      2.290751641332954
+     ],
+     "ratio_C": [
+      0.703604011757281,
+      0.8781039951033414,
+      0.9984514622051545
+     ]
+    },
+    {
+     "L_h": 9.6875,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0000532729173823
+    },
+    {
+     "L_h": 9.65625,
+     "class": "small",
+     "hours_E": [
+      5.154378728011333,
+      3.433470492607594,
+      3.433470492607594,
+      2.3014638731693573
+     ],
+     "ratio_C": [
+      0.7043187950010187,
+      0.8789445240584769,
+      0.999246189669494
+     ]
+    }
+   ],
+   "runtime_s": 218.30787754058838
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 13.0,
+   "A": 9.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 10.06 h, too heavy (not flyable or not closing) from 10.09 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 11.0,
+     "guess_lb": 5454.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.5,
+     "guess_lb": 5254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.25,
+     "guess_lb": 5154.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.125,
+     "guess_lb": 5104.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0625,
+     "guess_lb": 5079.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.09375,
+     "guess_lb": 5091.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      3.9626893235664458,
+      2.5190556647489775,
+      2.5190556647489775,
+      1.653921869888505
+     ],
+     "ratio_C": [
+      0.6546465878696862,
+      0.8234061494647488,
+      0.9449496605250913
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0428633922124735
+    },
+    {
+     "L_h": 10.0,
+     "class": "small",
+     "hours_E": [
+      5.299055147767186,
+      3.5401899445426803,
+      3.5401899445426803,
+      2.42407457065308
+     ],
+     "ratio_C": [
+      0.6983595201270043,
+      0.8755961016228764,
+      0.9976644777585827
+     ]
+    },
+    {
+     "L_h": 11.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0226799977051189
+    },
+    {
+     "L_h": 10.5,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0104446047668123
+    },
+    {
+     "L_h": 10.25,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0041031110439973
+    },
+    {
+     "L_h": 10.125,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0008906717990118
+    },
+    {
+     "L_h": 10.0625,
+     "class": "small",
+     "hours_E": [
+      5.340564993490341,
+      3.571031205588211,
+      3.571031205588211,
+      2.4448879645160075
+     ],
+     "ratio_C": [
+      0.6997725566558483,
+      0.8772680341476402,
+      0.9992847745165717
+     ]
+    },
+    {
+     "L_h": 10.09375,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0000857083843986
+    }
+   ],
+   "runtime_s": 197.9205973148346
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 13.0,
+   "A": 10.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 10.25 h, too heavy (not flyable or not closing) from 10.28 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 11.0,
+     "guess_lb": 5454.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.5,
+     "guess_lb": 5254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.25,
+     "guess_lb": 5154.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.375,
+     "guess_lb": 5204.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.3125,
+     "guess_lb": 5179.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.28125,
+     "guess_lb": 5166.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      3.9040190570467384,
+      2.459362348366179,
+      2.459362348366179,
+      1.6139925474003634
+     ],
+     "ratio_C": [
+      0.6475573021806396,
+      0.8181235660033621,
+      0.940520343554782
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.041666048708362
+    },
+    {
+     "L_h": 10.0,
+     "class": "small",
+     "hours_E": [
+      5.2233457627534845,
+      3.4689345345002134,
+      3.4689345345002134,
+      2.3919939443479166
+     ],
+     "ratio_C": [
+      0.690258105779398,
+      0.8694972362927541,
+      0.9930925279434251
+     ]
+    },
+    {
+     "L_h": 11.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0187483342443873
+    },
+    {
+     "L_h": 10.5,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0060815874064293
+    },
+    {
+     "L_h": 10.25,
+     "class": "small",
+     "hours_E": [
+      5.388399118156424,
+      3.5923292065206205,
+      3.5923292065206205,
+      2.4782801349988577
+     ],
+     "ratio_C": [
+      0.6958006374745539,
+      0.8761198990115376,
+      0.9996207118707875
+     ]
+    },
+    {
+     "L_h": 10.375,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0028575260568169
+    },
+    {
+     "L_h": 10.3125,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0012459522387775
+    },
+    {
+     "L_h": 10.28125,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0004274247445635
+    }
+   ],
+   "runtime_s": 197.0779914855957
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 14.0,
+   "A": 7.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.009149380153718
+    }
+   ],
+   "runtime_s": 29.455371618270874
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 14.0,
+   "A": 8.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 8.31 h, too heavy (not flyable or not closing) from 8.34 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.0,
+     "guess_lb": 4654.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.5,
+     "guess_lb": 4454.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.25,
+     "guess_lb": 4354.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.375,
+     "guess_lb": 4404.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.3125,
+     "guess_lb": 4379.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.34375,
+     "guess_lb": 4391.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      4.013368786497811,
+      2.567250385843774,
+      2.567250385843774,
+      1.6143646719749682
+     ],
+     "ratio_C": [
+      0.6950998686899705,
+      0.8668940927796356,
+      0.9912296708968669
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft",
+     "ratio": "inf"
+    },
+    {
+     "L_h": 10.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0288834659169797
+    },
+    {
+     "L_h": 9.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0166034750103086
+    },
+    {
+     "L_h": 8.5,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0041300855931496
+    },
+    {
+     "L_h": 8.25,
+     "class": "small",
+     "hours_E": [
+      4.181548168560913,
+      2.695343577883052,
+      2.695343577883052,
+      1.7053508587973742
+     ],
+     "ratio_C": [
+      0.7007875984307534,
+      0.873573312641204,
+      0.997725275866019
+     ]
+    },
+    {
+     "L_h": 8.375,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0009368302770891
+    },
+    {
+     "L_h": 8.3125,
+     "class": "small",
+     "hours_E": [
+      4.2230888646512375,
+      2.727529826446123,
+      2.727529826446123,
+      1.7284423869768049
+     ],
+     "ratio_C": [
+      0.7022088935280131,
+      0.8752434236940161,
+      0.9993294422394153
+     ]
+    },
+    {
+     "L_h": 8.34375,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.000129866757624
+    }
+   ],
+   "runtime_s": 242.14260721206665
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 14.0,
+   "A": 9.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 9.25 h, too heavy (not flyable or not closing) from 9.28 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.0,
+     "guess_lb": 4654.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.5,
+     "guess_lb": 4854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.25,
+     "guess_lb": 4754.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.375,
+     "guess_lb": 4804.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.3125,
+     "guess_lb": 4779.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.28125,
+     "guess_lb": 4766.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      3.9940827873811853,
+      2.5773579003452127,
+      2.5773579003452127,
+      1.6937905520661565
+     ],
+     "ratio_C": [
+      0.6731066024892733,
+      0.8424244107395309,
+      0.9674318525238988
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft",
+     "ratio": "inf"
+    },
+    {
+     "L_h": 10.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0186155280150375
+    },
+    {
+     "L_h": 9.0,
+     "class": "small",
+     "hours_E": [
+      4.663543083818052,
+      3.0948173879955485,
+      3.0948173879955485,
+      2.087398079865401
+     ],
+     "ratio_C": [
+      0.6948639737425402,
+      0.8682014414897209,
+      0.9933933699358614
+     ]
+    },
+    {
+     "L_h": 9.5,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.006169295676946
+    },
+    {
+     "L_h": 9.25,
+     "class": "small",
+     "hours_E": [
+      4.830456348391475,
+      3.2225235248111357,
+      3.2225235248111357,
+      2.1798809620930437
+     ],
+     "ratio_C": [
+      0.7003991091217232,
+      0.8747384256345178,
+      0.9998095279329592
+     ]
+    },
+    {
+     "L_h": 9.375,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0029997587076873
+    },
+    {
+     "L_h": 9.3125,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0014095852822213
+    },
+    {
+     "L_h": 9.28125,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.00060870927305
+    }
+   ],
+   "runtime_s": 157.34682822227478
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 14.0,
+   "A": 10.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 9.47 h, too heavy (not flyable or not closing) from 9.50 h",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.0,
+     "guess_lb": 4654.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.5,
+     "guess_lb": 4854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.25,
+     "guess_lb": 4754.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.375,
+     "guess_lb": 4804.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.4375,
+     "guess_lb": 4829.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.46875,
+     "guess_lb": 4841.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      3.939096533694648,
+      2.5243670060217673,
+      2.5243670060217673,
+      1.6659528631139775
+     ],
+     "ratio_C": [
+      0.6649178738425264,
+      0.8357323782145648,
+      0.9616430527603335
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0556817341273508
+    },
+    {
+     "L_h": 10.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.013048630504158
+    },
+    {
+     "L_h": 9.0,
+     "class": "small",
+     "hours_E": [
+      4.599644509201401,
+      3.036551362968871,
+      3.036551362968871,
+      2.0645978194308796
+     ],
+     "ratio_C": [
+      0.6861043531023692,
+      0.8610284442805732,
+      0.9874805850596652
+     ]
+    },
+    {
+     "L_h": 9.5,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0003309264980624
+    },
+    {
+     "L_h": 9.25,
+     "class": "small",
+     "hours_E": [
+      4.765064124675821,
+      3.1636654156262427,
+      3.1636654156262427,
+      2.1595464820371664
+     ],
+     "ratio_C": [
+      0.6915073077313778,
+      0.8674581015981049,
+      0.9939292602064856
+     ]
+    },
+    {
+     "L_h": 9.375,
+     "class": "small",
+     "hours_E": [
+      4.847664404081115,
+      3.226728354676189,
+      3.226728354676189,
+      2.206403649017004
+     ],
+     "ratio_C": [
+      0.6942169875787179,
+      0.8706790431020053,
+      0.9971359911773131
+     ]
+    },
+    {
+     "L_h": 9.4375,
+     "class": "small",
+     "hours_E": [
+      4.888887166039081,
+      3.25815485419318,
+      3.25815485419318,
+      2.2288343659491248
+     ],
+     "ratio_C": [
+      0.6955730112465299,
+      0.872293133226636,
+      0.9987364429712134
+     ]
+    },
+    {
+     "L_h": 9.46875,
+     "class": "small",
+     "hours_E": [
+      4.909623577688879,
+      3.2738512986301544,
+      3.2738512986301544,
+      2.2404960138937953
+     ],
+     "ratio_C": [
+      0.6962525701577781,
+      0.8731001984068991,
+      0.9995349754822721
+     ]
+    }
+   ],
+   "runtime_s": 176.37319612503052
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 15.0,
+   "A": 7.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.040003084549957
+    }
+   ],
+   "runtime_s": 36.612239837646484
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 15.0,
+   "A": 8.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0158293596116772
+    }
+   ],
+   "runtime_s": 28.076487064361572
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 15.0,
+   "A": 9.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0042478944737403
+    }
+   ],
+   "runtime_s": 23.21896719932556
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 15.0,
+   "A": 10.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 8.56 h, too heavy (not flyable or not closing) from 8.59 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 12.0,
+     "guess_lb": 5854.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 10.0,
+     "guess_lb": 5054.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 9.0,
+     "guess_lb": 4654.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.5,
+     "guess_lb": 4454.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.75,
+     "guess_lb": 4554.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.625,
+     "guess_lb": 4504.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.5625,
+     "guess_lb": 4479.0,
+     "retried": false,
+     "closed": true
+    },
+    {
+     "L_h": 8.59375,
+     "guess_lb": 4491.5,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "small",
+     "hours_E": [
+      3.9178857420187168,
+      2.5111626791316772,
+      2.5111626791316772,
+      1.6085646800249043
+     ],
+     "ratio_C": [
+      0.6929348035003053,
+      0.86810582906678,
+      0.9979232379730506
+     ]
+    },
+    {
+     "L_h": 12.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft",
+     "ratio": "inf"
+    },
+    {
+     "L_h": 10.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0465266196323044
+    },
+    {
+     "L_h": 9.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0107218454783977
+    },
+    {
+     "L_h": 8.5,
+     "class": "small",
+     "hours_E": [
+      4.296625543053718,
+      2.8313828582531317,
+      2.8313828582531317,
+      1.889224381578302
+     ],
+     "ratio_C": [
+      0.694935438249219,
+      0.8687276084593568,
+      0.9980793510405438
+     ]
+    },
+    {
+     "L_h": 8.75,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0044094128640944
+    },
+    {
+     "L_h": 8.625,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0012510147626865
+    },
+    {
+     "L_h": 8.5625,
+     "class": "small",
+     "hours_E": [
+      4.3378624290111905,
+      2.8633411690698143,
+      2.8633411690698143,
+      1.9130823738880969
+     ],
+     "ratio_C": [
+      0.6962803228469664,
+      0.8703134479975535,
+      0.9996638978502274
+     ]
+    },
+    {
+     "L_h": 8.59375,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0004533197752192
+    }
+   ],
+   "runtime_s": 173.46783781051636
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 16.0,
+   "A": 7.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft",
+     "ratio": "inf"
+    }
+   ],
+   "runtime_s": 38.943708658218384
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 16.0,
+   "A": 8.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0485597892871452
+    }
+   ],
+   "runtime_s": 38.5454843044281
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 16.0,
+   "A": 9.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0289971541933467
+    }
+   ],
+   "runtime_s": 26.51304030418396
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 16.0,
+   "A": 10.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0222541595226007
+    }
+   ],
+   "runtime_s": 25.976924180984497
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 17.0,
+   "A": 7.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft",
+     "ratio": "inf"
+    }
+   ],
+   "runtime_s": 38.75753593444824
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 17.0,
+   "A": 8.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: cannot climb to the mission altitude: no rate of climb at 20000 ft",
+     "ratio": "inf"
+    }
+   ],
+   "runtime_s": 38.494773864746094
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 17.0,
+   "A": 9.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0616351724472457
+    }
+   ],
+   "runtime_s": 35.35134744644165
+  },
+  {
+   "P_hp": 450.0,
+   "W_S": 17.0,
+   "A": 10.0,
+   "ok": false,
+   "L_sized_h": null,
+   "failed": [],
+   "status": "too heavy already at 8 h (last heavy point: cliff corner not flyable: no speed on the leg within the engine's power)",
+   "closure": [
+    {
+     "L_h": 8.0,
+     "guess_lb": 4254.0,
+     "retried": false,
+     "closed": true
+    }
+   ],
+   "trace": [
+    {
+     "L_h": 8.0,
+     "class": "heavy",
+     "why": "cliff corner not flyable: no speed on the leg within the engine's power",
+     "ratio": 1.0500376061844192
+    }
+   ],
+   "runtime_s": 23.66037106513977
+  }
+ ],
+ "tree_at_end": {
+  "commit": "9b49c1ae84de925c58a3cddabd4ab4bf06edfc56",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/stage1_return/screen"
+ },
+ "runtime_s": 520.6938524246216
+}
