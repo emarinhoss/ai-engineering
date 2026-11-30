@@ -50,6 +50,32 @@ Written 2026-11-30. All numbers below are copied from the committed run records 
   - One new run: r1's loft built again for the renders (`runs/task12/pd/2026-11-30/p10/loft/`), from a clean tree.
   - Recorded test run at f5b9b31: `runs/task12/pd/2026-11-30/p10/pytest/` (827 passed, 1 skipped, 1 xfailed).
   - Words on each carried item and each decision: `data/task12/pd_p10_dispositions.yaml`.
+- **Independent Gate C review, 2026-11-30:** `docs/reviews/2026-11-30_task12_gateC_independent_review.md` recommends
+  "pass with actions" (A-1 to A-8; findings N-1 to N-8; report errors E-1 to E-6).
+- **Gate C actions closed, 2026-11-30 (owner approved A-1's run, A-4, A-5, A-6 and A-8).** Code `prelim/gatec_actions.py`,
+  tests `tests/task12_pd/test_gatec_actions.py`, records under `runs/task12/pd/2026-11-30/gatec/`. r1 is unchanged and no
+  verdict changed. Numbers below are copied from those records.
+  - A-1 (`a1_clearance/clearance.json`): gate 4's own inside test at exactly 1.0 in on r1's loft finds both main-wheel
+    boxes inside; the clearance refined to 1e-9 ft is 1.0055 in. The gate's recorded 0.9961 in is the lower end of the
+    bracket 0.9961 to 1.0078 in. Gate 4's recorded verdict (fail) is not rewritten; the ruling is the owner's (GC-1). The
+    overturn miss (63.0006 deg against 63) stays.
+  - A-4 (`a4_a6_stability/stability.json`): static margin by P4's neutral point with the wing held at r1's recorded
+    10.261 ft: 0.1096 full, 0.1101 empty, R13 pass; 0.0774 to 0.1241 over the 132 payload-on loadings. P4's route
+    re-places the wing to 10.147 ft, where the mean is 0.10 by placement (0.1015 / 0.0985).
+  - A-6 (same record): the forward sponsons' term by Multhopp's method for nacelles (NACA TM 1036, (3.7) and (3.10),
+    printed p. 12-13). At the recorded position: 0.1037 / 0.1043 with (3.7); 0.0966 / 0.0971 with (3.7) and (3.10).
+    R13 passes in each case. The payload-off ballast by P4b's rule rises with the term (471 lb to 481 and 495 lb on
+    P4's route); EP-9 keeps 471 lb. Turret masking and directional stability were not run (reasons in the record).
+  - A-5 (`a5_compliance/compliance_matrix.json`): compliance matrix on r1, 49 rows with value, limit, margin and
+    evidence class; no blank cell; R1 to R19 all named. Two rows fail as their records have them (gate 4's clearance as
+    the gate records it; the overturn row). R3's rubber-engine design is not run on r1 (the integrated climb needs an
+    engine table).
+  - A-8: E-1 to E-6 corrected in the generators; the report and the Gate C brief were generated again (report section
+    12 and brief section 8 give each action's state). `p8_r1/requirement_r1.md` was written again from its unchanged
+    record, and `gatea/gateA.json` was made again with notes written for r1.
+  - Recorded test run at 5df6cd5: `runs/task12/pd/2026-11-30/gatec/pytest/` (850 passed, 1 xfailed, 0 skipped).
+  - Still open: A-2 (confirm PD-1 to PD-30, O-1 to O-3), A-3 (a CD0 band), A-7 (Raymer Table 14.4 against the page), and
+    the owner's rulings on GC-1 to GC-10. These commits are not pushed.
 - **Gate C is waiting for the owner.** Nothing else is in progress. The Fable review and P10 (section 6, steps 1 and 2) are done; section 6's
   step 3 is now the Gate C brief's GC-1 to GC-10. The commits after `4ff4c2a` (the review, PD-30, P10) are not pushed.
 
