@@ -1,0 +1,229 @@
+{
+ "inputs": {
+  "commit": "194a5c88a7c95ce911884af87704be9951f207cd",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/r2/diagnose",
+  "command": "python -m prelim.r2_diagnose diagnose",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Built on Fable 5.2 under the owner's Gate C rulings of 2026-11-30 (PD-31 to PD-36)",
+  "seed": null,
+  "seed_note": "no random numbers are drawn",
+  "files": {
+   "pass1": "runs/task12/pd/2026-11-30/r2/pass1/pass.json",
+   "ledger_r2": "data/task12/ledger_r2.yaml",
+   "ledger_r1": "data/task12/ledger_r1b.yaml",
+   "iteration1_design": "runs/task12/pd/2026-11-30/r2/pass1/iteration1/design_pusher.json"
+  },
+  "sha256": {
+   "pass1": "a094aec731e289df0953e1068de9e37cef60b92567386fc08bdc8b07a5213652",
+   "ledger_r2": "8eed250ec407e5d306dbf004f54acad618cdab97b13e5da7e7921607e8b34538",
+   "ledger_r1": "074af6240f2ab34b5bf8275ddb5fc12fa1fe9f62cfec6d7b3ab495cb491655a7",
+   "iteration1_design": "86e7c8eaaa4a3e219721626cd0f176aa045b6f51d6f9477ff6f9f50978a43f46"
+  },
+  "tree_unchanged_during_run": true
+ },
+ "label": "a diagnosis of why the re-size found no design: evaluations of built aircraft at the pass's own worst points. Nothing is sized again and no ruling is changed.",
+ "need_h": 3.5,
+ "h_T": 1.05,
+ "worst_points": {
+  "endurance": {
+   "moved": {
+    "prop_real_to_ideal": 0.7975000000000001,
+    "airfoil_cl_max": 1.2192821999999999,
+    "wing_t_c": 0.1185,
+    "laminar_fraction_wing": 0.0975,
+    "sensor_drag_area_ft2": 0.8200000000000001,
+    "fuselage_fineness": 5.9,
+    "fuselage_fill": 0.8525,
+    "composite_factor": 1.0,
+    "empty_weight_factor": 1.0525,
+    "avionics_uninstalled_lb": 102.0,
+    "gust_ude_fps": 51.0,
+    "main_gear_station_guess": 0.295,
+    "rotation_angle_deg_pusher": 15.25,
+    "sponson_length_per_tyre": 4.859999999999999,
+    "sponson_depth_per_tyre": 1.41,
+    "sponson_weight_per_wetted": 1.82,
+    "shaft_lb_per_ft": 10.25,
+    "cd0_factor": 1.105,
+    "engine_sfc_mult": 1.105,
+    "engine_power_mult": 0.895
+   }
+  },
+  "cliff": {
+   "moved": {
+    "prop_real_to_ideal": 0.7975000000000001,
+    "airfoil_cl_max": 1.2192821999999999,
+    "wing_t_c": 0.1185,
+    "laminar_fraction_wing": 0.0975,
+    "sensor_drag_area_ft2": 0.8200000000000001,
+    "fuselage_fineness": 5.9,
+    "fuselage_fill": 0.8525,
+    "composite_factor": 1.0,
+    "empty_weight_factor": 1.0525,
+    "avionics_uninstalled_lb": 102.0,
+    "gust_ude_fps": 51.0,
+    "main_gear_station_guess": 0.295,
+    "rotation_angle_deg_pusher": 15.25,
+    "sponson_length_per_tyre": 4.859999999999999,
+    "sponson_depth_per_tyre": 1.41,
+    "sponson_weight_per_wetted": 1.82,
+    "shaft_lb_per_ft": 10.25,
+    "cd0_factor": 1.105,
+    "engine_sfc_mult": 0.895,
+    "engine_power_mult": 0.895
+   }
+  }
+ },
+ "put_back_to": {
+  "cd0_factor": 1.0,
+  "shaft_lb_per_ft": 5.0,
+  "airfoil_cl_max": 1.2941115
+ },
+ "designs": {
+  "iteration1": {
+   "nominal": {
+    "hours": 9.812507079943122,
+    "transit_ratio": 0.4256938647654367
+   },
+   "endurance_point": {
+    "hours": 2.3518700704374136,
+    "need_h": 3.5,
+    "put_back_alone": {
+     "cd0_factor": {
+      "value_at_the_point": 1.105,
+      "put_back_to": 1.0,
+      "hours": 2.9252070977873417
+     },
+     "shaft_lb_per_ft": {
+      "value_at_the_point": 10.25,
+      "put_back_to": 5.0,
+      "hours": 2.4015895292963525
+     },
+     "airfoil_cl_max": {
+      "value_at_the_point": 1.2192821999999999,
+      "put_back_to": 1.2941115,
+      "hours": 2.4837698230833416
+     }
+    },
+    "all_three_put_back": {
+     "hours": 3.060410166227679
+    }
+   },
+   "cliff_point": {
+    "transit_ratio": 1.0032500176582018,
+    "reason": "no speed on the leg within the engine's power",
+    "flyable": false,
+    "put_back_alone": {
+     "cd0_factor": {
+      "value_at_the_point": 1.105,
+      "put_back_to": 1.0,
+      "transit_ratio": 0.9508449810065644,
+      "reason": null
+     },
+     "shaft_lb_per_ft": {
+      "value_at_the_point": 10.25,
+      "put_back_to": 5.0,
+      "transit_ratio": 0.9991219718011981,
+      "reason": null
+     },
+     "airfoil_cl_max": {
+      "value_at_the_point": 1.2192821999999999,
+      "put_back_to": 1.2941115,
+      "transit_ratio": 0.9760024487370673,
+      "reason": null
+     }
+    },
+    "all_three_put_back": {
+     "transit_ratio": 0.922189041020816,
+     "reason": null
+    }
+   },
+   "largest_h_along_the_endurance_point": 0.906005859375,
+   "largest_h_along_the_cliff_point": 1.045166015625,
+   "what": "the pass's first design: sized against the start corner sets only",
+   "L_sized_h": 9.8125,
+   "W0_lb": 3552.5097410181083,
+   "fuel_lb": 1012.6709214605509,
+   "record": "runs/task12/pd/2026-11-30/r2/pass1/iteration1/design_pusher.json"
+  },
+  "lightest_8h": {
+   "nominal": {
+    "hours": 8.000004593520469,
+    "transit_ratio": 0.3966126682085735
+   },
+   "endurance_point": {
+    "hours": 1.6795768445285362,
+    "need_h": 3.5,
+    "put_back_alone": {
+     "cd0_factor": {
+      "value_at_the_point": 1.105,
+      "put_back_to": 1.0,
+      "hours": 2.121783820438679
+     },
+     "shaft_lb_per_ft": {
+      "value_at_the_point": 10.25,
+      "put_back_to": 5.0,
+      "hours": 1.7149879595360946
+     },
+     "airfoil_cl_max": {
+      "value_at_the_point": 1.2192821999999999,
+      "put_back_to": 1.2941115,
+      "hours": 1.76035542941241
+     }
+    },
+    "all_three_put_back": {
+     "hours": 2.219809868271214
+    }
+   },
+   "cliff_point": {
+    "transit_ratio": 0.9554147756314872,
+    "reason": null,
+    "flyable": true,
+    "put_back_alone": {
+     "cd0_factor": {
+      "value_at_the_point": 1.105,
+      "put_back_to": 1.0,
+      "transit_ratio": 0.902443726582726,
+      "reason": null
+     },
+     "shaft_lb_per_ft": {
+      "value_at_the_point": 10.25,
+      "put_back_to": 5.0,
+      "transit_ratio": 0.9507498139283944,
+      "reason": null
+     },
+     "airfoil_cl_max": {
+      "value_at_the_point": 1.2192821999999999,
+      "put_back_to": 1.2941115,
+      "transit_ratio": 0.9273562613752508,
+      "reason": null
+     }
+    },
+    "all_three_put_back": {
+     "transit_ratio": 0.8735495556331848,
+     "reason": null
+    }
+   },
+   "largest_h_along_the_endurance_point": 0.744140625,
+   "largest_h_along_the_cliff_point": 1.102294921875,
+   "what": "the lightest design of the cell: Stage 1 at the bisection's lower end with r2's ledger",
+   "L_sized_h": 8.0,
+   "W0_lb": 3299.047425272748,
+   "fuel_lb": 867.8656075969774,
+   "record": "runs/task12/pd/2026-11-30/r2/diagnose/lightest_8h/design_pusher.json",
+   "stage1_rows_failed": []
+  }
+ },
+ "tree_at_end": {
+  "commit": "194a5c88a7c95ce911884af87704be9951f207cd",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/r2/diagnose"
+ },
+ "runtime_s": 92.92618250846863
+}
