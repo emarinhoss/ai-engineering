@@ -1,0 +1,275 @@
+{
+ "inputs": {
+  "commit": "1b30cbf825239d52e4b1805d04c1d25b8a25d3c7",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/gatec/a1_clearance",
+  "command": "python -m prelim.gatec_actions clearance --out runs/task12/pd/2026-11-30/gatec/a1_clearance",
+  "seed": null,
+  "seed_note": "no random numbers are drawn",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "files": {
+   "design": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+   "ledger": "runs/task12/pd/2026-11-29/p9b/pass3/r1/ledger.yaml",
+   "arrangement": "data/task12/pd_p3_arrangement.yaml",
+   "reruns": "runs/task12/pd/2026-11-29/p9b/reruns/reruns.json"
+  },
+  "sha256": {
+   "design": "4a8cd75f8f0a0b23a0d9b45433bbe7955913c47d5419546dc542fbe3c7ee68e0",
+   "ledger": "cbc205d381aba76daf0781de5cfb0e14022f03ca4d3d7602d4a9d1ae9473d74a",
+   "arrangement": "2e57c5a7629036e56410fe70926ee5be99c3b3a372e61959337c73f901f24cb7",
+   "reruns": "d500fe58abfaf5cc99af324e5100f7b8ccfff7078c144d87570b9b51209f33bd"
+  },
+  "tree_unchanged_during_run": true
+ },
+ "action": "A-1 of docs/reviews/2026-11-30_task12_gateC_independent_review.md",
+ "evidence_class": "geometry: the inside test of P3's gate 4 (geometry3d/aircraft.inside_at, the test clearance_margin bisects on) at the required clearance, on r1's loft built with the re-run's code",
+ "required_in": 1.0,
+ "tolerance_ft": 1e-09,
+ "boxes": {
+  "engine": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.5703125,
+   "gate_bracket_in": [
+    1.5703125,
+    1.58203125
+   ],
+   "refined_bracket_in": [
+    1.5767102278769016,
+    1.5767102390527725
+   ],
+   "reruns_record_in": 1.5703125,
+   "reruns_verdict": "pass"
+  },
+  "payload_bay_forward": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.20703125,
+   "gate_bracket_in": [
+    1.20703125,
+    1.21875
+   ],
+   "refined_bracket_in": [
+    1.2185955494642258,
+    1.2185955606400967
+   ],
+   "reruns_record_in": 1.20703125,
+   "reruns_verdict": "pass"
+  },
+  "payload_bay_aft": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.21875,
+   "gate_bracket_in": [
+    1.21875,
+    1.23046875
+   ],
+   "refined_bracket_in": [
+    1.2247281074523926,
+    1.2247281186282635
+   ],
+   "reruns_record_in": 1.21875,
+   "reruns_verdict": "pass"
+  },
+  "avionics_bay": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 3.0,
+   "gate_bracket_in": [
+    3.0,
+    3.01171875
+   ],
+   "refined_bracket_in": [
+    3.0024043321609497,
+    3.0024043433368206
+   ],
+   "reruns_record_in": 3.0,
+   "reruns_verdict": "pass"
+  },
+  "nose_gear_leg_1": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.72265625,
+   "gate_bracket_in": [
+    1.72265625,
+    1.734375
+   ],
+   "refined_bracket_in": [
+    1.7285300306975842,
+    1.728530041873455
+   ],
+   "reruns_record_in": 1.72265625,
+   "reruns_verdict": "pass"
+  },
+  "nose_gear_leg_2": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 9.48046875,
+   "gate_bracket_in": [
+    9.48046875,
+    9.4921875
+   ],
+   "refined_bracket_in": [
+    9.485777512192726,
+    9.485777523368597
+   ],
+   "reruns_record_in": 9.48046875,
+   "reruns_verdict": "pass"
+  },
+  "nose_gear_wheel": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 5.30859375,
+   "gate_bracket_in": [
+    5.30859375,
+    5.3203125
+   ],
+   "refined_bracket_in": [
+    5.31794673576951,
+    5.317946746945381
+   ],
+   "reruns_record_in": 5.30859375,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_left_leg_1": {
+   "inside": "sponson_left",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.3125,
+   "gate_bracket_in": [
+    1.3125,
+    1.32421875
+   ],
+   "refined_bracket_in": [
+    1.315880287438631,
+    1.315880298614502
+   ],
+   "reruns_record_in": 1.3125,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_left_leg_2": {
+   "inside": "sponson_left",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 6.55078125,
+   "gate_bracket_in": [
+    6.55078125,
+    6.5625
+   ],
+   "refined_bracket_in": [
+    6.554980840533972,
+    6.554980851709843
+   ],
+   "reruns_record_in": 6.55078125,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_left_wheel": {
+   "inside": "sponson_left",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 0.99609375,
+   "gate_bracket_in": [
+    0.99609375,
+    1.0078125
+   ],
+   "refined_bracket_in": [
+    1.00546770170331,
+    1.005467712879181
+   ],
+   "reruns_record_in": 0.99609375,
+   "reruns_verdict": "fail"
+  },
+  "main_gear_right_leg_1": {
+   "inside": "sponson_right",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.3125,
+   "gate_bracket_in": [
+    1.3125,
+    1.32421875
+   ],
+   "refined_bracket_in": [
+    1.315880287438631,
+    1.315880298614502
+   ],
+   "reruns_record_in": 1.3125,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_right_leg_2": {
+   "inside": "sponson_right",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 6.55078125,
+   "gate_bracket_in": [
+    6.55078125,
+    6.5625
+   ],
+   "refined_bracket_in": [
+    6.554980840533972,
+    6.554980851709843
+   ],
+   "reruns_record_in": 6.55078125,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_right_wheel": {
+   "inside": "sponson_right",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 0.99609375,
+   "gate_bracket_in": [
+    0.99609375,
+    1.0078125
+   ],
+   "refined_bracket_in": [
+    1.00546770170331,
+    1.005467712879181
+   ],
+   "reruns_record_in": 0.99609375,
+   "reruns_verdict": "fail"
+  }
+ },
+ "same_loft_check": {
+  "largest_difference_in": 0.0,
+  "tolerance": 1e-09,
+  "verdict": "pass",
+  "what": "the gate's value computed here against the re-run record's, every box"
+ },
+ "main_wheel_boxes": {
+  "inside_at_required": {
+   "main_gear_left_wheel": true,
+   "main_gear_right_wheel": true
+  },
+  "all_inside_at_required": true,
+  "gate_value_in": 0.99609375,
+  "gate_bracket_in": [
+   0.99609375,
+   1.0078125
+  ],
+  "refined_clearance_in": 1.00546770170331,
+  "refined_bracket_in": [
+   1.00546770170331,
+   1.005467712879181
+  ],
+  "refined_minus_required_in": 0.005467701703310013
+ },
+ "every_box_inside_at_required": true,
+ "what_this_does_not_change": "Gate 4's recorded verdict on r1 (fail, runs/task12/pd/2026-11-29/p9b/reruns/reruns.json) is not rewritten, and its verdict logic is unchanged. Whether this run closes the fit row is the owner's ruling (GC-1). P4's overturn row (a computed angle over its limit) is not touched by this run.",
+ "tree_at_end": {
+  "commit": "1b30cbf825239d52e4b1805d04c1d25b8a25d3c7",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/gatec/a1_clearance"
+ },
+ "runtime_s": 0.15565919876098633
+}
