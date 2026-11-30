@@ -11,6 +11,9 @@ clean committed tree. `figures` draws the renders from that STL. `report` and `g
 every number in the two documents is read from a committed record, and the words that are not numbers (the
 disposition of each carried item, what each decision cost in evidence) are in data/task12/pd_p10_dispositions.yaml.
 The report does not decide Gate C, and neither does the brief: the outcome is the owner's.
+
+After the independent Gate C review of 2026-11-30 both documents were generated again: they cite the records of its
+actions A-1, A-4, A-5 and A-6 (prelim/gatec_actions.py), carry its corrections E-1 to E-6 and say which action is closed.
 """
 import argparse
 import hashlib
@@ -37,6 +40,9 @@ DECISIONS = "docs/specs/00_decisions.md"
 DISPOSITIONS = "data/task12/pd_p10_dispositions.yaml"
 REQUIREMENT_R1 = P9B + "p8_r1/requirement_r1.md"
 PYTEST = OUT + "pytest/"
+GATEC_RUNS = "runs/task12/pd/2026-11-30/gatec/"          # the records of the Gate C review's actions
+PYTEST_ACTIONS = GATEC_RUNS + "pytest/"                   # the recorded test run after the actions
+INDEPENDENT = "docs/reviews/2026-11-30_task12_gateC_independent_review.md"
 GATE_B_PERF = "runs/task12/stage3/2026-11-27/m250_ws13a8_measure/perf.json"
 RENDER_LABEL = "geometry only, no flow solution"
 REVIEWED = ("Built on Opus 5.5 under owner rulings PD-22, PD-25 and PD-28; reviewed by Fable on 2026-11-30 "
@@ -54,7 +60,9 @@ REC = {"r0": R0 + "design_pusher.json", "r0_cell": R0 + "robust_candidate.json",
        "robustness": P9B + "robustness/robustness.json", "info_gap": P9B + "robustness/info_gap.json",
        "built": P9B + "built/built.json", "cd0": P9B + "cd0/cd0.json", "p8_r1": P9B + "p8_r1/p8.json",
        "compliance": P9B + "checks/compliance.json", "vn": P9B + "checks/vn.json", "stage3": P9B + "checks/perf.json",
-       "gatea": P9B + "gatea/gateA.json", "summary": P9B + "summary/summary.json", "loft": OUT + "loft/loft.json"}
+       "gatea": P9B + "gatea/gateA.json", "summary": P9B + "summary/summary.json", "loft": OUT + "loft/loft.json",
+       "a1": GATEC_RUNS + "a1_clearance/clearance.json", "a4a6": GATEC_RUNS + "a4_a6_stability/stability.json",
+       "a5": GATEC_RUNS + "a5_compliance/compliance_matrix.json"}
 
 # package, title, record key, its report, the model that built it
 PACKAGES = (
@@ -224,9 +232,9 @@ def records_state():
     return rows
 
 
-def pytest_record():
-    """The recorded pytest run of the gate (junit.xml and tree.txt), or None while it has not been made."""
-    folder = REPO / PYTEST
+def pytest_record(where=PYTEST):
+    """A recorded pytest run (junit.xml and tree.txt in the folder `where`), or None while it has not been made."""
+    folder = REPO / where
     if not (folder / "junit.xml").exists():
         return None
     s = ET.parse(folder / "junit.xml").getroot()
@@ -251,7 +259,13 @@ def facts():
     r0ig = load("r0_info")["h_hat"]
     sp = p3["loft"]
     p4b = load("p4b")
-    F = {"hh": rob["info_gap"]["h_hat"], "hh0": {k: v["h_hat"] for k, v in r0ig.items()},
+    a1, a4 = load("a1"), load("a4a6")
+    held, route = a4["cases"]["recorded_position"], a4["cases"]["p4_route"]
+    F = {"a1": a1["main_wheel_boxes"], "a1_tolerance_ft": a1["tolerance_ft"], "a1_same_loft": a1["same_loft_check"],
+         "a4": a4, "held": held["variants"], "route": route["variants"], "held_ground": held["ground_payload_on"],
+         "sponson_terms": held["sponson_one"], "sponsons_over_fuselage": held["sponsons_3_7_over_fuselage"],
+         "wing_le_loft_ft": a4["wing_le_ft"]["r1_record_and_loft"], "sponson_below_wing_ft": a4["sponson_on_the_loft"]["widest_section_below_wing_chord_plane_ft"],
+         "hh": rob["info_gap"]["h_hat"], "hh0": {k: v["h_hat"] for k, v in r0ig.items()},
          "clearance_in": min(v["clearance_in"] for k, v in g4["boxes"].items() if k.startswith("main_gear_")),
          "clearance_required_in": g4["clearance_required_in"],
          "overturn_deg": p4["envelope"]["payload_on"]["overturn_max_deg"], "overturn_limit_deg": p4["ground"]["overturn_limit_deg"],
@@ -315,13 +329,18 @@ def not_run():
          "P6's aircraft numbers carry no verdict and none is used in r1", f"{tick('p6')} `acceptance`"),
         ("SU2 section polars (P2 row 5)", "not run: owner item O-1, the Colab notebook was not started", f"{tick('p2')} `acceptance`"),
         ("P1 (the Stage 1 package) and P6 on r1", "not run: both were made on r0 only. r1's compliance table, V-n check, Stage 3 rows and "
-         "Gate A values were made (section 4)", tick("summary")),
+         "Gate A values were made (section 4), and the compliance matrix with margins and evidence classes by Gate C action A-5 (section 2). "
+         "In that matrix R3's rubber-engine design is not run on r1: r1's ledger takes the integrated climb, which needs an engine table, "
+         "and a rubber engine has none", f"{tick('summary')}, {tick('a5')}"),
         ("VSPAERO on r1; a converged VSPAERO on r0", "not run on r1. On r0 it ran at three mesh levels and did not converge (support only, no verdict)",
          f"{tick('p4')} `vspaero`"),
         ("A fourth sizing pass (review F-1)", "not run, by owner ruling PD-30: Gate C item GC-1", f"`{DECISIONS}` PD-30"),
-        ("The forward sponsons' term in the neutral point, their masking of the sensor turret, directional stability (review F-3)",
-         "not computed. The review sized the first with an unrecorded probe, which is not a result and is not quoted here: Gate C item GC-9",
-         f"`{REVIEW}` section 1"),
+        ("The forward sponsons' masking of the sensor turret (review F-3)", F["a4"]["not_run"]["sensor_turret_masking"] + ": Gate C item GC-9",
+         f"{tick('a4a6')} `not_run`"),
+        ("Directional stability with the forward sponsons (review F-3)", F["a4"]["not_run"]["directional_stability"] + ": Gate C item GC-9",
+         f"{tick('a4a6')} `not_run`"),
+        ("The increase of the sponsons' pitching moment by the fuselage's cross-flow", "not computed: the source of the method names it without a factor. "
+         "The sponsons' own terms are recorded (Gate C action A-6, section 2)", f"{tick('a4a6')} `method.not_quantified`"),
         ("Raymer Table 14.4 against the printed page (review F-2)", "not verified: the book could not be opened in the review or in this session. "
          "The values in `data/task12/pd_p7_choices.yaml` equal the library's chapter notes: Gate C item GC-8", f"`{REVIEW}` section 2"),
         ("A full info-gap study of W/S 13, A 7 (the fallback, PD-4)", "not run", f"`{SPEC}` PD-4"),
@@ -353,7 +372,10 @@ def aircraft_table(d0, d1, F):
     row("tail arm (ft)", f(d0["tail_arm_ft"], ".3f"), f(d1["tail_arm_ft"], ".3f"))
     row("engine", d0["engine"]["fixed"] + f", {f(d0['bhp_sl'], 'g')} shp", d1["engine"]["fixed"] + f", {f(d1['bhp_sl'], 'g')} shp")
     row("propeller diameter (ft)", f(d0["propeller_diameter_ft"], ".2f"), f(d1["propeller_diameter_ft"], ".2f"))
-    row("sponson length x width x depth (ft)", f"{f(gt0['sponson_length_ft'], '.2f')} x {f(gt0.get('sponson_width_ft', gt0['sponson_depth_ft']), '.2f')} x {f(gt0['sponson_depth_ft'], '.2f')}",
+    e0, e1 = load("p3")["loft"]["ellipsoids"]["sponson_left"], rr["p3"]["loft"]["sponson"]
+    lofted = lambda e: " x ".join(f(2.0 * e[k], ".2f") for k in ("a", "b", "c"))           # an ellipsoid's axes are twice its semi-axes
+    row("sponson as lofted, an ellipsoid: length x width x depth (ft)", lofted(e0), lofted(e1))
+    row("sponson in Stage 1's sizing, a box: length x width x depth (ft)", f"{f(gt0['sponson_length_ft'], '.2f')} x {f(gt0.get('sponson_width_ft', gt0['sponson_depth_ft']), '.2f')} x {f(gt0['sponson_depth_ft'], '.2f')}",
         f"{f(gt1['sponson_length_ft'], '.2f')} x {f(gt1['sponson_width_ft'], '.2f')} x {f(gt1['sponson_depth_ft'], '.2f')}")
     row("sponsons (lb)", f(d0["components_lb"]["sponsons"], ".1f"), f(d1["components_lb"]["sponsons"], ".1f"))
     row("main gear length (in), half track (ft)", f"{f(d0['gear_length_in'], '.2f')}, {f(gt0['half_track_ft'], '.3f')}",
@@ -368,10 +390,126 @@ def aircraft_table(d0, d1, F):
     row("power margin", f(1 - max(d0["power_required_hp"].values()) / d0["bhp_sl"], ".4f"), f(1 - max(d1["power_required_hp"].values()) / d1["bhp_sl"], ".4f"))
     row("R5 guarantee horizon, R7 horizon", f"{f(F['hh0']['R5_guarantee'], '.4f')}, {f(F['hh0']['R7'], '.4f')}", f"{f(F['hh']['R5_guarantee'], '.4f')}, {f(F['hh']['R7'], '.4f')}")
     p4r0 = load("p4")["as_arranged"]["row1"]["gear_up/empty_weight_x1"]
-    row("static margin full / empty, P4's route", f"{f(p4r0['sm_full'], '.4f')} / {f(p4r0['sm_empty'], '.4f')} (as P3 arranged r0; R13 failed)",
-        f"{f(rr['p4']['static_margin']['full'], '.4f')} / {f(rr['p4']['static_margin']['empty'], '.4f')}")
+    sm = lambda v: f"{f(v['static_margin']['full'], '.4f')} / {f(v['static_margin']['empty'], '.4f')}"
+    row("static margin full / empty, P4's route: the wing re-placed by P4's rule", f"{f(p4r0['sm_full'], '.4f')} / {f(p4r0['sm_empty'], '.4f')} (as P3 arranged r0, not re-placed; R13 failed)",
+        f"{f(rr['p4']['static_margin']['full'], '.4f')} / {f(rr['p4']['static_margin']['empty'], '.4f')}, with the wing's root leading edge moved to "
+        f"{f(rr['p4']['x_le_p4_ft'], '.3f')} ft; the mean of the two is {f(0.5 * sum(F['a4']['R13_band']), '.2f')} by that placement")
+    row("the same neutral point with the wing where r1's record and loft have it (action A-4)", "-",
+        f"{sm(F['held']['fuselage_only'])}, root leading edge at {f(F['wing_le_loft_ft'], '.3f')} ft")
+    row("and with the forward sponsons' term (action A-6): Multhopp's (3.7); (3.7) and (3.10)", "-",
+        f"{sm(F['held']['with_sponsons_3_7'])}; {sm(F['held']['with_sponsons_3_7_and_3_10'])}")
     row("ballast for flight with the payload off (lb)", f"{f(F['ballast_r0'], '.0f')} (P4b, PD-21's layout at r0's sizes)", f(F["ballast_r1"], ".0f"))
     return T
+
+
+def clearance_words(F):
+    """Gate 4's main-wheel clearance as the record can state it (review N-1, E-1) and action A-1's result."""
+    mw, need = F["a1"], F["clearance_required_in"]
+    inside = ("every edge point of both main-wheel boxes is inside the sponson's skin" if mw["all_inside_at_required"]
+              else "**not every edge point of the main-wheel boxes is inside the sponson's skin**")
+    return (f"Gate 4 records {f(F['clearance_in'], '.4f')} in of clearance against {f(need, '.1f')} in. That value is the lower end of the gate's "
+            f"bisection bracket, {f(mw['gate_bracket_in'][0], '.4f')} to {f(mw['gate_bracket_in'][1], '.4f')} in, so the gate as coded cannot tell the "
+            f"clearance from {f(need, '.1f')} in, and \"short by {f(need - F['clearance_in'], '.4f')} in\" says more than its record knows. "
+            f"Action A-1 asked the gate's own inside test at exactly {f(need, '.1f')} in on r1's loft, as a recorded run: {inside}, and the clearance "
+            f"with the bracket closed to {f(F['a1_tolerance_ft'], 'g')} ft is {f(mw['refined_clearance_in'], '.4f')} in ({tick('a1')}). "
+            "The gate's recorded verdict is not rewritten: whether that run closes the fit row is the owner's ruling.")
+
+
+def held_wing_lines(F):
+    """R13 with the wing where r1's record and loft have it (action A-4) and with the forward sponsons' term (A-6)."""
+    v, r = F["held"], F["route"]
+    sm = lambda x: f"{f(x['static_margin']['full'], '.4f')} / {f(x['static_margin']['empty'], '.4f')}"
+    span = lambda x: f"{f(x['payload_on']['static_margin_min'], '.4f')} to {f(x['payload_on']['static_margin_max'], '.4f')}"
+    t, m = F["sponson_terms"], F["a4"]["method"]
+    names = (("fuselage_only", "fuselage only, as P4"), ("with_sponsons_3_7", "with the sponsons' (3.7) term"),
+             ("with_sponsons_3_7_and_3_10", "with the sponsons' (3.7) and (3.10) terms"))
+    out = [f"- **R13 with the wing held at r1's recorded position (action A-4)**, by the same neutral point ({tick('a4a6')} `cases.recorded_position`): "
+           f"static margin **{f(v['fuselage_only']['static_margin']['full'], '.4f')} with full fuel and {f(v['fuselage_only']['static_margin']['empty'], '.4f')} "
+           f"with none: {v['fuselage_only']['R13_verdict']}**; over the {v['fuselage_only']['payload_on']['loadings']} payload-on loadings "
+           f"{span(v['fuselage_only'])}, {v['fuselage_only']['payload_on']['outside_envelope']} outside the envelope. The wing and the main wheels are "
+           "the record's; nothing is placed. The run reproduces the re-run's margins on P4's route (difference "
+           f"{f(F['a4']['same_route_check']['largest_difference'], '.1g')}). With the wheels where the record has them the largest overturn angle over the "
+           f"payload-on loadings is {f(F['held_ground']['overturn_max_deg'], '.4f')} deg and the least tipback angle {f(F['held_ground']['tipback_min_deg'], '.2f')} deg "
+           f"(reported; PD-29 applies the overturn rule at P4's positions, where it is {f(F['overturn_deg'], '.4f')} deg).",
+           f"- **The forward sponsons' term in that neutral point (action A-6).** Source: {m['report']}, opened again; {m['pure_moment']}. "
+           f"Each sponson reaches {f(t['ahead_of_leading_edge_ft'], '.2f')} ft ({f(t['ahead_of_leading_edge_chords'], '.2f')} local chords) ahead of the leading edge "
+           f"and ends ahead of the trailing edge. (3.7) gives {f(t['pure_3_7']['total_ft3'], '.1f')} ft^3 per radian for one sponson; the two together are "
+           f"{f(100 * F['sponsons_over_fuselage'], '.0f')} % of the fuselage's term. The report adds a wing moment for a nacelle, its (3.10), "
+           f"\"of the order of magnitude of\" {f(t['wing_3_10_ft3'], '.1f')} ft^3 for one sponson here; the sponson's widest section is "
+           f"{f(F['sponson_below_wing_ft'], '.2f')} ft below the wing's chord plane, so the full width used makes this an upper estimate. Static margin full / empty:"]
+    out += ["", "| Neutral point | wing at the record's position | R13 | payload-on loadings | payload-off ballast (lb) | wing re-placed by P4's rule | R13 | payload-off ballast (lb) |",
+            "|---|---|---|---|---|---|---|---|"]
+    out += [f"| {words} | {sm(v[k])} | {v[k]['R13_verdict']} | {span(v[k])}, {v[k]['payload_on']['outside_envelope']} outside | "
+            f"{f(v[k]['ballast']['ballast_every_loading_lb'], '.0f')} | {sm(r[k])} | {r[k]['R13_verdict']} | {f(r[k]['ballast']['ballast_every_loading_lb'], '.0f')} |"
+            for k, words in names]
+    out += ["", f"The sponsons move the neutral point forward by {f(-v['with_sponsons_3_7']['neutral_point_shift_mac'], '.4f')} MAC with (3.7) and by "
+            f"{f(-v['with_sponsons_3_7_and_3_10']['neutral_point_shift_mac'], '.4f')} MAC with (3.7) and (3.10). "
+            "Not applied, because the report gives no factor: the increase of a nacelle's moment by the fuselage's cross-flow. "
+            "Fig. 8's upwash is drawn for the fuselage station and is used unchanged at the sponson's span station. "
+            "The ballast column is P4b's rule about each neutral point; the envelope-protection requirement's EP-9 keeps the re-run's "
+            f"{f(F['ballast_r1'], '.0f')} lb (fuselage only, P4's route). Evidence class: {F['a4']['evidence_class']}."]
+    return out
+
+
+def cell(x):
+    """A matrix cell: a number to five figures, text as it is."""
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        return str(x)
+    return f"{x:,.0f}" if abs(x) >= 1e4 else f"{x:.5g}"
+
+
+def matrix_lines():
+    """The compliance matrix on r1 as recorded by action A-5."""
+    a5 = load("a5")
+    out = ["### Compliance matrix on r1 (action A-5)", "",
+           f"Record {tick('a5')} (commit `{a5['inputs']['commit'][:7]}`, clean tree: {not a5['inputs']['git_dirty']}): {len(a5['rows'])} rows, "
+           + ", ".join(f"{n} {k}" for k, n in a5["counts"].items()) + f"; blank cells: {len(a5['blank_cells'])}; requirements R1 to R19 without a row: "
+           + (", ".join(a5["requirements_missing"]) or "none") + ". The first rows are Stage 1's table above with P1's margin and step; then the rows P1 adds "
+           "(R3, the robust halves of R5 and R7, R11); then the numbers preliminary design has for R8, R9, R13 and R18, each with the verdict its own record carries. "
+           "Failed: " + ("; ".join(a5["failed"]) or "none") + ". Not run: " + ("; ".join(a5["not_run"]) or "none") + ".", "",
+           "| Req. | Requirement | Units | r1 value | Limit | Margin | Verdict | Evidence class |", "|---|---|---|---|---|---|---|---|"]
+    out += [f"| {r['requirement_id']} | {r['requirement']} | {r['units']} | {cell(r['value'])} | {cell(r['limit'])} | {cell(r['margin'])} | "
+            f"{r['verdict']} | {r['evidence_class']} |" for r in a5["rows"]]
+    return out
+
+
+def actions():
+    """The independent review's actions A-1 to A-8: (id, what, state, record or reason)."""
+    F = facts()
+    a5 = load("a5")
+    v = F["held"]
+    sm = lambda x: f"{f(x['static_margin']['full'], '.4f')} / {f(x['static_margin']['empty'], '.4f')}"
+    pt = pytest_record(PYTEST_ACTIONS)
+    return [
+        ("A-1", "Rule on F-1; first one recorded run of gate 4's own inside test at exactly the required clearance on r1",
+         "**the run: closed. The ruling: open, the owner's (GC-1)**",
+         f"{tick('a1')}: inside at exactly {f(F['clearance_required_in'], '.1f')} in for both main-wheel boxes: {json.dumps(F['a1']['all_inside_at_required'])}; "
+         f"refined clearance {f(F['a1']['refined_clearance_in'], '.4f')} in; same loft as the re-run: {F['a1_same_loft']['verdict']}. "
+         f"The overturn row stays a miss of {f(F['overturn_deg'] - F['overturn_limit_deg'], '.4f')} deg"),
+        ("A-2", "Confirm or change PD-1 to PD-30 and answer O-1 to O-3", "**open: the owner's**", "not among the actions approved on 2026-11-30 (GC-10)"),
+        ("A-3", "Decide whether CD0 gets a band", "**open: the owner's**", "not among the actions approved on 2026-11-30 (GC-2)"),
+        ("A-4", "Record the static margin by the independent neutral point at r1's recorded wing position, and say that P4's route re-places the wing",
+         "**closed**", f"{tick('a4a6')} `cases.recorded_position.variants.fuselage_only`: {sm(v['fuselage_only'])}, R13 {v['fuselage_only']['R13_verdict']}. Sections 1 and 2"),
+        ("A-5", "The compliance matrix on r1 with a margin and an evidence class per row, with R3 and R11", "**closed, with R3's procedure not run on r1**",
+         f"{tick('a5')}: {len(a5['rows'])} rows, {len(a5['blank_cells'])} blank cells, {len(a5['failed'])} failed as recorded. Section 2"),
+        ("A-6", "Record the forward sponsons' term in the neutral point; state the sensor masking and the missing yaw check as accepted limits",
+         "**the pitch term: closed. The masking and the yaw check: not run; accepting them as limits is the owner's (GC-9)**",
+         f"{tick('a4a6')}: with the term {sm(v['with_sponsons_3_7'])} by (3.7), {sm(v['with_sponsons_3_7_and_3_10'])} by (3.7) and (3.10), "
+         f"R13 {v['with_sponsons_3_7']['R13_verdict']} and {v['with_sponsons_3_7_and_3_10']['R13_verdict']}; `not_run` gives the two reasons"),
+        ("A-7", "Open Raymer p. 368-369 and confirm the two rows of Table 14.4 (F-2)", "**open**", "not among the actions approved on 2026-11-30 (GC-8)"),
+        ("A-8", "Corrections E-1 to E-6", "**closed**",
+         "E-1: the clearance wording (\"In short\", section 4). E-2: the wing position and the placement (sections 1, 2 and 4). E-3: the reach measured from "
+         "the loft's wing (section 1). E-4: the lofted sponson beside Stage 1's box (section 1). E-5: "
+         f"`{REQUIREMENT_R1}` written again by its generator from its unchanged record, and {tick('gatea')} made again with its notes written for r1. "
+         "E-6: the four statements in \"In short\""),
+        ("after", "A recorded test run after the actions", "**made**" if pt else "**not yet made**",
+         (f"`{PYTEST_ACTIONS}`: at commit `{pt['commit'][:7]}`, {pt['passed']} passed, {pt['xfailed']} xfailed, {pt['failures']} failed, {pt['errors']} errors, "
+          f"{pt['skipped']} skipped, exit {pt['exit']}") if pt else f"no record under `{PYTEST_ACTIONS}`"),
+    ]
+
+
+def action_lines():
+    return ["| # | Action | State | Record or reason |", "|---|---|---|---|"] + [f"| {a} | {what} | {state} | {where} |" for a, what, state, where in actions()]
 
 
 def review_block():
@@ -381,7 +519,9 @@ def review_block():
             "Their own reports still carry the line \"Not yet Fable-reviewed\": they are generated from records made before the "
             "review and were left as generated (review F-13). This report is where the review is cited.",
             "- The review left four must-fix findings. F-4 (the r1 report named one comparison of gate 3) was fixed in the review. "
-            "F-1, F-2 and F-3 are open and go to the owner as Gate C items GC-1, GC-8 and GC-9."]
+            "F-1, F-2 and F-3 are open and go to the owner as Gate C items GC-1, GC-8 and GC-9.",
+            f"- The independent Gate C review of the same day (`{INDEPENDENT}`) recommends \"pass with actions\" and lists actions A-1 to A-8, "
+            "findings N-1 to N-8 and report errors E-1 to E-6. Section 12 gives the state of each action."]
 
 
 def report_text():
@@ -402,6 +542,9 @@ def report_text():
     w("")
     w(f"**This report does not decide Gate C.** The brief for the gate, with its checklist and the decisions put to the owner, is `{GATEC}`.")
     w("")
+    w(f"Generated again after the independent Gate C review of 2026-11-30 (`{INDEPENDENT}`), with the records of its actions A-1, A-4, A-5 and A-6 "
+      "and its corrections E-1 to E-6. r1 is unchanged. Section 12 gives the state of each action.")
+    w("")
     w("## In short")
     w("")
     w(f"- **r1 is the design at the end of preliminary design**: `{R1}`. W/S {f(d1['W_S'], 'g')}, A {f(d1['A'], 'g')}, one "
@@ -416,9 +559,9 @@ def report_text():
     w(f"- **The guarantee is at its target, not above it.** r1 is sized to a guarantee horizon of 1.05 (ruling B-2b), so "
       f"{f(hh['R5_guarantee'], '.4f')} is the target met. With the parasite drag held 10 % higher, a labelled sensitivity and not an accepted band, "
       f"the R5 guarantee is **{f(F['cd0_plus']['R5_guarantee'], '.4f')}**, below 1 ({tick('cd0')}).")
-    w(f"- **Two rows re-run on r1 fail by the convergence tolerance and are reported as failed**: P3's gate 4 at the main-wheel boxes "
-      f"({f(F['clearance_in'], '.4f')} in of clearance against {f(F['clearance_required_in'], '.1f')} in) and P4's overturn row "
-      f"({f(F['overturn_deg'], '.4f')} deg against {f(F['overturn_limit_deg'], 'g')} deg). The chosen sponson was eligible in P9b only "
+    w(f"- **Two rows re-run on r1 are recorded as failed and are reported as failed**: P3's gate 4 at the main-wheel boxes and P4's overturn row. "
+      f"The overturn angle is {f(F['overturn_deg'], '.4f')} deg against {f(F['overturn_limit_deg'], 'g')} deg: a computed angle, "
+      f"{f(F['overturn_deg'] - F['overturn_limit_deg'], '.4f')} deg over. " + clearance_words(F) + " The chosen sponson was eligible in P9b only "
       "through its criterion's \"at its limit\" clause. Review finding F-1; by ruling PD-30 no fourth pass was made and the owner decides at Gate C (GC-1).")
     v5 = F["p6"][5]
     w(f"- **One package failed its validation**: P6, the blade-element propeller ({v5['n_inside']} of {v5['n_judged']} points). "
@@ -426,12 +569,15 @@ def report_text():
     w("- **P5, P7, P8, P9 and P9b were b" + REVIEWED[1:] + ". Section 6.")
     w(f"- **Not run**: the weight cost of P5's row 4 on r1; P3's gate 7 and row 10 on r1; a successful P6 validation; the SU2 polars; "
       "and the items of section 10.")
+    w("- **What r1 is not.** It has no three-dimensional flow solution, no structure beyond the wing spar, no control law, and no maker's "
+      "engine or propeller data (section 10).")
     w("")
     # ---- 1
     w("## 1. The aircraft of r1")
     w("")
     w(f"Records: r1 {tick('r1')} (ledger `{R1}ledger.yaml`, a copy of `data/task12/ledger_r1b.yaml`); r0 {tick('r0')}. Horizons: "
-      f"{tick('robustness')} and {tick('r0_info')}. Static margin and ballast: {tick('reruns')}, {tick('p4')}, {tick('p4b')}.")
+      f"{tick('robustness')} and {tick('r0_info')}. Static margin and ballast: {tick('reruns')}, {tick('a4a6')}, {tick('p4')}, {tick('p4b')}. "
+      f"Lofted sponsons: {tick('reruns')} `p3.loft`, {tick('p3')} `loft.ellipsoids`.")
     w("")
     W.extend(aircraft_table(d0, d1, F))
     w("")
@@ -472,9 +618,11 @@ def report_text():
         w("")
     lf = rr["p3"]["loft"]
     w(f"On the loft ({tick('reruns')} `p3.loft`, arithmetic on its values): each sponson is an ellipsoid from {f(F['sponson_nose_ft'], '.2f')} ft "
-      f"to {f(F['sponson_tail_ft'], '.2f')} ft from the nose, {f(F['sponson_y_ft'], '.2f')} ft off the centre line. The wing's root leading edge on "
-      f"P4's route is at {f(F['wing_le_ft'], '.2f')} ft, so the sponsons reach {f(F['wing_le_ft'] - F['sponson_nose_ft'], '.1f')} ft ahead of it; "
-      f"the sensor turret's box spans {f(F['turret_x_ft'][0], '.2f')} to {f(F['turret_x_ft'][1], '.2f')} ft on the centre line, so the sponson noses begin "
+      f"to {f(F['sponson_tail_ft'], '.2f')} ft from the nose, {f(F['sponson_y_ft'], '.2f')} ft off the centre line. The loft's wing is the record's: "
+      f"its root leading edge is at {f(F['wing_le_loft_ft'], '.2f')} ft, so on the loft the sponsons reach "
+      f"{f(F['wing_le_loft_ft'] - F['sponson_nose_ft'], '.2f')} ft ahead of it. (P4's route re-places the wing to {f(F['wing_le_ft'], '.2f')} ft; "
+      "that layout is not the loft's, section 2.) "
+      f"The sensor turret's box spans {f(F['turret_x_ft'][0], '.2f')} to {f(F['turret_x_ft'][1], '.2f')} ft on the centre line, so the sponson noses begin "
       f"{f(F['sponson_nose_ft'] - F['turret_x_ft'][1], '.1f')} ft behind it; the payload bay's centroid is at {f(F['payload_x_ft'], '.2f')} ft. "
       f"The propeller plane is at {f(lf['propeller_plane_x_ft'], '.2f')} ft. Review finding F-3 is about this (section 6). "
       "The arrangement drawing shows the main-gear boxes but not the sponsons' outline round them.")
@@ -499,14 +647,20 @@ def report_text():
       + ". Evidence class: a robustness study of the same model.")
     w(f"- **R13 by P4's route** (Multhopp's fuselage term on the loft, partly independent of Stage 1; {tick('reruns')} `p4`): static margin "
       f"{f(F['sm']['full'], '.4f')} with full fuel and {f(F['sm']['empty'], '.4f')} with none, inside 0.05 to 0.15: "
-      f"**{rr['p4']['rows']['row1_R13']}**. At the ends of the empty-weight band and with the gear down (reported, no verdict): "
+      f"**{rr['p4']['rows']['row1_R13']}**. **That route re-places the wing**: it moves the root leading edge to {f(rr['p4']['x_le_p4_ft'], '.3f')} ft, "
+      f"{f(-rr['p4']['wing_p4_minus_stage1_ft'], '.3f')} ft ahead of the {f(F['wing_le_loft_ft'], '.3f')} ft of r1's record and loft, until the mean of the "
+      f"two margins is {f(0.5 * sum(F['a4']['R13_band']), '.2f')}, the middle of R13's band. So the mean is fixed by placement, and the row can fail only "
+      "through the spread between full and empty. At the ends of the empty-weight band and with the gear down (reported, no verdict): "
       + "; ".join(f"{k.replace('_', ' ').replace('/', ', ')}: {f(v['sm_full'], '.4f')} / {f(v['sm_empty'], '.4f')}"
                   for k, v in rr["p4"]["row1"].items() if isinstance(v, dict) and "sm_full" in v and k != "gear_up/empty_weight_x1") + ".")
+    W.extend(held_wing_lines(F))
     w(f"- **R9 with a second source and the negative manoeuvre** (P5 on r1, {tick('reruns')} `p5`): "
       + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"]) + f"; row 4 {rr['p5']['row4']['verdict']}.")
     w(f"- **R18** as an envelope-protection requirement on r1: `{REQUIREMENT_R1}` (section 4).")
-    w("- **R3 and R11**, and a margin and an evidence class per row: P1's compliance matrix has them for r0 "
-      f"({tick('p1')} `compliance`). That matrix was not made again on r1.")
+    w("- **R3 and R11**, and a margin and an evidence class per row: the compliance matrix on r1 below (action A-5). P1's matrix on r0 is "
+      f"{tick('p1')} `compliance`.")
+    w("")
+    W.extend(matrix_lines())
     w("")
     # ---- 3
     w("## 3. The packages: acceptance rows and verdicts")
@@ -566,13 +720,16 @@ def report_text():
     w("| P3's gates on r1's loft | " + ", ".join(f"gate {k} {g[k]['verdict']}" + (f" ({', '.join(g[k]['failing'])})" if k in ("3", "8") and g[k]["failing"] else "")
                                                 for k in sorted(g, key=int))
       + f". Gate 3 as recorded compares the loft with Stage 1's (7.11)/(7.12) areas; against r1's own drag build-up, which takes the loft's areas, "
-      f"it is **{g['3']['verdict_against_r1_build_up']}** (the comparison Gate C item C2 allows). Gate 4 fails only at the two main-wheel boxes, "
-      f"by {f(F['clearance_required_in'] - F['clearance_in'], '.4f')} in. Gate 8 (OpenVSP's wetted areas, within 2 %) fails on {', '.join(g['8']['failing'])}; at P3 on r0 it failed on "
+      f"it is **{g['3']['verdict_against_r1_build_up']}** (the comparison Gate C item C2 allows). Gate 4 fails only at the two main-wheel boxes. "
+      + clearance_words(F) + f" Gate 8 (OpenVSP's wetted areas, within 2 %) fails on {', '.join(g['8']['failing'])}; at P3 on r0 it failed on "
       f"{', '.join(load('p3')['gates']['8']['failing'])}. The disagreement was not resolved | {tick('reruns')} `p3` |")
     w("| P4's route | " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in rr["p4"]["rows"].items())
       + f". The overturn row is {f(F['overturn_deg'], '.4f')} deg against {f(F['overturn_limit_deg'], 'g')}. Tail lift at rotation "
       f"{f(rr['p4']['rotation']['used_of_limit'], '.3f')} of its limit; nose-wheel load {f(rr['p4']['envelope']['payload_on']['nose_load_min'], '.3f')} to "
-      f"{f(rr['p4']['envelope']['payload_on']['nose_load_max'], '.3f')} over the {rr['p4']['envelope']['payload_on']['loadings']} payload-on loadings | {tick('reruns')} `p4` |")
+      f"{f(rr['p4']['envelope']['payload_on']['nose_load_max'], '.3f')} over the {rr['p4']['envelope']['payload_on']['loadings']} payload-on loadings. "
+      f"These are for the wing and wheels as P4's route places them (root leading edge {f(rr['p4']['x_le_p4_ft'], '.3f')} ft, main wheels {f(rr['p4']['x_main_p4_ft'], '.3f')} ft), "
+      f"not as r1's record and loft have them ({f(rr['p4']['x_le_stage1_ft'], '.3f')} ft and {f(rr['p4']['x_main_stage1_ft'], '.3f')} ft); "
+      f"the static margin at the record's position is in section 2 (action A-4) | {tick('reruns')} `p4`, {tick('a4a6')} |")
     w("| P5's rows | " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"])
       + f"; row 4 {rr['p5']['row4']['verdict']}: largest load factor at V_C or V_D {f(F['o2_n_r1'], '.3f')} with the second text's gust speeds, "
       f"{f(F['held_n_r1'], '.3f')} with the gust held at 30 ft/s; weight cost: {F['o2_cost_r1']} | {tick('reruns')} `p5` |")
@@ -594,7 +751,7 @@ def report_text():
       + f", explained there under rulings G-2 and B-5) | {tick('stage3')}, `{GATE_B_PERF}` |")
     w(f"| Gate A's items A1 to A12 | values read on r1; the verdicts are left to the Gate C reviewer | {tick('gatea')} |")
     w("")
-    w("Not repeated on r1: P1 (the Stage 1 package), P2 (its section values are inputs of r1), P6 (failed its validation), P3's gate 7 and row 10, "
+    w("Not repeated on r1: P1 (the Stage 1 package; its compliance matrix was made on r1 by action A-5, section 2), P2 (its section values are inputs of r1), P6 (failed its validation), P3's gate 7 and row 10, "
       "VSPAERO, and the weight cost of P5's row 4.")
     w("")
     # ---- 5
@@ -633,10 +790,12 @@ def report_text():
       f"{f(load('study')['results']['c3_best_climbing']['lightest_8h']['fit']['clearance_in'], '.4f')} in and its overturn angle "
       f"{f(load('study')['results']['c3_best_climbing']['lightest_8h']['ground']['overturn_max_deg'], '.4f')} deg. r1 carries the same two misses "
       f"({f(F['clearance_in'], '.4f')} in, {f(F['overturn_deg'], '.4f')} deg). By the plain gates c1 would have been chosen "
-      f"(climbing h {f(F['c1_h'], '.4f')} against {f(F['c3_h'], '.4f')}) | **open: GC-1.** Dated note on PD-29 made in PD-30. No fourth pass (PD-30) |")
+      f"(climbing h {f(F['c1_h'], '.4f')} against {f(F['c3_h'], '.4f')}) | **open: GC-1.** Dated note on PD-29 made in PD-30. No fourth pass (PD-30). "
+      "Action A-1 recorded the gate's own test at the required clearance on r1 (\"In short\" and section 12); it does not rule |")
     w("| F-2 | Raymer Table 14.4 (P7's material values) is not verified against the printed page | **open: GC-8** |")
     w("| F-3 | The forward sponsons: their term is not in P4's neutral point, their noses begin just behind the sensor turret and to each side of it, and "
-      "directional stability is unchecked | **open: GC-9** |")
+      "directional stability is unchecked | the pitch term is recorded (action A-6, section 2) and R13's verdict does not change with it. "
+      "The sensor masking and directional stability were not run: **open: GC-9** |")
     w("| F-4 | The r1 report said \"gate 3 pass\" without naming the comparison | fixed in the review (commit `ed0b7bd`) |")
     w(f"| F-5 | The sponson's drag gain rests on one empirical form-factor formula, Raymer (12.31), and r1 fails the guarantee with 10 % more parasite drag "
       f"({f(F['cd0_plus']['R5_guarantee'], '.4f')}) | owner information: GC-2 |")
@@ -696,7 +855,8 @@ def report_text():
     w("- **The structure.** Only the wing spar is sized, with typical material values and a judged knock-down, from a table not checked against its page (F-2). "
       "Nothing is known of the sponsons' structure, doors and retraction, of the shaft, its bearings and critical speed, or of the tail cone that carries the tails (PD-9, PD-21, PD-29).")
     w("- **Stability and control beyond static pitch.** No lateral-directional analysis, no dynamics, no control law (PD-11). "
-      "The sponsons' pitch term, their effect in yaw and their masking of the sensor are unchecked (F-3).")
+      "The sponsons' pitch term is an estimate by Multhopp's method for nacelles, without the fuselage's cross-flow on them (action A-6); "
+      "their effect in yaw and their masking of the sensor are unchecked (F-3).")
     w("- **The section at the loiter's Reynolds number.** The measured data stop above the stall Reynolds number at altitude, and the SU2 polars were not run (P2 finding 4, F-8).")
     w("- **The payload.** A weight at an assumed density (PD-12), and no field of regard is required of the sensor (R1 to R19 have no such clause).")
     w("- **Flight with the payload off.** It needs ballast and is an operating limit, not a sized case (PD-13; GC-5).")
@@ -709,8 +869,15 @@ def report_text():
     for k, v in REC.items():
         w(f"| {k} | `{v}` |")
     w("")
-    w(f"Words: `{DISPOSITIONS}`. Review: `{REVIEW}`. Decisions: `{DECISIONS}` section 9. Generator: `prelim/p10_report.py`; "
-      "test: `tests/task12_pd/test_p10_report.py`.")
+    w(f"Words: `{DISPOSITIONS}`. Reviews: `{REVIEW}`, `{INDEPENDENT}`. Decisions: `{DECISIONS}` section 9. Generator: `prelim/p10_report.py`; "
+      "test: `tests/task12_pd/test_p10_report.py`. The actions' runs: `prelim/gatec_actions.py`; test: `tests/task12_pd/test_gatec_actions.py`.")
+    w("")
+    w("## 12. Actions of the independent Gate C review")
+    w("")
+    w(f"Review: `{INDEPENDENT}`, section 1. The owner approved A-1 (its run), A-4, A-5, A-6 and A-8 on 2026-11-30. Each run started from a clean "
+      "committed tree. No action changed r1, a gate's verdict or an earlier number.")
+    w("")
+    W.extend(action_lines())
     return "\n".join(W) + "\n"
 
 
@@ -730,25 +897,39 @@ def checklist():
     bay = g["4"]["payload_bay"]
     d1 = F["d1"]
     C = []
-    C.append(("C1", "Every requirement R1 to R19 traces to a number in r1 with its margin and its evidence class.", "no, in part",
-              f"Numbers: yes for the rows Stage 1 writes ({len(comp['rows'])} rows on r1, {n_fail} fail; {tick('compliance')}), for the robust halves of R5 and R7 "
-              f"({tick('robustness')}), for R13 by P4's route and for R18 as a requirement. Margin and evidence class per row, and the rows for R3 and R11: "
-              f"only in P1's matrix, which was made on r0 and not again on r1 ({tick('p1')})."))
+    a5 = load("a5")
+    held = F["held"]
+    sm = lambda x: f"{f(x['static_margin']['full'], '.4f')} / {f(x['static_margin']['empty'], '.4f')}"
+    C.append(("C1", "Every requirement R1 to R19 traces to a number in r1 with its margin and its evidence class.",
+              "yes, with R3's procedure not run on r1" if not a5["blank_cells"] and not a5["requirements_missing"] else "no, in part",
+              f"The compliance matrix on r1 (Gate C action A-5, {tick('a5')}; report section 2): {len(a5['rows'])} rows, each with its value, limit, margin and "
+              f"evidence class; blank cells: {len(a5['blank_cells'])}; requirements without a row: {', '.join(a5['requirements_missing']) or 'none'}. "
+              f"Stage 1's {len(comp['rows'])} rows on r1: {n_fail} fail ({tick('compliance')}). Rows that fail in the matrix, as their records have them: "
+              + ("; ".join(a5["failed"]) or "none") + ". Not run on r1: R3's rubber-engine design (r1's ledger takes the integrated climb, which needs an engine table); "
+              f"its row quotes P1's value on r0 ({tick('p1')}). R6 is not tested: the sources hold no altitude or relight limit for the engine (R-f)."))
     C.append(("C2", "The loft is watertight and passes its gates. The wetted areas agree with the drag build-up within tolerance, or the build-up was re-run with the loft's areas. "
               "The tanks hold the fuel, the bay holds the payload volume of PD-12, the engine and the retracted gear fit.", "no",
               f"Watertight: gate 1 {g['1']['verdict']}. Wetted areas: the build-up was re-run with the loft's areas (gate 3 against r1's build-up "
               f"{g['3']['verdict_against_r1_build_up']}; against Stage 1's areas {g['3']['verdict']}). Tanks: {f(tank['usable_ft3'], '.1f')} ft^3 usable against "
               f"{f(tank['needed_ft3'], '.1f')} ft^3 needed ({tank['verdict']}). Payload bay: {f(bay['bay_ft3'], '.2f')} ft^3 against {f(bay['needed_ft3'], '.2f')} ft^3 ({bay['verdict']}). "
               f"Engine box: {g['4']['boxes']['engine']['verdict']}. **Retracted main gear: gate 4 {g['4']['verdict']}**, the wheel boxes have {f(F['clearance_in'], '.4f')} in "
-              f"of clearance against {f(F['clearance_required_in'], '.1f')} in (GC-1). Gate 8 (OpenVSP) {g['8']['verdict']} on {', '.join(g['8']['failing'])}, unresolved since P3. "
+              f"of clearance against {f(F['clearance_required_in'], '.1f')} in as the gate records it, the lower end of a bracket to {f(F['a1']['gate_bracket_in'][1], '.4f')} in. "
+              f"Gate C action A-1, the gate's own inside test at exactly {f(F['clearance_required_in'], '.1f')} in: both wheel boxes inside: "
+              f"{json.dumps(F['a1']['all_inside_at_required'])}; refined clearance {f(F['a1']['refined_clearance_in'], '.4f')} in ({tick('a1')}). The recorded verdict stands "
+              f"until the owner rules (GC-1). Gate 8 (OpenVSP) {g['8']['verdict']} on {', '.join(g['8']['failing'])}, unresolved since P3. "
               f"Gates 7 and 10 were not run on r1. {tick('reruns')} `p3`."))
     C.append(("C3", "The CG stays inside its envelope for every loading. R13 holds with a fuselage-inclusive neutral point from a route independent of (16.22), or the wing was moved and the check repeated.",
               "yes with the payload on; no with it off",
               f"Payload on: {rr['p4']['envelope']['payload_on']['outside_envelope']} of {rr['p4']['envelope']['payload_on']['loadings']} loadings outside. "
               f"Payload off without ballast: {F['off_outside']} of {F['off_loadings']} outside; with {f(F['ballast_r1'], '.0f')} lb of ballast at the payload station: "
               f"{rr['p4']['ballast']['with_that_ballast']['outside_envelope']} (GC-5). R13 by Multhopp's route, the wing placed by P4's rule: "
-              f"{f(F['sm']['full'], '.4f')} / {f(F['sm']['empty'], '.4f')}, {rr['p4']['rows']['row1_R13']}. Open: the sponsons' term is not in the integral (GC-9). "
-              f"{tick('reruns')} `p4`."))
+              f"{f(F['sm']['full'], '.4f')} / {f(F['sm']['empty'], '.4f')}, {rr['p4']['rows']['row1_R13']}; that route moves the wing {f(-rr['p4']['wing_p4_minus_stage1_ft'], '.3f')} ft "
+              f"ahead of r1's record and loft, and the mean of the two margins is fixed by the placement. With the wing held at the record's position (action A-4): "
+              f"{sm(held['fuselage_only'])}, {held['fuselage_only']['R13_verdict']}, {held['fuselage_only']['payload_on']['outside_envelope']} of "
+              f"{held['fuselage_only']['payload_on']['loadings']} payload-on loadings outside. With the forward sponsons' term by Multhopp's method for nacelles (action A-6): "
+              f"{sm(held['with_sponsons_3_7'])} by (3.7), {held['with_sponsons_3_7']['R13_verdict']}; {sm(held['with_sponsons_3_7_and_3_10'])} by (3.7) and (3.10), "
+              f"{held['with_sponsons_3_7_and_3_10']['R13_verdict']}. Still open: the sensor masking and directional stability (GC-9). "
+              f"{tick('reruns')} `p4`, {tick('a4a6')}."))
     C.append(("C4", "The V-n diagram includes the negative manoeuvre and a gust check by a second source. Under the ruled rule no point passes a limit. "
               "The second source's own gust speeds are reported with their weight cost.", "yes, with the weight cost on r0 only",
               f"P5 on r1: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"])
@@ -816,6 +997,8 @@ def owner_items():
         f"**The same in P9b.** The chosen candidate c3 fails the same two gates on its last lightest design ({f(c3['fit']['clearance_in'], '.5f')} in, {f(c3['ground']['overturn_max_deg'], '.5f')} deg) "
         f"and was eligible only through the criterion's \"at its limit\" clause. By the plain gates c1 would have been chosen: its lightest design climbs at corner C2 up to h "
         f"{f(F['c1_h'], '.4f')}, c3's up to {f(F['c3_h'], '.4f')} ({tick('study')}). The clause was in the code before the recorded run (review section 4). Dated note on PD-29: PD-30.",
+        "**Action A-1 of the independent review (recorded).** " + clearance_words(F) + " The overturn row is different: its value is a computed angle, "
+        f"{f(F['overturn_deg'] - F['overturn_limit_deg'], '.4f')} deg over the limit, and no run changes that.",
         "**Option (a): accept.** Rule that PD-26's convergence tolerance covers P3's gate 4 and P4's overturn row on r1. r1 stands as recorded. Gate C's pass criterion "
         "(\"inside its tolerance or explained and carried by a ruling\") is then met for these two rows by that ruling.",
         "**Option (b): a fourth pass.** Lift PD-26's limit of three passes for one pass with the length and track factor measured on r1. The review estimates the sponson grows by about 0.1 in "
@@ -823,6 +1006,9 @@ def owner_items():
         "the checks and both reports. The review puts that at several hours of compute.",
         "**The review's view.** It judges the clause reasonable engineering and the choice of c3 physically right, and asks for the ruling or the pass. It also proposes, for any future re-size, "
         "to size with the measured value plus the tolerance so that a converged design passes its own gate; that rule was not made.",
+        f"**What A-1 adds to the options.** The independent review (`{INDEPENDENT}`, action A-1 and row D-1) advises option (a), with no fourth pass, after this run, "
+        "and says of the run that it \"may close the fit row outright\". If the owner takes the run as closing the fit row, only the overturn row needs the "
+        "tolerance ruling of option (a). That is the owner's to say; this document does not.",
         "**Until decided:** both rows stay reported as failed (PD-30)."]))
     items.append(("GC-2", "A band for CD0", [
         f"**What.** The robustness study has no band on the parasite drag. On r1 the R5 guarantee horizon is {f(hh['R5_guarantee'], '.4f')}; with the parasite drag held 10 % higher through the "
@@ -891,20 +1077,32 @@ def owner_items():
         "**Asked of the owner.** Open the book at Table 14.4 and confirm the two rows, or let a session that has the PDF do it. Until then P7's report keeps its \"page check open\" paragraph."]))
     items.append(("GC-9", "Review finding F-3: three checks missing on the forward sponsons", [
         f"**What.** r1's sponsons run from {f(F['sponson_nose_ft'], '.2f')} ft to {f(F['sponson_tail_ft'], '.2f')} ft from the nose, {f(F['sponson_y_ft'], '.2f')} ft off the centre line; "
-        f"the wing's root leading edge is at {f(F['wing_le_ft'], '.2f')} ft, the sensor turret's box spans {f(F['turret_x_ft'][0], '.2f')} to {f(F['turret_x_ft'][1], '.2f')} ft "
+        f"the root leading edge of the loft's wing is at {f(F['wing_le_loft_ft'], '.2f')} ft (the sponsons reach {f(F['wing_le_loft_ft'] - F['sponson_nose_ft'], '.2f')} ft "
+        f"ahead of it; P4's route re-places the wing to {f(F['wing_le_ft'], '.2f')} ft), the sensor turret's box spans {f(F['turret_x_ft'][0], '.2f')} to {f(F['turret_x_ft'][1], '.2f')} ft "
         f"and the payload bay's centroid is at {f(F['payload_x_ft'], '.2f')} ft (arithmetic on {tick('reruns')} `p3.loft`, `p3.gates.4`, `p4`). "
-        "Three consequences have no check:",
-        f"1. **Pitch.** A body ahead of the wing is destabilising. P4's Multhopp integral covers the fuselage only. r1's static margins on that route are {f(F['sm']['full'], '.4f')} and "
-        f"{f(F['sm']['empty'], '.4f')} in a band of 0.05 to 0.15. The review sized the missing term with an unrecorded probe and expects no change of the R13 verdict; a probe is not a result.",
+        "Of three consequences one now has a recorded estimate and two have no check:",
+        f"1. **Pitch (recorded, action A-6).** A body ahead of the wing is destabilising. P4's Multhopp integral covers the fuselage only. The sponsons' term was added by the "
+        f"same report's method for nacelles ({tick('a4a6')}). With the wing at r1's recorded position the static margin full / empty is "
+        f"{f(F['held']['fuselage_only']['static_margin']['full'], '.4f')} / {f(F['held']['fuselage_only']['static_margin']['empty'], '.4f')} without the term, "
+        f"{f(F['held']['with_sponsons_3_7']['static_margin']['full'], '.4f')} / {f(F['held']['with_sponsons_3_7']['static_margin']['empty'], '.4f')} with (3.7) and "
+        f"{f(F['held']['with_sponsons_3_7_and_3_10']['static_margin']['full'], '.4f')} / {f(F['held']['with_sponsons_3_7_and_3_10']['static_margin']['empty'], '.4f')} with (3.7) "
+        f"and the order-of-magnitude wing term (3.10); on P4's route {f(F['route']['with_sponsons_3_7_and_3_10']['static_margin']['full'], '.4f')} / "
+        f"{f(F['route']['with_sponsons_3_7_and_3_10']['static_margin']['empty'], '.4f')} with both. R13's verdict is "
+        f"{F['held']['with_sponsons_3_7_and_3_10']['R13_verdict']} in each case (band 0.05 to 0.15). Not in the estimate: the increase of the sponsons' moment by the "
+        "fuselage's cross-flow, which the report names without a factor. The payload-off ballast by P4b's rule rises with the term: "
+        f"{f(F['route']['fuselage_only']['ballast']['ballast_every_loading_lb'], '.0f')} lb without it, "
+        f"{f(F['route']['with_sponsons_3_7']['ballast']['ballast_every_loading_lb'], '.0f')} lb and "
+        f"{f(F['route']['with_sponsons_3_7_and_3_10']['ballast']['ballast_every_loading_lb'], '.0f')} lb with it on P4's route (GC-5's number is the first).",
         f"2. **The sensor.** The sponson noses begin {f(F['sponson_nose_ft'] - F['turret_x_ft'][1], '.1f')} ft behind the turret's box and {f(F['sponson_y_ft'], '.1f')} ft out on each side "
         "(the review says \"at the sensor turret's station\"; the record puts them just behind it). They will mask part of the turret's view to the side and rear. "
         "How much was not computed. R1 to R19 state no field of regard.",
         "3. **Yaw.** Side area ahead of the centre of gravity reduces directional stability. PD-11 excludes lateral-directional analysis; nothing was computed.",
         "**Also noted by the review:** the sponson's weight is a fairing's weight per area, and a pod this far ahead of the wing that also takes landing loads will weigh more.",
-        "**Options.** (a) Accept the sponsons with the three points stated as open. (b) Ask for the pitch term to be added to P4's route and recorded (a small run on r1; the other two stay stated). "
+        "**Options.** (a) Accept the sponsons with the pitch term as estimated and the other two points stated as open. (b) Ask for more on the pitch term "
+        "(the fuselage's cross-flow on the sponsons has no factor in the source), or for the ballast of EP-9 to be restated with the term. "
         "(c) Ask for a shorter sponson: the review notes that shapes over a range of lengths climb almost equally in the P9b table, so a shorter one would cost little in the criterion; "
         "that is a new choice under PD-29 and a re-record. (d) GC-7's fixed gear removes the question.",
-        "**Default the work proceeded on:** none; the finding is today's."]))
+        "**Default the work proceeded on:** none; the finding is of 2026-11-30. EP-9 and GC-5 keep the ballast of the re-run."]))
     a2 = load("p2")["acceptance"][0]
     items.append(("GC-10", "Confirm or change the decisions, and the remaining owner items (checklist C13)", [
         f"**PD-1 to PD-30.** PD-22, PD-25, PD-28 and PD-30 are the owner's own rulings. The others are the agent's assumptions and stand in for rulings until confirmed or changed: "
@@ -935,15 +1133,21 @@ def gatec_text():
       "(a review agent given the report, the spec and the records, and not the working notes), and **it does not decide the gate: Éder does.** "
       "An independent reviewer can check each answer against the record named beside it.")
     w("")
+    w(f"**Generated again after the independent review.** That review is `{INDEPENDENT}` (2026-11-30): it recommends \"pass with actions\" and lists actions A-1 to A-8. "
+      "The owner approved A-1's run, A-4, A-5, A-6 and A-8; this brief now cites their records and carries the review's corrections. Section 8 gives the state of each action. "
+      "The answers below are still the records', and the gate is still the owner's.")
+    w("")
     w("## 1. In short")
     w("")
     w(f"- r1 (`{R1}`) passes P9's four acceptance rows: R5 guarantee horizon {f(hh['R5_guarantee'], '.4f')}, R7 {f(hh['R7'], '.4f')}, "
       f"{len(summ['acceptance'][1]['value']['failed'])} of {summ['acceptance'][1]['value']['rows']} compliance rows fail. The Fable review of 2026-11-30 confirms it (`{REVIEW}`).")
     C = checklist()
     w("- Checklist: " + "; ".join(f"{c[0]} {c[2]}" for c in C) + ".")
-    w("- Against the pass criterion (section 4): it is **not met as r1 stands without owner decisions**. Two acceptance rows on r1 fail by the convergence tolerance and need "
-      "a ruling or a fourth pass (GC-1); P6's validation failed and its package closed nothing. The robustness horizons are at least 1.")
+    w("- Against the pass criterion (section 4): it is **not met as r1 stands without owner decisions**. Two acceptance rows on r1 are recorded as failed and need "
+      "a ruling or a fourth pass (GC-1); for one of them, the gear fit, action A-1's recorded run finds the required clearance met, and the owner rules whether that closes it. "
+      "P6's validation failed and its package closed nothing. The robustness horizons are at least 1.")
     w("- Ten decisions are put to the owner (section 5). GC-1, GC-2, GC-4 and GC-7 can each change the aircraft.")
+    w("- Of the independent review's actions, A-4, A-5, A-8, the run of A-1 and the pitch term of A-6 are closed with records; A-2, A-3, A-7 and the rulings are open (section 8).")
     w("")
     w("## 2. Entry criteria")
     w("")
@@ -954,8 +1158,15 @@ def gatec_text():
     n_rows = sum(len(acceptance(k)) for _, _, k, _, _ in PACKAGES)
     w(f"| Every acceptance row has a verdict: pass, fail with its numbers, or not run with its reason | yes | {n_rows} rows in the packages' records, none blank (report section 3). "
       "The rows not run on r1 and the failed ones are in report section 10 |")
-    if pt:
-        w(f"| A recorded pytest report exists at the gate commit | yes | `{PYTEST}`: `{pt['command']}` at commit `{pt['commit'][:7]}` from a clean tree ({pt['tree_line']}): "
+    after = pytest_record(PYTEST_ACTIONS)
+    if after:
+        w(f"| A recorded pytest report exists at the gate commit | yes | `{PYTEST_ACTIONS}`: `{after['command']}` at commit `{after['commit'][:7]}` from a clean tree "
+          f"({after['tree_line']}): **{after['passed']} passed, {after['xfailed']} xfailed, {after['failures']} failed, {after['errors']} errors, {after['skipped']} skipped**, "
+          "exit " + f"{after['exit']}. That commit holds the code of the Gate C actions, their records, the report, its generator and this document as generated before the run; "
+          "the commits after it add only the test record, this document and the report generated again to cite it, and a status note in `handoff.md`. "
+          + (f"The earlier run of P10 is `{PYTEST}` (commit `{pt['commit'][:7]}`: {pt['passed']} passed, {pt['xfailed']} xfailed, {pt['skipped']} skipped)" if pt else "") + " |")
+    elif pt:
+        w(f"| A recorded pytest report exists at the gate commit | yes, at P10's commit; not yet after the Gate C actions | `{PYTEST}`: `{pt['command']}` at commit `{pt['commit'][:7]}` from a clean tree ({pt['tree_line']}): "
           f"**{pt['passed']} passed, {pt['xfailed']} xfailed, {pt['failures']} failed, {pt['errors']} errors, {pt['skipped']} skipped**, exit {pt['exit']}. "
           "That commit holds the report and its generator; the commits after it add only the test record, this document and a status note in `handoff.md`."
           + (f" {pt['skipped']} test was skipped in that run: the one that reads this document, which did not exist yet" if pt["skipped"] else "") + " |")
@@ -963,7 +1174,8 @@ def gatec_text():
         w(f"| A recorded pytest report exists at the gate commit | not yet | no record under `{PYTEST}` |")
     w("")
     w("**Reviewers.** The spec names an independent review agent and the owner. " + REVIEWED.replace("Built on", "P5, P7, P8, P9 and P9b were built on")
-      + ". That review covers those five packages and r1's numbers; it is not a Gate C review of the whole. P0 to P4b and P6 were built on Fable.")
+      + ". That review covers those five packages and r1's numbers; it is not a Gate C review of the whole. P0 to P4b and P6 were built on Fable. "
+      f"The independent Gate C review, by a review agent given the report, the spec and the records, is `{INDEPENDENT}`.")
     w("")
     w("## 3. Checklist C1 to C14")
     w("")
@@ -983,14 +1195,18 @@ def gatec_text():
     comp = load("compliance")
     w("| Clause | State on the records | What it waits for |")
     w("|---|---|---|")
-    w(f"| every requirement is met on r1 with its margin | {sum(r['verdict'] == 'fail' for r in comp['rows'])} compliance rows fail; R13 holds by P4's route; the margins per row exist for r0 only (C1) | "
-      "nothing blocks; the margin table on r1 was not made |")
-    w(f"| every acceptance row inside its tolerance or explained and carried by a ruling | not all. On r1: P3 gate 4 and P4's overturn row fail by the convergence tolerance, with no ruling; "
+    a5 = load("a5")
+    w(f"| every requirement is met on r1 with its margin | {sum(r['verdict'] == 'fail' for r in comp['rows'])} of Stage 1's compliance rows fail; R13 holds by P4's neutral point on P4's route, "
+      f"with the wing held at the record's position, and with the forward sponsons' term (C3); the margin per row is in the matrix on r1 ({len(a5['rows'])} rows, action A-5), "
+      f"where {len(a5['failed'])} rows fail as their records have them: the gear fit as gate 4 records it and the overturn row | GC-1 for those two rows |")
+    w(f"| every acceptance row inside its tolerance or explained and carried by a ruling | not all. On r1: P3 gate 4 and P4's overturn row are recorded as failed, with no ruling "
+      f"(action A-1's run finds the gear fit's required clearance met; the overturn row is {f(F['overturn_deg'] - F['overturn_limit_deg'], '.4f')} deg over); "
       f"P3 gate 8 fails on the sponsons, unresolved. On r0: P3's and P4's failed rows are what r1 answers; P6's validation failed and is explained, its numbers unused; "
       "the first P9 failed and was answered by P9b under PD-28 | GC-1 (a ruling or a fourth pass). The owner may also want a word on gate 8 and on P6 |")
     w(f"| the robustness horizons at R5 and R7 are at least 1 on r1 | yes: {f(hh['R5_guarantee'], '.4f')} and {f(hh['R7'], '.4f')} | GC-2 if a CD0 band is wanted |")
     w(f"| the loft is the single source of the areas and volumes the analysis uses | for drag, yes: r1's build-up takes the loft's wetted areas (gate 3 against r1's build-up "
-      f"{rr['p3']['gates']['3']['verdict_against_r1_build_up']}) and the tank volume is the loft's. For weights, no: they keep Stage 1's own areas by PD-26 item 3 | "
+      f"{rr['p3']['gates']['3']['verdict_against_r1_build_up']}) and the tank volume is the loft's. For weights, no: they keep Stage 1's own areas by PD-26 item 3. "
+      "And P4's route does not use the loft's wing and wheel stations: it re-places both (C3) | "
       "the owner's acceptance of PD-26 (GC-10) |")
     w("")
     w("**Outcomes the spec allows.** Pass: r1 with its loft is the design of record, and it is stated what it is not (no 3D flow solution, no structure beyond the spar, no control law, "
@@ -1019,6 +1235,12 @@ def gatec_text():
       "a spar sized from the bottom up, a stated envelope-protection requirement, and a robustness study at its target horizon. It is not a design with a flow solution, "
       "a structure, a propeller, a control law or maker's engine data, and three of its features (the forward sponsons, the shaft, the ballast) were introduced in this phase "
       "and are only partly checked. The report's section 10 lists what is still not known.")
+    w("")
+    w("## 8. Actions of the independent review")
+    w("")
+    w(f"`{INDEPENDENT}`, section 1. Each run started from a clean committed tree. No action changed r1, a gate's verdict or an earlier number.")
+    w("")
+    W.extend(action_lines())
     return "\n".join(W) + "\n"
 
 

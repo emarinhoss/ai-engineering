@@ -108,13 +108,93 @@ def test_a_failed_row_on_r1_is_reported_as_failed():
     F = rep.facts()
     text = rep.report_text()
     if F["clearance_in"] < F["clearance_required_in"] or F["overturn_deg"] > F["overturn_limit_deg"]:
-        assert "fail by the convergence tolerance and are reported as failed" in text
+        assert "are recorded as failed and are reported as failed" in text
         assert "GC-1" in text
 
 
 def test_every_pd_record_starts_clean_and_has_a_log():
     for r in rep.records_state():
         assert r["git_dirty"] is False and r["unchanged"] is not False and r["has_log"], r
+
+
+# ---- the independent Gate C review's actions and corrections (2026-11-30) ---------------------------------------------
+def test_the_actions_facts_are_the_records_values():
+    F = rep.facts()
+    a1, a4 = (json.loads((REPO / rep.REC[k]).read_text()) for k in ("a1", "a4a6"))
+    assert F["a1"] == a1["main_wheel_boxes"] and F["a1"]["gate_value_in"] == F["clearance_in"]
+    assert F["held"] == a4["cases"]["recorded_position"]["variants"] and F["route"] == a4["cases"]["p4_route"]["variants"]
+    assert F["wing_le_loft_ft"] == F["d1"]["layout"]["x_le"]
+    assert F["route"]["fuselage_only"]["static_margin"]["full"] == pytest.approx(F["sm"]["full"], abs=1e-9)
+
+
+def test_e1_the_clearance_is_stated_as_a_bracket_with_a1_s_result_and_no_shortfall_is_claimed():
+    F = rep.facts()
+    text = rep.report_text()
+    words = rep.clearance_words(F)
+    assert text.count(words) == 2 and words in rep.gatec_text()                      # "In short" and section 4; GC-1
+    assert f"{F['a1']['gate_bracket_in'][0]:.4f} to {F['a1']['gate_bracket_in'][1]:.4f} in" in words
+    assert ("every edge point of both main-wheel boxes is inside" in words) == F["a1"]["all_inside_at_required"]
+    assert "recorded verdict is not rewritten" in words and "the owner's ruling" in words
+    assert "main-wheel boxes, by " not in text                                       # the old sentence stated a shortfall
+
+
+def test_e2_the_report_says_where_the_wing_is_for_each_static_margin_and_that_the_mean_is_by_placement():
+    F = rep.facts()
+    text = rep.report_text()
+    rr = json.loads((REPO / rep.REC["reruns"]).read_text())["p4"]
+    assert "That route re-places the wing" in text and "the mean is fixed by placement" in text
+    assert f"{rr['x_le_p4_ft']:.3f} ft" in text and f"{F['wing_le_loft_ft']:.3f} ft" in text
+    v = F["held"]["fuselage_only"]["static_margin"]
+    assert f"{v['full']:.4f} / {v['empty']:.4f}" in text and F["held"]["fuselage_only"]["R13_verdict"] in ("pass", "fail")
+    for k in ("with_sponsons_3_7", "with_sponsons_3_7_and_3_10"):                   # A-6: both readings, each with its verdict
+        x = F["held"][k]
+        assert f"| {x['static_margin']['full']:.4f} / {x['static_margin']['empty']:.4f} | {x['R13_verdict']} |" in text
+
+
+def test_e3_e4_the_reach_is_from_the_loft_s_wing_and_the_lofted_sponson_is_given():
+    F = rep.facts()
+    text = rep.report_text()
+    assert f"on the loft the sponsons reach {F['wing_le_loft_ft'] - F['sponson_nose_ft']:.2f} ft ahead of it" in text
+    sp = json.loads((REPO / rep.REC["reruns"]).read_text())["p3"]["loft"]["sponson"]
+    assert "sponson as lofted, an ellipsoid" in text and " x ".join(f"{2 * sp[k]:.2f}" for k in ("a", "b", "c")) in text
+    assert "sponson in Stage 1's sizing, a box" in text
+
+
+def test_e6_in_short_says_what_r1_is_not():
+    text = rep.report_text()
+    short = text[text.index("## In short"):text.index("## 1. The aircraft of r1")]
+    for words in ("no three-dimensional flow solution", "no structure beyond the wing spar", "no control law", "no maker's engine or propeller data"):
+        assert words in short, words
+
+
+def test_the_matrix_in_the_report_is_the_a5_record_row_for_row():
+    a5 = json.loads((REPO / rep.REC["a5"]).read_text())
+    lines = rep.matrix_lines()
+    rows = [ln for ln in lines if ln.startswith("| R") and not ln.startswith("| Req.") or ln.startswith("| layout")]
+    assert len(rows) == len(a5["rows"])
+    for ln, r in zip(rows, a5["rows"]):
+        assert ln.startswith(f"| {r['requirement_id']} | {r['requirement']} |") and f"| {r['verdict']} | {r['evidence_class']} |" in ln
+
+
+def test_each_action_a1_to_a8_has_a_state_and_a_record_or_a_reason():
+    acts = rep.actions()
+    assert [a[0] for a in acts] == [f"A-{k}" for k in range(1, 9)] + ["after"]
+    for aid, what, state, where in acts:
+        assert what and state and where, aid
+        assert ("closed" in state or "open" in state or "made" in state), (aid, state)
+    by = {a[0]: a for a in acts}
+    for aid in ("A-2", "A-3", "A-7"):                    # not among the approved actions: open, never marked closed
+        assert "open" in by[aid][2] and "closed" not in by[aid][2]
+    for aid, key in (("A-1", "a1"), ("A-4", "a4a6"), ("A-5", "a5"), ("A-6", "a4a6")):
+        assert rep.REC[key] in by[aid][3] and (REPO / rep.REC[key]).exists()
+    assert "the owner's" in by["A-1"][2] and "not run" in by["A-6"][2]
+    table = "\n".join(rep.action_lines())
+    assert table in rep.report_text() and table in rep.gatec_text()
+
+
+def test_the_sponson_checks_that_were_not_run_are_listed_as_not_run():
+    whats = " | ".join(x[0] for x in rep.not_run())
+    assert "masking of the sensor turret" in whats and "Directional stability" in whats
 
 
 # ---- the committed documents ----------------------------------------------------------------------------------------
@@ -135,7 +215,7 @@ def test_the_gate_c_brief_is_generated_and_does_not_decide():
     text = GATEC.read_text()
     assert text == rep.gatec_text()
     assert "it does not decide the gate: Éder does" in text and "It is not the independent review the spec asks for" in text
-    pt = rep.pytest_record()
+    pt = rep.pytest_record(rep.PYTEST_ACTIONS) or rep.pytest_record()
     if pt:
         assert f"{pt['passed']} passed, {pt['xfailed']} xfailed, {pt['failures']} failed" in text
 
