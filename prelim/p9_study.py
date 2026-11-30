@@ -363,7 +363,7 @@ def cmd_cd0(out, design, log):
 
 
 # ---- P8 on r1 -----------------------------------------------------------------------------------------------------
-def cmd_p8(out, design, reruns_path, log):
+def cmd_p8(out, design, reruns_path, log, name="r1", status=None):
     """prelim/p8_envelope.py on r1: its records are r1's (the design, its ledger, P5's rows on r1 and P4's ballast on
     r1 from the re-run record); P0, P2b and P6 stay. Its own requirement and report text are written by p8_report."""
     from prelim import p8_envelope as p8
@@ -387,9 +387,10 @@ def cmd_p8(out, design, reruns_path, log):
         p8.run(out, log, c5=c5)
         from prelim import p8_report
         # baseline="r1": the text says r1 where P8's statements say r0 and names this record (Gate C review, E-5)
-        (out / "requirement_r1.md").write_text(p8_report.requirement_text(
-            out, baseline="r1", command="python -m prelim.p9_study p8",
-            status=f"**{p8.REVIEW}.** Written by P8's code on r1 (prelim/p9_study.cmd_p8), on Opus 5.5 under owner ruling PD-22."))
+        # name: the design the text names (r1; r2 after the Gate C re-size, with its own status line)
+        (out / f"requirement_{name}.md").write_text(p8_report.requirement_text(
+            out, baseline=name, command="python -m prelim.p9_study p8",
+            status=status or f"**{p8.REVIEW}.** Written by P8's code on r1 (prelim/p9_study.cmd_p8), on Opus 5.5 under owner ruling PD-22."))
     finally:
         p8.RECORDS.clear()
         p8.RECORDS.update(old)
@@ -535,6 +536,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--reruns")
     ap.add_argument("--robustness")
+    ap.add_argument("--name", default="r1", help="the design the P8 requirement text names (r1, or r2 after the Gate C re-size)")
     ap.add_argument("--ledger", help="r1's ledger (default data/task12/ledger_r1.yaml; P9b: data/task12/ledger_r1b.yaml)")
     a = ap.parse_args(argv)
     if a.ledger:
@@ -550,7 +552,11 @@ def main(argv=None):
             (out / f"{a.command}.log").write_text("\n".join(lines) + "\n")
     {"reruns": lambda: cmd_reruns(out, design, log), "robustness": lambda: cmd_robustness(out, design, log),
      "built": lambda: cmd_built(out, design, log), "cd0": lambda: cmd_cd0(out, design, log),
-     "p8": lambda: cmd_p8(out, design, REPO / a.reruns, log),
+     "p8": lambda: cmd_p8(out, design, REPO / a.reruns, log, a.name, None if a.name == "r1" else (
+         f"**P8's code run on {a.name}** (prelim/p9_study.cmd_p8) after the owner's Gate C rulings of 2026-11-30 (PD-31 to PD-36). "
+         "P8 was built on Opus 5.5 under owner ruling PD-22 and reviewed by Fable on 2026-11-30 "
+         "(`docs/reviews/2026-11-30_task12_pd_p5_p9b_review.md`). The record's key names (`r0.V_D_kt`, `ep6.points.r0`) are P8's "
+         f"and still say r0; on this record they hold {a.name}'s values. P0's engine-cycle ceiling in EP-8 was computed for r0.")),
      "diagnose": lambda: cmd_diagnose(out, REPO / a.pass_record, log)}[a.command]()
 
 

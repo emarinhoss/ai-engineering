@@ -1,0 +1,976 @@
+{
+ "what": "job specs of the 2D SU2 section polars of Task 12 preliminary design P2 (owner item O-1, decision PD-35); prepared, not staged, not submitted, not run",
+ "written_by": "python -m designs.make_task12_polars",
+ "source": "runs/task12/pd/2026-11-27/p2b/p2.json",
+ "family": "airfoil2d",
+ "queue_format": "mcp_server/schemas.py CaseParams; a valid set goes to mcp_server.queue.create and submit as in designs/make_e0.py",
+ "n_jobs": 50,
+ "n_valid": 0,
+ "fields_refused": [
+  "alpha_deg",
+  "reynolds"
+ ],
+ "before_submitting": "The queue's schema bounds the chord Reynolds number and the angle of attack to the range Task 10 validated. A case outside them is refused here, with its reason, and cannot be staged until the owner widens the bounds after a mesh and convergence check at these Reynolds numbers. Mach number is not a parameter of the family: its cases are incompressible.",
+ "jobs": [
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": -12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -12 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": -8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -8 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": -4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": 0.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": 4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": 8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": 10.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": 12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": 14.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 3000000.0,
+    "alpha_deg": 16.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 3e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": -12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -12 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": -8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -8 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": -4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": 0.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": 4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": 8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": 10.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": 12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": 14.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "validation against the measured set (spec P2 row 5)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 6000000.0,
+    "alpha_deg": 16.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 6e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": -12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -12 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": -8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -8 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": -4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": 0.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": 4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": 8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": 10.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": 12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": 14.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, mean chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2768343.3333667554,
+    "alpha_deg": 16.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.76834e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": -12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -12 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": -8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -8 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": -4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": 0.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": 4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": 8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": 10.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": 12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": 14.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, sea level, W0, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 2066556.6495851718,
+    "alpha_deg": 16.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 2.06656e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": -12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -12 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": -8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d",
+    "alpha_deg: -8 outside [-4, 16] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": -4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": 0.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": 4.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": 8.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": 10.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": 12.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": 14.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  },
+  {
+   "why": "stall, mission altitude, start of loiter, tip chord: below the lowest measured set (P2 finding 4)",
+   "section": "naca4415",
+   "params": {
+    "camber_pct": 4.0,
+    "thickness_pct": 15.0,
+    "family": "airfoil2d",
+    "reynolds": 1639646.618779251,
+    "alpha_deg": 16.0,
+    "transition": "NONE",
+    "mesh_level": "medium",
+    "tag": "t12_pd_polars"
+   },
+   "schema_valid": false,
+   "schema_errors": [
+    "reynolds: 1.63965e+06 outside [80000, 500000] for family airfoil2d"
+   ],
+   "schema_warnings": []
+  }
+ ]
+}

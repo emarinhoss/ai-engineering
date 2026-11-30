@@ -1,0 +1,68 @@
+# Gate C on r1: the owner's outcome and rulings (Éder, 2026-11-30), as words. Read by prelim/p10_report.py (the section
+# on the outcome in r1's report and brief). The keys under `draft_for_r2` were written before the re-size for the
+# documents on r2 (prelim/r2_report.py); the re-size found no design, so nothing reads them and they describe an
+# aircraft that does not exist. They are kept as a draft for a re-size that succeeds. The rulings themselves are decisions
+# PD-31 to PD-36 in docs/specs/00_decisions.md section 9; the values that enter r2's ledger are in
+# data/task12/pd_r2_rulings.yaml. This file holds words only: every number of the aircraft is read from a record.
+outcome: "pass with actions"
+date: "2026-11-30"
+by: "Éder (owner)"
+action: "one re-size to a new design of record, r2, with the rulings in its ledger, and every check of P9 repeated on r2 (PD-36)"
+
+rulings:
+  - {item: GC-1, decision: PD-31, ruling: "On r1 the main-wheel fit is closed by action A-1's recorded run, and the overturn angle is accepted under PD-26's convergence tolerance. In the re-size the sponson length and the track are sized with the measured value plus the tolerance, so that the converged design passes both gates outright.",
+     planned_on_r2: "the two measured ratios enter r2's ledger with the tolerance added; gate 4 and the overturn row are judged on r2 with no tolerance"}
+  - {item: GC-2, decision: PD-32, ruling: "A band of plus and minus ten per cent on CD0, acting in the sizing and in the robustness study. The R5 sizing target h_T is unchanged.",
+     planned_on_r2: "a new ledger entry, cd0_factor, carries the band (the agent's choice of carrier, with reasons in PD-32)"}
+  - {item: GC-3, decision: PD-33, ruling: "All five of P1's proposed bands are accepted.",
+     planned_on_r2: "the five bands are in r2's ledger and act in its study"}
+  - {item: GC-4, decision: PD-35, ruling: "The ruled gust rule is kept (PD-8 confirmed). The result with CS-23's gust speeds stays a named risk.",
+     planned_on_r2: "P5's rows are repeated on r2 under the ruled rule; the weight cost of the second text's speeds is not run on r2"}
+  - {item: GC-5, decision: PD-35, ruling: "Ballast for flight with the payload off is an operating limit (PD-13 confirmed).",
+     planned_on_r2: "the ballast is stated again on r2, with the sponsons' term in the neutral point"}
+  - {item: GC-6, decision: PD-33, ruling: "The shaft's assumed weight is accepted and its band is added to the robustness study. The shaft stays a named risk.",
+     planned_on_r2: "the shaft's band is in r2's ledger and acts in its study; the shaft is not designed"}
+  - {item: GC-7, decision: PD-35, ruling: "The main gear stays retractable, in sponsons (R8 and PD-3 confirmed).",
+     planned_on_r2: "no change of configuration"}
+  - {item: GC-8, decision: PD-35, ruling: "Closed: owner's check against the printed page, and the main session's comparison with the owner's photographs of the two pages: all nine values P7 uses match (review finding F-2, action A-7).",
+     planned_on_r2: "no number changes; P7's report and these documents cite the check"}
+  - {item: GC-9, decision: PD-34, ruling: "The sponsons' pitch term, action A-6's reading of Multhopp's (3.7), is included in P4's neutral point for the re-size. The (3.10) estimate is a sensitivity. Turret masking and directional stability are carried as named open risks.",
+     planned_on_r2: "r2's static margins, wing placement and ballast include the term; (3.10) is reported beside them"}
+  - {item: GC-10, decision: PD-35, ruling: "PD-1 to PD-30 are confirmed as amended by these rulings (checklist C13). O-1: the owner will start the Colab notebook for the 2D SU2 section polars, a non-blocking cross-check. O-3: no maker's data; carried.",
+     planned_on_r2: "the SU2 job specs are prepared in the queue's format; nothing waits for them"}
+  - {item: "F-8", decision: PD-33, ruling: "The band of airfoil_cl_max is re-centred on the measured value with its old relative width.",
+     planned_on_r2: "the re-centred band is in r2's ledger; its low end is below r1's"}
+
+draft_for_r2:
+ decisions:              # PD-31 to PD-36 for the decisions table of r2's report: what, and what each cost in evidence
+   - {id: PD-31, kind: owner ruling, what: "GC-1: r1's two misses closed or accepted; the sponson length and the track sized with the tolerance added", cost: "None on r2 if both gates pass outright. The sponson is a little longer and the track a little wider than the least that fit, which the weight and the drag carry."}
+   - {id: PD-32, kind: owner ruling, what: "GC-2: a CD0 band of plus and minus ten per cent, on a new multiplier entry", cost: "The band is a judgement of width, not a measurement: CD0 still has no second route (item 14). The multiplier does not act on the gear's and the flaps' drag."}
+   - {id: PD-33, kind: owner ruling, what: "GC-3, GC-6, F-8: P1's five bands, the shaft's band, the section maximum lift's band re-centred", cost: "Five of the bands can only help (the ledger value is at the harmful end). The shaft's band is PD-21's assumption, not a design. The section band's width is Gate B's judgement carried over, and no measured set covers the loiter's stall Reynolds number."}
+   - {id: PD-34, kind: owner ruling, what: "GC-9: the sponsons' Multhopp term in P4's neutral point; masking and yaw carried", cost: "The term is an estimate by a method for nacelles, without the fuselage's cross-flow on the sponsons. The sensor's field of regard and directional stability stay unchecked."}
+   - {id: PD-35, kind: owner ruling, what: "GC-4, GC-5, GC-7, GC-8, GC-10: the gust rule, the ballast limit and the gear confirmed; Table 14.4 closed by the owner's page check; O-1, O-3; PD-1 to PD-30 confirmed as amended", cost: "The weight cost of the second text's gust speeds is known on r0 only. Flight with the payload off stays an operating limit. The fixed faired gear stays unstudied."}
+   - {id: PD-36, kind: owner ruling, what: "Gate C: pass with actions; the action is the re-size to r2", cost: "r1's reports and records describe an aircraft that is no longer the design of record. P1, P2 and P6 are not repeated on r2."}
+
+ # What the rulings and r2 change in P10's words file (data/task12/pd_p10_dispositions.yaml, written on r1 and kept).
+ # r2's report prints that file's tables as they are and this list beside them.
+ changes_to_dispositions:
+   - {id: "item 1, NR-5", words: "O-1 is answered: the owner will start the Colab notebook. The SU2 job specs are prepared in the queue's format. The polars have still not run, so the item stays closed in part."}
+   - {id: "item 4", words: "The forward sponsons' own term is now in the neutral point (PD-34), by Multhopp's (3.7). The (3.10) term and the fuselage's cross-flow on the sponsons are not."}
+   - {id: "item 14", words: "CD0 now has a band in the robustness study (PD-32) and r2 is sized with it acting. It still has no second route."}
+   - {id: "item 28", words: "P1's five proposed bands are accepted and act in r2 (PD-33). The other entries of the audit that need a band and have no proposal stay without one."}
+   - {id: "item 31, NR-18", words: "The ballast for flight with the payload off is confirmed as an operating limit (PD-35) and is stated again on r2."}
+   - {id: "PD-3, PD-8, PD-13", words: "Confirmed by the owner (PD-35). Their costs stand."}
+   - {id: "PD-21", words: "The shaft's band now acts in the robustness study (PD-33). The shaft is still not designed."}
+   - {id: "PD-23", words: "The material values were checked against the printed page by the owner, and against his photographs of the pages by the main session (PD-35); review finding F-2 is closed."}
+   - {id: "PD-26", words: "Eight bands were added or changed by the owner's rulings (PD-32, PD-33), and on r2 the two measured rules that place a row at its limit are sized with the tolerance added (PD-31)."}
+   - {id: "PD-29", words: "The sponsons' pitch term is in r2's neutral point (PD-34). Their masking of the sensor and their effect in yaw are named open risks. On r2 the fit and the overturn row are judged outright (PD-31)."}
+   - {id: "PD-1 to PD-30", words: "Confirmed by the owner as amended by PD-31 to PD-36 (checklist C13)."}
+
+ still_open:              # what remains open after the rulings, in words; r2's brief prints it
+   - "The SU2 section polars (O-1): job specs prepared, the notebook not yet started; a non-blocking cross-check."
+   - "The turret's masking by the forward sponsons, and directional stability: named open risks, not computed (PD-34)."
+   - "The shaft, its bearings, supports and critical speed, and the tail cone round it: not designed; a named risk (PD-33)."
+   - "The result with CS-23's gust speeds: a named risk; its weight cost is recorded on r0 only (PD-35)."
+   - "The propeller: P6's validation failed, and no maker's map or engine curve is supplied (O-3, carried)."
+   - "P3's gate 8: OpenVSP's wetted areas disagree with the loft's on some parts, unresolved since P3 (PD-14)."
+   - "CD0 has no second route (item 14); the band's width is a ruling."
+   - "The re-check of the closed actions by the independent reviewer, which the spec asks for after a pass with actions, on r2's records."

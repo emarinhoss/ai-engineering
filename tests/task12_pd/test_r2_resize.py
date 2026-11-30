@@ -120,7 +120,8 @@ def test_owner_page_check_equals_the_values_p7_used():
     mat = p7.load_choices()["material"]
     for lam, row in check["rows"].items():
         assert {k: float(v) for k, v in row.items()} == {k: float(v) for k, v in mat[lam].items()}
-    assert check["date"] == "2026-11-30" and check["result"] == "the values match"
+    assert check["date"] == "2026-11-30" and check["result"] == "the values match" and "all nine values match" in check["closure"]
+    assert sum(len(r) for r in check["rows"].values()) == 10          # nine distinct values; the density is printed for both laminates
 
 
 def test_ledger_r2_is_written_again_from_its_measurement_record():

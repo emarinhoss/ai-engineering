@@ -845,8 +845,12 @@ data in `data/task12/pd_r2_rulings.yaml`.
   gust speeds stays a named risk; its weight cost is recorded on r0 only. (2) GC-5: flight with the payload off
   needs ballast, and that is an operating limit, not a sizing case (PD-13 confirmed). The ballast is stated again on
   r2. (3) GC-7: the main gear stays retractable, in sponsons (R8 and PD-3 confirmed). The fixed faired gear is not
-  studied further. (4) GC-8, review finding F-2 and action A-7: **closed by the owner's page check.** On 2026-11-30
-  Éder checked Raymer Table 14.4 (p. 368-369) against the printed page and reported that the values match: the
+  studied further. (4) GC-8, review finding F-2 and action A-7: **closed: owner's check against the printed page, and
+  the main session's comparison with the owner's photographs of pp. 368–369, 2026-11-30: all nine values match.**
+  Éder checked Raymer Table 14.4 (p. 368-369) against the printed page and reported that the values match, and the
+  main session compared the nine values P7 uses with his photographs of the two pages; the row order across the pages
+  is confirmed (no row slipped). The photographs and the table's text are not committed: the book is copyrighted and
+  this repository is public. The nine values: the
   high-strength graphite/epoxy rows at 60 % fibre volume, 0 deg laminate: density 0.056 lb/in^3, F_tu and F_cu
   180 x 10^3 psi, E_t and E_c 21.0 x 10^6 psi; +-45 deg laminate: density 0.056 lb/in^3, F_su 65.5 x 10^3 psi, E_t and
   E_c 2.34 x 10^6 psi, G_LT 5.52 x 10^6 psi. These are the values in `data/task12/pd_p7_choices.yaml` (a test
@@ -874,3 +878,14 @@ data in `data/task12/pd_r2_rulings.yaml`.
   the study's record; (f) P9's four acceptance rows are judged on r2 by the spec's rules, with r2 minus r1
   tabulated; (g) if acceptance 1 or 2 fails on r2, the work stops and is reported, and nothing is loosened. P10's
   report and the Gate C brief are generated again for r2. Override: the owner's.
+  **Dated note on PD-36, 2026-11-30, after the run (an agent's record, not a ruling).** The re-size was run once and
+  found no design: with the rulings' bands acting at h_T 1.05, the cell W/S 13, A 8 at 450 shp has no sized loiter
+  that both gives R5's 3.5 h at the worst endurance point and stays flyable at the worst cliff point
+  (`runs/task12/pd/2026-11-30/r2/pass1/pass.json`). By item (g) the work stopped: P9's acceptance row 1 fails on r2,
+  rows 2 to 4 cannot be judged, none of the checks of item (d) was made, and nothing was loosened. There is no r2;
+  r1 stays as recorded. The numbers and a diagnosis (which ruling's band the cell cannot carry) are in
+  `docs/validation/2026-11-30_task12_pd_p9_r2.md`, generated from the records; none is typed here. P10's report and
+  the Gate C brief were therefore not made again for r2: r1's two documents were generated again with a section on
+  the outcome and this result. The code written beforehand for the checks and documents on r2
+  (`prelim/r2_checks.py`, `prelim/r2_report.py`) never ran and is marked as a draft. What follows is the owner's
+  (spec P9, "If 1 or 2 fails").

@@ -38,6 +38,10 @@ REVIEW = "docs/reviews/2026-11-30_task12_pd_p5_p9b_review.md"
 SPEC = "docs/specs/task12_preliminary_design.md"
 DECISIONS = "docs/specs/00_decisions.md"
 DISPOSITIONS = "data/task12/pd_p10_dispositions.yaml"
+OUTCOME = "data/task12/pd_gatec_outcome.yaml"            # the owner's outcome and rulings at Gate C (PD-31 to PD-36)
+PAGE_CHECK = "data/task12/pd_p7_page_check.yaml"         # the owner's check of Raymer Table 14.4 against the page (PD-35)
+R2_SUMMARY = "runs/task12/pd/2026-11-30/r2/summary/summary.json"   # the re-size after Gate C: its acceptance rows
+R2_REPORT_P9 = "docs/validation/2026-11-30_task12_pd_p9_r2.md"
 REQUIREMENT_R1 = P9B + "p8_r1/requirement_r1.md"
 PYTEST = OUT + "pytest/"
 GATEC_RUNS = "runs/task12/pd/2026-11-30/gatec/"          # the records of the Gate C review's actions
@@ -45,6 +49,7 @@ PYTEST_ACTIONS = GATEC_RUNS + "pytest/"                   # the recorded test ru
 INDEPENDENT = "docs/reviews/2026-11-30_task12_gateC_independent_review.md"
 GATE_B_PERF = "runs/task12/stage3/2026-11-27/m250_ws13a8_measure/perf.json"
 RENDER_LABEL = "geometry only, no flow solution"
+NAME = "r1"            # the design the loft and figures are of; prelim/r2_report.py draws r2 with the same code
 REVIEWED = ("Built on Opus 5.5 under owner rulings PD-22, PD-25 and PD-28; reviewed by Fable on 2026-11-30 "
             f"(`{REVIEW}`)")
 
@@ -103,6 +108,49 @@ def dispositions():
     return yaml.safe_load((REPO / DISPOSITIONS).read_text())
 
 
+def outcome():
+    """The owner's outcome and rulings at Gate C, or None before he ruled."""
+    return yaml.safe_load((REPO / OUTCOME).read_text()) if (REPO / OUTCOME).exists() else None
+
+
+def page_check():
+    """The owner's check of Table 14.4 against the printed page, or None before it was made."""
+    return yaml.safe_load((REPO / PAGE_CHECK).read_text()) if (REPO / PAGE_CHECK).exists() else None
+
+
+def table_14_4_words(open_words, closes):
+    """What to say of Table 14.4: the words written while the page check was open, or that the owner closed it."""
+    pc = page_check()
+    return open_words if pc is None else (f"**closed**: {pc['closure']} (`{PAGE_CHECK}`, decision PD-35); "
+                                          f"it closes {closes}. No number changes")
+
+
+def outcome_lines():
+    """The banner both documents on r1 carry once the owner has ruled: the outcome, each ruling with its decision,
+    and where r2's documents are. Words from the outcome file; no number of the aircraft."""
+    o = outcome()
+    if o is None:
+        return []
+    if not (REPO / R2_SUMMARY).exists():
+        state = "**The action has not been run yet.** r1 stays the design on record until it has."
+    else:
+        r2s = load(R2_SUMMARY)
+        rows = "; ".join(f"row {a['row']} {a['verdict']}" for a in r2s["acceptance"])
+        if r2s.get("r2") is None:
+            state = (f"**The action was run on {o['date']} and is not closed: the re-size found no design.** {r2s['stopped_why'][0].upper()}{r2s['stopped_why'][1:]}. "
+                     f"P9's acceptance rows on r2: {rows} (`{R2_SUMMARY}`; report `{R2_REPORT_P9}`). **There is no r2, and r1 stays the design on record** "
+                     "until the owner decides what follows; the rulings that needed the re-size (PD-31 to PD-34) are recorded but are not applied to a design.")
+        else:
+            state = f"**The action was run: r2 exists.** P9's acceptance rows on r2: {rows} (`{R2_SUMMARY}`; report `{R2_REPORT_P9}`)."
+    out = [f"## Outcome of Gate C: {o['outcome']} ({o['by']}, {o['date']})", "",
+           f"**The owner ruled on {o['date']}: {o['outcome']}.** The action is {o['action']}. The rulings are decisions PD-31 to PD-36 in "
+           f"`{DECISIONS}` section 9. {state} r1's records are kept as they are, and everything below this section is the document the owner ruled on, "
+           "generated again only to carry this section, the closed page check of Table 14.4 and the states of the review's actions.", "",
+           "| Item | Ruling | Decision |", "|---|---|---|"]
+    out += [f"| {r['item']} | {r['ruling']} | {r['decision']} |" for r in o["rulings"]]
+    return out + [""]
+
+
 def f(x, fmt=".4g"):
     if x is None:
         return "-"
@@ -151,7 +199,7 @@ def cmd_loft(out):
     res = {"inputs": dict(tree, command="python -m prelim.p10_report " + " ".join(sys.argv[1:]), seed=None,
                           seed_note="no random numbers are drawn", python=platform.python_version(), numpy=np.__version__,
                           scipy=scipy.__version__, pyyaml=yaml.__version__, design=REC["r1"], design_sha256=sha256(REC["r1"]),
-                          ledger=R1 + "ledger.yaml", ledger_sha256=sha256(R1 + "ledger.yaml"),
+                          ledger=str(Path(REC["r1"]).parent / "ledger.yaml"), ledger_sha256=sha256(Path(REC["r1"]).parent / "ledger.yaml"),
                           arrangement=str(p9.ARRANGEMENT.relative_to(REPO)), arrangement_sha256=sha256(p9.ARRANGEMENT.relative_to(REPO)),
                           reruns=REC["reruns"], reruns_sha256=sha256(REC["reruns"])),
            "evidence_class": "geometry only: the loft of the P9 re-run built again for drawing; a coding check against that record",
@@ -187,16 +235,16 @@ def cmd_figures(out, folder):
             "record": rel + "/loft.json", "loft_json_sha256": sha256(rel + "/loft.json"), "stl_sha256": sha256(rel + "/loft.stl"),
             "record_commit": res["inputs"]["commit"], "design": res["inputs"]["design"], "units": "ft"}
     for name in render.VIEWS:
-        render.view(parts, name, folder / f"{name}.png", "Task 12 r1 loft: " + RENDER_LABEL, res["propeller"])
+        render.view(parts, name, folder / f"{name}.png", f"Task 12 {NAME} loft: " + RENDER_LABEL, res["propeller"])
         (folder / f"{name}.json").write_text(json.dumps(dict(side, figure=f"{name}.png", view=render.VIEWS[name][3],
                                                              projection=render.VIEWS[name][2]), indent=1))
     ln = res["fuselage_lines"]
     boxes = load("reruns")["p3"]["gates"]["4"]["boxes"]
     wr = res["wing_root"]
     render.arrangement(tuple(np.array(ln[k]) for k in ("x", "half", "top", "bottom")), boxes, (wr["x_le"], wr["c_root"], wr["z0"]),
-                       folder / "arrangement.png", "Task 12 r1 loft: " + RENDER_LABEL, x_max=res["propeller"]["x"] + 1.0)
+                       folder / "arrangement.png", f"Task 12 {NAME} loft: " + RENDER_LABEL, x_max=res["propeller"]["x"] + 1.0)
     (folder / "arrangement.json").write_text(json.dumps(dict(side, figure="arrangement.png", boxes_record=REC["reruns"],
-                                                             view="side and top, boxes of gate 4 as re-run on r1"), indent=1))
+                                                             view=f"side and top, boxes of gate 4 as re-run on {NAME}"), indent=1))
 
 
 # ---- what the records say -------------------------------------------------------------------------------------------
@@ -341,8 +389,10 @@ def not_run():
          f"{tick('a4a6')} `not_run`"),
         ("The increase of the sponsons' pitching moment by the fuselage's cross-flow", "not computed: the source of the method names it without a factor. "
          "The sponsons' own terms are recorded (Gate C action A-6, section 2)", f"{tick('a4a6')} `method.not_quantified`"),
-        ("Raymer Table 14.4 against the printed page (review F-2)", "not verified: the book could not be opened in the review or in this session. "
-         "The values in `data/task12/pd_p7_choices.yaml` equal the library's chapter notes: Gate C item GC-8", f"`{REVIEW}` section 2"),
+        ("Raymer Table 14.4 against the printed page (review F-2)",
+         table_14_4_words("not verified: the book could not be opened in the review or in this session. "
+                          "The values in `data/task12/pd_p7_choices.yaml` equal the library's chapter notes: Gate C item GC-8", "F-2, GC-8 and A-7"),
+         f"`{REVIEW}` section 2" + (f"; `{PAGE_CHECK}`" if page_check() else "")),
         ("A full info-gap study of W/S 13, A 7 (the fallback, PD-4)", "not run", f"`{SPEC}` PD-4"),
         ("A sized design with the fixed faired gear", "not run: the P9b study sized only its lightest design (Stage 1 at 8 h), not an r1: Gate C item GC-7",
          tick("study")),
@@ -480,23 +530,28 @@ def actions():
     v = F["held"]
     sm = lambda x: f"{f(x['static_margin']['full'], '.4f')} / {f(x['static_margin']['empty'], '.4f')}"
     pt = pytest_record(PYTEST_ACTIONS)
+    ruled = outcome()                              # None until the owner has ruled at Gate C
     return [
         ("A-1", "Rule on F-1; first one recorded run of gate 4's own inside test at exactly the required clearance on r1",
-         "**the run: closed. The ruling: open, the owner's (GC-1)**",
+         "**the run: closed. The ruling: open, the owner's (GC-1)**" if ruled is None else "**closed: the run, and the owner's ruling PD-31**",
          f"{tick('a1')}: inside at exactly {f(F['clearance_required_in'], '.1f')} in for both main-wheel boxes: {json.dumps(F['a1']['all_inside_at_required'])}; "
          f"refined clearance {f(F['a1']['refined_clearance_in'], '.4f')} in; same loft as the re-run: {F['a1_same_loft']['verdict']}. "
          f"The overturn row stays a miss of {f(F['overturn_deg'] - F['overturn_limit_deg'], '.4f')} deg"),
-        ("A-2", "Confirm or change PD-1 to PD-30 and answer O-1 to O-3", "**open: the owner's**", "not among the actions approved on 2026-11-30 (GC-10)"),
-        ("A-3", "Decide whether CD0 gets a band", "**open: the owner's**", "not among the actions approved on 2026-11-30 (GC-2)"),
+        ("A-2", "Confirm or change PD-1 to PD-30 and answer O-1 to O-3", *(("**open: the owner's**", "not among the actions approved on 2026-11-30 (GC-10)") if ruled is None else
+                                                                          ("**closed by the owner's ruling**", f"PD-35: PD-1 to PD-30 confirmed as amended; O-1 and O-3 answered (`{DECISIONS}` section 9)"))),
+        ("A-3", "Decide whether CD0 gets a band", *(("**open: the owner's**", "not among the actions approved on 2026-11-30 (GC-2)") if ruled is None else
+                                                   ("**closed by the owner's ruling**", f"PD-32: a band of +-10 % (`{DECISIONS}` section 9); the re-size that applies it is the section on the outcome"))),
         ("A-4", "Record the static margin by the independent neutral point at r1's recorded wing position, and say that P4's route re-places the wing",
          "**closed**", f"{tick('a4a6')} `cases.recorded_position.variants.fuselage_only`: {sm(v['fuselage_only'])}, R13 {v['fuselage_only']['R13_verdict']}. Sections 1 and 2"),
         ("A-5", "The compliance matrix on r1 with a margin and an evidence class per row, with R3 and R11", "**closed, with R3's procedure not run on r1**",
          f"{tick('a5')}: {len(a5['rows'])} rows, {len(a5['blank_cells'])} blank cells, {len(a5['failed'])} failed as recorded. Section 2"),
         ("A-6", "Record the forward sponsons' term in the neutral point; state the sensor masking and the missing yaw check as accepted limits",
-         "**the pitch term: closed. The masking and the yaw check: not run; accepting them as limits is the owner's (GC-9)**",
+         "**the pitch term: closed. The masking and the yaw check: not run; accepting them as limits is the owner's (GC-9)**" if ruled is None else
+         "**the pitch term: closed. The masking and the yaw check: not run, and carried as named open risks by the owner's ruling PD-34**",
          f"{tick('a4a6')}: with the term {sm(v['with_sponsons_3_7'])} by (3.7), {sm(v['with_sponsons_3_7_and_3_10'])} by (3.7) and (3.10), "
          f"R13 {v['with_sponsons_3_7']['R13_verdict']} and {v['with_sponsons_3_7_and_3_10']['R13_verdict']}; `not_run` gives the two reasons"),
-        ("A-7", "Open Raymer p. 368-369 and confirm the two rows of Table 14.4 (F-2)", "**open**", "not among the actions approved on 2026-11-30 (GC-8)"),
+        ("A-7", "Open Raymer p. 368-369 and confirm the two rows of Table 14.4 (F-2)", *(("**open**", "not among the actions approved on 2026-11-30 (GC-8)") if page_check() is None else
+                                                                                         ("**closed**", f"{page_check()['closure']} (`{PAGE_CHECK}`, PD-35)"))),
         ("A-8", "Corrections E-1 to E-6", "**closed**",
          "E-1: the clearance wording (\"In short\", section 4). E-2: the wing position and the placement (sections 1, 2 and 4). E-3: the reach measured from "
          "the loft's wing (section 1). E-4: the lofted sponson beside Stage 1's box (section 1). E-5: "
@@ -524,6 +579,78 @@ def review_block():
             "findings N-1 to N-8 and report errors E-1 to E-6. Section 12 gives the state of each action."]
 
 
+def package_lines():
+    """One block per package P0 to P9 (with P4b and P9b): its record, report, who built it, its acceptance rows and
+    verdicts as recorded. The packages ran on r0 (and r1 for the P9 re-run); the text is the same in every report."""
+    W = []
+    w = W.append
+    for pid, title, key, rep, model in PACKAGES:
+        rec = load(key)
+        i = rec["inputs"]
+        w(f"### {pid}: {title}")
+        w("")
+        w(f"Record {tick(key)} (commit `{i['commit'][:7]}`, clean tree: {not i['git_dirty']}); report `{rep}`. "
+          + ("Built on Fable." if model == "Fable" else REVIEWED + "."))
+        w("")
+        w("| Row | What | Verdict |")
+        w("|---|---|---|")
+        for label, what, verdict in acceptance(key):
+            w(f"| {label} | {what} | **{verdict}** |")
+        w("")
+        if pid == "P4":
+            b = load("p4b")
+            sel = b["selection"]
+            w(f"**P4b: tail and aft-body layout trade** (follow-up to P4's failed rows; decision PD-21). Record {tick('p4b')} (commit "
+              f"`{b['inputs']['commit'][:7]}`, clean tree: {not b['inputs']['git_dirty']}); report `docs/validation/2026-11-28_task12_pd_p4b.md`. "
+              f"Built on Fable. It has a selection rule in place of acceptance rows: chosen **{b['chosen_label']}** ({sel['reason']}); "
+              "failed the rule's first step: " + ("; ".join(f"{k} ({', '.join(v)})" for k, v in sel["failed_step_1"].items()) or "none")
+              + f"; layouts that fly with the payload off without ballast: {len(sel['passing_payload_off_without_ballast'])}.")
+            w("")
+        if pid == "P6":
+            w(f"Validation rows 3 and 5 failed, so the aircraft rows carry no verdict that can be used: the record says "
+              f"`used_in_r1: {json.dumps(rec['used_in_r1'])}`. The take-off row was not computed "
+              f"({next(a for a in rec['acceptance'] if a['group'] == 'aircraft' and a['row'] == 3)['error']}).")
+            w("")
+        if pid == "P9":
+            w(f"The first attempt stopped at row 1 (PD-28). The cause recorded in {tick('p9_diagnose')} is the climb to 20,000 ft at the "
+              "sizing's cliff corner with PD-27's uniformly scaled sponson. The review confirms the diagnosis within the model and adds that the "
+              "size of the effect is set by the form-factor formula at a low fineness ratio (review section 3, F-5).")
+            w("")
+        if pid == "P9 re-run":
+            st = load("study")
+            ch = st["choice"]
+            w(f"**P9b: where the main gear stows** (decision PD-29). Record {tick('study')} (commit `{st['inputs']['commit'][:7]}`, clean tree: "
+              f"{not st['inputs']['git_dirty']}); report `docs/validation/2026-11-29_task12_pd_p9b.md`. " + REVIEWED
+              + f". It has a criterion in place of acceptance rows: chosen **{ch['chosen']}** ({ch['reason']}); excluded: "
+              + "; ".join(f"{k} ({', '.join(v)})" for k, v in ch["excluded"].items() if v) + ". c3 is among the eligible only "
+              "\"at its limit\" (section 6, F-1).")
+            w("")
+    return W
+
+
+def disposition_lines(D, first=7):
+    """The two disposition tables (items 1 to 34, NR-1 to NR-23) from the words file, as sections `first` and the next."""
+    W = []
+    w = W.append
+    for title, key, prefix, src in ((f"## {first}. Disposition of items 1 to 34 (Gate B report, section 8)", "items", "", "8"),
+                                    (f"## {first + 1}. Disposition of NR-1 to NR-23 (Gate B report, section 9)", "not_run", "NR-", "9")):
+        w(title)
+        w("")
+        counts = {}
+        for it in D[key]:
+            counts[it["class"]] = counts.get(it["class"], 0) + 1
+        w(f"From `{DISPOSITIONS}`. " + ", ".join(f"{v} {k}" for k, v in counts.items()) + f" of {len(D[key])}. "
+          "\"Closed\" means the item has a record; it does not mean the check passed, and the note says when it did not.")
+        w("")
+        w("| # | Item | Disposition | Under | Records | Note |")
+        w("|---|---|---|---|---|---|")
+        for it in D[key]:
+            w(f"| {prefix}{it['id']} | {it['what']} | **{it['class']}** | {it['under']} | "
+              + (", ".join(f"`{r}`" for r in it["records"]) or "-") + f" | {it['note'] or '-'} |")
+        w("")
+    return W
+
+
 def report_text():
     F = facts()
     d0, d1 = F["d0"], F["d1"]
@@ -545,6 +672,7 @@ def report_text():
     w(f"Generated again after the independent Gate C review of 2026-11-30 (`{INDEPENDENT}`), with the records of its actions A-1, A-4, A-5 and A-6 "
       "and its corrections E-1 to E-6. r1 is unchanged. Section 12 gives the state of each action.")
     w("")
+    W.extend(outcome_lines())
     w("## In short")
     w("")
     w(f"- **r1 is the design at the end of preliminary design**: `{R1}`. W/S {f(d1['W_S'], 'g')}, A {f(d1['A'], 'g')}, one "
@@ -668,47 +796,7 @@ def report_text():
     w("Each verdict is read from the package's record. The row's numbers, tolerance and evidence class are in the package's own report. "
       "P0 to P8 were run on r0 (PD-7); what was repeated on r1 is section 4. A failed row is reported as failed.")
     w("")
-    for pid, title, key, rep, model in PACKAGES:
-        rec = load(key)
-        i = rec["inputs"]
-        w(f"### {pid}: {title}")
-        w("")
-        w(f"Record {tick(key)} (commit `{i['commit'][:7]}`, clean tree: {not i['git_dirty']}); report `{rep}`. "
-          + ("Built on Fable." if model == "Fable" else REVIEWED + "."))
-        w("")
-        w("| Row | What | Verdict |")
-        w("|---|---|---|")
-        for label, what, verdict in acceptance(key):
-            w(f"| {label} | {what} | **{verdict}** |")
-        w("")
-        if pid == "P4":
-            b = load("p4b")
-            sel = b["selection"]
-            w(f"**P4b: tail and aft-body layout trade** (follow-up to P4's failed rows; decision PD-21). Record {tick('p4b')} (commit "
-              f"`{b['inputs']['commit'][:7]}`, clean tree: {not b['inputs']['git_dirty']}); report `docs/validation/2026-11-28_task12_pd_p4b.md`. "
-              f"Built on Fable. It has a selection rule in place of acceptance rows: chosen **{b['chosen_label']}** ({sel['reason']}); "
-              "failed the rule's first step: " + ("; ".join(f"{k} ({', '.join(v)})" for k, v in sel["failed_step_1"].items()) or "none")
-              + f"; layouts that fly with the payload off without ballast: {len(sel['passing_payload_off_without_ballast'])}.")
-            w("")
-        if pid == "P6":
-            w(f"Validation rows 3 and 5 failed, so the aircraft rows carry no verdict that can be used: the record says "
-              f"`used_in_r1: {json.dumps(rec['used_in_r1'])}`. The take-off row was not computed "
-              f"({next(a for a in rec['acceptance'] if a['group'] == 'aircraft' and a['row'] == 3)['error']}).")
-            w("")
-        if pid == "P9":
-            w(f"The first attempt stopped at row 1 (PD-28). The cause recorded in {tick('p9_diagnose')} is the climb to 20,000 ft at the "
-              "sizing's cliff corner with PD-27's uniformly scaled sponson. The review confirms the diagnosis within the model and adds that the "
-              "size of the effect is set by the form-factor formula at a low fineness ratio (review section 3, F-5).")
-            w("")
-        if pid == "P9 re-run":
-            st = load("study")
-            ch = st["choice"]
-            w(f"**P9b: where the main gear stows** (decision PD-29). Record {tick('study')} (commit `{st['inputs']['commit'][:7]}`, clean tree: "
-              f"{not st['inputs']['git_dirty']}); report `docs/validation/2026-11-29_task12_pd_p9b.md`. " + REVIEWED
-              + f". It has a criterion in place of acceptance rows: chosen **{ch['chosen']}** ({ch['reason']}); excluded: "
-              + "; ".join(f"{k} ({', '.join(v)})" for k, v in ch["excluded"].items() if v) + ". c3 is among the eligible only "
-              "\"at its limit\" (section 6, F-1).")
-            w("")
+    W.extend(package_lines())
     # ---- 4
     w("## 4. What was repeated on r1")
     w("")
@@ -792,7 +880,7 @@ def report_text():
       f"({f(F['clearance_in'], '.4f')} in, {f(F['overturn_deg'], '.4f')} deg). By the plain gates c1 would have been chosen "
       f"(climbing h {f(F['c1_h'], '.4f')} against {f(F['c3_h'], '.4f')}) | **open: GC-1.** Dated note on PD-29 made in PD-30. No fourth pass (PD-30). "
       "Action A-1 recorded the gate's own test at the required clearance on r1 (\"In short\" and section 12); it does not rule |")
-    w("| F-2 | Raymer Table 14.4 (P7's material values) is not verified against the printed page | **open: GC-8** |")
+    w("| F-2 | Raymer Table 14.4 (P7's material values) is not verified against the printed page | " + table_14_4_words("**open: GC-8**", "F-2, GC-8 and A-7") + " |")
     w("| F-3 | The forward sponsons: their term is not in P4's neutral point, their noses begin just behind the sensor turret and to each side of it, and "
       "directional stability is unchecked | the pitch term is recorded (action A-6, section 2) and R13's verdict does not change with it. "
       "The sensor masking and directional stability were not run: **open: GC-9** |")
@@ -808,22 +896,7 @@ def report_text():
       "one commit message) | noted; nothing to do in P10 beyond citing the review |")
     w("")
     # ---- 7, 8
-    for title, key, prefix, src in (("## 7. Disposition of items 1 to 34 (Gate B report, section 8)", "items", "", "8"),
-                                    ("## 8. Disposition of NR-1 to NR-23 (Gate B report, section 9)", "not_run", "NR-", "9")):
-        w(title)
-        w("")
-        counts = {}
-        for it in D[key]:
-            counts[it["class"]] = counts.get(it["class"], 0) + 1
-        w(f"From `{DISPOSITIONS}`. " + ", ".join(f"{v} {k}" for k, v in counts.items()) + f" of {len(D[key])}. "
-          "\"Closed\" means the item has a record; it does not mean the check passed, and the note says when it did not.")
-        w("")
-        w("| # | Item | Disposition | Under | Records | Note |")
-        w("|---|---|---|---|---|---|")
-        for it in D[key]:
-            w(f"| {prefix}{it['id']} | {it['what']} | **{it['class']}** | {it['under']} | "
-              + (", ".join(f"`{r}`" for r in it["records"]) or "-") + f" | {it['note'] or '-'} |")
-        w("")
+    W.extend(disposition_lines(D))
     # ---- 9
     w("## 9. Decisions PD-1 to PD-30 and what each cost in evidence")
     w("")
@@ -852,8 +925,8 @@ def report_text():
     w("- **The propeller.** No maker's map, no validated blade-element model. Efficiency in climb, cruise and loiter is the App. L disk times a judged factor; "
       "static and low-speed thrust rest on the same judgement (items 3, 13, 15 to 17).")
     w("- **The engine.** No maker's part-power curve, altitude rating or relight envelope (G-6, R-f).")
-    w("- **The structure.** Only the wing spar is sized, with typical material values and a judged knock-down, from a table not checked against its page (F-2). "
-      "Nothing is known of the sponsons' structure, doors and retraction, of the shaft, its bearings and critical speed, or of the tail cone that carries the tails (PD-9, PD-21, PD-29).")
+    w("- **The structure.** Only the wing spar is sized, with typical material values and a judged knock-down, from a table " + ("not checked against its page (F-2). " if page_check() is None else "the owner checked against its page on " + page_check()["date"] + " (F-2 closed, PD-35). ")
+      + "Nothing is known of the sponsons' structure, doors and retraction, of the shaft, its bearings and critical speed, or of the tail cone that carries the tails (PD-9, PD-21, PD-29).")
     w("- **Stability and control beyond static pitch.** No lateral-directional analysis, no dynamics, no control law (PD-11). "
       "The sponsons' pitch term is an estimate by Multhopp's method for nacelles, without the fuselage's cross-flow on them (action A-6); "
       "their effect in yaw and their masking of the sensor are unchecked (F-3).")
@@ -935,9 +1008,10 @@ def checklist():
               f"P5 on r1: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"])
               + f". Second source's gust speeds: largest load factor {f(F['o2_n_r1'], '.3f')} on r1 ({f(F['o2_n_r0'], '.3f')} on r0); weight cost "
               f"{f(F['o2_W0_change'], '+,.1f')} lb of W0 on r0 ({tick('p5')} `row4`), {F['o2_cost_r1']} (GC-4)."))
-    C.append(("C5", "The wing spar has a positive margin at ultimate load in every ruled case and fits the section.", "yes, on values not checked against their page",
+    C.append(("C5", "The wing spar has a positive margin at ultimate load in every ruled case and fits the section.", "yes, on values not checked against their page" if page_check() is None else "yes",
               f"P7 on r1: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p7"]["acceptance"])
-              + f" ({tick('reruns')} `p7`). The governing case has zero margin by construction (PD-23). The material values are Table 14.4's as the library notes give them (GC-8)."))
+              + f" ({tick('reruns')} `p7`). The governing case has zero margin by construction (PD-23). The material values are Table 14.4's as the library notes give them (GC-8)"
+              + ("." if page_check() is None else f"; the owner checked them against the printed page on {page_check()['date']} and they match (`{PAGE_CHECK}`, PD-35).")))
     C.append(("C6", "The blade-element propeller passed its validation rows before it was used. The efficiencies agree within tolerance and the implied f is inside its band, "
               "or the band was changed and the robustness re-run.", "no",
               f"Validation row 5 failed: {v5['n_inside']} of {v5['n_judged']} points inside {f(v5['tolerance'], 'g')}; row 3 failed too. The model was therefore not used: "
@@ -962,9 +1036,11 @@ def checklist():
               f"{n_items} dispositions in `{DISPOSITIONS}`, sections 7 and 8 of the report; a test checks that none is missing and that every record named exists. "
               "Two remarks: NR-17 and NR-19 are out of scope by the spec's section 2 list, which names no decision by number; and items 3, 13 and 15 to 17 "
               "are carried, not closed, because P6 failed."))
-    C.append(("C12", "Every method added has a passing printed-value or closed-form test, or an explained failure. Every [Not lib] source is open, cited and recorded.", "yes, with two exceptions",
+    C.append(("C12", "Every method added has a passing printed-value or closed-form test, or an explained failure. Every [Not lib] source is open, cited and recorded.", "yes, with two exceptions" if page_check() is None else "yes, with one exception",
               "The packages' tests are in `tests/task12_pd/` (the recorded run is under the entry criteria). P6's failure is explained in its report. "
-              "Exceptions: Table 14.4 was not checked against its page (GC-8); and the review could not open CS-23 Amendment 4 again (the host returned a challenge page), "
+              + ("Exceptions: Table 14.4 was not checked against its page (GC-8); and the review" if page_check() is None else
+                 f"Table 14.4 was checked against its page by the owner on {page_check()['date']} (`{PAGE_CHECK}`). Exception: the review")
+              + " could not open CS-23 Amendment 4 again (the host returned a challenge page), "
               "though its sha256 is recorded in P5's report (review F-12)."))
     C.append(("C13", "Decisions PD-1 to PD-17 are confirmed or changed by Éder, and the owner items of section 6 are answered.", "for the owner",
               f"Not yet: this is what the gate asks. PD-1 to PD-30 with what each cost: report section 9. O-1 (Colab) not started; O-2: GC-4; O-3: no maker's data supplied."))
@@ -1074,7 +1150,8 @@ def owner_items():
         f"**What depends on it.** P7's rows 4 (fit) and 5 (weight). The spar is {f(rr['p7']['row5']['spar_lb'], '.2f')} lb on r1 "
         f"({f(p7['band_ends']['knock_down']['0.65']['spar_lb'], '.1f')} to {f(p7['band_ends']['knock_down']['0.35']['spar_lb'], '.1f')} lb over the knock-down band on r0; "
         f"{tick('p7')} `band_ends`). **P7 feeds nothing into r1**, so no number of r1 can change.",
-        "**Asked of the owner.** Open the book at Table 14.4 and confirm the two rows, or let a session that has the PDF do it. Until then P7's report keeps its \"page check open\" paragraph."]))
+        "**Asked of the owner.** Open the book at Table 14.4 and confirm the two rows, or let a session that has the PDF do it. Until then P7's report keeps its \"page check open\" paragraph."
+        + ("" if page_check() is None else f" **Done:** " + table_14_4_words("", "F-2, GC-8 and A-7") + ". P7's report now carries the check beside that paragraph.")]))
     items.append(("GC-9", "Review finding F-3: three checks missing on the forward sponsons", [
         f"**What.** r1's sponsons run from {f(F['sponson_nose_ft'], '.2f')} ft to {f(F['sponson_tail_ft'], '.2f')} ft from the nose, {f(F['sponson_y_ft'], '.2f')} ft off the centre line; "
         f"the root leading edge of the loft's wing is at {f(F['wing_le_loft_ft'], '.2f')} ft (the sponsons reach {f(F['wing_le_loft_ft'] - F['sponson_nose_ft'], '.2f')} ft "
@@ -1137,6 +1214,7 @@ def gatec_text():
       "The owner approved A-1's run, A-4, A-5, A-6 and A-8; this brief now cites their records and carries the review's corrections. Section 8 gives the state of each action. "
       "The answers below are still the records', and the gate is still the owner's.")
     w("")
+    W.extend(outcome_lines())
     w("## 1. In short")
     w("")
     w(f"- r1 (`{R1}`) passes P9's four acceptance rows: R5 guarantee horizon {f(hh['R5_guarantee'], '.4f')}, R7 {f(hh['R7'], '.4f')}, "

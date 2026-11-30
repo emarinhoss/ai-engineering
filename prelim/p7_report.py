@@ -6,6 +6,7 @@ from pathlib import Path
 from prelim import p7_spar as p7
 
 STEM = "2026-11-28_task12_pd_p7"
+PAGE_CHECK = p7.REPO / "data/task12/pd_p7_page_check.yaml"
 FIGURES = ("loads_on_wing", "sizing")
 ASSUMPTIONS = [
     "One bending spar at the P3 arrangement's front-spar station carries all the bending in its caps and all the shear in its web (Raymer p. 384-385, Fig. 14.41); the rear spar, ribs, skins and joints are not sized, and no torsion box is modelled (PD-9, PD-23).",
@@ -162,6 +163,13 @@ def report_text(out):
         w(f"- {lib[k]}")
     w("")
     w(f"**Page check.** {lib['page_check']}")
+    if PAGE_CHECK.exists():                      # the owner's check of the printed page (decision PD-35), added 2026-11-30
+        pc = p7.yaml.safe_load(PAGE_CHECK.read_text())
+        w("")
+        w(f"**The owner's page check, {pc['date']}.** {pc['statement']} Rows confirmed, as reported: " + "; ".join(
+            f"{lam.replace('caps_0_deg', '0 deg laminate').replace('web_pm45_deg', '+-45 deg laminate')}: "
+            + ", ".join(f"{k} {float(v):g}" for k, v in row.items()) for lam, row in pc["rows"].items())
+          + f". Record of the check: `{PAGE_CHECK.relative_to(p7.REPO)}`; it closes {', '.join(pc['closes'])}. No number changes.")
     w("")
     w(f"**Table 14.4, p. 368-369 values used** ({mat['name']}):")
     w("")
@@ -301,7 +309,8 @@ def report_text(out):
     w("## 11. What this does not show")
     w("")
     w("- Not a stress report: no rear spar, torsion box, ribs, skins, joints, fittings, fatigue, flutter or divergence (PD-9); no finite elements; no laminate design.")
-    w("- No design allowables from tests: typical values times a judged knock-down. The printed Table 14.4 page was not re-opened in this session.")
+    w("- No design allowables from tests: typical values times a judged knock-down. The printed Table 14.4 page was not re-opened in this session."
+      + (" The owner has since checked it against the printed page (section 1, the owner's page check)." if PAGE_CHECK.exists() else ""))
     w("- No aileron, flap, roll or asymmetric case; no landing or ground loads on the wing.")
     w("- The spar weight is not a wing weight: skins, ribs, the rear spar, control surfaces and fittings make the rest of the 429.4 lb.")
     w("- Not yet Fable-reviewed (ruling PD-22).")
