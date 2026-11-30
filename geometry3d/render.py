@@ -46,9 +46,10 @@ def view(parts, name, path, label, propeller=None):
     plt.close(fig)
 
 
-def arrangement(fus_lines, boxes, wing_root, path, label):
+def arrangement(fus_lines, boxes, wing_root, path, label, x_max=30.0):
     """Side and top view of the fuselage outline with the internal boxes (E4). fus_lines: x, half breadth, top,
-    bottom of the fuselage; boxes: {name: {"lo", "hi"}}; wing_root: (x_le, chord, z0) for the chord line."""
+    bottom of the fuselage; boxes: {name: {"lo", "hi"}}; wing_root: (x_le, chord, z0) for the chord line; x_max: the right
+    end of the x axis (30 ft holds r0; r1's lengthened body needs more)."""
     x, half, top, bottom = fus_lines
     fig, axes = plt.subplots(2, 1, figsize=(12, 8.5), gridspec_kw={"height_ratios": [1, 2.6]})
     for ax, (i, j, upper, lower, ylabel) in zip(axes, ((0, 2, top, -np.asarray(bottom), "z (ft), side view"),
@@ -63,7 +64,7 @@ def arrangement(fus_lines, boxes, wing_root, path, label):
             ax.text(b["lo"][i] + 0.03, b["hi"][j] - 0.03, name.replace("_", " "), fontsize=5.5, va="top", color=f"C{k % 10}")
         ax.set_ylabel(ylabel)
         ax.set_aspect("equal")
-        ax.set_xlim(-1.0, 30.0)
+        ax.set_xlim(-1.0, x_max)
         ax.grid(alpha=0.3)
     axes[0].plot([wing_root[0], wing_root[0] + wing_root[1]], [wing_root[2]] * 2, color="0.5", lw=2.0)
     axes[1].set_xlabel("x from the nose (ft)")
