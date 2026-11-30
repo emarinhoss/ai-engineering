@@ -205,13 +205,29 @@ def _airfoil2d(case, params):
     return out
 
 
+def _wall_y_plus(case):
+    """({y_plus_mean, y_plus_max}, notes): mean and largest Y_Plus over the nodes of surface_flow.dat, which for
+    airfoil2d holds the wall marker only. A missing file or column gives None and a note, never an error: the
+    force coefficients of the run are kept, and the validation row that needs y+ is then not judged."""
+    path = Path(case) / "surface_flow.dat"
+    try:
+        y = read_tecplot_ascii(path)["data"]["Y_Plus"]
+    except (OSError, KeyError, ValueError) as exc:
+        return {"y_plus_mean": None, "y_plus_max": None}, [f"wall y+ not read from {path.name}: {type(exc).__name__}"]
+    return {"y_plus_mean": float(np.mean(y)), "y_plus_max": float(np.max(y))}, []
+
+
 def compute(case_dir):
     """The "metrics" block for one case directory (see the module docstring)."""
     case = Path(case_dir)
     params, geometry, fs = surface.inputs(case)
     family = params.get("family", "inlet2r" if "X1" in geometry else None)
     if family == "airfoil2d":
-        return {**_airfoil2d(case, params), "notes": []}
+        out = {**_airfoil2d(case, params), "notes": []}
+        if geometry.get("mesh_rule") == "high_reynolds":      # Task 12 O-1: the first-cell rule is checked on the solution
+            y_plus, notes = _wall_y_plus(case)
+            out.update(y_plus, notes=notes)
+        return out
     euler = params.get("solver", "NAVIER_STOKES") == "EULER"
     surf = surface.load(case)
     notes = []
