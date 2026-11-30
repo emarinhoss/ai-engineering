@@ -56,6 +56,7 @@ import yaml
 
 from conceptual import stage1, uav
 from conceptual.engine_model import ENGINE_POWER_BAND, ENGINE_TABLES, TP100_TABLE
+from conceptual.geometry_sizing import turboprop_scaled
 from measurement import info_gap
 from measurement.rubber_tp100 import TP100, scaled_engine, tp100_ledger_text, tp100_ledger_values
 
@@ -63,6 +64,7 @@ REPO = Path(__file__).resolve().parents[1]
 ENGINE_AS_IS = False      # True (--engine-as-is): the chosen engine itself (stage1.CHOSEN_ENGINE: its rated power, weight and
                           # table, the ledger's own SFC allowance and rpm, the power band as a cap); False: the photo-scaled
                           # TP100 of the 2026-11-22/23 runs (its table, 1.05 allowance, 2,158 rpm, power band rescaled)
+PHOTO_SCALE_CHOSEN = False   # True: with ENGINE_AS_IS, a power other than the rating is the chosen engine photo-scaled
 POWERS = (300.0, 330.0, 360.0, 400.0, 450.0)
 WS_LEVELS = (11.0, 13.0, 15.0, 17.0)
 A_LEVELS = (8.0, 10.0, 12.0, 14.0)
@@ -143,9 +145,29 @@ def _engine(P):
     if not ENGINE_AS_IS:
         return scaled_engine(P, ledger_values())
     eng = as_is_engine()
+    if P != eng["bhp"] and PHOTO_SCALE_CHOSEN:
+        return photo_scaled(eng, P)
     if P != eng["bhp"]:
         raise ValueError(f"the chosen engine is rated {eng['bhp']:g} hp, not {P:g} hp")
     return eng
+
+
+def photo_scaled(eng, P):
+    """The chosen engine photo-scaled to the rated power P, as rubber_tp100.scaled_engine scales the TP100: its table
+    scaled in power by P over its rating (same lapse and part-power SFC curve, same allowance) and its weight by
+    Raymer's rubber-engine law (Table 10.3, p. 224, turboprop; geometry_sizing.turboprop_scaled). A hypothetical
+    engine: no such engine is known to exist."""
+    w = turboprop_scaled({"weight_lb": eng["weight_lb"], "length_in": 0.0, "diameter_in": 0.0}, eng["bhp"], P)["weight_lb"]
+    return dict(eng, name=f"{eng['name']} photo-scaled to {P:g} hp", bhp=P, weight_lb=w,
+                model=eng["model"].scaled(power=P / eng["bhp"], rerate=True))
+
+
+def use_photo_scaled_chosen(flag=True):
+    """With the engine as is: let a rated power other than the chosen engine's mean that engine photo-scaled
+    (photo_scaled), instead of an error. For the extended power axis of prelim/stage1_return.py only."""
+    global PHOTO_SCALE_CHOSEN
+    PHOTO_SCALE_CHOSEN = flag
+    _engine.cache_clear()
 
 
 @lru_cache(maxsize=1)

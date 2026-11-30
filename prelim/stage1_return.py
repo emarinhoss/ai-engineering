@@ -13,7 +13,9 @@ re-size's own functions (measurement/robust_sizing.py), at the target h_T 1.05.
   screen: every cell is bisected on the sized loiter against the corner sets that the failed r2 pass ended with
           (robust_sizing.evaluate_candidate_sets, no pruning). Each corner is a member of U(h_T) of r2's ledger, whatever
           the cell, so a cell with no sized loiter that holds them all has no design at h_T. A cell that holds them is
-          not yet a design: its own worst points have to be searched (cells).
+          not yet a design: its own worst points have to be searched (cells). Every cell of the grid failed at the
+          engine's 450 shp, so the W/S axis and then the power axis were extended (--ws, --powers); a power other than
+          the rating is the chosen engine photo-scaled (robust_sizing.photo_scaled), a hypothetical engine.
   cells:  the sizing procedure of the r2 pass (prelim/p9_r1.size_cell: bisection, the two mode searches at h_T on the
           design, a violating worst point added, at most three iterations) on each named cell, then the take-off and
           landing horizons (R7) of its design by the info-gap study's own requirement search.
@@ -63,6 +65,20 @@ def parse_levels(text, default):
     return tuple(float(x) for x in text.split(",")) if text else tuple(default)
 
 
+def set_engine(cells):
+    """The engine of a run: the chosen engine as is (owner ruling R-a) at its own rating; at any other rated power the
+    same engine photo-scaled (robust_sizing.photo_scaled), a hypothetical engine. Returns the note for the record."""
+    rs.use_engine_as_is(True)
+    rated = rs.as_is_engine()["bhp"]
+    other = sorted({c[0] for c in cells} - {rated})
+    rs.use_photo_scaled_chosen(bool(other))
+    return {"chosen": rs.engine_name(), "rated_hp": rated, "photo_scaled_to_hp": other,
+            "note": ("the chosen engine as is" if not other else
+                     "a power other than the rating is the chosen engine photo-scaled: its table scaled in power (same lapse and "
+                     "part-power SFC curve, same allowance), its weight by Raymer's rubber-engine law (Table 10.3, p. 224). "
+                     "A hypothetical engine: no such engine is known to exist, and no ruling names one")}
+
+
 def inputs_block(inputs, command):
     return dict(inputs, command=command, review=REVIEW, ledger=str(LEDGER.relative_to(REPO)), ledger_sha256=p9.sha256(LEDGER),
                 start_sets=str(PASS1.relative_to(REPO)), start_sets_sha256=p9.sha256(PASS1),
@@ -83,7 +99,7 @@ def screen_cell(cell):
 def cmd_screen(out, cells, workers, command, log):
     t0 = time.time()
     own, inputs = p9.start(out, "screen")
-    rs.use_engine_as_is(True)
+    engine = set_engine(cells)
     with p9.ledger_in_use(LEDGER):
         E, C = start_sets()
         with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork")) as ex:
@@ -93,7 +109,7 @@ def cmd_screen(out, cells, workers, command, log):
                 log(f"P {cell[0]:g} W/S {cell[1]:g} A {cell[2]:g}: " +
                     (f"holds the start sets at L_sized {row['L_sized_h']:.4f} h, W0 {row['W0_lb']:.1f} lb, failed rows {row['failed']}"
                      if row["ok"] else row["status"]))
-    res = {"inputs": inputs_block(inputs, command), "cells": [list(c) for c in cells],
+    res = {"inputs": inputs_block(inputs, command), "engine": engine, "cells": [list(c) for c in cells],
            "corner_sets": {"endurance": E, "cliff": C}, "need_h": uav.load_ledger(LEDGER)[0]["r5_robust_hours"], "rows": rows}
     p9.finish(out, own, res, "screen.json", t0)
     log(f"screen written ({time.time() - t0:.0f} s)")
@@ -142,12 +158,12 @@ def run_cell(args):
 def cmd_cells(out, cells, workers, command, log):
     t0 = time.time()
     own, inputs = p9.start(out, "cells")
-    rs.use_engine_as_is(True)
+    engine = set_engine(cells)
     with p9.ledger_in_use(LEDGER):
         jobs = [(c, str(out)) for c in cells]
         with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork")) as ex:
             results = list(ex.map(run_cell, jobs))
-    res = {"inputs": inputs_block(inputs, command), "cells": [list(c) for c in cells],
+    res = {"inputs": inputs_block(inputs, command), "engine": engine, "cells": [list(c) for c in cells],
            "files": [str((out / cell_name(*c) / "cell.json").relative_to(REPO)) for c in cells],
            "designs": [r["sizing"]["design"] for r in results]}
     p9.finish(out, own, res, "cells.json", t0)
@@ -161,7 +177,7 @@ def main(argv=None):
     ap.add_argument("--powers", help="rated powers, comma separated (default: the Gate B re-size grid's)")
     ap.add_argument("--ws", help="W/S levels, comma separated (default: the Gate B re-size grid's)")
     ap.add_argument("--a", help="A levels, comma separated (default: the Gate B re-size grid's)")
-    ap.add_argument("--cells", help='for cells: "W/S,A;W/S,A" at the first power')
+    ap.add_argument("--cells", help='for cells: "W/S,A;W/S,A", each at every power')
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args(argv)
     out = (REPO / a.out).resolve()
@@ -178,7 +194,7 @@ def main(argv=None):
     if a.command == "screen":
         cmd_screen(out, [(P, w, x) for P in powers for w in ws for x in aspect], a.workers, command, log)
     else:
-        cells = [(powers[0], *(float(v) for v in c.split(","))) for c in a.cells.split(";")]
+        cells = [(P, *(float(v) for v in c.split(","))) for P in powers for c in a.cells.split(";")]
         cmd_cells(out, cells, a.workers, command, log)
 
 

@@ -239,3 +239,25 @@ def test_records_name_the_power_band_of_the_engine_in_use(tmp_path):
     rs.write_record_rec(row, tmp_path / "tp", {"V_c_rule": None})
     assert json.loads((tmp_path / "tp" / "robust_candidate.json").read_text())["power_band"] == "rescale"
     assert rs.inputs_block()["power_band"] == "rescale"
+
+
+def test_photo_scaled_chosen_engine_keeps_the_lapse_and_scales_power_and_weight():
+    """The extended power axis of prelim/stage1_return.py: the chosen engine photo-scaled is off by default; switched
+    on, the available power scales with the rating, the lapse does not change, and the weight follows Table 10.3."""
+    rs.use_engine_as_is(True)
+    try:
+        eng = rs._engine(450.0)
+        with pytest.raises(ValueError, match="rated 450 hp"):
+            rs._engine(500.0)
+        rs.use_photo_scaled_chosen(True)
+        big = rs._engine(500.0)
+        assert rs._engine(450.0) is not big and rs._engine(450.0)["weight_lb"] == eng["weight_lb"]
+        assert big["bhp"] == 500.0 and big["weight_lb"] == pytest.approx(eng["weight_lb"] * (500.0 / 450.0) ** 0.803, rel=1e-12)
+        for h, v in ((0.0, 0.0), (20000.0, 100.0)):
+            assert big["model"].power_available(h, v) == pytest.approx(eng["model"].power_available(h, v) * 500.0 / 450.0, rel=1e-12)
+            assert big["model"].lapse(h, v) == pytest.approx(eng["model"].lapse(h, v), rel=1e-12)
+            shp = 0.5 * eng["model"].power_available(h, v)
+            assert big["model"].bsfc(h, v, shp * 500.0 / 450.0) == pytest.approx(eng["model"].bsfc(h, v, shp), rel=1e-12)
+    finally:
+        rs.use_photo_scaled_chosen(False)
+        rs.use_engine_as_is(False)
