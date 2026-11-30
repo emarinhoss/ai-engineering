@@ -1,0 +1,91 @@
+{
+ "inputs": {
+  "commit": "ff70d32de24692ce0b17773d21b683e80a2131c8",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/r2/summary",
+  "command": "python -m prelim.r2_diagnose summary",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Built on Fable 5.2 under the owner's Gate C rulings of 2026-11-30 (PD-31 to PD-36)",
+  "seed": null,
+  "seed_note": "no random numbers are drawn",
+  "records": {
+   "pass0": "runs/task12/pd/2026-11-30/r2/pass0/inputs.json",
+   "pass1": "runs/task12/pd/2026-11-30/r2/pass1/pass.json",
+   "diagnose": "runs/task12/pd/2026-11-30/r2/diagnose/diagnose.json"
+  },
+  "sha256": {
+   "pass0": "b7f58af0af4b57d849ebe353ab899f73e9d7e67b8177fc46f6d107e7b2f39871",
+   "pass1": "a094aec731e289df0953e1068de9e37cef60b92567386fc08bdc8b07a5213652",
+   "diagnose": "2b9dc4889a2852bb26061123e69432e2272b74c31163e8eb42da8601d7e649d8"
+  },
+  "tree_unchanged_during_run": true
+ },
+ "r2": null,
+ "acceptance": [
+  {
+   "row": 1,
+   "what": "R5 guarantee horizon and R7 horizon each at least 1 on r2 (spec 7.4)",
+   "verdict": "fail",
+   "threshold": 1.0,
+   "value": {
+    "r2": "no design: no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 9.66 h, too heavy (not flyable or not closing) from 9.69 h",
+    "largest_h_along_the_worst_endurance_point": {
+     "iteration1": 0.906005859375,
+     "lightest_8h": 0.744140625
+    },
+    "largest_h_along_the_worst_cliff_point": {
+     "iteration1": 1.045166015625,
+     "lightest_8h": 1.102294921875
+    },
+    "note": "the h along one worst point's directions is an upper bound of a horizon, not a horizon: no info-gap study was run, because there is no r2"
+   }
+  },
+  {
+   "row": 2,
+   "what": "no compliance row fails",
+   "verdict": "not judged (no r2)",
+   "value": {
+    "lightest_8h_stage1_rows_failed": []
+   }
+  },
+  {
+   "row": 3,
+   "what": "r2 minus r1 field by field with the ruling or measurement that caused each change",
+   "verdict": "not tabulated (no r2)",
+   "value": null
+  },
+  {
+   "row": 4,
+   "what": "step doubling changes W0 by less than 0.5 %",
+   "verdict": "not run (no r2)",
+   "value": null,
+   "threshold": 0.005
+  }
+ ],
+ "stopped": true,
+ "stopped_why": "acceptance 1 fails: the re-size finds no design of the cell W/S 13, A 8 at 450 shp that meets the target h_T with the rulings' bands (decision PD-36 item g: stop and report; nothing is loosened)",
+ "not_run_because_there_is_no_r2": [
+  "P3's gates",
+  "P4's route (R13, overturn, tipback, ballast)",
+  "P5 rows 1 to 3",
+  "P7 rows 1 to 4",
+  "P8 rows 1 to 8",
+  "the compliance matrix",
+  "the full info-gap study",
+  "step doubling",
+  "the CD0 band's sensitivity on r2",
+  "gate 4's inside test and the (3.10) sensitivity on r2",
+  "further sizing passes"
+ ],
+ "tree_at_end": {
+  "commit": "ff70d32de24692ce0b17773d21b683e80a2131c8",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-11-30/r2/summary"
+ },
+ "runtime_s": 0.04222464561462402
+}

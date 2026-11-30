@@ -1,4 +1,57 @@
-# Handoff: Task 12 preliminary design (P0 to P9b)
+# Handoff: Task 12 preliminary design (P0 to P9b, Gate C, and the re-size that found no r2)
+
+## 0. Status block (2026-11-30, after the owner's Gate C rulings). Read this first
+
+All numbers are copied from the committed records named.
+
+- **Gate C on r1: "pass with actions"** (Éder, 2026-11-30). The rulings are PD-31 to PD-36 in
+  `docs/specs/00_decisions.md` section 9; as data in `data/task12/pd_r2_rulings.yaml` and, as words,
+  `data/task12/pd_gatec_outcome.yaml`. The action was one re-size to a new design of record, r2.
+- **The re-size was run and found no design. There is no r2. r1 is unchanged and stays the design on record.**
+  - Code: `prelim/r2_resize.py` (pass 0 on r1, the ledger `data/task12/ledger_r2.yaml`, the sizing pass).
+  - Record: `runs/task12/pd/2026-11-30/r2/pass1/pass.json` (clean tree at f0c6735). W/S 13, A 8, 450 shp, h_T 1.05.
+  - Iteration 1 sized 9.8125 h, W0 3,552.5 lb against the start corners. Its worst points at h_T, with the rulings'
+    bands acting: 2.352 h on station against 3.5 h, and a transit power ratio of 1.0033 (not flyable).
+  - Iteration 2, with both points added: no sized loiter works. An endurance corner is short below 9.66 h
+    (2.301 h at 9.6562 h); the cliff corner cannot be flown from 9.69 h up.
+  - Diagnosis (`runs/task12/pd/2026-11-30/r2/diagnose/diagnose.json`, `prelim/r2_diagnose.py`): on iteration 1's
+    design, the endurance point gives 2.925 h with `cd0_factor` alone put back to 1, 2.484 h with the section
+    maximum lift alone put back to r1's band end, 2.402 h with the shaft alone, 3.060 h with all three.
+  - P9's acceptance on r2: row 1 fail; rows 2 to 4 not judged, not tabulated, not run (no r2).
+    Summary `runs/task12/pd/2026-11-30/r2/summary/summary.json`; report
+    `docs/validation/2026-11-30_task12_pd_p9_r2.md`.
+- **Stopped by the stop rule** (PD-36 item g, and the task's instruction): nothing was loosened, no other cell or
+  engine was sized, and none of the checks on r2 was made (P3, P4, P5, P7, P8, the compliance matrix, the info-gap
+  study, step doubling, the CD0 sensitivity).
+- **P10's report and the Gate C brief were not made again for r2.** r1's two documents were generated again
+  (`python -m prelim.p10_report report` and `gatec`) with a section "Outcome of Gate C" that gives the rulings and
+  the result of the action, the closed page check, and the new states of actions A-1, A-2, A-3, A-6 and A-7.
+- **GC-8 / F-2 / A-7 closed:** owner's check against the printed page, and the main session's comparison with the
+  owner's photographs of pp. 368–369, 2026-11-30: all nine values match. Recorded in PD-35 and
+  `data/task12/pd_p7_page_check.yaml`; P7's report was generated again. `data/task12/pd_p7_choices.yaml` was not
+  edited, because P7's record holds its sha256. The photographs and the table's text are not committed.
+- **O-1, SU2 polars:** `designs/task12_pd_su2_polars.json` (`python -m designs.make_task12_polars`) holds 50 job
+  specs in the queue's airfoil2d format. **None passes the queue's schema as it stands** (Reynolds number bounded
+  to 8e4 to 5e5, angle of attack to -4 to 16 deg), so nothing is staged or submitted. Widening the bounds is the
+  owner's decision, with a mesh and convergence check at the new Reynolds numbers. The main session was told.
+- **Drafts that never ran:** `prelim/r2_checks.py` and `prelim/r2_report.py` (the checks and documents on r2) were
+  written before the pass. No command of theirs has run on a record and no test covers them. Their first line says
+  so. They are for a re-size that succeeds; expect to debug them.
+- **New ledger entries, both defaulting to the old behaviour:** `cd0_factor` (conceptual/uav._polar) and
+  `sponson_pitch_term` (prelim/p4_methods.stability, through prelim/p9_r1.p4_base_layout). Older records rebuild
+  unchanged; tests in `tests/task12_pd/test_r2_resize.py`.
+- **Known small defect in a record:** `pass0/inputs.json` has `p4_route.sponsons_moment: null`; P4's evaluation
+  did not hand the term on when pass 0 ran (it does now). The term itself is in the record's ratio.
+- **Noticed, not fixed (r1's records):** `built.json`'s faired-peak row at r1's worst endurance point shows no
+  effect because that point sets `airfoil_cl_max` itself; and `prelim/p9_r1.start` writes the command as
+  `python -m prelim.p9_r1 ...` whichever module ran.
+- **What is next is the owner's** (spec P9, "If 1 or 2 fails"; report section 6): return to Stage 1's grid with
+  r2's ledger and the full study of W/S 13, A 7 (PD-4); or change a ruling (CD0 band width, the section band, the
+  target h_T); or change the configuration (power, the fixed faired gear); or keep r1 with the CD0 risk named.
+- **Last recorded test run:** `runs/task12/pd/2026-11-30/r2/pytest/` (see its `tree.txt` for the commit and counts).
+
+The sections below are the handoff as written before Gate C's rulings; they are kept. Where they say "Gate C is
+waiting for the owner", read this block instead.
 
 Branch `claude/dazzling-edison-2q0tb7`, pushed; HEAD `4ff4c2a`. The tree was clean before this file was added.
 Written 2026-11-30. All numbers below are copied from the committed run records and reports cited.

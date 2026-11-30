@@ -145,6 +145,8 @@ def evaluate(c, lay, label, log, with_alternatives=False):
            "Cma_fus_multhopp_per_rad": st["Cma_fus_per_rad"], "Cma_fus_raymer_16_22_per_rad": Cma_stage1,
            "fuselage_moment": st["fuselage_moment"], "dah_da": st["dah_da"], "tail_term": st["tail_term"],
            "CLa_w": st["CLa_w"], "x_ac_ft": st["x_ac_ft"], "x_ach_ft": st["x_ach_ft"], "power_on": {}}
+    if "sponsons_moment" in st:                 # r2 (PD-34): the two sponsons' (3.7) term, inside Cma_fus_multhopp_per_rad
+        np_["sponsons_moment"] = st["sponsons_moment"]
     np_["shift_by_fuselage_multhopp_mac"] = -st["Cma_fus_per_rad"] / (st["CLa_w"] + st["tail_term"])
     np_["shift_by_fuselage_raymer_mac"] = -Cma_stage1 / (st["CLa_w"] + st["tail_term"])
     pw = power_on_points(c)

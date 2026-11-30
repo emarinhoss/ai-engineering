@@ -30,6 +30,7 @@ REPO = p9.REPO
 OUT = REPO / "runs/task12/pd/2026-11-30/r2"
 PASS0, PASS1 = OUT / "pass0/inputs.json", OUT / "pass1/pass.json"
 R1_ROB = REPO / "runs/task12/pd/2026-11-29/p9b/robustness/robustness.json"
+R1_PASS = REPO / "runs/task12/pd/2026-11-29/p9b/pass3/pass.json"
 R1_CD0 = REPO / "runs/task12/pd/2026-11-29/p9b/cd0/cd0.json"
 RULED = ("cd0_factor", "shaft_lb_per_ft", "airfoil_cl_max")     # the banded entries of PD-32 and PD-33 that can harm
 H_TOL = 1e-3
@@ -192,6 +193,7 @@ def report_text(summary_path):
     d1 = p9.load(r2.R1)
     c1 = p9.load(r2.R1.parent / "robust_candidate.json")
     rob1, cd01 = p9.load(R1_ROB), p9.load(R1_CD0)
+    r1p = p9.load(R1_PASS)
     L2, E2 = uav.load_ledger(REPO / pas["inputs"]["ledger"])
     L1, E1 = uav.load_ledger(gb.LEDGER_R1B)
     W = []
@@ -223,7 +225,10 @@ def report_text(summary_path):
       f"{f(D1['endurance_point']['put_back_alone']['cd0_factor']['hours'], '.3f')} h; with the section maximum lift alone put back to the end of r1's band: "
       f"{f(D1['endurance_point']['put_back_alone']['airfoil_cl_max']['hours'], '.3f')} h; with the shaft alone put back: "
       f"{f(D1['endurance_point']['put_back_alone']['shaft_lb_per_ft']['hours'], '.3f')} h; with all three: {f(D1['endurance_point']['all_three_put_back']['hours'], '.3f')} h "
-      f"({tick(rec['diagnose'])}; a diagnosis on a built aircraft, section 4). The CD0 band (GC-2) and the lower end of the re-centred section band (F-8) are what the cell cannot carry.")
+      f"({tick(rec['diagnose'])}; a diagnosis on a built aircraft, section 4). The CD0 band (GC-2) has the largest share, then the lower end of the re-centred section band (F-8). "
+      f"With all three put back the design is still short, because it was sized against the start corners only: r1's first iteration was short in the same way "
+      f"({f(r1p['sizing']['iterations'][0]['worst_at_target']['endurance']['hours'], '.3f')} h at {f(r1p['sizing']['iterations'][0]['winner']['L_sized_h'], '.4f')} h of sized loiter) "
+      f"and its second reached {f(r1p['sizing']['design']['L_sized_h'], '.4f')} h ({tick(R1_PASS)}). r2's second iteration has no such way out, because the cliff point closes it.")
     w("- **Not run**, because there is no r2: " + "; ".join(s["not_run_because_there_is_no_r2"]) + ".")
     w("- **r1 stays as recorded.** Whether it remains the design of record, and what is done next, is the owner's (section 6).")
     w("")

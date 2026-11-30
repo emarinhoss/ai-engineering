@@ -183,11 +183,13 @@ def test_each_action_a1_to_a8_has_a_state_and_a_record_or_a_reason():
         assert what and state and where, aid
         assert ("closed" in state or "open" in state or "made" in state), (aid, state)
     by = {a[0]: a for a in acts}
-    for aid in ("A-2", "A-3", "A-7"):                    # not among the approved actions: open, never marked closed
-        assert "open" in by[aid][2] and "closed" not in by[aid][2]
+    # A-2, A-3 and A-7 were the owner's: open until he ruled at Gate C (PD-32, PD-35) and checked Table 14.4 (PD-35)
+    for aid, words in (("A-2", "PD-35"), ("A-3", "PD-32")):
+        assert ("closed by the owner's ruling" in by[aid][2] and words in by[aid][3]) if rep.outcome() else "open" in by[aid][2]
+    assert ("closed" in by["A-7"][2] and "all nine values match" in by["A-7"][3] and rep.PAGE_CHECK in by["A-7"][3]) if rep.page_check() else "open" in by["A-7"][2]
     for aid, key in (("A-1", "a1"), ("A-4", "a4a6"), ("A-5", "a5"), ("A-6", "a4a6")):
         assert rep.REC[key] in by[aid][3] and (REPO / rep.REC[key]).exists()
-    assert "the owner's" in by["A-1"][2] and "not run" in by["A-6"][2]
+    assert ("the owner's" in by["A-1"][2] or "owner's ruling PD-31" in by["A-1"][2]) and "not run" in by["A-6"][2]
     table = "\n".join(rep.action_lines())
     assert table in rep.report_text() and table in rep.gatec_text()
 
@@ -202,7 +204,7 @@ def test_the_sponson_checks_that_were_not_run_are_listed_as_not_run():
 def test_the_report_is_generated_and_says_who_built_and_who_reviewed():
     text = REPORT.read_text()
     assert text == rep.report_text()
-    head = "\n".join(text.splitlines()[:16])
+    head = text.split("## 1. The aircraft of r1")[0]            # everything before section 1 (the outcome section was added after the rulings)
     assert "This report does not decide Gate C" in head
     assert "P5, P7, P8, P9 and P9b were built on Opus 5.5" in head and rep.REVIEW in head
     for section in ("## 1. The aircraft of r1", "## 3. The packages", "## 7. Disposition of items 1 to 34",
@@ -233,3 +235,28 @@ def test_the_loft_record_is_r1_s_loft_from_a_clean_tree_and_the_renders_name_it(
             side = json.loads((figures / f"{name}.json").read_text())
             assert (figures / f"{name}.png").exists()
             assert side["stl_sha256"] == lo["stl"]["sha256"] and side["label"] == rep.RENDER_LABEL
+
+
+# ---- after the owner's rulings at Gate C (PD-31 to PD-36) -----------------------------------------------------------------
+def test_the_outcome_section_is_in_both_documents_with_every_ruling_and_the_result_of_the_action():
+    o = rep.outcome()
+    lines = rep.outcome_lines()
+    block = "\n".join(lines)
+    assert o["outcome"] == "pass with actions" and block in rep.report_text() and block in rep.gatec_text()
+    assert [r["item"] for r in o["rulings"]] == [f"GC-{k}" for k in range(1, 11)] + ["F-8"]
+    for r in o["rulings"]:
+        assert f"| {r['item']} | {r['ruling']} | {r['decision']} |" in block
+        assert re.fullmatch(r"PD-3[1-6]", r["decision"]) and r["decision"] in (REPO / rep.DECISIONS).read_text()
+    r2s = rep.load(rep.R2_SUMMARY)
+    assert r2s["r2"] is None and r2s["acceptance"][0]["verdict"] == "fail"
+    assert "the re-size found no design" in block and "r1 stays the design on record" in block and rep.R2_REPORT_P9 in block
+    assert "r2 is the design of record" not in rep.report_text() + rep.gatec_text()
+
+
+def test_table_14_4_is_stated_as_closed_by_the_owner_s_check_everywhere_it_was_open():
+    pc = rep.page_check()
+    assert pc["closure"] == ("owner's check against the printed page, and the main session's comparison with the owner's photographs of "
+                             "pp. 368–369, 2026-11-30: all nine values match")
+    for text in (rep.report_text(), rep.gatec_text()):
+        assert pc["closure"] in text and "**open: GC-8**" not in text and "values not checked against their page" not in text
+    assert not any(p.suffix.lower() in (".jpg", ".jpeg", ".png", ".heic") and "14" in p.name and "table" in p.name.lower() for p in REPO.rglob("*aymer*"))
