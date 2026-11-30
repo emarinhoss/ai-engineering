@@ -183,12 +183,10 @@ def _margin(rule, value, limit, L):
     return None
 
 
-def compliance_matrix(rows, d, ig, rubber_bhp):
-    """The compliance matrix of r0 with no blank cell: the rows of stage1.compliance on the rebuilt design, each
-    with its requirement, margin, class and producing step, and the rows that function does not write: R3, R11 and
-    the robust half of R5 and R7 (r0/info_gap.json). ig is the info-gap record, rubber_bhp the power of the
-    rubber-engine design of this package (R3)."""
-    L = uav.load_ledger(R0 / "ledger.yaml")[0]
+def stage1_matrix_rows(rows, L, evidence_class=STAGE1_CLASS):
+    """The rows of stage1.compliance as matrix rows: each with its requirement, margin, class and producing step.
+    L: the ledger of the design the rows were made on (the R13 band). Gate C action A-5 makes r1's matrix with
+    this function; compliance_matrix below calls it for r0 with the same result as before."""
     out = []
     for r in rows:
         req, step = next((q, s) for start, q, s in COMPLIANCE_MAP if r["requirement"].startswith(start))
@@ -199,7 +197,17 @@ def compliance_matrix(rows, d, ig, rubber_bhp):
             "limit": r["limit"] if r["limit"] != "" else NO_LIMIT[r["rule"]],
             "margin": margin if margin is not None else f"none: {r['rule']}", "rule": r["rule"],
             "verdict": {True: "pass", False: "fail", None: f"not tested: {r['rule']}"}[r["met"]],
-            "evidence_class": STAGE1_CLASS, "step": step})
+            "evidence_class": evidence_class, "step": step})
+    return out
+
+
+def compliance_matrix(rows, d, ig, rubber_bhp):
+    """The compliance matrix of r0 with no blank cell: the rows of stage1.compliance on the rebuilt design, each
+    with its requirement, margin, class and producing step, and the rows that function does not write: R3, R11 and
+    the robust half of R5 and R7 (r0/info_gap.json). ig is the info-gap record, rubber_bhp the power of the
+    rubber-engine design of this package (R3)."""
+    L = uav.load_ledger(R0 / "ledger.yaml")[0]
+    out = stage1_matrix_rows(rows, L)
     floor = {m["segment"]: m["speed_floor_fraction"] for m in d["mission"] if m["segment"].startswith("cruise")}
     hh = {k: ig["h_hat"][k]["h_hat"] for k in ("R5_guarantee", "R7")}
     hours = ig["nominal"]["R5_hours"]

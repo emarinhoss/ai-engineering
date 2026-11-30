@@ -46,6 +46,20 @@ def r1_design():
 
 
 # ---- Gate A's values on r1 ----------------------------------------------------------------------------------------
+def note_on_r1(item_id, note, d):
+    """The note of a Gate A item as it stands on r1 (Gate C review, N-8 and E-5). The notes of the Gate A re-check
+    were written at Gate B about the W/S 13, A 8 baseline of 2026-11-27. A6's is not true of r1 (its ceiling is read
+    on the 35,000 ft table, not above a 30,000 ft top), so it is written again from r1's record d; any other note is
+    kept and labelled as Gate B's."""
+    if item_id == "A6":
+        p = d["performance"]
+        return (f"On r1 the ceiling row value {p['service_ceiling_ft']:,.0f} ft is Stage 1's, read on the engine table that "
+                f"reaches {p['engine_table_top_ft']:,.0f} ft (P0); service_ceiling_above_table_top is "
+                f"{json.dumps(p['service_ceiling_above_table_top'])}. Gate B's note on this item (a ceiling read above a "
+                "30,000 ft table top, ruling B-9c) was about the baseline of 2026-11-27 and does not apply to r1.")
+    return f"Gate B's note, about the baseline of 2026-11-27 and not judged again on r1: {note}" if note else note
+
+
 def gate_a(design):
     """Items A1 to A12 read on r1 by the Gate A re-check's own code. Its status and review verdicts belong to the
     Gate B review of r0 and are replaced by 'values on r1; verdict for the reviewer'; A8 reads no pytest record."""
@@ -64,7 +78,7 @@ def gate_a(design):
             except (AssertionError, KeyError, IndexError, StopIteration) as e:
                 values, error = [], f"{type(e).__name__}: {e}"
             items.append({"id": i, "item": item, "status": "values on r1; verdict for the reviewer", "values": values,
-                          "read_error": error, "note": note})
+                          "read_error": error, "note": note_on_r1(i, note, p9.load(design))})
     finally:
         for k, v in old.items():
             setattr(ga, k, v)

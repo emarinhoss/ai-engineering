@@ -218,6 +218,25 @@ def clearance_margin(body, b, hi=1.0):
     return lo_c
 
 
+def inside_at(body, b, clearance):
+    """True if every edge point of the box is inside the body's skin moved in by `clearance` (ft). This is the test
+    clearance_margin bisects on, asked once at a stated clearance (Gate C action A-1: clearance_margin returns the
+    lower end of a bracket up to 0.001 ft wide, so it cannot say whether a box has exactly the required clearance)."""
+    return bool(body.inside(box_points(b), clearance).all())
+
+
+def clearance_bracket(body, b, tol=1e-9, hi=1.0):
+    """(lo, hi) in ft from clearance_margin's own bisection, stopped when the bracket is narrower than `tol`: every
+    edge point is inside at lo and not at hi. With tol = 1e-3 it is the bracket whose lower end clearance_margin
+    returns. clearance_margin itself is unchanged, so earlier records are as they were."""
+    pts = box_points(b)
+    lo_c, hi_c = -hi, hi
+    while hi_c - lo_c > tol:
+        mid = 0.5 * (lo_c + hi_c)
+        lo_c, hi_c = (mid, hi_c) if body.inside(pts, mid).all() else (lo_c, mid)
+    return lo_c, hi_c
+
+
 def overlap_volume(b1, b2):
     """Volume common to two boxes (0 if they only touch)."""
     side = np.minimum(b1["hi"], b2["hi"]) - np.maximum(b1["lo"], b2["lo"])

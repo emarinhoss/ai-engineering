@@ -386,7 +386,10 @@ def cmd_p8(out, design, reruns_path, log):
         c5 = p5_context(design, rr["p4"]["ballast"]["ballast_every_loading_lb"])
         p8.run(out, log, c5=c5)
         from prelim import p8_report
-        (out / "requirement_r1.md").write_text(p8_report.requirement_text(out))
+        # baseline="r1": the text says r1 where P8's statements say r0 and names this record (Gate C review, E-5)
+        (out / "requirement_r1.md").write_text(p8_report.requirement_text(
+            out, baseline="r1", command="python -m prelim.p9_study p8",
+            status=f"**{p8.REVIEW}.** Written by P8's code on r1 (prelim/p9_study.cmd_p8), on Opus 5.5 under owner ruling PD-22."))
     finally:
         p8.RECORDS.clear()
         p8.RECORDS.update(old)
