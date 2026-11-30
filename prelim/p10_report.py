@@ -957,7 +957,8 @@ def gatec_text():
     if pt:
         w(f"| A recorded pytest report exists at the gate commit | yes | `{PYTEST}`: `{pt['command']}` at commit `{pt['commit'][:7]}` from a clean tree ({pt['tree_line']}): "
           f"**{pt['passed']} passed, {pt['xfailed']} xfailed, {pt['failures']} failed, {pt['errors']} errors, {pt['skipped']} skipped**, exit {pt['exit']}. "
-          "That commit holds the report and its generator; the commits after it add only the test record and this document |")
+          "That commit holds the report and its generator; the commits after it add only the test record, this document and a status note in `handoff.md`."
+          + (f" {pt['skipped']} test was skipped in that run: the one that reads this document, which did not exist yet" if pt["skipped"] else "") + " |")
     else:
         w(f"| A recorded pytest report exists at the gate commit | not yet | no record under `{PYTEST}` |")
     w("")
