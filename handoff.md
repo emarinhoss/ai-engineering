@@ -48,7 +48,8 @@ All numbers are copied from the committed records named.
 - **What is next is the owner's** (spec P9, "If 1 or 2 fails"; report section 6): return to Stage 1's grid with
   r2's ledger and the full study of W/S 13, A 7 (PD-4); or change a ruling (CD0 band width, the section band, the
   target h_T); or change the configuration (power, the fixed faired gear); or keep r1 with the CD0 risk named.
-- **Last recorded test run:** `runs/task12/pd/2026-11-30/r2/pytest/` (see its `tree.txt` for the commit and counts).
+- **Last recorded test run:** `runs/task12/pd/2026-11-30/r2/pytest/`, at commit 745bdc6 from a clean tree:
+  `tests/task12` and `tests/task12_pd` gave 873 passed, 1 xfailed, exit 0.
 
 The sections below are the handoff as written before Gate C's rulings; they are kept. Where they say "Gate C is
 waiting for the owner", read this block instead.
