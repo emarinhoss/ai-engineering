@@ -21,6 +21,16 @@ RADIUS_BOUNDS = (0.002, 0.05)
 AIRFOIL_BOUNDS = {"camber_pct": (0.0, 6.0), "thickness_pct": (8.0, 15.0),
                   "reynolds": (8.0e4, 5.0e5), "alpha_deg": (-4.0, 16.0)}
 AIRFOIL_FIELDS = (*AIRFOIL_BOUNDS, "transition")
+# airfoil2d, high Reynolds numbers (Task 12 owner item O-1, ruling of 2026-11-30 "widen + validate first";
+# docs/specs/task12_o1_su2_polars.md). A second range beside the first, not a wider first one: a chord Reynolds
+# number above the first range must lie in this one, and between the two nothing was meshed or validated. Here the
+# mesh follows geometry/airfoil2d.py's high-Reynolds rule, the flow is fully turbulent (transition NONE, given
+# explicitly: BCM and LM were only run at low Reynolds number) and the coarse level is not offered. The angles are
+# those of the measured sets of NACA Report 824. Whether this range is VALIDATED is not a property of the schema:
+# it is the verdict of the validation batch (runs/task12/o1/validation/verdict.json, written by
+# analysis/task12_polar_validation.py), and designs/make_task12_polars.py stages the polars only on a pass.
+AIRFOIL_HIGH_RE_BOUNDS = {"reynolds": (1.6e6, 6.0e6), "alpha_deg": (-12.0, 20.0)}
+AIRFOIL_HIGH_RE_LEVELS = ("medium", "fine")
 # drone (Task 10): the sizing study's low-level family; camber_pct and thickness_pct are shared with airfoil2d.
 DRONE_BOUNDS = {"span_m": (1.2, 3.0), "aspect_ratio": (6.0, 16.0), "taper_ratio": (0.3, 1.0),
                 "battery_fraction": (0.20, 0.45), "camber_pct": (0.0, 6.0), "thickness_pct": (8.0, 15.0)}
@@ -114,6 +124,18 @@ class CaseParams(BaseModel):
                               if k not in ("camber_pct", "thickness_pct")}
             else:
                 bounds_now = AIRFOIL_BOUNDS
+            low, high = AIRFOIL_BOUNDS["reynolds"], AIRFOIL_HIGH_RE_BOUNDS["reynolds"]
+            if self.reynolds is not None and self.reynolds > low[1]:      # the high-Reynolds range, or refused
+                bounds_now = {k: v for k, v in bounds_now.items() if k != "reynolds"}
+                bounds_now["alpha_deg"] = AIRFOIL_HIGH_RE_BOUNDS["alpha_deg"]
+                if not high[0] <= self.reynolds <= high[1]:
+                    errs.append(f"reynolds: {self.reynolds:g} outside [{low[0]:g}, {low[1]:g}] and "
+                                f"[{high[0]:g}, {high[1]:g}] for family {fam}")
+                if self.transition != "NONE":
+                    errs.append(f"transition: must be given as NONE (fully turbulent) for reynolds above {low[1]:g}")
+                if self.mesh_level not in AIRFOIL_HIGH_RE_LEVELS:
+                    errs.append(f"mesh_level: {self.mesh_level} not allowed for reynolds above {low[1]:g} "
+                                "(medium or fine)")
             for name, bounds in bounds_now.items():
                 need(name, bounds)
             if self.transition is None:

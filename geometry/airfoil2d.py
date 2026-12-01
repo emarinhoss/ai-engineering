@@ -50,6 +50,22 @@ minimum angle 48.0 deg, largest aspect ratio 2845, no inverted cell, largest wal
 
 First cell from y+ = 0.5 at the chord Reynolds number: Cf = 0.074 Re^-0.2 (Prandtl-Schlichting
 flat plate), u_tau / V = sqrt(Cf / 2), d0 = y+ c / (Re u_tau / V).
+
+High Reynolds numbers (Task 12 owner item O-1, docs/specs/task12_o1_su2_polars.md). The first cell
+follows the same rule at every Reynolds number, so it thins as Re^-0.9: 1.93e-5 m at Re 5e5,
+2.06e-6 m at Re 6e6 (medium). With the sizes above, that broke the quality gate above Re 5e5 in two
+places (measured, NACA 4415, all three levels):
+  - wall cells: the largest wall spacing 1.2e-2 over the first cell gives aspect ratio 5816 at
+    Re 6e6 against the gate's 5000;
+  - wake cells: the wake rule above re-stretches every column with its own first spacing. When d0 is
+    small, neighbouring columns just behind the trailing edge get different ratios and their node
+    layers shear: minimum angle 35.5 deg at Re 1.64e6, 26.8 at 3e6, 16.5 at 6e6, against 40.
+So above HIGH_RE_ABOVE the mesh differs in exactly two things, and at or below it nothing changes:
+  - HIGH_RE sizes: largest wall spacing 9.0e-3 and 209 nodes per surface (aspect ratio 4363 at
+    Re 6e6);
+  - wake columns keep the trailing-edge column's own node distribution and ADD the height
+    (dx - dx_TE) / 2500 to every cell (then scale to the column's length). The layers of
+    neighbouring columns then differ by a few cell-height increments, not by a re-stretch.
 """
 import math
 
@@ -68,6 +84,7 @@ N_GEOMETRY = 801                   # points per surface of the dense section the
 WAKE_ASPECT = 2500.0               # first wake cell d0 + (dx - dx_TE) / 2500: aspect ratio <= ~2500
 HERMITE_TANGENT = 0.5              # Hermite tangent length over the distance |Q - P|
 NORMAL_SMOOTHING_PASSES = 5        # [1/4, 1/2, 1/4] passes on the wall tangents (decision 11)
+HIGH_RE_ABOVE = 5.0e5              # above this chord Reynolds number: HIGH_RE sizes and the additive wake rule
 FACTOR = {"coarse": 1.0 / 1.4, "medium": 1.0, "fine": 1.4}   # node-count factor per level
 
 # Medium level. Lengths in metres, counts are nodes.
@@ -79,6 +96,8 @@ MEDIUM = {
     "ds_te": 4.0e-3,     # wall spacing at the trailing edge (= first wake spacing, no jump)
     "ds_max": 1.2e-2,    # largest wall spacing
 }
+# Medium level above HIGH_RE_ABOVE: these two replace the values of MEDIUM, the rest is MEDIUM's.
+HIGH_RE = {"n_surf": 209, "ds_max": 9.0e-3}
 
 
 def _odd(x):
@@ -98,16 +117,25 @@ def first_cell(reynolds, level="medium"):
     return d0 / FACTOR[level]
 
 
-def sizes(level):
-    """Sizes for a mesh level: lengths / FACTOR, node counts x FACTOR (kept odd)."""
+def high_reynolds(reynolds):
+    """True when the high-Reynolds sizes and wake rule apply (chord Reynolds number above 5e5)."""
+    return float(reynolds) > HIGH_RE_ABOVE
+
+
+def sizes(level, reynolds=None):
+    """Sizes for a mesh level: lengths / FACTOR, node counts x FACTOR (kept odd). With a chord
+    Reynolds number above HIGH_RE_ABOVE the medium sizes are MEDIUM with HIGH_RE's two values."""
     if level not in FACTOR:
         raise ValueError(f"mesh_level must be coarse, medium or fine, got {level!r}")
     nf = FACTOR[level]
-    s = dict(MEDIUM)
+    medium = dict(MEDIUM)
+    if reynolds is not None and high_reynolds(reynolds):
+        medium.update(HIGH_RE)
+    s = dict(medium)
     for k in ("ds_le", "ds_te", "ds_max"):
-        s[k] = MEDIUM[k] / nf
+        s[k] = medium[k] / nf
     for k in ("n_surf", "n_normal", "n_wake"):
-        s[k] = _odd(MEDIUM[k] * nf)
+        s[k] = _odd(medium[k] * nf)
     return s
 
 
@@ -160,9 +188,11 @@ def _farfield(u):
     return pts, nrm
 
 
-def _column(P, n0, Q, n1, n_nodes, d0, samples=2001):
+def _column(P, n0, Q, n1, n_nodes, d0, samples=2001, added=None):
     """Nodes on the cubic Hermite curve from P (leaving along n0) to Q (arriving along n1),
-    first spacing d0 by arc length, one geometric ratio."""
+    first spacing d0 by arc length, one geometric ratio. With `added` (high-Reynolds wake rule)
+    every cell of that distribution is made `added` taller and the column is scaled back to its
+    length, so the first spacing is (d0 + added) times a factor just below 1."""
     D = float(np.hypot(*(Q - P)))
     a = HERMITE_TANGENT * D
     t = np.linspace(0.0, 1.0, samples) ** 2                 # dense near the wall
@@ -171,6 +201,9 @@ def _column(P, n0, Q, n1, n_nodes, d0, samples=2001):
     curve = (h00[:, None] * P + h10[:, None] * a * n0 + h01[:, None] * Q + h11[:, None] * a * n1)
     s = _arc(curve)
     dist, _ = stretch_one_sided(s[-1], n_nodes, d0)
+    if added is not None:
+        dist = dist + added * np.arange(n_nodes)
+        dist *= s[-1] / dist[-1]
     nodes = _resample(curve, dist)
     nodes[0], nodes[-1] = P, Q
     return nodes
@@ -194,7 +227,8 @@ def build(params):
         extra = {"airfoil": "naca4"}
     reynolds = float(params["reynolds"])
     level = params.get("mesh_level", "medium")
-    s = sizes(level)
+    s = sizes(level, reynolds)
+    high = high_reynolds(reynolds)
     d0 = first_cell(reynolds, level)
     nj = s["n_normal"]
 
@@ -229,9 +263,10 @@ def build(params):
         for xk, dx, xt, w in zip(x_wake, dx_wake, x_top, lean):
             n0 = w * n_te + (1.0 - w) * np.array((0.0, sign))
             n0 /= np.hypot(*n0)
-            dy0 = d0 + (dx - s["ds_te"]) / WAKE_ASPECT
+            taller = (dx - s["ds_te"]) / WAKE_ASPECT
+            first, added = (d0, taller) if high else (d0 + taller, None)
             out.append(_column(np.array((xk, 0.0)), n0, np.array((xt, sign * FARFIELD_CHORDS)),
-                               np.array((0.0, sign)), nj, dy0))
+                               np.array((0.0, sign)), nj, first, added=added))
         return np.stack(out)                                 # (n_wake, nj, 2), x increasing
 
     upper_wake = wake(1.0, normal[-1])
@@ -254,5 +289,6 @@ def build(params):
                 "alpha_deg": float(params.get("alpha_deg", 0.0)), "chord_m": CHORD,
                 "farfield_chords": FARFIELD_CHORDS, "trailing_edge_closed": True,
                 "level": level, "first_cell_m": d0, "y_plus": Y_PLUS,
+                **({"mesh_rule": "high_reynolds"} if high else {}),
                 "nodes": len(mesh.coords), "cells": len(mesh.cells), **extra}
     return geometry, mesh

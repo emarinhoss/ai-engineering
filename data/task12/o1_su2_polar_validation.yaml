@@ -1,0 +1,77 @@
+# Task 12, owner item O-1: the 2D SU2 section polars. Batches, rules and tolerances of the validation against
+# NACA Report 824. The words are in docs/specs/task12_o1_su2_polars.md; this file is what the code reads
+# (designs/make_task12_polars.py, analysis/task12_polar_validation.py, tests/task12_o1/).
+#
+# WRITTEN 2026-11-30, BEFORE ANY CASE OF THE HIGH-REYNOLDS RANGE WAS STAGED OR RUN. No SU2 result at these Reynolds
+# numbers existed when the tolerances were set, and no fully turbulent (transition NONE) airfoil2d case had ever
+# been run in this repository. A tolerance is not changed after a result exists; a failed row is reported.
+
+owner_ruling: "2026-11-30, Éder: 'Widen + validate first' (the airfoil2d bounds for the polars of P2)"
+section: {name: naca4415, camber_pct: 4.0, thickness_pct: 15.0}
+
+measured:
+  record: runs/task12/pd/2026-11-27/p2b/p2.json      # P2's record: the digitized points and what P2 read off them
+  source: "NACA Report 824, printed page 142 (data/task12/pd_p2_section_source.yaml)"
+  smooth_set: {3000000.0: 1, 6000000.0: 2}           # Reynolds number: set of the report's figure
+  rough_set: {6000000.0: 4}                          # standard roughness, the only tripped set
+  linear_fit_set: 1                                  # slope and lift at zero angle are judged against this set at both
+                                                     # Reynolds numbers (reason: spec, section 6, row 1)
+  linear_range_deg: [-6.0, 6.0]                      # P2's LINEAR_RANGE_DEG
+
+solver:
+  transition: NONE                                   # plain Spalart-Allmaras, turbulent from the leading edge
+  max_iter: {medium: 6000, fine: 12000}              # Task 10: decision 6 (medium) and decision 11 (fine)
+
+batches:
+  validation:                                        # batch 1a: 2 Reynolds numbers x 14 angles = 28 cases
+    tag: t12_o1_val
+    mesh_level: medium
+    reynolds: [3000000.0, 6000000.0]
+    # P2's ten angles (its record's su2.queue), plus -2 and 2 (five points in the linear range, as set 1 has) and
+    # 18 and 20 (the measured sets run to 20.4 deg; a polar that ends at 16 deg may not show its peak)
+    alpha_deg: [-12.0, -8.0, -4.0, -2.0, 0.0, 2.0, 4.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0]
+  mesh_check:                                        # batch 1b: 3 cases on the fine mesh, cell count x 1.96
+    tag: t12_o1_val
+    mesh_level: fine
+    reynolds: [6000000.0]                            # the top of the range: thinnest first cell, largest aspect ratio
+    alpha_deg: [0.0, 8.0, 12.0]
+  low_re:                                            # batch 2: staged ONLY when the validation verdict is "pass"
+    tag: t12_o1_polars
+    mesh_level: medium
+    reynolds: "from P2's record: the stall conditions whose Reynolds number is below the lowest measured set"
+    alpha_deg: [-12.0, -8.0, -4.0, 0.0, 4.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0]
+
+rules:
+  kept: >-
+    Task 10's rule (analysis/drone_polar.py): a run counts when its status is converged or stationary, or when
+    SU2 stopped on its own Cauchy criterion (exit 0, no timeout, fewer iterations than its budget). A run that
+    used its whole budget or timed out is dropped and listed.
+  moment_sign: >-
+    The record's cm is SU2's CMz, counter-clockwise positive with x aft and y up, which is nose-down positive.
+    The report's moment is nose-up positive. The comparison uses -cm of the record.
+  peak: >-
+    The SU2 maximum lift is the highest lift among the kept angles, and it is judged only if a kept angle
+    above it has less lift. Otherwise the row is not judged.
+  verdict: >-
+    pass: every gated row passes. fail: at least one gated row fails. incomplete: no gated row fails and at
+    least one is not judged. Only "pass" lets batch 2 be staged.
+
+tolerances:
+  slope_rel: 0.05          # lift-curve slope, relative (spec P2 acceptance row 5; Task 10 V6e used the same)
+  cl_at_zero_abs: 0.05     # lift at zero angle of the fitted line, absolute (spec P2 row 5)
+  cl_max_abs: 0.10         # maximum lift against the measured smooth value at the same Reynolds number (spec P2 row 5)
+  cm_abs: 0.010            # moment about the quarter chord, mean over the linear range; three reading uncertainties
+                           # of the report's figure (0.0032, pd_p2_section_source.yaml), rounded
+  cd_rough_mean_abs_rel: 0.20   # mean |cd_SU2 / cd_rough - 1| at Re 6e6, SU2 lift in cd_lift_band; Task 10 V6e's 20 %
+  cd_lift_band: [0.0, 0.7]      # the rough set's low-drag range (its drag within about 10 % of its lowest value); above
+                                # it the rough drag climbs while the smooth drag stays flat, so the grit does more than trip
+  cd_smooth: report        # against the smooth sets: no verdict (spec P2 row 5: fully turbulent against natural transition)
+  y_plus_mean_max: 1.0     # largest node-mean wall y+ among the kept medium cases
+  y_plus_max_max: 5.0      # largest wall y+ anywhere: the first node inside the viscous sublayer
+  kept_alpha_range_deg: [-8.0, 8.0]   # every validation angle in this range must be a kept run
+  mesh:                    # medium against fine at the same angle
+    gated_alpha_deg: [0.0, 8.0]
+    reported_alpha_deg: [12.0]        # near the stall: reported, no verdict
+    cl_abs: 0.02
+    cd_rel: 0.05           # Task 10 spec's mesh criterion (V6e medium against fine)
+    cm_abs: 0.005
