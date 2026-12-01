@@ -46,7 +46,7 @@ def record_head(path):
 
 def screen_row(row):
     """One cell of a screen: whether a sized loiter holds every start corner, and if not, how far it is from it."""
-    out = {k: row[k] for k in ("P_hp", "W_S", "A", "ok", "failed", "status")}
+    out = dict({k: row[k] for k in ("P_hp", "W_S", "A", "ok", "failed", "status")}, unresolved=bool(row.get("unresolved")))
     small = [t for t in row["trace"] if t["class"] == "small"]
     at8 = next((t for t in row["trace"] if t["L_h"] == rs.L_LO), None)
     if at8 is not None and at8["class"] == "heavy":
@@ -82,7 +82,6 @@ def cell_row(path):
                wing_area_ft2=d["W0_lb"] / d["W_S"], vc_kt=rec["V_c_eas_kt"]["sea_level"],
                worst_endurance_h=last["worst_endurance_h"], worst_cliff_ratio=last["worst_cliff_ratio"],
                cliff_margin_at_target=1.0 - last["worst_cliff_ratio"],
-               cliff_h=h["cliff"]["h_hat"], cliff_ratio_at_h1=h["cliff"]["worst_at_h1"]["transit_ratio"],
                TO_h=h["TO"]["h_hat"], LD_h=h["LD"]["h_hat"], R7_h=h["R7"]["h_hat"],
                R7_binding="take-off" if h["TO"]["h_hat"] <= h["LD"]["h_hat"] else "landing", nominal=h["nominal"],
                holds_target=bool(s["converged"]) and not d["failed"], R7_at_least_1=h["R7"]["h_hat"] >= 1.0)
@@ -108,7 +107,7 @@ def study_row(folder):
 def reference():
     """r1 and the B-2c cell as recorded, for comparison only (neither carries the rulings' bands)."""
     r1, rob = p9.load(R1), p9.load(R1_ROB)
-    b = next(c for c in p9.load(B2C)["cells"] if c["W_S"] == 13.0 and c["A"] == 8.0)
+    b = next(c for c in p9.load(B2C)["cells"].values() if c["W_S"] == 13.0 and c["A"] == 8.0)
     return {"r1": {"record": rel(R1), **{k: r1[k] for k in ("W_S", "A", "L_sized_h", "W0_lb", "fuel_lb", "We_lb", "span_ft", "power_margin")},
                    "R5_guarantee_h": rob["info_gap"]["h_hat"]["R5_guarantee"], "R7_h": rob["info_gap"]["h_hat"]["R7"],
                    "cliff_h": rob["modes"]["cliff"]["h_hat"], "robustness": rel(R1_ROB)},
@@ -121,11 +120,13 @@ def build():
     screens = []
     for name, path in SCREENS:
         r = p9.load(path)
-        screens.append({"name": name, **record_head(path), "engine": r["engine"], "need_h": r["need_h"],
+        engine = r.get("engine") or {"rated_hp": r["cells"][0][0], "photo_scaled_to_hp": [],     # the first two screens
+                                     "note": "the chosen engine as is (the record predates the engine key; every cell is at the rating)"}
+        screens.append({"name": name, **record_head(path), "engine": engine, "need_h": r["need_h"],
                         "n_endurance_corners": len(r["corner_sets"]["endurance"]), "n_cliff_corners": len(r["corner_sets"]["cliff"]),
                         "runtime_s": r["runtime_s"], "rows": [screen_row(x) for x in r["rows"]]})
     runs = [dict(record_head(p), engine=p9.load(p)["engine"], runtime_s=p9.load(p)["runtime_s"]) for p in sorted(LATER.glob("cells*/cells.json"))]
-    cells = [cell_row(p) for p in sorted(LATER.glob("cells*/*/cell.json"))]
+    cells = sorted((cell_row(p) for p in LATER.glob("cells*/*/cell.json")), key=lambda c: (c["P_hp"], c["W_S"], c["A"]))
     studies = [study_row(p.parent) for p in sorted(LATER.glob("study*/study.json"))]
     powers, ws, a = s1.gate_b_axes()
     return {"h_T": s1.H_T, "gate_b_axes": {"P_hp": list(powers), "W_S": list(ws), "A": list(a)}, "screens": screens,
@@ -159,7 +160,9 @@ def screen_table(rows, P):
         if r["P_hp"] != P:
             continue
         b, d = r.get("largest_loiter_flown"), r.get("design")
-        if r["ok"]:
+        if r["unresolved"]:
+            res = "**unresolved** (neither a design nor shown to have none): " + r["status"]
+        elif r["ok"]:
             res = "holds the start sets" + (f"; fails Stage 1 rows {r['failed']}" if r["failed"] else "")
         elif "at_8h" in r:
             ratio = r["at_8h"]["ratio"]
@@ -180,7 +183,7 @@ def verdicts(S):
     for sc in S["screens"]:
         for r in sc["rows"]:
             out[key(r["P_hp"], r["W_S"], r["A"])] = {"P_hp": r["P_hp"], "W_S": r["W_S"], "A": r["A"], "step": "screen",
-                                                      "feasible": False if not r["ok"] else None, "screen": r}
+                                                      "feasible": False if not r["ok"] and not r["unresolved"] else None, "screen": r}
     for c in S["cells"]:
         v = out.setdefault(key(c["P_hp"], c["W_S"], c["A"]), {"P_hp": c["P_hp"], "W_S": c["W_S"], "A": c["A"]})
         v.update(step="sized", cell=c, feasible=bool(c["has_design"] and c["holds_target"] and c["R7_at_least_1"]))
@@ -191,9 +194,10 @@ def verdicts(S):
 
 
 def ranked(S):
-    """The cells with a design that holds the target and R7, by B-2c's order: cliff horizon, then R7 horizon."""
+    """The cells with a design that holds the target and R7, by B-2c's order: cliff margin (here the worst transit
+    power ratio at h_T, smallest first), then R7 horizon."""
     rows = [v for v in verdicts(S).values() if v["feasible"]]
-    return sorted(rows, key=lambda v: (-v["cell"]["cliff_h"], -v["cell"]["R7_h"], v["cell"]["W0_lb"]))
+    return sorted(rows, key=lambda v: (v["cell"]["worst_cliff_ratio"], -v["cell"]["R7_h"], v["cell"]["W0_lb"]))
 
 
 def report_text(S):
@@ -225,7 +229,7 @@ def report_text(S):
       f"loiter that still flies the cliff corners ({best['largest_loiter_flown']['L_h']:.4f} h).")
     w("- **The power axis was then extended with a hypothetical engine**: the M250-B17F photo-scaled (table scaled in power, weight by Raymer's "
       "rubber-engine law). No such engine is known to exist and no ruling names one; it shows the power class the rulings ask for, as the "
-      "photo-scaled TP100 sweep did on 2026-11-22. " +
+      "photo-scaled TP100 sweep did on 2026-11-22. Of the Gate B grid's cells, " +
       "; ".join(f"at {P:g} shp {len(holds[P])} of {sum(1 for r in by['power']['rows'] if r['P_hp'] == P)} cells hold the start corner sets" for P in powers) + ".")
     sized = [c for c in S["cells"]]
     w(f"- **Cells sized with their own worst points** (the r2 pass's procedure): {len(sized)}; with a design that holds h_T {S['h_T']:g} by the mode "
@@ -253,7 +257,7 @@ def report_text(S):
       f"U({S['h_T']:g}) of r2's ledger whatever the cell, so a cell that cannot hold them all at any sized loiter has no design at h_T. A cell that holds "
       "them is not yet a design.")
     w("- **Cells** (`cells`): the r2 pass's procedure (`prelim/p9_r1.size_cell`: bisection, the endurance and cliff mode searches at h_T on the design, "
-      "a violating worst point added, at most three iterations), then the take-off, landing and transit-cliff horizons of the design.")
+      "a violating worst point added, at most three iterations), then the take-off and landing horizons (R7) of the design.")
     w("- **Full study** (`study`): P9's robustness command on the cell's design (mode scans, step doubling, the full `info_gap.study`).")
     w("")
     w("| Record | commit | clean tree | unchanged during the run | command |")
@@ -283,8 +287,10 @@ def report_text(S):
         w(f"| {a:g} | " + " | ".join(n(cells[x]["largest_loiter_flown"]["least_hours"], ".3f") if "largest_loiter_flown" in cells[x] else "x"
                                      for x in ws_all) + " |")
     w("")
-    w(f"The best of the {len(at_rated)} cells is inside the extended grid ({cell_label(best)}), not on its edge: W/S below it and A above it are worse. "
-      "So no further cell was added, and the cell axes cannot close the gap at this power.")
+    inside = min(ws_all) < best["W_S"] < max(ws_all) and min(a_all) < best["A"] < max(a_all)
+    w(f"The least short of the {len(at_rated)} cells is {cell_label(best)}. " +
+      ("It is inside the extended grid, not on its edge: its neighbours on every side are shorter. So no further cell was added, and the cell axes "
+       "cannot close the gap at this power." if inside else "It is on the edge of the extended grid, so a cell beyond that edge was not excluded."))
     w("")
     w("## 3. The extended power axis (a hypothetical engine)")
     w("")
@@ -318,16 +324,16 @@ def report_text(S):
         w("The designs:")
         w("")
         w("| P (shp) | W/S | A | holds h_T by the mode searches | W0 (lb) | fuel (lb) | empty (lb) | engine (lb) | L_sized (h) | wing (ft^2) | span (ft) | V_C (kt EAS) | "
-          "power margin | worst endurance at h_T (h) | worst cliff ratio at h_T | cliff horizon | R7 horizon (take-off / landing) | Stage 1 rows failed |")
-        w("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+          "power margin | worst endurance at h_T (h) | worst cliff ratio at h_T | R7 horizon (take-off / landing) | Stage 1 rows failed |")
+        w("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for c in S["cells"]:
             if not c["has_design"]:
-                w(f"| {c['P_hp']:g} | {c['W_S']:g} | {c['A']:g} | **no design** (iteration {c['n_iterations']}) |" + " - |" * 14)
+                w(f"| {c['P_hp']:g} | {c['W_S']:g} | {c['A']:g} | **no design** (iteration {c['n_iterations']}) |" + " - |" * 13)
                 continue
             w(f"| {c['P_hp']:g} | {c['W_S']:g} | {c['A']:g} | {'yes' if c['converged'] else '**no**: still adding corners after ' + str(c['n_iterations']) + ' iterations'} | "
               f"{c['W0_lb']:,.1f} | {c['fuel_lb']:,.1f} | {c['We_lb']:,.1f} | {c['engine_weight_lb']:.1f} | {c['L_sized_h']:.4f} | {c['wing_area_ft2']:.1f} | "
               f"{c['span_ft']:.2f} | {c['vc_kt']:g} | {100 * c['power_margin']:.1f} % | {c['worst_endurance_h']:.3f} | {c['worst_cliff_ratio']:.4f} | "
-              f"{c['cliff_h']:.4f} | {c['R7_h']:.4f} ({c['TO_h']:.4f} / {c['LD_h']:.4f}) | {c['failed'] or 'none'} |")
+              f"{c['R7_h']:.4f} ({c['TO_h']:.4f} / {c['LD_h']:.4f}) | {c['failed'] or 'none'} |")
         w("")
         w("R5's guarantee at h_T here means: the two mode searches at h_T on the final design find no member short of "
           f"{by['grid']['need_h']:g} h and none that cannot fly. That is the re-size's own convergence test; only a full study gives the horizon itself.")
@@ -345,6 +351,7 @@ def report_text(S):
     w("")
     if not S["studies"]:
         w("No full study was run.")
+        w("")
     for st in S["studies"]:
         c = V[key(st["P_hp"], st["W_S"], st["A"])].get("cell")
         w(f"**At {st['P_hp']:g} shp (photo-scaled, hypothetical): the full study.** Record `{st['record']}` (commit `{st['commit'][:7]}`, clean tree: "
@@ -372,19 +379,20 @@ def report_text(S):
     w("## 6. The feasible cells, in B-2c's order")
     w("")
     w(f"B-2c chose W/S 13, A 8 over the lighter W/S 14, A 8 \"for its cliff and R7 margin\". The cells below are those of section 4 whose design holds h_T "
-      f"{S['h_T']:g} by the mode searches, fails no Stage 1 row, and has an R7 horizon of at least 1. They are ordered by the cliff horizon, then the R7 "
-      "horizon. **Every one of them needs an engine that does not exist**; none is a cell of the ruled engine. No cell is recommended.")
+      f"{S['h_T']:g} by the mode searches, fails no Stage 1 row, and has an R7 horizon of at least 1. They are ordered by the cliff margin, then the R7 "
+      "horizon. The cliff margin is the worst transit power ratio at h_T (smaller is more margin; a row of B-2c's table); the cliff horizon B-2c also "
+      "quoted was scanned only in the full study of section 5. **Every one of them needs an engine that does not exist**; none is a cell of the ruled engine. No cell is recommended.")
     w("")
     if not feas:
         w("**There is none.**")
     else:
-        w("| # | P (shp) | W/S | A | cliff horizon | worst cliff ratio at h_T | R7 horizon | binding leg | W0 (lb) | fuel (lb) | span (ft) | power margin | full study |")
-        w("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        w("| # | P (shp) | W/S | A | worst cliff ratio at h_T | R7 horizon | binding leg | W0 (lb) | fuel (lb) | span (ft) | power margin | full study |")
+        w("|---|---|---|---|---|---|---|---|---|---|---|---|")
         for i, v in enumerate(feas, 1):
             c = v["cell"]
-            w(f"| {i} | {c['P_hp']:g} | {c['W_S']:g} | {c['A']:g} | {c['cliff_h']:.4f} | {c['worst_cliff_ratio']:.4f} | {c['R7_h']:.4f} | {c['R7_binding']} | "
+            w(f"| {i} | {c['P_hp']:g} | {c['W_S']:g} | {c['A']:g} | {c['worst_cliff_ratio']:.4f} | {c['R7_h']:.4f} | {c['R7_binding']} | "
               f"{c['W0_lb']:,.1f} | {c['fuel_lb']:,.1f} | {c['span_ft']:.2f} | {100 * c['power_margin']:.1f} % | "
-              f"{'R5 guarantee ' + format(v['study']['R5_guarantee_h'], '.4f') if 'study' in v else 'not run'} |")
+              f"{'R5 guarantee ' + format(v['study']['R5_guarantee_h'], '.4f') + ', cliff ' + format(v['study']['cliff_h'], '.4f') if 'study' in v else 'not run'} |")
         w("")
         light = min(feas, key=lambda v: v["cell"]["W0_lb"])["cell"]
         w(f"Trade-offs, each against the lightest of them ({light['P_hp']:g} shp, {cell_label(light)}, {light['W0_lb']:,.1f} lb):")
@@ -394,7 +402,7 @@ def report_text(S):
             if c is light:
                 continue
             w(f"- {c['P_hp']:g} shp, {cell_label(c)}: W0 {c['W0_lb'] - light['W0_lb']:+,.0f} lb, fuel {c['fuel_lb'] - light['fuel_lb']:+,.0f} lb, span "
-              f"{c['span_ft'] - light['span_ft']:+.1f} ft, cliff horizon {c['cliff_h'] - light['cliff_h']:+.4f}, R7 horizon {c['R7_h'] - light['R7_h']:+.4f}, "
+              f"{c['span_ft'] - light['span_ft']:+.1f} ft, worst cliff ratio at h_T {c['worst_cliff_ratio'] - light['worst_cliff_ratio']:+.4f}, R7 horizon {c['R7_h'] - light['R7_h']:+.4f}, "
               f"power margin {100 * (c['power_margin'] - light['power_margin']):+.1f} points.")
     w("")
     w(f"For comparison, as recorded and without the rulings' bands: r1 (W/S {ref['r1']['W_S']:g}, A {ref['r1']['A']:g}, {rated:g} shp) W0 {ref['r1']['W0_lb']:,.1f} lb, "
@@ -425,8 +433,12 @@ def report_text(S):
       "with another wing or weight will measure differently; the re-size of the chosen cell does that.")
     w("- **No preliminary-design check** (P3, P4, P5, P7, P8, the compliance matrix) was made on any cell. Stage 1's own compliance rows were judged on each sized design.")
     w("- **A full info-gap study** was run only where section 5 says. For the other sized cells the R5 guarantee is the mode searches' result at h_T, "
-      "and the R7 and cliff horizons are the study's own searches for those rows; the endurance-mode horizon and the sampling of R5 were not made.")
-    w("- **A cell that holds the start sets but was not sized with its own worst points** (section 3 without a row in section 4) is not shown to be a design.")
+      "and the R7 horizons are the study's own searches for those rows; the endurance and cliff mode horizons and the sampling of R5 were not made.")
+    not_sized = [r for r in by["power"]["rows"] if r["ok"] and "cell" not in V[key(r["P_hp"], r["W_S"], r["A"])]]
+    w(f"- **A cell that holds the start sets but was not sized with its own worst points is not shown to be a design.** There are {len(not_sized)}" +
+      (": " + "; ".join(f"{r['P_hp']:g} shp {cell_label(r)}" for r in not_sized) if not_sized else "") +
+      ". They were left out for run time (about an hour of one processor per cell); a first run of all of them, with a cliff-horizon scan per cell, "
+      "was stopped and left no record.")
     w("- **The photo-scaled engine** keeps the M250's lapse, part-power SFC curve and SFC allowance at every size, and takes its weight from a statistical law. "
       "It has the M250 table's limits too: no altitude or low-power fuel-flow data behind it (review M-1).")
     w("- **'No design' is a statement about this grid, this lattice and this model**, as in the Gate B re-size report, not a proof for every aircraft.")
