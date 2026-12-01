@@ -2,7 +2,7 @@
 2026-11-30: "Back to Stage 1 grid").
 
     python -m prelim.stage1_return screen --out runs/task12/pd/2026-11-30/stage1_return/screen
-    python -m prelim.stage1_return cells  --out runs/task12/pd/2026-12-01/stage1_return/cells --cells "13,7;13,9"
+    python -m prelim.stage1_return cells  --out runs/task12/pd/2026-12-01/stage1_return/cells --cells "550,13,7;500,13,8"
     python -m prelim.stage1_return study  --out runs/task12/pd/2026-12-01/stage1_return/study_ws13_a7 --design .../design/design_pusher.json
     (then prelim/stage1_return_report.py for the summary record and the report)
 
@@ -17,8 +17,7 @@ re-size's own functions (measurement/robust_sizing.py), at the target h_T 1.05.
           the rating is the chosen engine photo-scaled (robust_sizing.photo_scaled), a hypothetical engine.
   cells:  the sizing procedure of the r2 pass (prelim/p9_r1.size_cell: bisection, the two mode searches at h_T on the
           design, a violating worst point added, at most three iterations) on each named cell, then the take-off and
-          landing horizons (R7) of its design by the info-gap study's own requirement search and its transit-cliff
-          horizon by the mode scan (what B-2c ranked the cells by).
+          landing horizons (R7) of its design by the info-gap study's own requirement search.
   study:  the full study of one sized cell, as P9 made it on r1 (prelim/p9_study.cmd_robustness).
 Nothing is tuned and no ruling is changed: a cell that fails is written down as failed. No cell is chosen here.
 """
@@ -119,10 +118,9 @@ def cmd_screen(out, cells, workers, command, log):
 
 # ---- cells: the sizing procedure on a cell, and R7 on its design -----------------------------------------------
 def horizons(design_path):
-    """What B-2c ranked the cells by, on one design record: the take-off and landing horizons and R7 as the smaller
-    (info_gap.requirement_study with the full study's seeds for these two rows), and the transit-cliff horizon with its
-    worst point at h = 1 (robust_sizing.mode_robustness on the cliff score, started as robust_sizing.mode_study starts
-    it). The endurance-mode horizon is not scanned here; the full study of a cell (study) scans both modes."""
+    """The take-off and landing horizons of one design record and R7 as the smaller, by the info-gap study's own
+    requirement search with the full study's seeds for these two rows (info_gap.requirement_study), and the nominal
+    values. The endurance and cliff mode horizons are not scanned here (hours per cell); the full study (study) has them."""
     built = info_gap.Built(str(design_path))
     variables = info_gap.uncertain_variables(uav.load_ledger(built.ledger_path)[1])
     info_gap._init(str(design_path))
@@ -133,9 +131,6 @@ def horizons(design_path):
         out[n] = info_gap.requirement_study(built, {"req": n}, variables, dirs, info_gap.top_variables(oat, key),
                                             info_gap.pair_list(oat, key), info_gap.N_SAMPLES, info_gap.SEED + 10 * i)
     out["R7"] = {"h_hat": min(out["TO"]["h_hat"], out["LD"]["h_hat"]), "status": "min of take-off and landing"}
-    dirs_C = dict(dirs["R5"], **{n: -1 for n in info_gap.ENGINE_VARS})
-    cliff, w1, _ = rs.mode_robustness(rs.cliff_score(built), 1.0, variables, dirs_C, info_gap.pair_list(oat, "R5_hours"))
-    out["cliff"] = dict(cliff, worst_at_h1=rs.worst_record("cliff", built, w1))
     out["nominal"] = dict(zip(("R5_hours", "takeoff_ft", "landing_ft"), info_gap.evaluate(info_gap.nominal_theta(variables))))
     return out
 
@@ -156,8 +151,7 @@ def run_cell(args):
     if res["sizing"]["design"] is not None:
         path = REPO / res["sizing"]["record"]
         res["horizons"] = h = horizons(path)
-        log(f"R7 horizon {h['R7']['h_hat']:.4f} (take-off {h['TO']['h_hat']:.4f}, landing {h['LD']['h_hat']:.4f}), "
-            f"cliff horizon {h['cliff']['h_hat']:.4f}")
+        log(f"R7 horizon {h['R7']['h_hat']:.4f} (take-off {h['TO']['h_hat']:.4f}, landing {h['LD']['h_hat']:.4f})")
     res["runtime_s"] = time.time() - t0
     (folder / "cell.json").write_text(json.dumps(info_gap._json_safe(p9.plain(res)), indent=1, default=float))
     return res
@@ -200,7 +194,7 @@ def main(argv=None):
     ap.add_argument("--powers", help="rated powers, comma separated (default: the Gate B re-size grid's)")
     ap.add_argument("--ws", help="W/S levels, comma separated (default: the Gate B re-size grid's)")
     ap.add_argument("--a", help="A levels, comma separated (default: the Gate B re-size grid's)")
-    ap.add_argument("--cells", help='for cells: "W/S,A;W/S,A", each at every power')
+    ap.add_argument("--cells", help='for cells: "P,W/S,A;P,W/S,A"')
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args(argv)
     out = (REPO / a.out).resolve()
@@ -219,7 +213,7 @@ def main(argv=None):
     if a.command == "screen":
         cmd_screen(out, [(P, w, x) for P in powers for w in ws for x in aspect], a.workers, command, log)
     else:
-        cells = [(P, *(float(v) for v in c.split(","))) for P in powers for c in a.cells.split(";")]
+        cells = [tuple(float(v) for v in c.split(",")) for c in a.cells.split(";")]
         cmd_cells(out, cells, a.workers, command, log)
 
 
