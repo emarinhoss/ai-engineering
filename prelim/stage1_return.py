@@ -2,10 +2,9 @@
 2026-11-30: "Back to Stage 1 grid").
 
     python -m prelim.stage1_return screen --out runs/task12/pd/2026-11-30/stage1_return/screen
-    python -m prelim.stage1_return cells  --out runs/task12/pd/2026-11-30/stage1_return/cells --cells "13,7;13,9"
-    (the full study of a sized cell: python -m prelim.p9_study robustness --ledger data/task12/ledger_r2.yaml --design ...)
-    python -m prelim.stage1_return summary --out runs/task12/pd/2026-11-30/stage1_return/summary
-    python -m prelim.stage1_return report
+    python -m prelim.stage1_return cells  --out runs/task12/pd/2026-12-01/stage1_return/cells --cells "13,7;13,9"
+    python -m prelim.stage1_return study  --out runs/task12/pd/2026-12-01/stage1_return/study_ws13_a7 --design .../design/design_pusher.json
+    (then prelim/stage1_return_report.py for the summary record and the report)
 
 What it does. Stage 1 is run again with r2's ledger (data/task12/ledger_r2.yaml: every preliminary-design finding and
 the rulings' bands, PD-31 to PD-36), over the axes of the Gate B re-size grid (read from its record), by the Gate B
@@ -18,22 +17,25 @@ re-size's own functions (measurement/robust_sizing.py), at the target h_T 1.05.
           the rating is the chosen engine photo-scaled (robust_sizing.photo_scaled), a hypothetical engine.
   cells:  the sizing procedure of the r2 pass (prelim/p9_r1.size_cell: bisection, the two mode searches at h_T on the
           design, a violating worst point added, at most three iterations) on each named cell, then the take-off and
-          landing horizons (R7) of its design by the info-gap study's own requirement search.
+          landing horizons (R7) of its design by the info-gap study's own requirement search and its transit-cliff
+          horizon by the mode scan (what B-2c ranked the cells by).
+  study:  the full study of one sized cell, as P9 made it on r1 (prelim/p9_study.cmd_robustness).
 Nothing is tuned and no ruling is changed: a cell that fails is written down as failed. No cell is chosen here.
 """
 import argparse
 import copy
 import json
+import multiprocessing as mp
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
-import multiprocessing as mp
 from pathlib import Path
 
 from conceptual import uav
 from measurement import info_gap
 from measurement import robust_sizing as rs
 from prelim import p9_r1 as p9
+from prelim import p9_study as ps
 from prelim import r2_resize as r2
 
 REPO = p9.REPO
@@ -116,9 +118,11 @@ def cmd_screen(out, cells, workers, command, log):
 
 
 # ---- cells: the sizing procedure on a cell, and R7 on its design -----------------------------------------------
-def field_horizons(design_path):
-    """Take-off and landing horizons of a design record, by the info-gap study's own requirement search
-    (info_gap.requirement_study with the study's seeds for these two rows), and R7 as the smaller."""
+def horizons(design_path):
+    """What B-2c ranked the cells by, on one design record: the take-off and landing horizons and R7 as the smaller
+    (info_gap.requirement_study with the full study's seeds for these two rows), and the transit-cliff horizon with its
+    worst point at h = 1 (robust_sizing.mode_robustness on the cliff score, started as robust_sizing.mode_study starts
+    it). The endurance-mode horizon is not scanned here; the full study of a cell (study) scans both modes."""
     built = info_gap.Built(str(design_path))
     variables = info_gap.uncertain_variables(uav.load_ledger(built.ledger_path)[1])
     info_gap._init(str(design_path))
@@ -129,11 +133,15 @@ def field_horizons(design_path):
         out[n] = info_gap.requirement_study(built, {"req": n}, variables, dirs, info_gap.top_variables(oat, key),
                                             info_gap.pair_list(oat, key), info_gap.N_SAMPLES, info_gap.SEED + 10 * i)
     out["R7"] = {"h_hat": min(out["TO"]["h_hat"], out["LD"]["h_hat"]), "status": "min of take-off and landing"}
+    dirs_C = dict(dirs["R5"], **{n: -1 for n in info_gap.ENGINE_VARS})
+    cliff, w1, _ = rs.mode_robustness(rs.cliff_score(built), 1.0, variables, dirs_C, info_gap.pair_list(oat, "R5_hours"))
+    out["cliff"] = dict(cliff, worst_at_h1=rs.worst_record("cliff", built, w1))
+    out["nominal"] = dict(zip(("R5_hours", "takeoff_ft", "landing_ft"), info_gap.evaluate(info_gap.nominal_theta(variables))))
     return out
 
 
 def run_cell(args):
-    """One cell: sized by prelim/p9_r1.size_cell from the start sets; if it has a design, its R7 horizons. Writes
+    """One cell: sized by prelim/p9_r1.size_cell from the start sets; if it has a design, its horizons. Writes
     folder/cell.json and returns it."""
     cell, out = args
     t0, lines = time.time(), []
@@ -147,9 +155,9 @@ def run_cell(args):
     res = {"sizing": p9.size_cell(folder, log, cell=cell, sets=start_sets(), name="design")}
     if res["sizing"]["design"] is not None:
         path = REPO / res["sizing"]["record"]
-        res["field"] = field_horizons(path)
-        log(f"R7 horizon {res['field']['R7']['h_hat']:.4f} (take-off {res['field']['TO']['h_hat']:.4f}, "
-            f"landing {res['field']['LD']['h_hat']:.4f})")
+        res["horizons"] = h = horizons(path)
+        log(f"R7 horizon {h['R7']['h_hat']:.4f} (take-off {h['TO']['h_hat']:.4f}, landing {h['LD']['h_hat']:.4f}), "
+            f"cliff horizon {h['cliff']['h_hat']:.4f}")
     res["runtime_s"] = time.time() - t0
     (folder / "cell.json").write_text(json.dumps(info_gap._json_safe(p9.plain(res)), indent=1, default=float))
     return res
@@ -170,9 +178,24 @@ def cmd_cells(out, cells, workers, command, log):
     log(f"cells written ({time.time() - t0:.0f} s)")
 
 
+# ---- study: the full study of one sized cell -------------------------------------------------------------------
+def cmd_study(out, design, log):
+    """The full study of a cell's design, as P9 made it on r1 (prelim/p9_study.cmd_robustness: the endurance and cliff
+    mode scans, step doubling, step refinement, the full info_gap.study), with r2's ledger and the cell's own engine.
+    The record is that command's robustness.json and info_gap.json; study.json beside them names the engine."""
+    row = p9.load(design.parent / "robust_candidate.json")
+    engine = set_engine([(row["P_hp"],)])
+    p9.LEDGER_R1, p9.POWER = LEDGER, row["P_hp"]        # cmd_robustness reads the ledger and step doubling the power
+    ps.cmd_robustness(out, design, log)
+    (out / "study.json").write_text(json.dumps({"engine": engine, "design": str(design.relative_to(REPO)), "review": REVIEW,
+                                                "cell": {k: row[k] for k in ("P_hp", "W_S", "A")},
+                                                "ledger": str(LEDGER.relative_to(REPO)), "ledger_sha256": p9.sha256(LEDGER)}, indent=1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=("screen", "cells"))
+    ap.add_argument("command", choices=("screen", "cells", "study"))
+    ap.add_argument("--design", help="for study: the design record of a sized cell")
     ap.add_argument("--out", required=True)
     ap.add_argument("--powers", help="rated powers, comma separated (default: the Gate B re-size grid's)")
     ap.add_argument("--ws", help="W/S levels, comma separated (default: the Gate B re-size grid's)")
@@ -191,6 +214,8 @@ def main(argv=None):
         print(lines[-1], flush=True)
         if out.exists():
             (out / f"{a.command}.log").write_text("\n".join(lines) + "\n")
+    if a.command == "study":
+        return cmd_study(out, (REPO / a.design).resolve(), log)
     if a.command == "screen":
         cmd_screen(out, [(P, w, x) for P in powers for w in ws for x in aspect], a.workers, command, log)
     else:
