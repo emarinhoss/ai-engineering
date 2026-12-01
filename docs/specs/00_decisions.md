@@ -889,3 +889,16 @@ data in `data/task12/pd_r2_rulings.yaml`.
   the outcome and this result. The code written beforehand for the checks and documents on r2
   (`prelim/r2_checks.py`, `prelim/r2_report.py`) never ran and is marked as a draft. What follows is the owner's
   (spec P9, "If 1 or 2 fails").
+- **PD-37 (2026-11-30, owner's rulings after the failed re-size to r2).** (a) **Back to the Stage 1 grid**, as spec
+  P9 "If 1 or 2 fails" says: the grid is run again with r2's ledger (the measured values and the bands of PD-31 to
+  PD-35) including the full study of W/S 13, A 7 (PD-4), and the owner chooses the cell as at B-2c. r1 stays the
+  design of record until then. (b) **O-1, SU2 section polars: widen the airfoil2d bounds and validate first.** A
+  second airfoil2d range for Re 1.6e6 to 6e6 (transition NONE, medium and fine meshes) sits beside Task 10's range,
+  which is unchanged; Re between 5e5 and 1.6e6 is refused. The validation batch (NACA 4415 at Re 3e6 and 6e6 against
+  NACA Report 824, tolerances fixed before any run in `docs/specs/task12_o1_su2_polars.md` section 6 and
+  `data/task12/o1_su2_polar_validation.yaml`) runs first; the low-Reynolds stall batch is staged only if its verdict
+  is "pass". (c) **The angle range of the new range is -12 to 20 deg**: the upper end of 20 deg, beyond the ruling's
+  words "down to -12", was proposed by the agent so that a polar can show its peak (Report 824's sets reach 20.4 deg)
+  and confirmed by the owner on 2026-11-30. (d) The validation batch runs on **two sharded Colab CPU runtimes**,
+  started from the session with the Colab command-line interface; the owner signs in for Drive on each. The polars
+  stay non-blocking for the Stage 1 return. Override: the owner's.
