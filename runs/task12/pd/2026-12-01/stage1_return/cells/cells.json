@@ -1,0 +1,295 @@
+{
+ "inputs": {
+  "commit": "e5c98bb0a35ea8fed240092d0bea544534d0280c",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-12-01/stage1_return/cells",
+  "command": "python -m prelim.stage1_return cells --out runs/task12/pd/2026-12-01/stage1_return/cells --cells 550,13,7;550,13,8;550,14,8;550,15,8;500,13,8;500,13,9;500,13,10;500,14,10",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.3",
+  "review": "Built on Fable 5.2 under the owner's ruling of 2026-11-30 (back to the Stage 1 grid; spec P9, 'If 1 or 2 fails')",
+  "ledger": "data/task12/ledger_r2.yaml",
+  "ledger_sha256": "8eed250ec407e5d306dbf004f54acad618cdab97b13e5da7e7921607e8b34538",
+  "start_sets": "runs/task12/pd/2026-11-30/r2/pass1/pass.json",
+  "start_sets_sha256": "a094aec731e289df0953e1068de9e37cef60b92567386fc08bdc8b07a5213652",
+  "gate_b_grid": "runs/task12/stage3/2026-11-26/m250_bands_resize/curve.json",
+  "gate_b_grid_sha256": "364b4e6536c3d0d4eb9825c8a5118201c0861ec0f3702ab2589ee875d446cce5",
+  "h_T": 1.05,
+  "vc_rule": "per_design",
+  "seed": 20261122,
+  "n_samples": 200,
+  "tree_unchanged_during_run": true
+ },
+ "engine": {
+  "chosen": "RR_M250_B17F",
+  "rated_hp": 450.0,
+  "photo_scaled_to_hp": [
+   500.0,
+   550.0
+  ],
+  "note": "a power other than the rating is the chosen engine photo-scaled: its table scaled in power (same lapse and part-power SFC curve, same allowance), its weight by Raymer's rubber-engine law (Table 10.3, p. 224). A hypothetical engine: no such engine is known to exist, and no ruling names one"
+ },
+ "cells": [
+  [
+   550.0,
+   13.0,
+   7.0
+  ],
+  [
+   550.0,
+   13.0,
+   8.0
+  ],
+  [
+   550.0,
+   14.0,
+   8.0
+  ],
+  [
+   550.0,
+   15.0,
+   8.0
+  ],
+  [
+   500.0,
+   13.0,
+   8.0
+  ],
+  [
+   500.0,
+   13.0,
+   9.0
+  ],
+  [
+   500.0,
+   13.0,
+   10.0
+  ],
+  [
+   500.0,
+   14.0,
+   10.0
+  ]
+ ],
+ "files": [
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a7/cell.json",
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a8/cell.json",
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws14_a8/cell.json",
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws15_a8/cell.json",
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P500_ws13_a8/cell.json",
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P500_ws13_a9/cell.json",
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P500_ws13_a10/cell.json",
+  "runs/task12/pd/2026-12-01/stage1_return/cells/P500_ws14_a10/cell.json"
+ ],
+ "designs": [
+  {
+   "P_hp": 550.0,
+   "W_S": 13.0,
+   "A": 7.0,
+   "L_sized_h": 11.25,
+   "W0_lb": 4112.5391262073845,
+   "fuel_lb": 1308.929463107034,
+   "We_lb": 2303.607349935613,
+   "engine_weight_lb": 249.06772392742036,
+   "span_ft": 47.057880794622484,
+   "power_margin": 0.3878292579658229,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.476684884101561,
+    4.614894292090836,
+    4.614894292090836,
+    3.5094195707008633
+   ],
+   "corner_ratio": [
+    0.6811841350745073,
+    0.8466028907903076,
+    0.9572332517856795
+   ]
+  },
+  {
+   "P_hp": 550.0,
+   "W_S": 13.0,
+   "A": 8.0,
+   "L_sized_h": 11.0625,
+   "W0_lb": 4080.2072206188304,
+   "fuel_lb": 1259.4827559928785,
+   "We_lb": 2320.7223269769684,
+   "engine_weight_lb": 249.06772392742036,
+   "span_ft": 50.10884903038634,
+   "power_margin": 0.42848473148627186,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.300773236865858,
+    4.511459288793378,
+    4.511459288793378,
+    3.5024170546760587
+   ],
+   "corner_ratio": [
+    0.6468041640425249,
+    0.8078246034290536,
+    0.9183646986452803
+   ]
+  },
+  {
+   "P_hp": 550.0,
+   "W_S": 14.0,
+   "A": 8.0,
+   "L_sized_h": 11.1875,
+   "W0_lb": 4056.3761447971465,
+   "fuel_lb": 1276.5366928828528,
+   "We_lb": 2279.8377831205808,
+   "engine_weight_lb": 249.06772392742036,
+   "span_ft": 48.1448774595841,
+   "power_margin": 0.4144889772671614,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.3482706304652226,
+    4.558734742818714,
+    4.558734742818714,
+    3.5077437058658316
+   ],
+   "corner_ratio": [
+    0.6749898007358707,
+    0.8397594053621484,
+    0.9541464062284669
+   ]
+  },
+  {
+   "P_hp": 550.0,
+   "W_S": 15.0,
+   "A": 8.0,
+   "L_sized_h": 11.15625,
+   "W0_lb": 4001.3843438909935,
+   "fuel_lb": 1277.3468809875187,
+   "We_lb": 2224.035680616799,
+   "engine_weight_lb": 249.06772392742036,
+   "span_ft": 46.196013356946686,
+   "power_margin": 0.40537539845541026,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.349005912318787,
+    4.589954331200435,
+    4.589954331200435,
+    3.514716199759504
+   ],
+   "corner_ratio": [
+    0.6926614968691496,
+    0.8578625739344482,
+    0.9749768264749952
+   ]
+  },
+  {
+   "P_hp": 500.0,
+   "W_S": 13.0,
+   "A": 8.0,
+   "L_sized_h": 11.875,
+   "W0_lb": 4041.018077446895,
+   "fuel_lb": 1264.2586618539199,
+   "We_lb": 2276.7571832952112,
+   "engine_weight_lb": 230.7167502506265,
+   "span_ft": 49.86762833093163,
+   "power_margin": 0.3753188007479118,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.762891017836372,
+    4.7630251395830046,
+    4.7630251395830046,
+    3.50901978880769
+   ],
+   "corner_ratio": [
+    0.7070291068098998,
+    0.8805913535790959,
+    0.9958799025317128
+   ]
+  },
+  {
+   "P_hp": 500.0,
+   "W_S": 13.0,
+   "A": 9.0,
+   "L_sized_h": 11.90625,
+   "W0_lb": 4077.695116089559,
+   "fuel_lb": 1248.775241437249,
+   "We_lb": 2328.9174119546815,
+   "engine_weight_lb": 230.7167502506265,
+   "span_ft": 53.13209666251004,
+   "power_margin": 0.3995608355627801,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.680400444652376,
+    4.696373913644231,
+    4.696373913644231,
+    3.5080737958835004
+   ],
+   "corner_ratio": [
+    0.6932038607659675,
+    0.8680577647877962,
+    0.9853888205176264
+   ]
+  },
+  {
+   "P_hp": 500.0,
+   "W_S": 13.0,
+   "A": 10.0,
+   "L_sized_h": 12.03125,
+   "W0_lb": 4141.523573230119,
+   "fuel_lb": 1248.8486507888636,
+   "We_lb": 2392.6726723656584,
+   "engine_weight_lb": 230.7167502506265,
+   "span_ft": 56.44277955614135,
+   "power_margin": 0.413786159869577,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.672912058778189,
+    4.671602178581174,
+    4.671602178581174,
+    3.5032587087278975
+   ],
+   "corner_ratio": [
+    0.6877048757857814,
+    0.8651343146448215,
+    0.9838694116431538
+   ]
+  },
+  {
+   "P_hp": 500.0,
+   "W_S": 14.0,
+   "A": 10.0,
+   "L_sized_h": 11.875,
+   "W0_lb": 4039.454459763006,
+   "fuel_lb": 1234.1302234370085,
+   "We_lb": 2305.3223657047834,
+   "engine_weight_lb": 230.7167502506265,
+   "span_ft": 53.71521771450278,
+   "power_margin": 0.4104978706959467,
+   "failed": [],
+   "status": "bisected",
+   "corner_hours": [
+    6.6079669456540815,
+    4.67318601580654,
+    4.67318601580654,
+    3.5025587674481065
+   ],
+   "corner_ratio": [
+    0.7000549648618282,
+    0.8760194895327585,
+    0.9972286629746465
+   ]
+  }
+ ],
+ "tree_at_end": {
+  "commit": "e5c98bb0a35ea8fed240092d0bea544534d0280c",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "excluded": "runs/task12/pd/2026-12-01/stage1_return/cells"
+ },
+ "runtime_s": 6384.140476465225
+}
