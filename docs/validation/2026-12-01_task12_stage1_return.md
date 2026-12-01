@@ -7,6 +7,7 @@
 - **At the engine's 450 shp no cell has a design.** Stage 1 was run again with r2's ledger (`data/task12/ledger_r2.yaml`: every preliminary-design finding and the rulings' bands, PD-31 to PD-36) at h_T 1.05. All 20 cells of the Gate B re-size grid (W/S 13, 14, 15, 16, 17; A 7, 8, 9, 10) fail, and so do the 16 cells of the extended W/S axis (9, 10, 11, 12). The least short is W/S 11, A 9: 2.612 h of the 3.5 h at the largest sized loiter that still flies the cliff corners (11.1875 h).
 - **The power axis was then extended with a hypothetical engine**: the M250-B17F photo-scaled (table scaled in power, weight by Raymer's rubber-engine law). No such engine is known to exist and no ruling names one; it shows the power class the rulings ask for, as the photo-scaled TP100 sweep did on 2026-11-22. Of the Gate B grid's cells, at 475 shp 0 of 20 cells hold the start corner sets; at 500 shp 4 of 20 cells hold the start corner sets; at 550 shp 12 of 20 cells hold the start corner sets.
 - **Cells sized with their own worst points** (the r2 pass's procedure): 8; with a design that holds h_T 1.05 by the mode searches and R7 of at least 1: 8 (550 shp W/S 13, A 8; 550 shp W/S 14, A 8; 550 shp W/S 13, A 7; 550 shp W/S 15, A 8; 500 shp W/S 13, A 10; 500 shp W/S 13, A 9; 500 shp W/S 13, A 8; 500 shp W/S 14, A 10).
+- **Full study of W/S 13, A 7** (PD-4) at 550 shp: R5 guarantee horizon 1.0510, R7 horizon 1.1832, cliff horizon 1.1066; Gate B threshold (both at least 1) met, target h_T 1.05 met.
 - **W/S 13, A 7 at 450 shp** (the fallback PD-4 names): no design: no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 8.97 h, too heavy (not flyable or not closing) from 9.00 h. A full info-gap study needs a design, so at the ruled engine there is none to study.
 - **What the owner is asked** is in section 7. With the ruled engine, the ruled bands and the ruled target together there is no cell to choose.
 
@@ -24,6 +25,7 @@
 | `runs/task12/pd/2026-11-30/stage1_return/screen_ws9_12/screen.json` | `bfd740e` | True | True | `python -m prelim.stage1_return screen --out runs/task12/pd/2026-11-30/stage1_return/screen_ws9_12 --ws 9,10,11,12` |
 | `runs/task12/pd/2026-11-30/stage1_return/screen_power/screen.json` | `a5f7471` | True | True | `python -m prelim.stage1_return screen --out runs/task12/pd/2026-11-30/stage1_return/screen_power --powers 475,500,550` |
 | `runs/task12/pd/2026-12-01/stage1_return/cells/cells.json` | `e5c98bb` | True | True | `python -m prelim.stage1_return cells --out runs/task12/pd/2026-12-01/stage1_return/cells --cells 550,13,7;550,13,8;550,14,8;550,15,8;500,13,8;500,13,9;500,13,10;500,14,10` |
+| `runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7/robustness.json` | `8113847` | True | True | `python -m prelim.p9_r1 study --out runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7 --design runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a7/design/design_pusher.json` |
 
 ## 2. The grid at 450 shp (the engine as ruled)
 
@@ -197,7 +199,23 @@ R5's guarantee at h_T here means: the two mode searches at h_T on the final desi
 
 **At 450 shp, the engine as ruled: no design, so no info-gap study.** no L satisfies both on the lattice (bisection grid of 1/32 h): too few hours at an endurance corner below 8.97 h, too heavy (not flyable or not closing) from 9.00 h. At the largest sized loiter that still flies the cliff corners, 8.9688 h, the worst endurance corner gives 2.010 h of 3.5 h and the cliff corner is at 0.9995 of the power available. Its neighbour W/S 13, A 8 gives 2.301 h by the same measure, so the lower aspect ratio is further from a design, not nearer.
 
-No full study was run.
+**At 550 shp (photo-scaled, hypothetical): the full study.** Record `runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7/robustness.json` (commit `8113847`, clean tree: True), design `runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a7/design/design_pusher.json`.
+
+| Quantity | value |
+|---|---|
+| W0 / fuel / empty (lb) | 4,112.5 / 1,308.9 / 2,303.6 |
+| L_sized (h), span (ft), power margin | 11.2500, 47.06, 38.8 % |
+| R5 guarantee horizon (full study) | **1.0510** |
+| endurance mode / cliff mode horizon | 1.0510 / 1.1066 (binding: endurance) |
+| R7 horizon (take-off / landing) | **1.1832** (1.1832 / 1.5648) |
+| nominal 8 h horizon (R5) | 0.4336 |
+| worst endurance at h = 1 (h) / worst cliff ratio at h = 1 | 3.885 / 0.9197 |
+| nominal hours on station, take-off, landing | 11.250 h, 727 ft, 1,360 ft |
+| step doubling, cruise and loiter | W0 4,112.54 to 4,114.26 lb (+0.042 %; tolerance 0.5 %: within) |
+| step doubling, cruise loiter and climb | W0 4,112.54 to 4,114.25 lb (+0.042 %; tolerance 0.5 %: within) |
+| a verdict depends on the step refinement | False |
+| Gate B threshold (R5 guarantee and R7 horizons at least 1) | met |
+| target h_T 1.05 | met |
 
 ## 6. The feasible cells, in B-2c's order
 
@@ -207,7 +225,7 @@ B-2c chose W/S 13, A 8 over the lighter W/S 14, A 8 "for its cliff and R7 margin
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 550 | 13 | 8 | 0.9184 | 1.2123 | take-off | 4,080.2 | 1,259.5 | 50.11 | 42.8 % | not run |
 | 2 | 550 | 14 | 8 | 0.9541 | 1.1796 | take-off | 4,056.4 | 1,276.5 | 48.14 | 41.4 % | not run |
-| 3 | 550 | 13 | 7 | 0.9572 | 1.1832 | take-off | 4,112.5 | 1,308.9 | 47.06 | 38.8 % | not run |
+| 3 | 550 | 13 | 7 | 0.9572 | 1.1832 | take-off | 4,112.5 | 1,308.9 | 47.06 | 38.8 % | R5 guarantee 1.0510, cliff 1.1066 |
 | 4 | 550 | 15 | 8 | 0.9750 | 1.1662 | take-off | 4,001.4 | 1,277.3 | 46.20 | 40.5 % | not run |
 | 5 | 500 | 13 | 10 | 0.9839 | 1.1043 | take-off | 4,141.5 | 1,248.8 | 56.44 | 41.4 % | not run |
 | 6 | 500 | 13 | 9 | 0.9854 | 1.1186 | take-off | 4,077.7 | 1,248.8 | 53.13 | 40.0 % | not run |

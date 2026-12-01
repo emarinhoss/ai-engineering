@@ -1,6 +1,6 @@
 {
  "inputs": {
-  "commit": "85f17161885e86f712a3fd42896273317287a963",
+  "commit": "2e431f8647d591190c8a343d85b49dd6d4f1a444",
   "git_dirty": false,
   "git_dirty_files": [],
   "excluded": "runs/task12/pd/2026-12-01/stage1_return/summary",
@@ -2008,7 +2008,71 @@
    "R7_at_least_1": true
   }
  ],
- "studies": [],
+ "studies": [
+  {
+   "P_hp": 550.0,
+   "W_S": 13.0,
+   "A": 7.0,
+   "record": "runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7/robustness.json",
+   "commit": "8113847174c1276302bd435d9f5827bb021be08b",
+   "clean_tree": true,
+   "tree_unchanged_during_run": true,
+   "command": "python -m prelim.p9_r1 study --out runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7 --design runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a7/design/design_pusher.json",
+   "design": "runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a7/design/design_pusher.json",
+   "engine": {
+    "chosen": "RR_M250_B17F",
+    "rated_hp": 450.0,
+    "photo_scaled_to_hp": [
+     550.0
+    ],
+    "note": "a power other than the rating is the chosen engine photo-scaled: its table scaled in power (same lapse and part-power SFC curve, same allowance), its weight by Raymer's rubber-engine law (Table 10.3, p. 224). A hypothetical engine: no such engine is known to exist, and no ruling names one"
+   },
+   "h_hat": {
+    "R5": 0.43359375,
+    "TO": 1.1832275390625,
+    "LD": 1.5648193359375,
+    "R5_reserve_usable": 0.55316162109375,
+    "R5_guarantee": 1.051025390625,
+    "R7": 1.1832275390625
+   },
+   "R5_guarantee_h": 1.051025390625,
+   "R7_h": 1.1832275390625,
+   "TO_h": 1.1832275390625,
+   "LD_h": 1.5648193359375,
+   "endurance_h": 1.051025390625,
+   "cliff_h": 1.1065673828125,
+   "binding_mode": "endurance",
+   "worst_endurance_at_h1": 3.8847012532464533,
+   "worst_cliff_ratio_at_h1": 0.9197305248253042,
+   "nominal": {
+    "R5_hours": 11.250008891825015,
+    "takeoff_ft": 727.2101589712832,
+    "landing_ft": 1359.7240473742359
+   },
+   "w0_check_lb": -0.0023830448344597244,
+   "step_doubling": {
+    "cruise_and_loiter": {
+     "closed": true,
+     "W0_as_run_lb": 4112.5391262073845,
+     "W0_x2_lb": 4114.262064614053,
+     "W0_change_relative": 0.0004189476023921808,
+     "within_tolerance": true
+    },
+    "cruise_loiter_and_climb": {
+     "closed": true,
+     "W0_as_run_lb": 4112.5391262073845,
+     "W0_x2_lb": 4114.2496424259,
+     "W0_change_relative": 0.0004159270382657116,
+     "within_tolerance": true
+    }
+   },
+   "step_tolerance": 0.005,
+   "step_verdict_depends": false,
+   "gate_b_threshold_met": true,
+   "target_met": true,
+   "runtime_s": 7359.064565896988
+  }
+ ],
  "reference": {
   "r1": {
    "record": "runs/task12/pd/2026-11-29/p9b/pass3/r1/robust_candidate.json",
@@ -2043,10 +2107,10 @@
  "ledger_sha256": "8eed250ec407e5d306dbf004f54acad618cdab97b13e5da7e7921607e8b34538",
  "start_sets": "runs/task12/pd/2026-11-30/r2/pass1/pass.json",
  "tree_at_end": {
-  "commit": "85f17161885e86f712a3fd42896273317287a963",
+  "commit": "2e431f8647d591190c8a343d85b49dd6d4f1a444",
   "git_dirty": false,
   "git_dirty_files": [],
   "excluded": "runs/task12/pd/2026-12-01/stage1_return/summary"
  },
- "runtime_s": 0.09193801879882812
+ "runtime_s": 0.06302952766418457
 }

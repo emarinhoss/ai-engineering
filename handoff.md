@@ -17,8 +17,9 @@ generated report `docs/validation/2026-12-01_task12_stage1_return.md` and its su
     holds the start corners at 475; some do at 500 and 550.
   - `runs/task12/pd/2026-12-01/stage1_return/cells`: eight of those cells sized with their own worst points and R7.
   - `.../summary` and the report.
-- **Running or still to run:** the full study of W/S 13, A 7 at 550 shp (PD-4). At 450 shp that cell has no design, so
-  there is nothing to study there. Until its record exists the report says "No full study was run" and one test skips.
+- **Full study of W/S 13, A 7 (PD-4):** done at 550 shp, `runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7/`
+  (it meets the Gate B threshold and h_T 1.05; numbers in the report's section 5). At 450 shp that cell has no
+  design, so there is nothing to study there.
 - **Not done, by choice (run time):** the other cells that hold the start corners at 550 shp were not sized with
   their own worst points; no cliff-horizon scan per cell; no loft measurement or preliminary-design check on any cell.
 - **Runs lost:** the first power screen was killed by the tool's 30-minute limit (re-run complete); a first `cells`
@@ -26,11 +27,8 @@ generated report `docs/validation/2026-12-01_task12_stage1_return.md` and its su
   its info-gap study. None left a committed record. Long runs must be started detached (`setsid nohup ... &`).
 - **No cell was chosen.** The owner's question is in the report's section 7: with the ruled engine, bands and target
   there is no cell; the feasible cells all need an engine that does not exist.
-- **To resume:** `python -m prelim.stage1_return study --out runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7
-  --design runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a7/design/design_pusher.json` (about 2.5 h, clean
-  tree, touch nothing while it runs); commit it; then `python -m prelim.stage1_return_report summary --out
-  runs/task12/pd/2026-12-01/stage1_return/summary` and `report`; then the recorded pytest run of `tests/task12` and
-  `tests/task12_pd` into `runs/task12/pd/2026-12-01/stage1_return/pytest/`.
+- **Nothing of this task is left running.** Next is the owner's choice (report section 7). Last recorded test run:
+  `runs/task12/pd/2026-12-01/stage1_return/pytest/` (its `tree.txt` and `pytest.log` give the commit and the counts).
 
 ## 0. Status block (2026-11-30, after the owner's Gate C rulings). Read this first
 
