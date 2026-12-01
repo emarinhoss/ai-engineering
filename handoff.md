@@ -1,5 +1,37 @@
 # Handoff: Task 12 preliminary design (P0 to P9b, Gate C, and the re-size that found no r2)
 
+## 0a. Status block of the return to Stage 1 (2026-12-01). Read this first, then section 0
+
+Owner ruling of 2026-11-30 (PD-37): "back to the Stage 1 grid" (spec P9, "If 1 or 2 fails"). All numbers are in the
+generated report `docs/validation/2026-12-01_task12_stage1_return.md` and its summary record
+`runs/task12/pd/2026-12-01/stage1_return/summary/summary.json`; none is typed here.
+
+- **Code:** `prelim/stage1_return.py` (commands `screen`, `cells`, `study`), `prelim/stage1_return_report.py`
+  (`summary`, `report`), tests `tests/task12_pd/test_stage1_return.py`. `prelim/p9_r1.size_cell` takes a cell, start
+  corner sets and a folder name (defaults are r1's). `measurement/robust_sizing.photo_scaled` is the chosen engine
+  photo-scaled, off by default.
+- **Done and committed (each from a clean tree):**
+  - `runs/task12/pd/2026-11-30/stage1_return/screen`: Gate B's 20 cells at 450 shp with r2's ledger. No cell has a design.
+  - `.../screen_ws9_12`: W/S 9 to 12 at 450 shp. No cell has a design; the least short cell is inside the grid.
+  - `.../screen_power`: the 20 cells at 475, 500, 550 shp with the M250 photo-scaled (a hypothetical engine). None
+    holds the start corners at 475; some do at 500 and 550.
+  - `runs/task12/pd/2026-12-01/stage1_return/cells`: eight of those cells sized with their own worst points and R7.
+  - `.../summary` and the report.
+- **Running or still to run:** the full study of W/S 13, A 7 at 550 shp (PD-4). At 450 shp that cell has no design, so
+  there is nothing to study there. Until its record exists the report says "No full study was run" and one test skips.
+- **Not done, by choice (run time):** the other cells that hold the start corners at 550 shp were not sized with
+  their own worst points; no cliff-horizon scan per cell; no loft measurement or preliminary-design check on any cell.
+- **Runs lost:** the first power screen was killed by the tool's 30-minute limit (re-run complete); a first `cells`
+  run of all cells was stopped by the agent; the first full study died with the session at the usage limit during
+  its info-gap study. None left a committed record. Long runs must be started detached (`setsid nohup ... &`).
+- **No cell was chosen.** The owner's question is in the report's section 7: with the ruled engine, bands and target
+  there is no cell; the feasible cells all need an engine that does not exist.
+- **To resume:** `python -m prelim.stage1_return study --out runs/task12/pd/2026-12-01/stage1_return/study_P550_ws13_a7
+  --design runs/task12/pd/2026-12-01/stage1_return/cells/P550_ws13_a7/design/design_pusher.json` (about 2.5 h, clean
+  tree, touch nothing while it runs); commit it; then `python -m prelim.stage1_return_report summary --out
+  runs/task12/pd/2026-12-01/stage1_return/summary` and `report`; then the recorded pytest run of `tests/task12` and
+  `tests/task12_pd` into `runs/task12/pd/2026-12-01/stage1_return/pytest/`.
+
 ## 0. Status block (2026-11-30, after the owner's Gate C rulings). Read this first
 
 All numbers are copied from the committed records named.
