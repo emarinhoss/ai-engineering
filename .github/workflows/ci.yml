@@ -34,14 +34,20 @@ jobs:
         include:
           - name: core
             paths: "tests/test_*.py"
+            xdist: "-n 1"
           - name: task10
             paths: "tests/task10/"
+            xdist: "-n auto"
           - name: task12
             paths: "tests/task12/ tests/task12_o1/"
+            xdist: "-n auto"
           - name: task12_pd
             paths: "tests/task12_pd/"
+            xdist: "-n auto"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -57,4 +63,4 @@ jobs:
           pip install -e ".[dev]"
 
       - name: Run pytest (${{ matrix.name }})
-        run: pytest -n auto -q --tb=short ${{ matrix.paths }}
+        run: pytest ${{ matrix.xdist }} -q --tb=short ${{ matrix.paths }}

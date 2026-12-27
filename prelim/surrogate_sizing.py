@@ -48,8 +48,8 @@ def _expected_improvement(mean: torch.Tensor, std: torch.Tensor, y_best: float) 
     return torch.where(std > 1e-12, ei, torch.zeros_like(ei))
 
 
-def _evaluate_record(
-    exact_eval: Callable[[float, float, float], dict],
+def _wrap_record(
+    res: dict,
     ws: float,
     ar: float,
     power_hp: float,
@@ -58,8 +58,7 @@ def _evaluate_record(
     pred_mean: float | None = None,
     pred_interval: tuple[float, float] | None = None,
 ) -> dict:
-    """Invoke exact_eval and wrap the verified result with surrogate diagnostics."""
-    res = exact_eval(float(ws), float(ar), float(power_hp))
+    """Wrap an already-computed exact_eval dictionary with surrogate diagnostics."""
     feasible = bool(res.get("feasible", False))
     raw_obj = res.get("objective")
     objective = None if raw_obj is None else float(raw_obj)
@@ -76,6 +75,24 @@ def _evaluate_record(
         "predicted_mean": pred_mean,
         "predicted_interval": pred_interval,
     }
+
+
+def _evaluate_record(
+    exact_eval: Callable[[float, float, float], dict],
+    ws: float,
+    ar: float,
+    power_hp: float,
+    round_idx: int,
+    pred_p_feas: float | None = None,
+    pred_mean: float | None = None,
+    pred_interval: tuple[float, float] | None = None,
+) -> dict:
+    """Invoke exact_eval and wrap the verified result with surrogate diagnostics."""
+    res = exact_eval(float(ws), float(ar), float(power_hp))
+    return _wrap_record(
+        res, ws, ar, power_hp, round_idx=round_idx,
+        pred_p_feas=pred_p_feas, pred_mean=pred_mean, pred_interval=pred_interval,
+    )
 
 
 def _select_batch(
@@ -115,6 +132,7 @@ def run_surrogate_sizing(
     n_candidates: int = 1024,
     alpha: float = 0.10,
     seed: int = 0,
+    eval_batch: Callable[[list[tuple[float, float, float]]], list[dict]] | None = None,
 ) -> dict:
     """Explore continuous (W/S, A, P) space with KernelFeasibility + MAP GP + cEI acquisition."""
     clean_bounds = [(float(lo), float(hi)) for lo, hi in bounds]
@@ -124,8 +142,13 @@ def run_surrogate_sizing(
         raise ValueError("Invalid budget parameters for surrogate sizing")
 
     history: list[dict] = []
-    for ws, ar, p_hp in _sobol_samples(clean_bounds, n_init, seed=seed):
-        history.append(_evaluate_record(exact_eval, ws, ar, p_hp, round_idx=0))
+    init_pts = [(float(ws), float(ar), float(p_hp)) for ws, ar, p_hp in _sobol_samples(clean_bounds, n_init, seed=seed)]
+    if eval_batch is not None:
+        for (ws, ar, p_hp), res in zip(init_pts, eval_batch(init_pts)):
+            history.append(_wrap_record(res, ws, ar, p_hp, round_idx=0))
+    else:
+        for ws, ar, p_hp in init_pts:
+            history.append(_evaluate_record(exact_eval, ws, ar, p_hp, round_idx=0))
 
     for r in range(1, n_rounds + 1):
         X_all = [[rec["ws"], rec["ar"], rec["power_hp"]] for rec in history]
@@ -172,8 +195,10 @@ def run_surrogate_sizing(
         else:
             acq = torch.cdist(X_cand_scaled, X_scaled).min(dim=1).values
 
-        for idx in _select_batch(acq, X_cand_scaled, X_scaled, batch_size):
-            ws, ar, p_hp = X_cand[idx]
+        idxs = _select_batch(acq, X_cand_scaled, X_scaled, batch_size)
+        batch_meta = []
+        for idx in idxs:
+            ws, ar, p_hp = float(X_cand[idx][0]), float(X_cand[idx][1]), float(X_cand[idx][2])
             p_val = float(p_feas[idx].item())
             m_val = float(pred_mean_t[idx].item()) if pred_mean_t is not None else None
             iv_val = (
@@ -181,12 +206,25 @@ def run_surrogate_sizing(
                 if pred_lo_t is not None and pred_hi_t is not None
                 else None
             )
-            history.append(
-                _evaluate_record(
-                    exact_eval, ws, ar, p_hp, round_idx=r,
-                    pred_p_feas=p_val, pred_mean=m_val, pred_interval=iv_val,
+            batch_meta.append((ws, ar, p_hp, p_val, m_val, iv_val))
+
+        if eval_batch is not None:
+            results = eval_batch([(m[0], m[1], m[2]) for m in batch_meta])
+            for (ws, ar, p_hp, p_val, m_val, iv_val), res in zip(batch_meta, results):
+                history.append(
+                    _wrap_record(
+                        res, ws, ar, p_hp, round_idx=r,
+                        pred_p_feas=p_val, pred_mean=m_val, pred_interval=iv_val,
+                    )
                 )
-            )
+        else:
+            for ws, ar, p_hp, p_val, m_val, iv_val in batch_meta:
+                history.append(
+                    _evaluate_record(
+                        exact_eval, ws, ar, p_hp, round_idx=r,
+                        pred_p_feas=p_val, pred_mean=m_val, pred_interval=iv_val,
+                    )
+                )
 
     feasible_runs = [
         rec for rec in history

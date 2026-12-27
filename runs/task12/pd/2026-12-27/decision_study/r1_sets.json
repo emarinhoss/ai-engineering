@@ -1,0 +1,533 @@
+{
+  "question": "Q1: committed r1 (450 shp) under r2 ruled bands across uncertainty geometries",
+  "timestamp_utc": "2026-12-27T19:26:22+00:00",
+  "git_commit": "f0ebbb2a271ab10f3148eec6c717a839240736b2",
+  "seed": 20261227,
+  "manifest": {
+    "r1_design": {
+      "path": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+      "sha256": "4a8cd75f8f0a0b23a0d9b45433bbe7955913c47d5419546dc542fbe3c7ee68e0"
+    },
+    "r1_reruns": {
+      "path": "runs/task12/pd/2026-11-29/p9b/reruns/reruns.json",
+      "sha256": "d500fe58abfaf5cc99af324e5100f7b8ccfff7078c144d87570b9b51209f33bd"
+    },
+    "ledger_r2": {
+      "path": "data/task12/ledger_r2.yaml",
+      "sha256": "8eed250ec407e5d306dbf004f54acad618cdab97b13e5da7e7921607e8b34538"
+    },
+    "r2_pass1": {
+      "path": "runs/task12/pd/2026-11-30/r2/pass1/pass.json",
+      "sha256": "a094aec731e289df0953e1068de9e37cef60b92567386fc08bdc8b07a5213652"
+    },
+    "stage1_return_summary": {
+      "path": "runs/task12/pd/2026-12-01/stage1_return/summary/summary.json",
+      "sha256": "a341fb6272b471c9ec00c9b08db32823e5c857850ebd687c1149b4a66769dc19"
+    }
+  },
+  "r1_state": {
+    "name": "r1",
+    "w0_lb": 3689.9776196693974,
+    "fuel_lb": 1094.206392745432,
+    "empty_lb": 2095.7691344168434,
+    "bhp_sl": 450.0,
+    "w_s_psf": 13.0,
+    "aspect_ratio": 8.0,
+    "wing_area_ft2": 283.8444322822613,
+    "span_ft": 47.65244441010441,
+    "mac_ft": 6.242224683923704,
+    "wing_le_ft": 10.261189574239168,
+    "vc_eas_kt": 110.0,
+    "wetted_areas_ft2": {
+      "wing": 523.2113425883506,
+      "fuselage": 282.16588413112146,
+      "horizontal_tail": 284.84376765301766,
+      "vertical_tail": 71.14143983146809,
+      "sponsons": 100.01303759699549
+    },
+    "loft_wetted_areas_ft2": {
+      "wing": 523.1008194046843,
+      "fuselage": 282.1658454303695,
+      "horizontal_tail": 284.8437676530177,
+      "vertical_tail": 71.14143983146809,
+      "sponsons": 100.01303759699546
+    },
+    "p4_wing_le_ft": 10.146892241407057,
+    "source_record": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+    "record_sha256": "4a8cd75f8f0a0b23a0d9b45433bbe7955913c47d5419546dc542fbe3c7ee68e0"
+  },
+  "r1_consistency_warnings": [
+    "Wing LE placement mismatch: design=10.261 ft vs p4=10.147 ft (delta=0.114 ft > 0.050 ft)"
+  ],
+  "n_uncertain_variables": 62,
+  "nominal_parity_fuel_diff_lb": 0.0,
+  "need_h": 3.5,
+  "h_T": 1.05,
+  "sets": {
+    "box": {
+      "geometry": "box",
+      "gamma": 1.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 0.966796875,
+      "R5_cliff_h_hat": 1.015625,
+      "R7_to_h_hat": 1.103515625,
+      "R7_ld_h_hat": 1.552734375,
+      "R7_h_hat": 1.103515625,
+      "gate_b_pass": false,
+      "meets_h_T_1_05": false,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.8016601562500001,
+          "u": -0.9668
+        },
+        {
+          "name": "airfoil_cl_max",
+          "nominal": 1.41777,
+          "value": 1.2350105859375,
+          "u": -0.9668
+        },
+        {
+          "name": "wing_t_c",
+          "nominal": 0.15,
+          "value": 0.17900390624999998,
+          "u": 0.9668
+        },
+        {
+          "name": "laminar_fraction_wing",
+          "nominal": 0.15,
+          "value": 0.10166015625000001,
+          "u": -0.9668
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.78671875,
+          "u": 0.9668
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 6.06640625,
+          "u": -0.9668
+        },
+        {
+          "name": "fuselage_fill",
+          "nominal": 0.8,
+          "value": 0.8483398437499999,
+          "u": 0.9668
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 0.99833984375,
+          "u": 0.9668
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 146
+    },
+    "budgeted_gamma_3": {
+      "geometry": "budgeted",
+      "gamma": 3.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 2.265625,
+      "R5_cliff_h_hat": 2.373046875,
+      "R7_to_h_hat": 2.5,
+      "R7_ld_h_hat": 2.08984375,
+      "R7_h_hat": 2.08984375,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 3.46875,
+          "u": -2.2656
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.2265625,
+          "u": 2.2656
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 1.0,
+          "u": 1.0
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 146
+    },
+    "budgeted_gamma_5": {
+      "geometry": "budgeted",
+      "gamma": 5.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 1.884765625,
+      "R5_cliff_h_hat": 2.05078125,
+      "R7_to_h_hat": 2.5,
+      "R7_ld_h_hat": 1.923828125,
+      "R7_h_hat": 1.923828125,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.7557617187500001,
+          "u": -1.8848
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 4.23046875,
+          "u": -1.8848
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.1884765625000002,
+          "u": 1.8848
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.1884765625,
+          "u": 1.8848
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 1.0,
+          "u": 1.0
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 112
+    },
+    "budgeted_gamma_8": {
+      "geometry": "budgeted",
+      "gamma": 8.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 1.484375,
+      "R5_cliff_h_hat": 1.611328125,
+      "R7_to_h_hat": 1.85546875,
+      "R7_ld_h_hat": 1.787109375,
+      "R7_h_hat": 1.787109375,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.7757812500000001,
+          "u": -1.4844
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.99375,
+          "u": 1.4844
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 5.03125,
+          "u": -1.4844
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.07421875,
+          "u": 1.4844
+        },
+        {
+          "name": "gust_ude_fps",
+          "nominal": 30.0,
+          "value": 59.6875,
+          "u": 1.4844
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.1484375000000002,
+          "u": 1.4844
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.1484375,
+          "u": 1.4844
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 1.0,
+          "u": 1.0
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 112
+    },
+    "budgeted_gamma_12": {
+      "geometry": "budgeted",
+      "gamma": 12.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 1.201171875,
+      "R5_cliff_h_hat": 1.220703125,
+      "R7_to_h_hat": 1.5234375,
+      "R7_ld_h_hat": 1.650390625,
+      "R7_h_hat": 1.5234375,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.7899414062500001,
+          "u": -1.2012
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.88046875,
+          "u": 1.2012
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 5.59765625,
+          "u": -1.2012
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.06005859375,
+          "u": 1.2012
+        },
+        {
+          "name": "avionics_uninstalled_lb",
+          "nominal": 60.0,
+          "value": 108.046875,
+          "u": 1.2012
+        },
+        {
+          "name": "gust_ude_fps",
+          "nominal": 30.0,
+          "value": 54.0234375,
+          "u": 1.2012
+        },
+        {
+          "name": "rotation_angle_deg_pusher",
+          "nominal": 10.0,
+          "value": 16.005859375,
+          "u": 1.2012
+        },
+        {
+          "name": "sponson_length_per_tyre",
+          "nominal": 3.6,
+          "value": 5.04140625,
+          "u": 1.2012
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 214
+    },
+    "ellipsoid_r_1": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 2.5,
+      "R5_cliff_h_hat": 2.5,
+      "R7_to_h_hat": 2.5,
+      "R7_ld_h_hat": 2.5,
+      "R7_h_hat": 2.5,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 4.37494571751756,
+          "u": -1.8125
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.1202665559778466,
+          "u": 1.2027
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 0.978865632131688,
+          "u": 0.5773
+        },
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.8243736840910624,
+          "u": -0.5125
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.0470973072348408,
+          "u": 0.471
+        },
+        {
+          "name": "gust_ude_fps",
+          "nominal": 30.0,
+          "value": 37.10037797621324,
+          "u": 0.355
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.0173204879629147,
+          "u": 0.3464
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.5383558956683786,
+          "u": 0.3459
+        }
+      ],
+      "r5_status": "capped_at_h_max",
+      "r5_evals": 48
+    },
+    "ellipsoid_r_2": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 2.0,
+      "R5_guarantee_h_hat": 1.767578125,
+      "R5_cliff_h_hat": 1.884765625,
+      "R7_to_h_hat": 2.32421875,
+      "R7_ld_h_hat": 1.953125,
+      "R7_h_hat": 1.953125,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 4.46484375,
+          "u": -1.7676
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.1767578125,
+          "u": 1.7676
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 1.0,
+          "u": 1.0
+        },
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.8000183866003148,
+          "u": -0.9996
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.091858674135716,
+          "u": 0.9186
+        },
+        {
+          "name": "gust_ude_fps",
+          "nominal": 30.0,
+          "value": 43.84859018595629,
+          "u": 0.6924
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.0337819113887678,
+          "u": 0.6756
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.6698495918585108,
+          "u": 0.6746
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 253
+    },
+    "ellipsoid_r_3": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 3.0,
+      "R5_guarantee_h_hat": 1.298828125,
+      "R5_cliff_h_hat": 1.328125,
+      "R7_to_h_hat": 1.591796875,
+      "R7_ld_h_hat": 1.728515625,
+      "R7_h_hat": 1.591796875,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.7874165442381487,
+          "u": -1.2517
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.9006676460948109,
+          "u": 1.2517
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 5.496661769525946,
+          "u": -1.2517
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.0625834557618514,
+          "u": 1.2517
+        },
+        {
+          "name": "gust_ude_fps",
+          "nominal": 30.0,
+          "value": 55.03338230474054,
+          "u": 1.2517
+        },
+        {
+          "name": "sponson_length_per_tyre",
+          "nominal": 3.6,
+          "value": 5.102002938284432,
+          "u": 1.2517
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.1251669115237029,
+          "u": 1.2517
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.1251669115237026,
+          "u": 1.2517
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 217
+    }
+  },
+  "runtime_s": 215.42559933662415
+}

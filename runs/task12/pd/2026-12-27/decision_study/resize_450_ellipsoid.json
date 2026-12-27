@@ -1,0 +1,736 @@
+{
+  "question": "Q2: real 450 shp M250-B17F re-size with ledger_r2.yaml under budgeted & ellipsoidal sets",
+  "timestamp_utc": "2026-12-27T19:55:52+00:00",
+  "git_commit": "f0ebbb2a271ab10f3148eec6c717a839240736b2",
+  "seed": 20261227,
+  "manifest": {
+    "r1_design": {
+      "path": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+      "sha256": "4a8cd75f8f0a0b23a0d9b45433bbe7955913c47d5419546dc542fbe3c7ee68e0"
+    },
+    "r1_reruns": {
+      "path": "runs/task12/pd/2026-11-29/p9b/reruns/reruns.json",
+      "sha256": "d500fe58abfaf5cc99af324e5100f7b8ccfff7078c144d87570b9b51209f33bd"
+    },
+    "ledger_r2": {
+      "path": "data/task12/ledger_r2.yaml",
+      "sha256": "8eed250ec407e5d306dbf004f54acad618cdab97b13e5da7e7921607e8b34538"
+    },
+    "r2_pass1": {
+      "path": "runs/task12/pd/2026-11-30/r2/pass1/pass.json",
+      "sha256": "a094aec731e289df0953e1068de9e37cef60b92567386fc08bdc8b07a5213652"
+    },
+    "stage1_return_summary": {
+      "path": "runs/task12/pd/2026-12-01/stage1_return/summary/summary.json",
+      "sha256": "a341fb6272b471c9ec00c9b08db32823e5c857850ebd687c1149b4a66769dc19"
+    }
+  },
+  "engine": "RR M250-B17F (450 shp, as-is, no photo-scaling)",
+  "h_T": 1.05,
+  "need_h": 3.5,
+  "sets": {
+    "ellipsoid_r_1": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 1.0,
+      "n_cells_tested": 7,
+      "n_cells_feasible": 7,
+      "best_450shp_design": {
+        "P_hp": 450.0,
+        "W_S": 13.0,
+        "A": 7.0,
+        "L_sized_h": 8.0,
+        "W0_lb": 3292.259605033003,
+        "fuel_lb": 886.8835274574328,
+        "We_lb": 1905.374262505843,
+        "span_ft": 42.10409922965753,
+        "V_C_eas_kt": 115.0,
+        "power_margin": 0.3987452562929822,
+        "worst_r5_fuel_lb": 709.8257748119153,
+        "worst_to_ft": 834.082163412736,
+        "worst_ld_ft": 1508.2505715800216,
+        "raw_engine": "RR_M250_B17F",
+        "verified_R5_guarantee_h_hat": 2.490234375,
+        "verified_R5_cliff_h_hat": 2.5,
+        "verified_R7_to_h_hat": 2.5,
+        "verified_R7_ld_h_hat": 2.5,
+        "verified_R7_h_hat": 2.5,
+        "r5_top_moved": [
+          {
+            "name": "fuselage_fineness",
+            "nominal": 8.0,
+            "value": 4.388807441621749,
+            "u": -1.8056
+          },
+          {
+            "name": "engine_sfc_mult",
+            "nominal": 1.0,
+            "value": 1.1198315360662243,
+            "u": 1.1983
+          },
+          {
+            "name": "composite_factor",
+            "nominal": 0.95,
+            "value": 0.9787211324642243,
+            "u": 0.5744
+          },
+          {
+            "name": "prop_real_to_ideal",
+            "nominal": 0.85,
+            "value": 0.8245451138482635,
+            "u": -0.5091
+          },
+          {
+            "name": "cd0_factor",
+            "nominal": 1.0,
+            "value": 1.0468922770359075,
+            "u": 0.4689
+          },
+          {
+            "name": "gust_ude_fps",
+            "nominal": 30.0,
+            "value": 37.00007586492937,
+            "u": 0.35
+          },
+          {
+            "name": "sensor_drag_area_ft2",
+            "nominal": 0.4,
+            "value": 0.5384727549161317,
+            "u": 0.3462
+          },
+          {
+            "name": "empty_weight_factor",
+            "nominal": 1.0,
+            "value": 1.017256112778876,
+            "u": 0.3451
+          }
+        ]
+      },
+      "cells": [
+        {
+          "W_S": 11.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 11.0,
+            "A": 9.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3492.209640112076,
+            "fuel_lb": 867.4591169434456,
+            "We_lb": 2124.7484644988835,
+            "span_ft": 53.45336689881164,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4642571528280025,
+            "worst_r5_fuel_lb": 708.6860731678161,
+            "worst_to_ft": 768.4264886353608,
+            "worst_ld_ft": 1440.0524813244726,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 12.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 12.0,
+            "A": 9.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3399.812732964019,
+            "fuel_lb": 860.5245311222159,
+            "We_lb": 2039.2862272141108,
+            "span_ft": 50.49613400769424,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4601414894166248,
+            "worst_r5_fuel_lb": 696.6571892117673,
+            "worst_to_ft": 802.4480011170483,
+            "worst_ld_ft": 1474.4885714920977,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 12.0,
+          "A": 10.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 12.0,
+            "A": 10.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3444.724199334069,
+            "fuel_lb": 855.2386317090538,
+            "We_lb": 2089.4839209028305,
+            "span_ft": 53.57801320919858,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4738977111535372,
+            "worst_r5_fuel_lb": 694.6410456055065,
+            "worst_to_ft": 811.7940245640643,
+            "worst_ld_ft": 1474.6513437780914,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 8.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 8.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3299.047425272748,
+            "fuel_lb": 867.8656075969774,
+            "We_lb": 1931.1805531921812,
+            "span_ft": 45.057552429499275,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4321594003522201,
+            "worst_r5_fuel_lb": 696.6940710718937,
+            "worst_to_ft": 835.7289167951169,
+            "worst_ld_ft": 1508.3673760789156,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 9.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3329.8758596149337,
+            "fuel_lb": 857.3575655390174,
+            "We_lb": 1972.5168651331308,
+            "span_ft": 48.013525928024784,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4534089645292022,
+            "worst_r5_fuel_lb": 690.0645210123006,
+            "worst_to_ft": 841.0000643926717,
+            "worst_ld_ft": 1508.5293644924818,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 10.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 10.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3367.431823109774,
+            "fuel_lb": 851.0627810218737,
+            "We_lb": 2016.367367035243,
+            "span_ft": 50.895305988105655,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.46817924135033206,
+            "worst_r5_fuel_lb": 686.4784505318981,
+            "worst_to_ft": 847.2052586812605,
+            "worst_ld_ft": 1508.6888375619,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 7.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 7.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3292.259605033003,
+            "fuel_lb": 886.8835274574328,
+            "We_lb": 1905.374262505843,
+            "span_ft": 42.10409922965753,
+            "V_C_eas_kt": 115.0,
+            "power_margin": 0.3987452562929822,
+            "worst_r5_fuel_lb": 709.8257748119153,
+            "worst_to_ft": 834.082163412736,
+            "worst_ld_ft": 1508.2505715800216,
+            "raw_engine": "RR_M250_B17F"
+          }
+        }
+      ]
+    },
+    "ellipsoid_r_2": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 2.0,
+      "n_cells_tested": 7,
+      "n_cells_feasible": 7,
+      "best_450shp_design": {
+        "P_hp": 450.0,
+        "W_S": 13.0,
+        "A": 7.0,
+        "L_sized_h": 8.0,
+        "W0_lb": 3292.259605033003,
+        "fuel_lb": 886.8835274574328,
+        "We_lb": 1905.374262505843,
+        "span_ft": 42.10409922965753,
+        "V_C_eas_kt": 115.0,
+        "power_margin": 0.3987452562929822,
+        "worst_r5_fuel_lb": 790.9015750230398,
+        "worst_to_ft": 1011.373455035281,
+        "worst_ld_ft": 1607.6750023590828,
+        "raw_engine": "RR_M250_B17F",
+        "verified_R5_guarantee_h_hat": 1.376953125,
+        "verified_R5_cliff_h_hat": 1.962890625,
+        "verified_R7_to_h_hat": 2.451171875,
+        "verified_R7_ld_h_hat": 1.962890625,
+        "verified_R7_h_hat": 1.962890625,
+        "r5_top_moved": [
+          {
+            "name": "fuselage_fineness",
+            "nominal": 8.0,
+            "value": 5.386650936857711,
+            "u": -1.3067
+          },
+          {
+            "name": "engine_sfc_mult",
+            "nominal": 1.0,
+            "value": 1.1306674531571144,
+            "u": 1.3067
+          },
+          {
+            "name": "composite_factor",
+            "nominal": 0.95,
+            "value": 1.0,
+            "u": 1.0
+          },
+          {
+            "name": "prop_real_to_ideal",
+            "nominal": 0.85,
+            "value": 0.8131575986039865,
+            "u": -0.7368
+          },
+          {
+            "name": "cd0_factor",
+            "nominal": 1.0,
+            "value": 1.067870038099232,
+            "u": 0.6787
+          },
+          {
+            "name": "sensor_drag_area_ft2",
+            "nominal": 0.4,
+            "value": 0.6004200210765387,
+            "u": 0.5011
+          },
+          {
+            "name": "empty_weight_factor",
+            "nominal": 1.0,
+            "value": 1.0249758191706098,
+            "u": 0.4995
+          },
+          {
+            "name": "avionics_uninstalled_lb",
+            "nominal": 60.0,
+            "value": 76.23693170010928,
+            "u": 0.4059
+          }
+        ]
+      },
+      "cells": [
+        {
+          "W_S": 11.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 11.0,
+            "A": 9.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3492.209640112076,
+            "fuel_lb": 867.4591169434456,
+            "We_lb": 2124.7484644988835,
+            "span_ft": 53.45336689881164,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4642571528280025,
+            "worst_r5_fuel_lb": 793.3496643038029,
+            "worst_to_ft": 950.2000097793895,
+            "worst_ld_ft": 1529.5070051616067,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 12.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 12.0,
+            "A": 9.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3399.812732964019,
+            "fuel_lb": 860.5245311222159,
+            "We_lb": 2039.2862272141108,
+            "span_ft": 50.49613400769424,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4601414894166248,
+            "worst_r5_fuel_lb": 779.2692226033361,
+            "worst_to_ft": 985.6175966749381,
+            "worst_ld_ft": 1568.6929320918093,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 12.0,
+          "A": 10.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 12.0,
+            "A": 10.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3444.724199334069,
+            "fuel_lb": 855.2386317090538,
+            "We_lb": 2089.4839209028305,
+            "span_ft": 53.57801320919858,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4738977111535372,
+            "worst_r5_fuel_lb": 778.1340284846001,
+            "worst_to_ft": 1001.8767658944686,
+            "worst_ld_ft": 1569.1265624390535,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 8.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 8.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3299.047425272748,
+            "fuel_lb": 867.8656075969774,
+            "We_lb": 1931.1805531921812,
+            "span_ft": 45.057552429499275,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4321594003522201,
+            "worst_r5_fuel_lb": 776.2271571167205,
+            "worst_to_ft": 1011.8616983403812,
+            "worst_ld_ft": 1607.9754739800014,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 9.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3329.8758596149337,
+            "fuel_lb": 857.3575655390174,
+            "We_lb": 1972.5168651331308,
+            "span_ft": 48.013525928024784,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4534089645292022,
+            "worst_r5_fuel_lb": 769.8278437251098,
+            "worst_to_ft": 1025.0927882536907,
+            "worst_ld_ft": 1608.3677280071174,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 10.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 10.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3367.431823109774,
+            "fuel_lb": 851.0627810218737,
+            "We_lb": 2016.367367035243,
+            "span_ft": 50.895305988105655,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.46817924135033206,
+            "worst_r5_fuel_lb": 767.436816847238,
+            "worst_to_ft": 1039.6271817017684,
+            "worst_ld_ft": 1608.74816141182,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 7.0,
+          "ok": true,
+          "status": "8 h suffices",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 7.0,
+            "L_sized_h": 8.0,
+            "W0_lb": 3292.259605033003,
+            "fuel_lb": 886.8835274574328,
+            "We_lb": 1905.374262505843,
+            "span_ft": 42.10409922965753,
+            "V_C_eas_kt": 115.0,
+            "power_margin": 0.3987452562929822,
+            "worst_r5_fuel_lb": 790.9015750230398,
+            "worst_to_ft": 1011.373455035281,
+            "worst_ld_ft": 1607.6750023590828,
+            "raw_engine": "RR_M250_B17F"
+          }
+        }
+      ]
+    },
+    "ellipsoid_r_3": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 3.0,
+      "n_cells_tested": 7,
+      "n_cells_feasible": 7,
+      "best_450shp_design": {
+        "P_hp": 450.0,
+        "W_S": 13.0,
+        "A": 7.0,
+        "L_sized_h": 8.609375,
+        "W0_lb": 3361.8729600363213,
+        "fuel_lb": 933.5607181651568,
+        "We_lb": 1928.310502947634,
+        "span_ft": 42.54690689313858,
+        "V_C_eas_kt": 110.0,
+        "power_margin": 0.38590113385227187,
+        "worst_r5_fuel_lb": 933.3999952269703,
+        "worst_to_ft": 1169.9479057418698,
+        "worst_ld_ft": 1629.5721475039413,
+        "raw_engine": "RR_M250_B17F",
+        "verified_R5_guarantee_h_hat": 1.044921875,
+        "verified_R5_cliff_h_hat": 1.396484375,
+        "verified_R7_to_h_hat": 1.728515625,
+        "verified_R7_ld_h_hat": 1.73828125,
+        "verified_R7_h_hat": 1.728515625,
+        "r5_top_moved": [
+          {
+            "name": "prop_real_to_ideal",
+            "nominal": 0.85,
+            "value": 0.7977539062500001,
+            "u": -1.0449
+          },
+          {
+            "name": "sensor_drag_area_ft2",
+            "nominal": 0.4,
+            "value": 0.81796875,
+            "u": 1.0449
+          },
+          {
+            "name": "fuselage_fineness",
+            "nominal": 8.0,
+            "value": 5.91015625,
+            "u": -1.0449
+          },
+          {
+            "name": "empty_weight_factor",
+            "nominal": 1.0,
+            "value": 1.05224609375,
+            "u": 1.0449
+          },
+          {
+            "name": "gust_ude_fps",
+            "nominal": 30.0,
+            "value": 50.8984375,
+            "u": 1.0449
+          },
+          {
+            "name": "cd0_factor",
+            "nominal": 1.0,
+            "value": 1.1044921875,
+            "u": 1.0449
+          },
+          {
+            "name": "engine_sfc_mult",
+            "nominal": 1.0,
+            "value": 1.1044921875,
+            "u": 1.0449
+          },
+          {
+            "name": "composite_factor",
+            "nominal": 0.95,
+            "value": 1.0,
+            "u": 1.0
+          }
+        ]
+      },
+      "cells": [
+        {
+          "W_S": 11.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "feasible",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 11.0,
+            "A": 9.0,
+            "L_sized_h": 9.265625,
+            "W0_lb": 3675.9717310949136,
+            "fuel_lb": 964.6791526529558,
+            "We_lb": 2211.290843948803,
+            "span_ft": 54.84171071850515,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4354378919382468,
+            "worst_r5_fuel_lb": 963.8062007399931,
+            "worst_to_ft": 1155.3203757384513,
+            "worst_ld_ft": 1551.3632170347591,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 12.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "feasible",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 12.0,
+            "A": 9.0,
+            "L_sized_h": 9.03125,
+            "W0_lb": 3544.2276621586284,
+            "fuel_lb": 939.3823206135232,
+            "We_lb": 2104.843316769171,
+            "span_ft": 51.5574509321298,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4370501932905809,
+            "worst_r5_fuel_lb": 939.1217390658251,
+            "worst_to_ft": 1179.2731284562738,
+            "worst_ld_ft": 1590.6225191837277,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 12.0,
+          "A": 10.0,
+          "ok": true,
+          "status": "feasible",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 12.0,
+            "A": 10.0,
+            "L_sized_h": 9.171875,
+            "W0_lb": 3610.389309584364,
+            "fuel_lb": 943.8450961490643,
+            "We_lb": 2166.542532073121,
+            "span_ft": 54.85123296688025,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.44854075945966965,
+            "worst_r5_fuel_lb": 942.93450966948,
+            "worst_to_ft": 1209.196947442192,
+            "worst_ld_ft": 1592.5095776752164,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 8.0,
+          "ok": true,
+          "status": "feasible",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 8.0,
+            "L_sized_h": 8.75,
+            "W0_lb": 3402.1683245923623,
+            "fuel_lb": 926.7497061019151,
+            "We_lb": 1975.417196389494,
+            "span_ft": 45.75633339662382,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4144037054462679,
+            "worst_r5_fuel_lb": 925.7999500595689,
+            "worst_to_ft": 1190.402681584936,
+            "worst_ld_ft": 1630.2033337324501,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 9.0,
+          "ok": true,
+          "status": "feasible",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 9.0,
+            "L_sized_h": 8.890625,
+            "W0_lb": 3451.9796781363466,
+            "fuel_lb": 925.7695571278914,
+            "We_lb": 2026.2084252471911,
+            "span_ft": 48.88590885790735,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.433492108613146,
+            "worst_r5_fuel_lb": 923.7381105858634,
+            "worst_to_ft": 1214.3436834125173,
+            "worst_ld_ft": 1630.8082274614442,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 10.0,
+          "ok": true,
+          "status": "feasible",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 10.0,
+            "L_sized_h": 8.984375,
+            "W0_lb": 3502.8754904639445,
+            "fuel_lb": 925.5373377540628,
+            "We_lb": 2077.336276175372,
+            "span_ft": 51.90876234364665,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.4470344891274739,
+            "worst_r5_fuel_lb": 924.4414003170173,
+            "worst_to_ft": 1239.1828560698248,
+            "worst_ld_ft": 1631.4006137112076,
+            "raw_engine": "RR_M250_B17F"
+          }
+        },
+        {
+          "W_S": 13.0,
+          "A": 7.0,
+          "ok": true,
+          "status": "feasible",
+          "design": {
+            "P_hp": 450.0,
+            "W_S": 13.0,
+            "A": 7.0,
+            "L_sized_h": 8.609375,
+            "W0_lb": 3361.8729600363213,
+            "fuel_lb": 933.5607181651568,
+            "We_lb": 1928.310502947634,
+            "span_ft": 42.54690689313858,
+            "V_C_eas_kt": 110.0,
+            "power_margin": 0.38590113385227187,
+            "worst_r5_fuel_lb": 933.3999952269703,
+            "worst_to_ft": 1169.9479057418698,
+            "worst_ld_ft": 1629.5721475039413,
+            "raw_engine": "RR_M250_B17F"
+          }
+        }
+      ]
+    }
+  },
+  "runtime_s": 577.6542854309082
+}

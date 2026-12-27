@@ -235,7 +235,7 @@ def worst_case(score, variables, h, geometry="budgeted", gamma=3.0, radius_scale
 
 def robustness_horizon(score, limit, variables, geometry="budgeted", gamma=3.0,
                        radius_scale=1.0, h_max=3.0, h_tol=1e-3, n_random=32,
-                       seed=20261227, sensitivities=None):
+                       seed=20261227, sensitivities=None, refine_sweeps=2):
     """Largest h in [0, h_max] such that worst_case(h) <= limit."""
     if geometry not in GEOMETRIES:
         raise ValueError(f"geometry must be one of {GEOMETRIES}, got {geometry!r}")
@@ -250,7 +250,8 @@ def robustness_horizon(score, limit, variables, geometry="budgeted", gamma=3.0,
 
     total_evals = 1
     top = worst_case(score, variables, h_max, geometry, gamma, radius_scale,
-                     sensitivities=g, limit=limit, n_random=n_random, seed=seed)
+                     sensitivities=g, limit=limit, n_random=n_random, seed=seed,
+                     refine_sweeps=refine_sweeps)
     total_evals += top["n_evals"]
     if top["score"] <= limit:
         return {"h_hat": float(h_max), "geometry": geometry, "gamma": gamma,
@@ -267,7 +268,8 @@ def robustness_horizon(score, limit, variables, geometry="budgeted", gamma=3.0,
         mid = 0.5 * (lo + hi)
         step += 1
         w = worst_case(score, variables, mid, geometry, gamma, radius_scale,
-                       sensitivities=g, limit=limit, n_random=n_random, seed=seed + step)
+                       sensitivities=g, limit=limit, n_random=n_random, seed=seed + step,
+                       refine_sweeps=refine_sweeps)
         total_evals += w["n_evals"]
         if w["score"] <= limit:
             lo = mid
@@ -282,22 +284,24 @@ def robustness_horizon(score, limit, variables, geometry="budgeted", gamma=3.0,
 
 def compare_sets(score, limit, variables, gamma_values=(3.0, 5.0),
                  radius_scales=(1.0, 2.0), h_max=3.0, h_tol=1e-3,
-                 n_random=32, seed=20261227):
+                 n_random=32, seed=20261227, refine_sweeps=2):
     """Compare box, budgeted (for each gamma), and ellipsoidal (for each radius_scale) horizons."""
     g = oat_sensitivities(score, variables)
     results = {
         "box": robustness_horizon(score, limit, variables, geometry="box",
                                   h_max=h_max, h_tol=h_tol, n_random=n_random,
-                                  seed=seed, sensitivities=g),
+                                  seed=seed, sensitivities=g, refine_sweeps=refine_sweeps),
     }
     for i, gam in enumerate(gamma_values, start=1):
         results[f"budgeted_gamma_{gam:g}"] = robustness_horizon(
             score, limit, variables, geometry="budgeted", gamma=float(gam),
-            h_max=h_max, h_tol=h_tol, n_random=n_random, seed=seed + 100 * i, sensitivities=g,
+            h_max=h_max, h_tol=h_tol, n_random=n_random, seed=seed + 100 * i,
+            sensitivities=g, refine_sweeps=refine_sweeps,
         )
     for j, rad in enumerate(radius_scales, start=1):
         results[f"ellipsoid_r_{rad:g}"] = robustness_horizon(
             score, limit, variables, geometry="ellipsoid", radius_scale=float(rad),
-            h_max=h_max, h_tol=h_tol, n_random=n_random, seed=seed + 1000 * j, sensitivities=g,
+            h_max=h_max, h_tol=h_tol, n_random=n_random, seed=seed + 1000 * j,
+            sensitivities=g, refine_sweeps=refine_sweeps,
         )
     return results
