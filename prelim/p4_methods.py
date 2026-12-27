@@ -10,6 +10,7 @@ Sources (record: data/task12/pd_p4_sources.yaml; nothing here is from memory):
   p. 404 (weights), (6.28)-(6.29), p. 111 (tail volume), as Stage 1 codes them in conceptual/uav.py.
 """
 import copy
+import itertools
 import math
 from pathlib import Path
 
@@ -253,7 +254,7 @@ def tanks(d, L, A, choices):
     n = choices["balance"]["tanks_per_side"]
     cuts = [y0] + [brentq(lambda y, v=need_side * (i + 1) / n: vol(y0, y) - v, y0, y_max) for i in range(n)]
     out = []
-    for ya, yb in zip(cuts[:-1], cuts[1:]):
+    for ya, yb in itertools.pairwise(cuts):
         y = np.linspace(ya, yb, 2001)
         c = chord(y)
         out.append({"y_from_ft": float(ya), "y_to_ft": float(yb), "gross_ft3_per_side": float(vol(ya, yb)),

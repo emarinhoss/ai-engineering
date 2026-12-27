@@ -3,6 +3,9 @@ every Source real or PENDING, every equation and figure placed, and the inlet de
 import re
 
 import pytest
+
+pytest.importorskip("pptx")
+
 from pptx import Presentation
 
 from docs.talk import build_deck_drone as bdd

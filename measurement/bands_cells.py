@@ -10,7 +10,7 @@ then it gets what the winner got: the endurance and cliff mode scans (robust_siz
 searches at the target (mode_worst_at) and the full measurement.info_gap.study. The winner is read from its record.
 Nothing is tuned and no cell is recommended.
 """
-# ruff: noqa: ISC004  (the report text is a list of adjacent string pieces, as in info_gap)
+
 import argparse
 import json
 import sys

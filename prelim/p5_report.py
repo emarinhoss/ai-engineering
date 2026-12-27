@@ -1,7 +1,6 @@
 """Report and figures of preliminary design P5 (loads), generated from the record (OUT/p5.json).
 No number is typed here: every value in the text is read from the record. Run on Opus 5.5 under ruling PD-22."""
 import json
-import math
 from pathlib import Path
 
 from prelim import p5_loads as p5

@@ -4,13 +4,12 @@ Written by Fable before the code, against the interfaces in task10_tasks.md. Eve
 the `drone` package does not exist and runs as soon as it does. The numbers here are analytic or
 come from a named open source; none comes from the implementation under test.
 """
+import importlib.util
 import math
 
 import pytest
 
-try:                      # the whole directory is skipped until the drone package exists (T10.2)
-    import drone  # noqa: F401
-except ImportError:
+if importlib.util.find_spec("drone") is None:  # the whole directory is skipped until the drone package exists (T10.2)
     collect_ignore_glob = ["test_*.py"]
 
 NOMINAL = {"family": "drone", "span_m": 2.0, "aspect_ratio": 10.0, "taper_ratio": 0.6,

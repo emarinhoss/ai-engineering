@@ -138,22 +138,18 @@ def drag_and_hours(built, d, added_wetted, empty_weight_change):
     (b) with the take-off weight raised by the empty-weight change."""
     from prelim.p1_package import hours_for_fuel
     keys = {"horizontal_tail": "s_wet_ht", "vertical_tail": "s_wet_vt", "fuselage": "s_wet_fus"}
-    original = uav._geometry
 
     def geometry(W0, W_S, A, concept, L):
-        g = original(d["W0_lb"], d["W_S"], A, concept, L)
+        g = uav._geometry(d["W0_lb"], d["W_S"], A, concept, L)
         for name, key in keys.items():
             g[key] += added_wetted[name]
         return g
+
     out = {}
-    uav._geometry = geometry
-    try:
-        for tag, W0 in (("at_r0_weight", d["W0_lb"]), ("with_empty_weight_change", d["W0_lb"] + empty_weight_change)):
-            state = built.build({}, W0=W0)[0]
-            out[tag] = {"W0_lb": W0, "CD0_mission_altitude": state["CD0_alt"],
-                        "hours_on_station": hours_for_fuel(lambda h: built.fuel_at({}, h, W0)[0], d["fuel_lb"])}
-    finally:
-        uav._geometry = original
+    for tag, W0 in (("at_r0_weight", d["W0_lb"]), ("with_empty_weight_change", d["W0_lb"] + empty_weight_change)):
+        state = built.build({}, W0=W0, geometry_fn=geometry)[0]
+        out[tag] = {"W0_lb": W0, "CD0_mission_altitude": state["CD0_alt"],
+                    "hours_on_station": hours_for_fuel(lambda h, w=W0: built.fuel_at({}, h, W0=w, geometry_fn=geometry)[0], d["fuel_lb"])}
     return out
 
 
@@ -365,7 +361,7 @@ def findings(res):
         return ["No layout passes every payload-on row; nothing is chosen and the trade goes to the owner. Failed rows: "
                 + "; ".join(f"{k}: {', '.join(v)}" for k, v in sel["failed_step_1"].items()) + "."]
     k = sel["chosen"]
-    v, lay, a = cand[k]["measures"], cand[k]["layout"], cand["A"]["measures"]
+    v, a = cand[k]["measures"], cand["A"]["measures"]
     off = v["payload_off"]
     label = res["chosen_label"]
     out = [f"Layout for r1 (PD-21): {label}. Tail arm {v['arm_ft']:.3f} ft, tailplane {v['ht_area_ft2']:.2f} ft^2, fin {v['vt_area_ft2']:.2f} ft^2, "
@@ -373,7 +369,7 @@ def findings(res):
            f"({v['wing_shift_ft']:+.3f} ft from r0); main wheels at {v['x_main_ft']:.3f} ft; nose wheel unchanged.",
            f"Aft fuselage for r1: lengthened by {v['extension_ft']:.3f} ft to {v['fuselage_length_ft']:.3f} ft; the propeller plane moves to "
            f"{v['propeller_plane_x_ft']:.3f} ft; the engine stays at r0's station and a shaft of that added length carries the propeller.",
-           f"Weights for r1, as changes on r0 (not re-sized): " + ", ".join(f"{n.replace('_', ' ')} {x:+.2f} lb" for n, x in v["weight_changes_lb"].items())
+           "Weights for r1, as changes on r0 (not re-sized): " + ", ".join(f"{n.replace('_', ' ')} {x:+.2f} lb" for n, x in v["weight_changes_lb"].items())
            + f" (the fuselage figure includes {v['shaft_lb']:.2f} lb of shaft at an assumed {res['shaft_lb_per_ft']['value']:g} lb/ft); empty weight "
            f"{v['empty_weight_change_lb']:+.2f} lb against {a['empty_weight_change_lb']:+.2f} lb for PD-20.",
            f"Drag and hours: wetted area {v['added_wetted_ft2']['total']:+.2f} ft^2, CD0 {v['drag_and_hours']['at_r0_weight']['delta_CD0']:+.6f}, hours on station "

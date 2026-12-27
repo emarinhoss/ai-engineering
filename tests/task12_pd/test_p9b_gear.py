@@ -162,7 +162,7 @@ def test_the_fuselage_and_wing_checks_report_their_numbers(ref):
 
 # ---- the candidate ledgers and the choice ---------------------------------------------------------------------------
 def test_a_candidate_ledger_changes_only_unbanded_entries(tmp_path):
-    L1, e1 = uav.load_ledger(p9.LEDGER_R1)
+    _L1, e1 = uav.load_ledger(p9.LEDGER_R1)
     entries = dict({k: 1.0 for k in gb.LOFT_ENTRIES}, **gb.sponson_entries({"kL": 1.2, "kW": 0.9, "kD": 1.3, "ahead": 0.45, "fold": "forward"}))
     path = tmp_path / "c.yaml"
     path.write_text(gb.candidate_ledger_text(entries, "test"))

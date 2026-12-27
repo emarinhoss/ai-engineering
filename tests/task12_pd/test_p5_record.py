@@ -89,7 +89,7 @@ def test_row4_has_no_verdict_and_its_weight_cost_comes_from_stage1(r):
     a = r["row4"]
     assert a["verdict"].startswith("reported") and a["limits"]["positive_ultimate"] == pytest.approx(5.7, rel=1e-12)
     assert a["stage1_at_ruled_limit"]["W0_lb"] == pytest.approx(r["r0"]["W0_lb"], rel=1e-9)   # Stage 1 at 3.8 is r0
-    for name, case in a["cases"].items():
+    for case in a["cases"].values():
         cleared = [p for p in case["points"] if p["speed"] in ("V_C", "V_D")]
         assert case["largest_up_V_C_V_D"] == max(p["n_up"] for p in cleared)
         assert case["stage1_raised"]["limit_load_factor"] == pytest.approx(max(case["largest_up_V_C_V_D"], 3.8), rel=1e-12)

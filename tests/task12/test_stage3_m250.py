@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from conceptual.units import KT, isa
+from conceptual.units import isa
 from measurement import mattingly as M
 from measurement import stage3_engine as se
 from measurement import stage3_perf as sp
@@ -31,7 +31,7 @@ def test_record_engine_is_detected():
 
 
 def test_m250_rebuild_reproduces_the_record():
-    d, L, b, _, check = sp.rebuild(M250_RECORD)
+    d, _L, _b, _, check = sp.rebuild(M250_RECORD)
     assert d["bhp_sl"] == 450.0
     for v in check.values():
         assert v["rebuilt"] == pytest.approx(v["record"], rel=1e-6)
@@ -87,7 +87,7 @@ def test_prop_fixed_point_is_self_consistent():
 
 
 def test_prop_rows_on_the_m250_record():
-    d, L, b, _, _ = sp.rebuild(M250_RECORD)
+    d, L, _b, _, _ = sp.rebuild(M250_RECORD)
     rows = sp.prop_rows(d, L)
     assert [r["id"] for r in rows] == ["prop_eta_climb", "prop_eta_cruise", "prop_eta_loiter"]
     for r in rows:

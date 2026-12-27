@@ -44,8 +44,10 @@ def test_inlet3r_schema_takes_the_envelope_and_old_families_stay_at_30_km():
 
 
 def test_config_freestream_follows_altitude_and_30_km_text_is_unchanged(tmp_path):
-    params = json.load(open(f"{POOL}/params.json"))
-    recorded = json.load(open(f"{POOL}/result.json"))["solver"]["config_sha256"]
+    with open(f"{POOL}/params.json") as f:
+        params = json.load(f)
+    with open(f"{POOL}/result.json") as f:
+        recorded = json.load(f)["solver"]["config_sha256"]
     job = make(params, tmp_path)                      # the template now reads T and p from the atmosphere
     assert recorded in (job["config_sha256"], sha256_file(tmp_path / "case.cfg"))
     markers = {m: [] for m in ("body", "cowl", "symmetry", "inlet", "top", "outlet_duct", "outlet_ext")}

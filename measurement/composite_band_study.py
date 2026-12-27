@@ -17,7 +17,7 @@ transit-cliff modes of measurement.robust_sizing. Cases:
 
 Nothing is tuned: bands are the ledger's, seeds and tolerances are those of measurement/info_gap.py.
 """
-# ruff: noqa: ISC004  (the report text is a list of adjacent string pieces, as in info_gap)
+
 import argparse
 import json
 import re

@@ -1,6 +1,5 @@
 """The re-size after Gate C (r2): the code that carries the owner's rulings PD-31 to PD-36 into the ledger and the
 neutral point. Written before the recorded runs. The record tests are in test_r2_record.py."""
-import json
 
 import pytest
 import yaml
@@ -89,7 +88,7 @@ def r1_layout():
 
 
 def test_no_sponson_term_without_the_ledger_entry(r1_layout):
-    d, lays = r1_layout
+    _d, lays = r1_layout
     c, lay = lays["r1"]
     assert "sponsons" not in lay
     assert "sponsons_moment" not in m.stability(c["d"], c["L"], lay, c["body"], c["src"])

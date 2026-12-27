@@ -6,6 +6,7 @@ EASA CS-23 Amendment 4, 23.333 and 23.341 (same file); Anderson APD Example 6.3,
 library's chapter notes: the page could not be re-opened in this session, so the test also recomputes the printed
 arithmetic); Raymer (14.6) and (14.8), p. 339, as coded in conceptual/raymer_loads.py.
 """
+import itertools
 import math
 
 import numpy as np
@@ -61,8 +62,8 @@ def test_quasi_steady_history_equals_its_closed_form():
     mu, H = 10.0, 12.5
     s, y = p5.plunge_history(mu, H, wagner_terms=([], []), kussner_terms=([], []))
     for sk in (2.0, 9.0, 12.5, 18.0, 30.0):
-        w = quad(lambda x: math.exp(-(sk - x) / mu) * p5.gust_profile(x, H), 0.0, min(sk, 2 * H), limit=200)[0]
-        i = int(round(sk / (s[1] - s[0])))
+        w = quad(lambda x, sk=sk: math.exp(-(sk - x) / mu) * p5.gust_profile(x, H), 0.0, min(sk, 2 * H), limit=200)[0]
+        i = round(sk / (s[1] - s[0]))
         assert s[i] == pytest.approx(sk, abs=1e-9)
         assert y[i] == pytest.approx(p5.gust_profile(sk, H) - w / mu, abs=1e-8)
 
@@ -83,7 +84,7 @@ def test_gust_factor_matches_figure_1(src):
 
 def test_gust_factor_rises_with_mass_ratio_and_stays_below_the_kussner_limit():
     ks = [p5.gust_factor(mu) for mu in (2.0, 5.0, 20.0, 80.0, 300.0)]
-    assert all(b > a for a, b in zip(ks, ks[1:])) and ks[-1] < 1.0
+    assert all(b > a for a, b in itertools.pairwise(ks)) and ks[-1] < 1.0
 
 
 # ---- the second text of the formula -----------------------------------------------------------------------------

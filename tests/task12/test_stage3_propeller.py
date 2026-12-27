@@ -11,8 +11,7 @@ from pathlib import Path
 import pytest
 
 from conceptual import raymer_propulsion as prop
-from conceptual.units import HP, KT, isa
-from measurement import mattingly as M
+from conceptual.units import HP
 from measurement import stage3_engine as se
 from measurement import stage3_perf as sp
 
@@ -95,7 +94,7 @@ def test_old_record_mission_legs_and_anderson_reproduce(old_perf):
 
 
 def test_old_record_engine_points_reproduce():
-    d, L, b, _, _ = sp.rebuild(OLD_RECORD)
+    d, L, _b, _, _ = sp.rebuild(OLD_RECORD)
     rec = json.loads(OLD_ENGINE.read_text())["detail"]["points"]
     pts = se._record_points(d, L)
     assert len(pts) == len(rec)
@@ -118,7 +117,7 @@ def new_perf():
 
 
 def test_new_record_is_app_l():
-    d, L, b, _, _ = sp.rebuild(NEW_RECORD)
+    _d, L, _b, _, _ = sp.rebuild(NEW_RECORD)
     assert sp.is_app_l(L)
 
 

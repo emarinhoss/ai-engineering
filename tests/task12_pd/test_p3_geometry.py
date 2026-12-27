@@ -5,7 +5,6 @@ are fixed here (gate 5's bound, the printed-table tolerances). The tests of a ga
 it says, on shapes with known answers; they do not require r0's loft to pass a gate. What r0's loft gave is in the
 record and its tests (test_p3_record.py).
 """
-import json
 import math
 
 import numpy as np
@@ -262,7 +261,7 @@ def test_stowed_gear_boxes():
 
 # ---- the loft of r0: what must hold by construction, and the nose packaging of PD-19 -------------------
 def test_loft_uses_r0_and_the_recorded_sections(loft):
-    d, L, A, m, parts = loft
+    d, _L, A, m, _parts = loft
     assert (ac.WING_SECTION, ac.TAIL_SECTION) == ("4415", "0012")
     w = m["wing"]
     assert (w.half_span, w.c_root, w.c_tip, w.x_le) == (d["wing"]["span"] / 2, d["wing"]["root_chord"], d["wing"]["tip_chord"], d["layout"]["x_le"])
@@ -276,7 +275,7 @@ def test_loft_uses_r0_and_the_recorded_sections(loft):
 
 
 def test_gates_1_2_and_7_hold_on_r0s_loft(loft, tmp_path):
-    d, L, A, m, parts = loft
+    d, _L, _A, m, parts = loft
     assert gates.gate1_watertight(parts)["verdict"] == "pass"
     g2 = gates.gate2_targets(m, d)
     assert g2["verdict"] == "pass" and abs(g2["mac_rel"]) < 1e-9 and abs(g2["mac_y_rel"]) < 1e-9
@@ -294,10 +293,10 @@ def test_stage1_areas_are_the_build_ups(loft):
 
 
 def test_wetted_area_gate_judges_each_component_at_five_per_cent(loft):
-    d, L, A, m, parts = loft
+    d, L, _A, m, parts = loft
     g3 = gates.gate3_wetted(m, parts, d, L)
     assert set(g3["components"]) == {"wing", "fuselage", "horizontal_tail", "vertical_tail", "sponsons"}
-    for k, r in g3["components"].items():
+    for r in g3["components"].values():
         assert r["loft_wetted_ft2"] <= r["loft_whole_ft2"]
         assert r["verdict"] == ("pass" if abs(r["loft_wetted_ft2"] / r["stage1_ft2"] - 1) <= 0.05 else "fail")
     assert g3["verdict"] == ("fail" if g3["failing"] else "pass")
@@ -326,7 +325,7 @@ def test_nose_packaging_passes_the_box_gate(loft):
 
 
 def test_ground_gate_reproduces_stage1s_clearance(loft):
-    d, L, A, m, parts = loft
+    d, L, _A, m, parts = loft
     g6 = gates.gate6_ground(m, parts, d, L)
     assert g6["propeller_clearance_stage1_expression_in"] == pytest.approx(d["layout"]["prop_clearance_in"], rel=1e-9)
     assert g6["cg_angle_at_main_wheel_deg"] == pytest.approx(L["tipback_angle_deg"], abs=1e-6)       # Stage 1 places the wheel so
@@ -353,7 +352,7 @@ def test_gate8_is_not_run_without_openvsp_and_judges_at_two_per_cent():
 
 
 def test_build_up_as_recorded_reproduces_r0(loft):
-    d, L, A, m, parts = loft
+    d, L, _A, m, parts = loft
     b = p3.buildup_with_loft_areas(d, gates.gate3_wetted(m, parts, d, L)["components"])
     assert b["as_recorded"]["CD0_mission_altitude"] == pytest.approx(d["CD0"]["mission_altitude"], rel=1e-9)
     assert b["as_recorded"]["CD0_sea_level"] == pytest.approx(d["CD0"]["sea_level"], rel=1e-9)

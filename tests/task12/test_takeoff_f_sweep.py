@@ -1,4 +1,5 @@
 """measurement/takeoff_f_sweep.py (review APL-5, ruling G-9)."""
+import itertools
 from pathlib import Path
 
 import pytest
@@ -27,5 +28,5 @@ def test_f085_reproduces_the_record(res):
 
 def test_takeoff_falls_with_f_and_landing_unchanged(res):
     to = [r["takeoff_over_50ft_ft"] for r in res["sweep"]]
-    assert all(a > b for a, b in zip(to, to[1:]))
+    assert all(a > b for a, b in itertools.pairwise(to))
     assert all(r["landing_over_50ft_ft"] == res["sweep"][0]["landing_over_50ft_ft"] for r in res["sweep"])

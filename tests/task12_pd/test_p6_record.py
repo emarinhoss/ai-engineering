@@ -62,8 +62,10 @@ def test_row_5_points_are_the_committed_readings_and_the_verdict_follows(p, val)
     assert sorted(pts) == list(p6.ROW5_ANGLES)
     for angle, rows in pts.items():
         want = p6.measured_efficiency(angle)
-        assert [(r["J"], r["eta"], r["uncertainty"], r["judged"]) for r in rows] == pytest.approx(
-            [(w["J"], w["eta"], w["uncertainty"], w["judged"]) for w in want])
+        assert len(rows) == len(want)
+        for r, w in zip(rows, want, strict=True):
+            assert (r["J"], r["eta"], r["uncertainty"]) == pytest.approx((w["J"], w["eta"], w["uncertainty"]))
+            assert r["judged"] == w["judged"]
         for r in rows:
             assert r["eta"] > p6.ETA_RANGE_MIN
             assert r["difference"] == (None if r["computed"] is None else pytest.approx(r["computed"] - r["eta"]))

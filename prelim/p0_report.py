@@ -6,7 +6,7 @@
 Every number in the text is read from one of those files. The sentences that explain a difference or state an
 assumption are written here; they carry no number that is not read from a record.
 """
-# ruff: noqa: ISC004  (the report text is a list of adjacent string pieces, as in info_gap)
+
 import json
 from pathlib import Path
 

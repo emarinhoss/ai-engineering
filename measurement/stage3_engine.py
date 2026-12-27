@@ -378,7 +378,7 @@ def measure_record(design_path):
 
 def report_m250(res, path):
     """Markdown for a measure_m250 result; every number is read from it."""
-    v, fr, det, i = res["validation"], res["frozen"], res["detail"], res["inputs"]
+    _v, fr, det, i = res["validation"], res["frozen"], res["detail"], res["inputs"]
     L = []
     w = L.append
     w("# Task 12 Stage 3: engine measurements of the M250-B17F baseline (Mattingly App. K)\n")

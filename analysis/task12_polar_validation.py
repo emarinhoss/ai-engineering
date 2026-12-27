@@ -15,6 +15,7 @@ batch only then.
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 from pathlib import Path
 
@@ -47,7 +48,7 @@ def line_fit(points):
 def interpolate(x, pairs):
     """y at x on the straight lines between the sorted pairs [(x, y)]; None outside them (no extrapolation)."""
     pairs = sorted(pairs)
-    for (x1, y1), (x2, y2) in zip(pairs, pairs[1:]):
+    for (x1, y1), (x2, y2) in itertools.pairwise(pairs):
         if x1 <= x <= x2:
             return y1 + (y2 - y1) * (x - x1) / (x2 - x1)
     return None

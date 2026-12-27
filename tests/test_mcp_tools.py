@@ -199,3 +199,154 @@ def test_export_batch_refuses_unknown_case(queue_env):
     with pytest.raises(ValueError):
         queue.export_batch(["wedge-0123456789"])
     assert not (queue_env / "batches").exists()
+
+
+def test_queue_batch_airfoil2d_and_inlet3r(tmp_path, queue_env):
+    airfoil_csv = tmp_path / "airfoil.csv"
+    airfoil_csv.write_text(
+        "index,camber_pct,thickness_pct,reynolds,alpha_deg,transition\n"
+        "10,2.0,12.0,200000,4.0,LM\n"
+        "11,0.0,12.0,200000,2.0,\n"
+    )
+    res_af = call(
+        "queue_batch",
+        design_csv=str(airfoil_csv),
+        tag="af_pool",
+        mesh_level="coarse",
+        family="airfoil2d",
+    )
+    assert res_af["ok"] and len(res_af["case_ids"]) == 2
+    assert all(cid.startswith("airfoil2d-") for cid in res_af["case_ids"])
+    assert res_af["pool_index"] == ["10", "11"]
+    p0 = json.loads((queue_env / "jobs" / res_af["case_ids"][0] / "params.json").read_text())
+    p1 = json.loads((queue_env / "jobs" / res_af["case_ids"][1] / "params.json").read_text())
+    assert p0["transition"] == "LM" and p0["alpha_deg"] == 4.0 and p0["mesh_level"] == "coarse"
+    assert p1["transition"] == "BCM" and p1["alpha_deg"] == 2.0
+
+    inlet3r_csv = tmp_path / "inlet3r.csv"
+    inlet3r_csv.write_text(
+        "index,theta1_deg,theta2_deg,theta3_deg,mach,altitude_km,T_wall_K\n"
+        "0,6.0,7.0,8.0,4.5,32,350\n"
+        "1,6.0,7.0,8.5,,,\n"
+    )
+    res_3r = call(
+        "queue_batch",
+        design_csv=str(inlet3r_csv),
+        tag="i3r_pool",
+        mesh_level="coarse",
+        family="inlet3r",
+    )
+    assert res_3r["ok"] and len(res_3r["case_ids"]) == 2
+    assert all(cid.startswith("inlet3r-") for cid in res_3r["case_ids"])
+    q0 = json.loads((queue_env / "jobs" / res_3r["case_ids"][0] / "params.json").read_text())
+    assert (q0["theta1_deg"], q0["theta2_deg"], q0["theta3_deg"]) == (6.0, 7.0, 8.0)
+    assert (q0["mach"], q0["altitude_km"], q0["T_wall_K"]) == (4.5, 32.0, 350.0)
+
+
+def test_queue_batch_drone_does_not_pass_mesh_level(tmp_path, monkeypatch):
+    drone_csv = tmp_path / "drone.csv"
+    drone_csv.write_text(
+        "index,span_m,aspect_ratio,taper_ratio,battery_fraction,camber_pct,thickness_pct,fidelity\n"
+        "0,2.0,10.0,0.5,0.25,2.0,12.0,high\n"
+    )
+    seen = []
+
+    def fake_create(params):
+        seen.append(params)
+        return {"ok": False, "stage": "gates", "errors": ["stopped in test"]}
+
+    monkeypatch.setattr(queue, "create", fake_create)
+    res = queue.queue_batch(str(drone_csv), "drone_tag", mesh_level="fine", family="drone")
+    assert res["ok"] and len(res["skipped"]) == 1
+    assert len(seen) == 1
+    assert "mesh_level" not in seen[0]
+    assert seen[0]["family"] == "drone" and seen[0]["fidelity"] == "high"
+    assert seen[0]["span_m"] == 2.0 and seen[0]["battery_fraction"] == 0.25
+
+
+def test_list_results_filters_by_family_and_exposes_metrics(queue_env):
+    cid_w = call("create_case", params=WEDGE)["case_id"]
+    cid_2r = call(
+        "create_case",
+        params={"family": "inlet2r", "theta1_deg": 8.0, "theta2_deg": 8.0, "mesh_level": "coarse", "tag": "test"},
+    )["case_id"]
+    cid_af = call(
+        "create_case",
+        params={"family": "airfoil2d", "camber_pct": 2.0, "thickness_pct": 12.0,
+                "reynolds": 200000.0, "alpha_deg": 4.0, "mesh_level": "coarse", "tag": "test"},
+    )["case_id"]
+
+    (queue_env / "jobs" / cid_2r / "result.json").write_text(json.dumps({
+        "metrics": {"recovery_total": 0.68, "q_peak_W_m2": 9.5e4, "extra_debug": 123},
+        "run": {"wall_time_s": 25.0},
+        "convergence": {"status": "converged"},
+    }))
+    (queue_env / "jobs" / cid_af / "result.json").write_text(json.dumps({
+        "metrics": {"cl": 0.55, "cd": 0.015, "cm": -0.04, "alpha_deg": 4.0, "notes": []},
+        "run": {"wall_time_s": 40.0},
+        "convergence": {"status": "converged"},
+    }))
+
+    af_rows = call("list_results", family="airfoil2d")
+    assert [r["case_id"] for r in af_rows] == [cid_af]
+    assert af_rows[0]["family"] == "airfoil2d"
+    assert af_rows[0]["metrics"] == {"cl": 0.55, "cd": 0.015, "cm": -0.04}
+    assert af_rows[0]["recovery_total"] is None
+
+    i2r_rows = call("list_results", family="inlet2r")
+    assert [r["case_id"] for r in i2r_rows] == [cid_2r]
+    assert i2r_rows[0]["family"] == "inlet2r"
+    assert i2r_rows[0]["metrics"] == {"recovery_total": 0.68, "q_peak_W_m2": 9.5e4}
+    assert i2r_rows[0]["recovery_total"] == 0.68
+
+    w_rows = call("list_results", family="wedge")
+    assert [r["case_id"] for r in w_rows] == [cid_w]
+    assert w_rows[0]["family"] == "wedge"
+    assert w_rows[0]["metrics"] == {}
+
+
+def test_status_live_telemetry_and_corrupt_files(queue_env):
+    cid1 = call("create_case", params={**WEDGE, "tag": "t1"})["case_id"]
+    run1 = queue_env / "runs" / cid1
+    run1.mkdir(parents=True)
+    (run1 / "heartbeat.json").write_text(json.dumps({"iterations": 120, "elapsed_s": 34.5}))
+    (run1 / "history.csv").write_text('"Time_Iter", "rms[Rho]", "CL"\n0, -1.5, 0.1\n1, -4.25, 0.2\n')
+    st1 = call("status", case_id=cid1)[0]
+    assert (st1["iterations"], st1["elapsed_s"], st1["last_rms_rho"]) == (120, 34.5, -4.25)
+
+    # Incompressible rms[P] fallback, row-count iterations, and started_at/last_seen elapsed_s
+    cid2 = call("create_case", params={**WEDGE, "theta1_deg": 7.0, "tag": "t2"})["case_id"]
+    job2 = queue_env / "jobs" / cid2
+    (job2 / "heartbeat.json").write_text(json.dumps({
+        "started_at": "2026-01-01T00:00:00+00:00",
+        "last_seen": "2026-01-01T00:00:18+00:00",
+    }))
+    (job2 / "history.csv").write_text(
+        '"Time_Iter", "rms[P]"\n"0", " -2.1 "\n"1", " -3.75 "\n"2", " -5.125 "\n'
+    )
+    st2 = call("status", case_id=cid2)[0]
+    assert (st2["iterations"], st2["elapsed_s"], st2["last_rms_rho"]) == (3, 18.0, -5.125)
+
+    # Done fallback to result.json
+    cid3 = call("create_case", params={**WEDGE, "theta1_deg": 6.0, "tag": "t3"})["case_id"]
+    (queue_env / "jobs" / cid3 / "result.json").write_text(json.dumps({
+        "run": {"iterations": 500, "wall_time_s": 88.0},
+        "convergence": {"rms_rho_log10_end": -6.5},
+    }))
+    st3 = call("status", case_id=cid3)[0]
+    assert (st3["iterations"], st3["elapsed_s"], st3["last_rms_rho"]) == (500, 88.0, -6.5)
+
+    # Corrupt/partial files never raise and return None cleanly
+    cid4 = call("create_case", params={**WEDGE, "theta1_deg": 5.0, "tag": "t4"})["case_id"]
+    job4 = queue_env / "jobs" / cid4
+    (job4 / "heartbeat.json").write_text("{corrupt json")
+    (job4 / "history.csv").write_text("corrupt single line without columns\n")
+    st4 = call("status", case_id=cid4)[0]
+    assert (st4["iterations"], st4["elapsed_s"], st4["last_rms_rho"]) == (None, None, None)
+
+    # Partial last row in history.csv (missing residual column) returns None for last_rms_rho
+    (job4 / "history.csv").write_text('"Time_Iter", "rms[Rho]"\n0, -1.0\n1\n')
+    st4_partial = call("status", case_id=cid4)[0]
+    assert st4_partial["iterations"] == 2
+    assert st4_partial["last_rms_rho"] is None
+

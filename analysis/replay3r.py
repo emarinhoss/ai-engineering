@@ -33,7 +33,14 @@ from scipy.stats import qmc
 from analysis.feas3r import features
 from analysis.pool3r_table import INPUTS, load
 from designs.make_pool3r import HIGH, LOW
-from surrogate.acquisition import argmax_ties, ehvi_mc, hypervolume_2d, max_variance, pareto_front, ref_point
+from surrogate.acquisition import (
+    argmax_ties,
+    ehvi_mc,
+    hypervolume_2d,
+    max_variance,
+    pareto_front,
+    ref_point,
+)
 from surrogate.feasibility import Feasibility
 from surrogate.gp import GP, Standardizer, scale_inputs
 

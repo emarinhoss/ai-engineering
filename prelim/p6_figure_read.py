@@ -95,7 +95,7 @@ def read_fig2(dark, x_station, trial, unit, half=0.45):
     points = []
     for d in (-20, -17, -14, -11, -8, 8, 11, 14, 17, 20):
         y_trial = f2_y(trial / unit, f2_x(x_station, 700.0))
-        x = int(round(f2_x(x_station, y_trial))) + d
+        x = round(f2_x(x_station, y_trial)) + d
         if not 0 <= x < dark.shape[1]:
             continue
         ys = [y for y in crossings(dark, x, int(y_trial - half * 49.4), int(y_trial + half * 49.4) + 2)
@@ -130,7 +130,7 @@ def read_fig12(dark, J, trial, half=0.035):
     y_trial = y9 + (0.9 - trial) / 0.8 * (y1 - y9)
     points = []
     for d in (-24, -20, -16, -12, -8, 8, 12, 16, 20, 24):
-        x = int(round(f12_x(J, y_trial))) + d
+        x = round(f12_x(J, y_trial)) + d
         etas = [(y, f12_eta(x, y)) for y in crossings(dark, x, 20, 735)]
         etas = [(y, e) for y, e in etas if abs(e - trial) < half and abs(((e * 10.0) % 1.0) - 0.5) < 0.46]
         if etas:

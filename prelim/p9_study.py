@@ -477,7 +477,7 @@ def cmd_diagnose(out, pass_path, log):
     with p9.ledger_in_use(p9.LEDGER_R1):
         L1 = uav.load_ledger()[0]
         ent = r1_entries(L1)
-        a, Lb, rec = rs.sized_aircraft_guess(p9.POWER, p9.W_S, p9.ASPECT, rs.L_LO, rs.first_guess(p9.POWER, rs.L_LO), rs.VC_RULE)
+        a, _Lb, rec = rs.sized_aircraft_guess(p9.POWER, p9.W_S, p9.ASPECT, rs.L_LO, rs.first_guess(p9.POWER, rs.L_LO), rs.VC_RULE)
         row = dict(rs.candidate_row(p9.POWER, p9.W_S, p9.ASPECT), L_sized_h=rs.L_LO, W0_lb=rec["W0_lb"], fuel_lb=rec["fuel_lb"])
         path = rs.write_record_rec(row, out / "lightest_8h", rec)
         dd = a["design"]

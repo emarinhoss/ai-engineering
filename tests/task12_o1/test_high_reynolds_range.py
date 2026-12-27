@@ -9,7 +9,13 @@ from geometry import airfoil2d
 from mcp_server import queue
 from mcp_server.schemas import AIRFOIL_BOUNDS, AIRFOIL_HIGH_RE_BOUNDS, to_params, validate
 from postprocess import metrics
-from worker.make_case import MAX_ASPECT, MAX_GROWTH, MIN_ANGLE_DEG, quality_failures, requested_first_cell
+from worker.make_case import (
+    MAX_ASPECT,
+    MAX_GROWTH,
+    MIN_ANGLE_DEG,
+    quality_failures,
+    requested_first_cell,
+)
 
 HIGH = {"family": "airfoil2d", "camber_pct": 4.0, "thickness_pct": 15.0, "reynolds": 3.0e6, "alpha_deg": 0.0,
         "transition": "NONE", "tag": "test"}

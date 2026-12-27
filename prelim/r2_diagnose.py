@@ -18,8 +18,7 @@ import argparse
 import time
 from pathlib import Path
 
-from conceptual import stage1
-from conceptual import uav
+from conceptual import stage1, uav
 from measurement import info_gap
 from measurement import robust_sizing as rs
 from prelim import p9_r1 as p9
@@ -324,7 +323,7 @@ def report_text(summary_path):
       f"{f(dg['put_back_to']['cd0_factor'], 'g')} | `airfoil_cl_max` back to {f(dg['put_back_to']['airfoil_cl_max'], '.5f')} | `shaft_lb_per_ft` back to {f(dg['put_back_to']['shaft_lb_per_ft'], 'g')} | all three back | "
       "largest h along the point that still gives the hours |")
     w("|---|---|---|---|---|---|---|---|---|---|")
-    for name, D in dg["designs"].items():
+    for D in dg["designs"].values():
         e = D["endurance_point"]
         w(f"| {D['what']} (L_sized {f(D['L_sized_h'], '.4f')} h) | {f(D['W0_lb'], ',.1f')} | {f(D['fuel_lb'], ',.1f')} | {f(D['nominal']['hours'], '.3f')} | **{f(e['hours'], '.3f')}** | "
           + " | ".join(f(e["put_back_alone"][k]["hours"], ".3f") for k in ("cd0_factor", "airfoil_cl_max", "shaft_lb_per_ft")) + f" | {f(e['all_three_put_back']['hours'], '.3f')} | "
@@ -333,7 +332,7 @@ def report_text(summary_path):
     w("| Built aircraft | nominal transit power ratio | ratio at the worst cliff point (flyable at most 1) | `cd0_factor` back | `airfoil_cl_max` back | `shaft_lb_per_ft` back | all three back | "
       "largest h along the point that is still flyable |")
     w("|---|---|---|---|---|---|---|---|")
-    for name, D in dg["designs"].items():
+    for D in dg["designs"].values():
         c = D["cliff_point"]
         w(f"| {D['what']} | {f(D['nominal']['transit_ratio'], '.4f')} | **{f(c['transit_ratio'], '.4f')}**" + ("" if c["flyable"] else f" ({c['reason']})") + " | "
           + " | ".join(f(c["put_back_alone"][k]["transit_ratio"], ".4f") for k in ("cd0_factor", "airfoil_cl_max", "shaft_lb_per_ft")) + f" | {f(c['all_three_put_back']['transit_ratio'], '.4f')} | "

@@ -10,6 +10,9 @@ from datetime import datetime
 
 import numpy as np
 import pytest
+
+pytest.importorskip("pptx")
+
 from pptx import Presentation
 
 from docs.talk import build_deck as bd

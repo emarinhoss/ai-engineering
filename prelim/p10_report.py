@@ -695,7 +695,7 @@ def report_text():
     w(f"- **One package failed its validation**: P6, the blade-element propeller ({v5['n_inside']} of {v5['n_judged']} points). "
       "None of its numbers is used. There is still no independent check of the propeller.")
     w("- **P5, P7, P8, P9 and P9b were b" + REVIEWED[1:] + ". Section 6.")
-    w(f"- **Not run**: the weight cost of P5's row 4 on r1; P3's gate 7 and row 10 on r1; a successful P6 validation; the SU2 polars; "
+    w("- **Not run**: the weight cost of P5's row 4 on r1; P3's gate 7 and row 10 on r1; a successful P6 validation; the SU2 polars; "
       "and the items of section 10.")
     w("- **What r1 is not.** It has no three-dimensional flow solution, no structure beyond the wing spar, no control law, and no maker's "
       "engine or propeller data (section 10).")
@@ -1005,11 +1005,11 @@ def checklist():
               f"{tick('reruns')} `p4`, {tick('a4a6')}."))
     C.append(("C4", "The V-n diagram includes the negative manoeuvre and a gust check by a second source. Under the ruled rule no point passes a limit. "
               "The second source's own gust speeds are reported with their weight cost.", "yes, with the weight cost on r0 only",
-              f"P5 on r1: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"])
+              "P5 on r1: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"])
               + f". Second source's gust speeds: largest load factor {f(F['o2_n_r1'], '.3f')} on r1 ({f(F['o2_n_r0'], '.3f')} on r0); weight cost "
               f"{f(F['o2_W0_change'], '+,.1f')} lb of W0 on r0 ({tick('p5')} `row4`), {F['o2_cost_r1']} (GC-4)."))
     C.append(("C5", "The wing spar has a positive margin at ultimate load in every ruled case and fits the section.", "yes, on values not checked against their page" if page_check() is None else "yes",
-              f"P7 on r1: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p7"]["acceptance"])
+              "P7 on r1: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p7"]["acceptance"])
               + f" ({tick('reruns')} `p7`). The governing case has zero margin by construction (PD-23). The material values are Table 14.4's as the library notes give them (GC-8)"
               + ("." if page_check() is None else f"; the owner checked them against the printed page on {page_check()['date']} and they match (`{PAGE_CHECK}`, PD-35).")))
     C.append(("C6", "The blade-element propeller passed its validation rows before it was used. The efficiencies agree within tolerance and the implied f is inside its band, "
@@ -1043,7 +1043,7 @@ def checklist():
               + " could not open CS-23 Amendment 4 again (the host returned a challenge page), "
               "though its sha256 is recorded in P5's report (review F-12)."))
     C.append(("C13", "Decisions PD-1 to PD-17 are confirmed or changed by Éder, and the owner items of section 6 are answered.", "for the owner",
-              f"Not yet: this is what the gate asks. PD-1 to PD-30 with what each cost: report section 9. O-1 (Colab) not started; O-2: GC-4; O-3: no maker's data supplied."))
+              "Not yet: this is what the gate asks. PD-1 to PD-30 with what each cost: report section 9. O-1 (Colab) not started; O-2: GC-4; O-3: no maker's data supplied."))
     bad = [r["record"] for r in rs if r["git_dirty"] is not False or r["unchanged"] is False]
     C.append(("C14", "Every record carries its inputs, commit, dirty-tree flag, seed, versions and log.", "yes" if not bad else "no",
               f"{len(rs)} records under `runs/task12/pd/` carry a commit; {sum(r['git_dirty'] is False for r in rs)} started from a clean tree; "
@@ -1151,7 +1151,7 @@ def owner_items():
         f"({f(p7['band_ends']['knock_down']['0.65']['spar_lb'], '.1f')} to {f(p7['band_ends']['knock_down']['0.35']['spar_lb'], '.1f')} lb over the knock-down band on r0; "
         f"{tick('p7')} `band_ends`). **P7 feeds nothing into r1**, so no number of r1 can change.",
         "**Asked of the owner.** Open the book at Table 14.4 and confirm the two rows, or let a session that has the PDF do it. Until then P7's report keeps its \"page check open\" paragraph."
-        + ("" if page_check() is None else f" **Done:** " + table_14_4_words("", "F-2, GC-8 and A-7") + ". P7's report now carries the check beside that paragraph.")]))
+        + ("" if page_check() is None else " **Done:** " + table_14_4_words("", "F-2, GC-8 and A-7") + ". P7's report now carries the check beside that paragraph.")]))
     items.append(("GC-9", "Review finding F-3: three checks missing on the forward sponsons", [
         f"**What.** r1's sponsons run from {f(F['sponson_nose_ft'], '.2f')} ft to {f(F['sponson_tail_ft'], '.2f')} ft from the nose, {f(F['sponson_y_ft'], '.2f')} ft off the centre line; "
         f"the root leading edge of the loft's wing is at {f(F['wing_le_loft_ft'], '.2f')} ft (the sponsons reach {f(F['wing_le_loft_ft'] - F['sponson_nose_ft'], '.2f')} ft "

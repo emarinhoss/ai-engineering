@@ -134,7 +134,7 @@ def test_app_l_needs_more_power_for_the_same_climb():
 
 def test_ledger_bands_the_real_to_ideal_factor():
     from measurement import info_gap
-    L, entries = uav.load_ledger()
+    _L, entries = uav.load_ledger()
     names = [v["name"] for v in info_gap.uncertain_variables(entries)]
     assert "prop_real_to_ideal" in names
     q = entries["prop_real_to_ideal"]
@@ -150,11 +150,12 @@ def test_ledger_bands_the_real_to_ideal_factor():
 ])
 def test_old_records_rebuild_as_flat_to_rounding(record):
     from pathlib import Path
+
     from measurement import stage3_perf as sp
     path = Path(__file__).resolve().parents[2] / record
     if not path.exists():
         pytest.skip(f"{record} not in this checkout")
-    d, L, b, _, check = sp.rebuild(path)
+    _d, L, _b, _, check = sp.rebuild(path)
     assert "propeller_model" not in L                       # the record's ledger copy predates the switch
     for name, pair in check.items():
         assert pair["rebuilt"] == pytest.approx(pair["record"], rel=1e-9), name

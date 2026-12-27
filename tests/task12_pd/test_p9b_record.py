@@ -68,7 +68,7 @@ def test_the_committed_r1b_ledger_is_what_the_code_writes_from_its_inputs_record
     assert gb.LEDGER_R1B.read_text() == gb.ledger_r1b_text(p9.REPO / src)
     from conceptual import uav
     L, e = uav.load_ledger(gb.LEDGER_R1B)
-    L1, e1 = uav.load_ledger(p9.LEDGER_R1)
+    _L1, e1 = uav.load_ledger(p9.LEDGER_R1)
     banded = lambda x: {k: (q["value"], tuple(q["band"])) for k, q in x.items() if "band" in q}
     assert banded(e) == banded(e1)
     assert "sponson_size_factor" not in L and L["main_gear_stowage"] == "sponsons"

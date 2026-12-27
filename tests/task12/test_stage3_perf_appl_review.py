@@ -3,12 +3,10 @@
 For an App. L record the closed forms (5.118)/(5.121) assume power available independent of speed, which the
 disk does not give, so the sea-level rate of climb and the best-climb speed are not judged and carry a bracket;
 the excess-power row is the coding check. Flat records keep their rows."""
-import math
 from pathlib import Path
 
 import pytest
 
-from conceptual.units import KT
 from measurement import stage3_perf as sp
 
 ROOT = Path(__file__).resolve().parents[2]

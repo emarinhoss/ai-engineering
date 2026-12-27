@@ -167,19 +167,15 @@ def book_validation():
 def table_reads_above_top(run):
     """run() with every engine-table lookup watched. Returns (what run returned, the sorted altitudes above the
     table's top altitude that were looked up). Every lookup of TableEngine (power_available, lapse, bsfc,
-    turbine_choked) goes through _full_throttle, so that one method is wrapped for the duration of run."""
+    turbine_choked) goes through _full_throttle, so that one method is observed for the duration of run."""
     seen = set()
-    original = TableEngine._full_throttle
 
-    def watched(self, h_ft, V_kt):
-        if h_ft > self.h[-1]:
+    def observer(engine, h_ft, V_kt):
+        if h_ft > engine.h[-1]:
             seen.add(float(h_ft))
-        return original(self, h_ft, V_kt)
-    TableEngine._full_throttle = watched
-    try:
+
+    with TableEngine.observe_throttle(observer):
         result = run()
-    finally:
-        TableEngine._full_throttle = original
     return result, sorted(seen)
 
 

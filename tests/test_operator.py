@@ -21,8 +21,10 @@ def family(X, n=128):
 
 
 def test_profile_reproduces_recorded_peak():
-    params = json.load(open(f"{RUN}/params.json"))
-    q_peak = json.load(open(f"{RUN}/metrics.json"))["q_peak_W_m2"]
+    with open(f"{RUN}/params.json") as f:
+        params = json.load(f)
+    with open(f"{RUN}/metrics.json") as f:
+        q_peak = json.load(f)["q_peak_W_m2"]
     p = extract(params, f"{RUN}/surface_flow.dat.gz")
     assert p["q_peak_nodes"] == q_peak                      # same nodes as the objective
     assert 0.995 * q_peak <= p["q"].max() <= q_peak         # interpolation can only lower the peak
@@ -67,7 +69,8 @@ def test_comparison_runs_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(operator_compare, "FOLDS", 2)
     monkeypatch.setitem(operator_compare.MODELS, "fno", lambda: FNOEnsemble(members=2, steps=150))
     operator_compare.compare(path, tmp_path, jobs=2)
-    rows = list(csv.DictReader(open(tmp_path / "operator_compare.csv")))
+    with open(tmp_path / "operator_compare.csv") as f:
+        rows = list(csv.DictReader(f))
     assert {r["model"] for r in rows} == {"pca_gp", "fno", "scalar_gp"}
     assert {r["regime"] for r in rows} == {"A", "B"}
     held_A = {r["case_id"] for r in rows if r["regime"] == "A" and r["metric"] == "rel_l2" and r["model"] == "fno"}

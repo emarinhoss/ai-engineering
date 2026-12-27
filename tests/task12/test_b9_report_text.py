@@ -3,12 +3,13 @@ takes its values from the record, and the dirty flag in the aero, rotation and g
 import json
 import math
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
 from conceptual import stage1, uav
-from conceptual.engine_model import table_for_run
 from conceptual import vspaero_check as vsc
+from conceptual.engine_model import table_for_run
 from measurement import ground_effect_validation as gev
 from measurement import stage1_compliance as sc
 from measurement import stage3_aero, stage3_rotation
@@ -21,7 +22,7 @@ DESIGN = BASE / "design_pusher.json"
 
 
 class FakeTable:
-    h = [0.0, 10000.0, 30000.0]
+    h: ClassVar[list[float]] = [0.0, 10000.0, 30000.0]
 
 
 # ---- ceiling flag (W-4, B-9c) -------------------------------------------------------------------

@@ -246,7 +246,7 @@ def run_vspaero(c, out, python, log):
     (folder / "input.json").write_text(json.dumps(data))
     try:
         r = subprocess.run([python, "-m", "prelim.p4_vspaero", str(folder / "input.json"), str(folder)],
-                           capture_output=True, text=True, cwd=REPO, timeout=7200)
+                           capture_output=True, text=True, cwd=REPO, timeout=7200, check=False)
     except (OSError, subprocess.TimeoutExpired) as e:
         return f"the OpenVSP interpreter could not be run: {e}"
     if r.returncode != 0 or not (folder / "vspaero.json").exists():
@@ -319,7 +319,6 @@ def findings(res):
     e, lay, lay0 = r["evaluation"], r["evaluation"]["layout"], a["layout"]
     b0, b1 = a["row1"]["gear_up/empty_weight_x1"], e["row1"]["gear_up/empty_weight_x1"]
     n0, n1 = a["neutral_point"], e["neutral_point"]
-    mac = d["wing"]["mac"]
     out = [f"On r0 with the P3 arrangement the static margin is {b0['sm_full']:.4f} full and {b0['sm_empty']:.4f} empty of fuel (gear up, "
            f"independent neutral point at {n0['independent_power_off_ft']:.3f} ft, power off): R13 (0.05 to 0.15) {b0['verdict']}s.",
            f"Fuselage term: Multhopp on the loft gives C_m_alpha {n0['Cma_fus_multhopp_per_rad']:.4f} per rad against Raymer (16.22)'s "

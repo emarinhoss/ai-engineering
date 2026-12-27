@@ -7,7 +7,7 @@
 row per cell; `report` writes docs/validation/2026-12-01_task12_stage1_return.md from that summary alone. No number is
 typed here, no cell is chosen, and a cell that fails is listed as failed.
 """
-# ruff: noqa: ISC004  (the report text is a list of adjacent string pieces, as in measurement/bands_cells.py)
+
 import argparse
 import json
 import time

@@ -156,7 +156,7 @@ def test_a4_a6_record_holds_the_wing_where_r1_has_it_and_judges_r13_on_its_own_n
     for case in (rec, route):
         base = case["variants"]["fuselage_only"]
         assert base["neutral_point_shift_mac"] == pytest.approx(0.0, abs=1e-12)
-        for name, x in case["variants"].items():
+        for x in case["variants"].values():
             sm = x["static_margin"]
             assert x["R13_verdict"] == ("pass" if all(m.SM_MIN <= sm[k] <= m.SM_MAX for k in sm) else "fail")
             assert sm["full"] == x["row1"]["gear_up/empty_weight_x1"]["sm_full"]

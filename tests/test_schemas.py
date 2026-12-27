@@ -1,14 +1,54 @@
 import copy
+import json
+from pathlib import Path
 
 import pytest
 
-from mcp_server.schemas import to_params, validate
+from mcp_server.schemas import (
+    CASE_ADAPTER,
+    Airfoil2DParams,
+    CaseParams,
+    CylinderParams,
+    DroneParams,
+    Inlet2RParams,
+    Inlet3RParams,
+    WedgeParams,
+    to_params,
+    validate,
+)
 from worker.make_case import case_id
+
+REPO = Path(__file__).resolve().parent.parent
 
 BASE = {
     "inlet2r": {"family": "inlet2r", "theta1_deg": 8.0, "theta2_deg": 8.0, "tag": "test"},
+    "inlet3r": {
+        "family": "inlet3r",
+        "theta1_deg": 7.0,
+        "theta2_deg": 7.0,
+        "theta3_deg": 7.0,
+        "tag": "test",
+    },
     "wedge": {"family": "wedge", "theta1_deg": 8.0, "tag": "test"},
     "cylinder": {"family": "cylinder", "tag": "test"},
+    "airfoil2d": {
+        "family": "airfoil2d",
+        "camber_pct": 4.0,
+        "thickness_pct": 12.0,
+        "reynolds": 2.0e5,
+        "alpha_deg": 6.0,
+        "tag": "test",
+    },
+    "drone": {
+        "family": "drone",
+        "span_m": 2.0,
+        "aspect_ratio": 10.0,
+        "taper_ratio": 0.6,
+        "battery_fraction": 0.30,
+        "camber_pct": 4.0,
+        "thickness_pct": 12.0,
+        "tag": "test",
+    },
 }
 
 # (family, field, low, high): inclusive bounds of the table in 01_interfaces.md.
@@ -50,6 +90,8 @@ def test_defaults_and_warning():
     assert p["save_volume"] is False and p["max_iter"] == 6000 and p["altitude_km"] == 30
     _, _, warnings = validate({**BASE["wedge"], "mach": 4.5})
     assert len(warnings) == 1 and "4.0" in warnings[0]
+    _, _, warnings_3r = validate({**BASE["inlet3r"], "mach": 4.5})
+    assert warnings_3r == []
 
 
 def test_required_and_forbidden_fields():
@@ -93,3 +135,65 @@ def test_case_id_stable_across_key_order_and_matches_make_case():
 def test_rans_sa_solver_accepted():
     model, errors, _ = validate({**BASE["inlet2r"], "solver": "RANS_SA"})
     assert errors == [] and model is not None and model.solver == "RANS_SA"
+
+
+@pytest.mark.parametrize(
+    "family,cls",
+    [
+        ("inlet2r", Inlet2RParams),
+        ("inlet3r", Inlet3RParams),
+        ("wedge", WedgeParams),
+        ("cylinder", CylinderParams),
+        ("airfoil2d", Airfoil2DParams),
+        ("drone", DroneParams),
+    ],
+)
+def test_discriminated_union_model_types(family, cls):
+    model, errors, _ = validate(BASE[family])
+    assert errors == []
+    assert isinstance(model, cls)
+    assert isinstance(model, CaseParams)
+    assert isinstance(CASE_ADAPTER.validate_python(BASE[family]), cls)
+    assert isinstance(CaseParams(**BASE[family]), cls)
+
+
+def test_drone_and_airfoil2d_defaults_and_exclusions():
+    drone_model, errors, warnings = validate(BASE["drone"])
+    assert errors == [] and warnings == [] and isinstance(drone_model, DroneParams)
+    dp = to_params(drone_model)
+    assert dp["fidelity"] == "low"
+    assert "mesh_level" not in dp and "max_iter" not in dp
+    assert validate({**BASE["drone"], "mesh_level": "medium"})[0] is None
+    assert validate({**BASE["drone"], "max_iter": 6000})[0] is None
+
+    af_model, errors, warnings = validate(BASE["airfoil2d"])
+    assert errors == [] and warnings == [] and isinstance(af_model, Airfoil2DParams)
+    ap = to_params(af_model)
+    assert ap["transition"] == "BCM" and ap["mesh_level"] == "medium" and ap["max_iter"] == 6000
+    assert validate({**BASE["airfoil2d"], "mach": 4.0})[0] is None
+
+
+@pytest.mark.parametrize(
+    "rel_path,expected_id",
+    [
+        ("runs/confirm/inlet2r-374dad241f/params.json", "inlet2r-374dad241f"),
+        ("runs/dev/2026-11-04_pool3r_startup_diag/cfl2/inlet3r-3128f74faf/params.json", "inlet3r-3128f74faf"),
+        ("runs/val/wedge-b39d378f9c/params.json", "wedge-b39d378f9c"),
+        ("runs/dev/2026-11-02_flow_fields/cylinder-04b6b912c5/params.json", "cylinder-04b6b912c5"),
+        ("runs/confirm/airfoil2d-34c9650378/params.json", "airfoil2d-34c9650378"),
+        ("runs/e387/airfoil2d-7de8a51345/params.json", "airfoil2d-7de8a51345"),
+    ],
+)
+def test_committed_case_id_hash_stability(rel_path, expected_id):
+    recorded = json.loads((REPO / rel_path).read_text())
+    model, errors, _ = validate(recorded)
+    assert errors == []
+    params = to_params(model)
+    assert params == recorded
+    assert case_id(params) == expected_id
+
+
+def test_drone_case_id_hash_stability():
+    model, errors, _ = validate(BASE["drone"])
+    assert errors == []
+    assert case_id(to_params(model)) == "drone-de2517659e"

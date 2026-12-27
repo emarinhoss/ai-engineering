@@ -19,6 +19,7 @@ Output: OUT/p2.json, OUT/run.log, OUT/xfoil/*.txt. Units are foot, pound, second
 """
 import argparse
 import hashlib
+import itertools
 import json
 import math
 import platform
@@ -139,7 +140,7 @@ def interpolate_log_reynolds(reynolds, pairs):
     """A value at a Reynolds number, straight line in ln(Re) between the tabulated pairs [(Re, value)]. Outside
     the table: None (nothing is extrapolated)."""
     pairs = sorted(pairs)
-    for (r1, v1), (r2, v2) in zip(pairs, pairs[1:]):
+    for (r1, v1), (r2, v2) in itertools.pairwise(pairs):
         if r1 <= reynolds <= r2:
             return v1 + (v2 - v1) * math.log(reynolds / r1) / math.log(r2 / r1)
     return None

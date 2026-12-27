@@ -5,6 +5,9 @@ import re
 import statistics
 
 import pytest
+
+pytest.importorskip("pptx")
+
 from pptx import Presentation
 
 from docs.talk import build_deck_drone as v1

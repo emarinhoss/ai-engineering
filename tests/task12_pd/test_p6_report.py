@@ -16,7 +16,7 @@ def test_committed_report_is_generated_from_the_record():
 def test_report_carries_each_verdict_of_the_record():
     text = REPORT.read_text()
     block = text.split("## 2. Validation and acceptance rows", 1)[1].split("\n## ", 1)[0]
-    rows = [ln for ln in block.splitlines() if ln.startswith("| V") or ln.startswith("| A")]
+    rows = [ln for ln in block.splitlines() if ln.startswith(("| V", "| A"))]
     acc = json.loads((OUT / "p6.json").read_text())["acceptance"]
     assert len(rows) == len(acc) == 9
     for line, a in zip(rows, acc):

@@ -20,11 +20,10 @@ data/task12/pd_p10_dispositions.yaml.
 import argparse
 import json
 from contextlib import contextmanager
-from pathlib import Path
 
 from conceptual import uav
-from prelim import p10_report as p10
 from prelim import p9_r1 as p9
+from prelim import p10_report as p10
 from prelim import r2_checks as ck
 from prelim import r2_resize as r2
 
@@ -200,7 +199,7 @@ def robustness_lines(F):
          f"(r1's study: {p9.load(ck.P9B / 'robustness/info_gap.json')['n_variables']} variables). The variables added by the rulings are the eight banded entries below.", "",
          "| Horizon | r2 | r1 | r0 |", "|---|---|---|---|"]
     T += [f"| {k} | {f(v, '.4f')} | {f(hh1.get(k), '.4f')} | {f(hh0.get(k), '.4f')} |" for k, v in hh.items()]
-    T += ["", f"r1's and r0's horizons were found without the bands of PD-32 and PD-33, so the columns do not measure the same thing: r2's is the horizon with them acting.", "",
+    T += ["", "r1's and r0's horizons were found without the bands of PD-32 and PD-33, so the columns do not measure the same thing: r2's is the horizon with them acting.", "",
           f"- Mode scans: endurance h_hat {f(m_['endurance']['h_hat'], '.4f')}, cliff h_hat {f(m_['cliff']['h_hat'], '.4f')} (binding: {m_['binding_mode']}).",
           "- Step doubling (NR-13; acceptance 4): " + "; ".join(
               f"{k.replace('_', ' ')} {f(v['W0_as_run_lb'], ',.2f')} to {f(v['W0_x2_lb'], ',.2f')} lb ({f(100 * v['W0_change_relative'], '+.3f')} %)"
@@ -500,8 +499,8 @@ def not_run_rows(F):
 
 def report_text():
     F = facts()
-    s, R, paths, ps = F["s"], F["R"], F["paths"], F["ps"]
-    d0, d1, d2, hh = F["d0"], F["d1"], F["d2"], F["hh"]
+    s, R, paths = F["s"], F["R"], F["paths"]
+    d1, d2, hh = F["d1"], F["d2"], F["hh"]
     D, o = p10.dispositions(), p10.outcome()
     rr, comp, mx = R["reruns"], R["compliance"], R["matrix"]
     W = []
@@ -591,7 +590,7 @@ def report_text():
       f"{sum(r['verdict'] == 'not tested' for r in comp['rows'])} not tested of {len(comp['rows'])}. Beside it: the robust halves of R5 and R7 (section 5), R13 by P4's route with "
       "the sponsons' term (section 6), R9 by P5 and R18 as P8's requirement (section 4). All of them, each with its margin and evidence class, are in the matrix:")
     w("")
-    w(f"### Compliance matrix on r2")
+    w("### Compliance matrix on r2")
     w("")
     w(f"Record {tick(paths['matrix'])} (commit `{mx['inputs']['commit'][:7]}`, clean tree: {not mx['inputs']['git_dirty']}): {len(mx['rows'])} rows, "
       + ", ".join(f"{n} {k}" for k, n in mx["counts"].items()) + f"; blank cells: {len(mx['blank_cells'])}; requirements R1 to R19 without a row: "
@@ -609,7 +608,7 @@ def report_text():
       "What was repeated on r2 is section 4. A failed row is reported as failed.")
     w("")
     W.extend(p10.package_lines())
-    w(f"### P9 on r2: the re-size after Gate C")
+    w("### P9 on r2: the re-size after Gate C")
     w("")
     w(f"Record {tick(rel(ck.OUT / 'summary/summary.json'))} (commit `{s['inputs']['commit'][:7]}`, clean tree: {not s['inputs']['git_dirty']}); report `{REPORT_P9}`. {ck.REVIEW}.")
     w("")
@@ -737,6 +736,7 @@ def checklist(F):
               f"({tick(paths['clearance'])}). Gate 8 (OpenVSP) {g['8']['verdict']}" + (f" on {', '.join(g['8']['failing'])}, unresolved since P3 (PD-14)" if g["8"].get("failing") else "")
               + f". Gates 7 and 10 were not run on r2. {tick(paths['reruns'])} `p3`."))
     on, off = p4["envelope"]["payload_on"], p4["envelope"]["payload_off"]
+    sv = R["stability"]["cases"]["p4_route"]["variants"]["with_sponsons_3_7_and_3_10"]
     C.append(("C3", "The CG stays inside its envelope for every loading. R13 holds with a fuselage-inclusive neutral point from a route independent of (16.22), or the wing was moved and the check repeated.",
               ("yes with the payload on" if on["outside_envelope"] == 0 and p4["rows"]["row1_R13"] == "pass" else "no")
               + ("; no with it off (ballast, an operating limit by PD-35)" if off["outside_envelope"] else "; yes with it off"),
@@ -744,9 +744,8 @@ def checklist(F):
               f"{f(p4['ballast']['ballast_every_loading_lb'], '.0f')} lb of ballast at the payload station: {p4['ballast']['with_that_ballast']['outside_envelope']}. "
               f"R13 by Multhopp's route with the sponsons' (3.7) term (PD-34), the wing placed by P4's rule: {f(p4['static_margin']['full'], '.4f')} / {f(p4['static_margin']['empty'], '.4f')}, "
               f"{p4['rows']['row1_R13']}; the mean of the two is fixed by the placement. With (3.10) added, a sensitivity: "
-              + "{0} / {1}, {2}".format(*(lambda v: (f(v['static_margin']['full'], '.4f'), f(v['static_margin']['empty'], '.4f'), v['R13_verdict']))(
-                  R["stability"]["cases"]["p4_route"]["variants"]["with_sponsons_3_7_and_3_10"]))
-              + f". Carried as open risks: the sensor's masking and directional stability (PD-34). {tick(paths['reruns'])} `p4`, {tick(paths['stability'])}."))
+              f"{f(sv['static_margin']['full'], '.4f')} / {f(sv['static_margin']['empty'], '.4f')}, {sv['R13_verdict']}"
+              f". Carried as open risks: the sensor's masking and directional stability (PD-34). {tick(paths['reruns'])} `p4`, {tick(paths['stability'])}."))
     p5ok = all(a["verdict"] == "pass" for a in rr["p5"]["acceptance"] if a["row"] in (1, 2, 3))
     C.append(("C4", "The V-n diagram includes the negative manoeuvre and a gust check by a second source. Under the ruled rule no point passes a limit. "
               "The second source's own gust speeds are reported with their weight cost.", "yes, with the weight cost on r0 only" if p5ok else "no",
@@ -892,7 +891,7 @@ def gatec_text():
     L2 = ledger_entries(F)
     w("- GC-3, GC-6, F-8. The bands in r2's ledger: " + "; ".join(
         f"`{k}` {f(float(L2[k]['band'][0]), '.6g')} to {f(float(L2[k]['band'][1]), '.6g')}" for k in band_names() if k != "cd0_factor") + ".")
-    w(f"- GC-4. P5 on r2 under the ruled rule: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"]) + ".")
+    w("- GC-4. P5 on r2 under the ruled rule: " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"]) + ".")
     w(f"- GC-5. Ballast for flight with the payload off, on r2: {f(p4['ballast']['ballast_every_loading_lb'], '.0f')} lb at the payload station "
       f"(r1: {f(F['rr1']['p4']['ballast']['ballast_every_loading_lb'], '.0f')} lb without the sponsons' term).")
     w(f"- GC-6. The shaft on r2: {f(d2['fuselage']['shaft_lb'], '.1f')} lb at the nominal {f(float(L2['shaft_lb_per_ft']['value']), 'g')} lb/ft over the "

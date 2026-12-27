@@ -1,5 +1,6 @@
 """Report and figures of preliminary design P4, generated from the record (OUT/p4.json).
 No number is typed here: every value in the text is read from the record."""
+import itertools
 import json
 from pathlib import Path
 
@@ -44,6 +45,7 @@ def write_figures(out, folder):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
+
     from prelim import p4_methods as m
     out, folder = Path(out), Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -215,7 +217,7 @@ def report_text(out):
     w("")
     w(f"- Rows 3 and 4 fail on both layouts with the payload off: {f(d['payload_lb'], 0)} lb leave the nose and the centre of gravity goes behind the main wheels "
       f"(section 6). PD-13 already treats payload-off flight as an operating limit; this package gives the limit a number (ballast, section 6).")
-    w(f"- Row 2's evidence class: independent of Stage 1 in the fuselage term only; the wing and tail lift slopes and the downwash are shared.\n")
+    w("- Row 2's evidence class: independent of Stage 1 in the fuselage term only; the wing and tail lift slopes and the downwash are shared.\n")
 
     w("## 3. Weight and balance (step 1)\n")
     w("Stations of the empty items, ft from the nose. The r1 column is the layout of section 8.\n")
@@ -291,7 +293,7 @@ def report_text(out):
     else:
         res = r["vspaero"]["result"]
         slopes = [lv["CL_alpha_per_rad"] for lv in res["levels"].values()]
-        falling = all(b < a for a, b in zip(slopes[:-1], slopes[1:]))
+        falling = all(b < a for a, b in itertools.pairwise(slopes))
         w(f"{res['vspaero_version']} in {res['openvsp']}: the loft's fuselage as a thick body, the wing, tailplane and fin as thin surfaces; no propeller, sponsons, turret or "
           f"spinner. Mach {f(res['mach'], 4)} (loiter), angles of attack {res['alpha_sweep_deg'][0]:g} to {res['alpha_sweep_deg'][1]:g} deg in {res['alpha_sweep_deg'][2]} points, moment "
           f"reference at r0's full-fuel centre of gravity. Geometry is r0's (the layout of section 8 was not run).\n")
@@ -388,7 +390,7 @@ def report_text(out):
       f"{f(min(abs(q['CL_tail_rotation']) for q in first['scan'] if 'tail' not in q), 3)} or more at every shift, against {a['rotation']['limit']:g}. "
       + ("" if first["closed"] else "**Reported as a failure of that form, not tuned.**"))
     w("- **The form chosen (PD-20).** The trailing edges of both tails are made straight (all the taper on the leading edge; area, aspect ratio and taper unchanged). The trailing "
-      f"edge is then at the mean chord's own trailing edge, and the tail needs to come forward much less. Scan of this form at the chosen clearance:\n")
+      "edge is then at the mean chord's own trailing edge, and the tail needs to come forward much less. Scan of this form at the chosen clearance:\n")
     w("| Wing shift (ft) | Tail arm (ft) | Tailplane (ft^2) | Static margin full | empty | Tail C_L at rotation |")
     w("|---|---|---|---|---|---|")
     for q in sols["chosen"]["scan"]:

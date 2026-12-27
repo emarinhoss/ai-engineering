@@ -32,7 +32,8 @@ MODELS = {"pca_gp": PCAGP, "fno": FNOEnsemble}
 
 
 def load_profiles(path):
-    rows = list(csv.DictReader(open(path)))
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
     qcols = [k for k in rows[0] if k.startswith("q_")]
     theta = np.array([[float(r["theta1_deg"]), float(r["theta2_deg"])] for r in rows])
     return {"case_id": [r["case_id"] for r in rows], "theta": theta,
@@ -142,7 +143,8 @@ def report(out_dir, fig_dir, prefix, profiles_csv):
     mpl.use("Agg")
     import matplotlib.pyplot as plt
 
-    rows = list(csv.DictReader(open(Path(out_dir) / "operator_compare.csv")))
+    with open(Path(out_dir) / "operator_compare.csv") as f:
+        rows = list(csv.DictReader(f))
     data = load_profiles(profiles_csv)
     cells = {}
     for r in rows:
@@ -159,10 +161,11 @@ def report(out_dir, fig_dir, prefix, profiles_csv):
                 row.append(f"{np.median(v):.3g} ({np.percentile(v, 90):.3g})" if v else "")
             lines.append("| " + " | ".join(row) + " |")
         comp = cells.get((regime, "pca_gp", "components"))
-        lines += ["", f"PCA components kept: {sorted(set(int(c) for c in comp))}" if comp else "", ""]
+        lines += ["", f"PCA components kept: {sorted({int(c) for c in comp})}" if comp else "", ""]
     Path(fig_dir, f"{prefix}_summary.md").write_text("\n".join(lines))
 
-    fig_rows = list(csv.reader(open(Path(out_dir) / "figure_profiles.csv")))[1:]
+    with open(Path(out_dir) / "figure_profiles.csv") as f:
+        fig_rows = list(csv.reader(f))[1:]
     pred = {(r[0], r[1], r[2]): np.array([float(v) for v in r[3:]]) for r in fig_rows}
     colors = {"pca_gp": "#0072B2", "fno": "#D55E00", "scalar_gp": "#888888"}
     labels = {"pca_gp": "PCA + GP", "fno": "FNO ensemble", "scalar_gp": "scalar GP (peak)"}

@@ -116,7 +116,7 @@ def test_numbers_of_the_record_are_what_the_code_gives_now(p, ctx):
         if name not in p["candidates"]:
             continue
         rec = p["candidates"][name]
-        lay, c1 = t.solve(ctx, lay0, rec["layout"]["arm"], straight, rate)
+        lay, _c1 = t.solve(ctx, lay0, rec["layout"]["arm"], straight, rate)
         for k in ("x_le", "x_main", "ht_area", "vt_area"):
             assert lay[k] == pytest.approx(rec["layout"][k], rel=1e-7), (name, k)
         assert lay["extension"]["length_ft"] == pytest.approx(rec["measures"]["extension_ft"], abs=1e-6)

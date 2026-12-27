@@ -84,7 +84,7 @@ def watertight(V, T):
     unmatched = sum(1 for (a, b) in seen if (b, a) not in seen)
     zero = int((areas(V, T) <= 0.0).sum())
     vol = volume(V, T)
-    return {"triangles": int(len(T)), "edges": len(seen) // 2, "edges_repeated": repeated,
+    return {"triangles": len(T), "edges": len(seen) // 2, "edges_repeated": repeated,
             "edges_unmatched": unmatched, "zero_area_triangles": zero, "volume_ft3": vol,
             "ok": repeated == 0 and unmatched == 0 and zero == 0 and vol > 0.0}
 
@@ -100,8 +100,7 @@ def write_stl(path, parts):
             N = N / np.linalg.norm(N, axis=1, keepdims=True)
             for tri, n in zip(P, N):
                 f.write(f"facet normal {n[0]:.17g} {n[1]:.17g} {n[2]:.17g}\n outer loop\n")
-                for p in tri:
-                    f.write(f"  vertex {p[0]:.17g} {p[1]:.17g} {p[2]:.17g}\n")
+                f.writelines(f"  vertex {p[0]:.17g} {p[1]:.17g} {p[2]:.17g}\n" for p in tri)
                 f.write(" endloop\nendfacet\n")
             f.write(f"endsolid {name}\n")
 

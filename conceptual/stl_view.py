@@ -2,10 +2,19 @@
 
     python -m conceptual.stl_view MODEL.stl OUT.png "title"
 """
-import sys, struct, numpy as np, matplotlib
-matplotlib.use("Agg"); import matplotlib.pyplot as plt
+import struct
+import sys
+
+import matplotlib
+import numpy as np
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-p=sys.argv[1]; raw=open(p,'rb').read()
+
+p = sys.argv[1]
+with open(p, "rb") as f:
+    raw = f.read()
 if raw[:5]==b'solid' and b'facet' in raw[:300]:
     v=[];cur=[]
     for line in raw.decode().splitlines():

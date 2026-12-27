@@ -55,21 +55,22 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     rows, skipped = [], []
-    for r in csv.DictReader(open(a.check)):
-        cid = r["case_id"]
-        ok = r["rel_diff_recovery"] not in ("", None) and float(r["rel_diff_recovery"]) <= MATCH_TOL \
-            and float(r["rel_diff_q"]) <= MATCH_TOL
-        if not ok:
-            skipped.append((cid, r["status"], r.get("rel_diff_recovery"), r.get("rel_diff_q")))
-            continue
-        record = json.loads(Path(f"runs/pool/{cid}/result.json").read_text())
-        params = json.loads(Path(f"runs/pool/{cid}/params.json").read_text())
-        prof = extract(params, Path(a.surfaces) / f"{cid}.surface_flow.dat.gz", record["job"]["mesh_fingerprint"])
-        q_rec = record["metrics"]["q_peak_W_m2"]
-        if not (prof["q"].max() <= q_rec * (1 + 1e-9) and prof["q"].max() >= 0.995 * q_rec):
-            raise ValueError(f"{cid}: profile max {prof['q'].max():.1f} against recorded q_peak {q_rec:.1f}")
-        rows.append([cid, params["theta1_deg"], params["theta2_deg"], prof["x_start"], prof["x_end"]]
-                    + [f"{v:.6g}" for v in prof["q"]])
+    with open(a.check) as f:
+        for r in csv.DictReader(f):
+            cid = r["case_id"]
+            ok = r["rel_diff_recovery"] not in ("", None) and float(r["rel_diff_recovery"]) <= MATCH_TOL \
+                and float(r["rel_diff_q"]) <= MATCH_TOL
+            if not ok:
+                skipped.append((cid, r["status"], r.get("rel_diff_recovery"), r.get("rel_diff_q")))
+                continue
+            record = json.loads(Path(f"runs/pool/{cid}/result.json").read_text())
+            params = json.loads(Path(f"runs/pool/{cid}/params.json").read_text())
+            prof = extract(params, Path(a.surfaces) / f"{cid}.surface_flow.dat.gz", record["job"]["mesh_fingerprint"])
+            q_rec = record["metrics"]["q_peak_W_m2"]
+            if not (prof["q"].max() <= q_rec * (1 + 1e-9) and prof["q"].max() >= 0.995 * q_rec):
+                raise ValueError(f"{cid}: profile max {prof['q'].max():.1f} against recorded q_peak {q_rec:.1f}")
+            rows.append([cid, params["theta1_deg"], params["theta2_deg"], prof["x_start"], prof["x_end"]]
+                        + [f"{v:.6g}" for v in prof["q"]])
     rows.sort()
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)

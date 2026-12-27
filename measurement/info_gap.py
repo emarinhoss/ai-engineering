@@ -47,7 +47,7 @@ infinitely worse, i.e. 0 h) and a longer distance for R7. The requirement is met
 point found still meets it. This is a search, not a proof: random sampling at each h_hat and at
 h = 1 checks it. Nothing is tuned.
 """
-# ruff: noqa: ISC004  (the report text is a list of adjacent string pieces, as in stage3_perf)
+
 import argparse
 import json
 import math
@@ -225,7 +225,7 @@ class Built:
         self.S_record = self.d["W0_lb"] / self.d["W_S"]       # wing area is the record's
 
     # -- weight --
-    def w0_for(self, theta):
+    def w0_for(self, theta, geometry_fn=None):
         """Take-off weight of the built aircraft at theta: the fixed point of
         W0 = We(theta, W0) + payload + fuel (the record's fuel), wing area fixed. Raises a
         'does not close' ValueError if it does not converge."""
@@ -235,13 +235,13 @@ class Built:
         fixed += self.d["fuel_lb"]
         W = self.d["W0_lb"]
         for _ in range(W0_MAX_PASSES):
-            We = self.build(theta, mission=False, W0=W)[0]["We"]
+            We = self.build(theta, mission=False, W0=W, geometry_fn=geometry_fn)[0]["We"]
             if abs(We + fixed - W) < W0_TOL_LB:
                 return We + fixed
             W = We + fixed
         raise ValueError(f"empty-weight fixed point does not close (W0 {W:.1f} lb after {W0_MAX_PASSES} passes)")
 
-    def build(self, theta, loiter_h=None, mission=True, W0=None):
+    def build(self, theta, loiter_h=None, mission=True, W0=None, geometry_fn=None, leg_speed_fn=None):
         """uav._build at W0 (default: the weight of theta, see w0_for) and the record's fuel with
         the ledger values in theta replaced and the engine table scaled: SFC by allowance x theta
         SFC multiplier (the allowance stays, the multiplier is on top of it), power by the theta power
@@ -258,15 +258,15 @@ class Built:
         eng = dict(self.engine_spec, model=model)
         d = self.d
         if W0 is None:
-            W0 = self.w0_for(theta)
+            W0 = self.w0_for(theta, geometry_fn=geometry_fn)
         return uav._build(W0, d["concept"], W0 / self.S_record, d["A"], L, d["fuel_lb"], eng,
-                          mission=mission), L
+                          mission=mission, geometry_fn=geometry_fn, leg_speed_fn=leg_speed_fn), L
 
     # -- R5 --
-    def fuel_at(self, theta, loiter_h, W0=None):
+    def fuel_at(self, theta, loiter_h, W0=None, geometry_fn=None):
         """(mission fuel in lb at a loiter time, reason). Not flyable: (inf, the ValueError message)."""
         try:
-            return self.build(theta, loiter_h, W0=W0)[0]["fuel"], None
+            return self.build(theta, loiter_h, W0=W0, geometry_fn=geometry_fn)[0]["fuel"], None
         except ValueError as e:
             return math.inf, unflyable_reason(e)
 
@@ -364,22 +364,17 @@ def transit_power_ratio(built, theta):
     heaviest is the first cruise step). A point that cannot be built for another listed reason
     (weight fixed point) gives (inf, reason). The ratio is the spy's view of the call uav._mission
     makes; the grid and the power test are copied from uav._leg_speed."""
-    orig = uav._leg_speed
     state = {"worst": 0.0}
 
     def spy(W, S, atm, h_ft, CD0, K, clmax_clean, L, mode, model, bhp):
         state["worst"] = max(state["worst"], leg_power_ratio(W, S, atm, h_ft, CD0, K, clmax_clean, L, model, bhp))
-        return orig(W, S, atm, h_ft, CD0, K, clmax_clean, L, mode, model, bhp)
+        return uav._leg_speed(W, S, atm, h_ft, CD0, K, clmax_clean, L, mode, model, bhp)
 
-    uav._leg_speed = spy
     try:
-        try:
-            built.build(theta, 0.0)
-        except ValueError as e:
-            reason = unflyable_reason(e)
-            return (state["worst"] if state["worst"] > 1.0 else math.inf), reason
-    finally:
-        uav._leg_speed = orig
+        built.build(theta, 0.0, leg_speed_fn=spy)
+    except ValueError as e:
+        reason = unflyable_reason(e)
+        return (state["worst"] if state["worst"] > 1.0 else math.inf), reason
     return state["worst"], None
 
 

@@ -34,7 +34,7 @@ import numpy as np
 from conceptual import raymer_performance as perf
 from conceptual import raymer_propulsion as prop
 from conceptual import sizing, uav
-from conceptual.engine_model import TP100_TABLE, TableEngine, table_for_run
+from conceptual.engine_model import TableEngine, table_for_run
 from conceptual.units import KT, NM, RHO0, G, isa
 from measurement import anderson as A
 from measurement import mattingly as M

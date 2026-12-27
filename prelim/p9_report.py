@@ -13,9 +13,6 @@ records it names; every number in it is read from them.
 """
 import argparse
 import copy
-import json
-import math
-import sys
 import time
 from pathlib import Path
 
@@ -212,7 +209,7 @@ def report_text(summary_path):
     pass0, pass1 = p9.load(REPO / s["inputs"]["records"]["pass0"]), p9.load(REPO / s["inputs"]["records"]["pass1"])
     diag = p9.load(REPO / s["inputs"]["records"]["diagnose"])
     r0d = p9.load(p9.R0 / "design_pusher.json")
-    r0ig, r0cell = p9.load(R0_INFO), p9.load(R0_CELL)
+    r0ig = p9.load(R0_INFO)
     ig8 = diag["info_gap_lightest_8h"]["h_hat"]
     acc = {a["row"]: a for a in s["acceptance"]}
     v0 = pass0["values"]
@@ -269,7 +266,7 @@ def report_text(summary_path):
         w(f"| {x['id']} | {x['what']} | {f(x['value'], '.6g') if not isinstance(x['value'], str) else x['value']} (`{x['record']}` `{x['key']}`) | "
           f"{'yes' if x['applied'] else 'no'} | {('`' + x['entry'] + '`') if x.get('entry') else '-'} | {x['reason']} |")
     w("")
-    w(f"P1's five band proposals (finding P1-4) are not applied and are listed for Gate C: "
+    w("P1's five band proposals (finding P1-4) are not applied and are listed for Gate C: "
       + "; ".join(f"`{p['entry']}` {p['value']}" for p in next(x for x in p9.findings() if x['id'] == 'P1-4')['proposals']) + ".")
     w("")
     w("## 3. r1's inputs measured on the loft (pass 0: r0's sizes with the PD-21 layout)")
@@ -339,8 +336,8 @@ def report_text(summary_path):
     w("- The two-point climb of Stage 1 never fails at a corner: it evaluates the drag at two altitudes and has no rate of "
       "climb in it. The integrated climb flies each altitude; at the cliff corners the aircraft is close to its absolute ceiling "
       "at 20,000 ft, and the larger sponson's weight and drag take it below.")
-    w(f"- The full info-gap study of the lightest design: " + ", ".join(f"{k} {f(v)}" for k, v in ig8.items())
-      + f" (r0: " + ", ".join(f"{k} {f(v['h_hat'])}" for k, v in r0ig["h_hat"].items()) + ").")
+    w("- The full info-gap study of the lightest design: " + ", ".join(f"{k} {f(v)}" for k, v in ig8.items())
+      + " (r0: " + ", ".join(f"{k} {f(v['h_hat'])}" for k, v in r0ig["h_hat"].items()) + ").")
     w("")
     w("## 6. r1 minus r0, field by field (acceptance 3, without r1)")
     w("")

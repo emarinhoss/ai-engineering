@@ -29,7 +29,7 @@ def rerun_one(args):
     """Stage, run and check one pool case. Returns a row for rerun_check.csv."""
     case_id, su2_cmd, work, out = args
     os.environ["SU2_QUEUE_DIR"] = str(work)              # scratch queue, read by mcp_server.queue
-    from mcp_server import queue                          # noqa: E402  (after the environment is set)
+    from mcp_server import queue  # after the environment is set
     from worker.run_case import run
 
     params = json.loads((POOL / case_id / "params.json").read_text())
@@ -69,7 +69,8 @@ def main():
     check = out / "rerun_check.csv"
     done = set()
     if check.exists():
-        done = {r["case_id"] for r in csv.DictReader(open(check))}
+        with open(check) as f:
+            done = {r["case_id"] for r in csv.DictReader(f)}
     todo = sorted(p.name for p in POOL.iterdir() if (p / "result.json").exists() and p.name not in done)
     print(f"{len(todo)} cases to run, {len(done)} already done")
     new_file = not check.exists()

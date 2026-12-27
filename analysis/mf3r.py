@@ -22,7 +22,6 @@ Also, once: the error of the raw low-fidelity value used as the prediction (no m
 """
 import argparse
 import csv
-import json
 from pathlib import Path
 from statistics import NormalDist
 

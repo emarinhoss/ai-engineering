@@ -79,7 +79,7 @@ def test_row_verdicts():
     assert pv.row("x", 3e6, None, 1.0, None, 0.05, "")["verdict"] == "not judged"
     assert pv.row("x", 3e6, 1.0, 1.0, 9.9, None, "")["verdict"] == "report"
     assert pv.row("x", 3e6, None, None, None, None, "")["verdict"] == "report"     # a row without a verdict never blocks
-    r = lambda v: {"verdict": v}                                                    # noqa: E731
+    r = lambda v: {"verdict": v}
     assert pv.overall([r("pass"), r("report")]) == "pass"
     assert pv.overall([r("pass"), r("fail"), r("not judged")]) == "fail"
     assert pv.overall([r("pass"), r("not judged")]) == "incomplete"
@@ -106,16 +106,16 @@ def test_no_results_is_incomplete_never_a_pass():
 
 
 @pytest.mark.parametrize("change, name, verdict", [
-    (dict(slope=1.06), "lift-curve slope", "fail"), (dict(slope=1.04), "lift-curve slope", "pass"),
-    (dict(cl_shift=0.06), "lift at zero angle", "fail"), (dict(cl_shift=-0.04), "lift at zero angle", "pass"),
-    (dict(peak_shift=0.11), "maximum lift", "fail"), (dict(peak_shift=0.09), "maximum lift", "pass"),
-    (dict(turns_over=False), "maximum lift", "not judged"),
-    (dict(cm_factor=1.15), "moment about the quarter chord", "fail"), (dict(cm_factor=-1.0), "moment about the quarter chord", "fail"),
-    (dict(cd_factor=1.25), "drag against the rough set", "fail"), (dict(cd_factor=0.85), "drag against the rough set", "pass"),
-    (dict(y_plus=(1.1, 2.0)), "wall y+, largest node mean", "fail"), (dict(y_plus=(0.5, 5.5)), "wall y+, largest value", "fail"),
-    (dict(y_plus=(None, None)), "wall y+, largest node mean", "not judged"),
-    (dict(fine=(1.0, 1 / 1.06, 1.0)), "mesh, cd at 8 deg", "fail"), (dict(fine=(1.03, 1.0, 1.0)), "mesh, cl at 8 deg", "fail"),
-    (dict(fine=(1.0, 1.0, 1.1)), "mesh, cm at 0 deg", "fail"), (dict(fine=(1.0, 1 / 1.04, 1.0)), "mesh, cd at 0 deg", "pass")])
+    ({"slope": 1.06}, "lift-curve slope", "fail"), ({"slope": 1.04}, "lift-curve slope", "pass"),
+    ({"cl_shift": 0.06}, "lift at zero angle", "fail"), ({"cl_shift": -0.04}, "lift at zero angle", "pass"),
+    ({"peak_shift": 0.11}, "maximum lift", "fail"), ({"peak_shift": 0.09}, "maximum lift", "pass"),
+    ({"turns_over": False}, "maximum lift", "not judged"),
+    ({"cm_factor": 1.15}, "moment about the quarter chord", "fail"), ({"cm_factor": -1.0}, "moment about the quarter chord", "fail"),
+    ({"cd_factor": 1.25}, "drag against the rough set", "fail"), ({"cd_factor": 0.85}, "drag against the rough set", "pass"),
+    ({"y_plus": (1.1, 2.0)}, "wall y+, largest node mean", "fail"), ({"y_plus": (0.5, 5.5)}, "wall y+, largest value", "fail"),
+    ({"y_plus": (None, None)}, "wall y+, largest node mean", "not judged"),
+    ({"fine": (1.0, 1 / 1.06, 1.0)}, "mesh, cd at 8 deg", "fail"), ({"fine": (1.03, 1.0, 1.0)}, "mesh, cl at 8 deg", "fail"),
+    ({"fine": (1.0, 1.0, 1.1)}, "mesh, cm at 0 deg", "fail"), ({"fine": (1.0, 1 / 1.04, 1.0)}, "mesh, cd at 0 deg", "pass")])
 def test_each_row_answers_to_its_own_quantity(change, name, verdict):
     res = judge(synthetic(**change))
     assert {r["verdict"] for r in rows(res, name)} == {verdict}
@@ -187,7 +187,7 @@ def write_runs(folder, records):
         (folder / c / "result.json").write_text(json.dumps(r))
 
 
-@pytest.mark.parametrize("change, verdict", [({}, "pass"), (dict(slope=1.08), "fail")])
+@pytest.mark.parametrize("change, verdict", [({}, "pass"), ({"slope": 1.08}, "fail")])
 def test_main_writes_the_verdict_record_and_the_report(tmp_path, change, verdict):
     write_runs(tmp_path / "runs", synthetic(**change))
     report = tmp_path / "report.md"

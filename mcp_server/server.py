@@ -3,12 +3,6 @@
 The server never runs SU2 and never chooses sampling points; it checks, builds and stages
 jobs under $SU2_QUEUE_DIR and logs every call to mcp_log.jsonl. Tools return JSON text.
 (mcp 2.x calls the class MCPServer; in mcp 1.x the same thing is mcp.server.fastmcp.FastMCP.)
-
-TODO (not done yet):
-  - status(): iterations, elapsed_s, last_rms_rho from heartbeat.json and history.csv.
-  - fold mcp_server.queue.build_case into worker.make_case.make.
-Done: postprocess, ingest_result, ingest_error (results coming back from the Colab worker,
-worker/run_worker.py, through Drive).
 """
 import json
 
@@ -48,23 +42,34 @@ def submit(case_id: str, force: bool = False) -> str:
 
 @mcp.tool()
 def status(case_id: str | None = None) -> str:
-    """List staged jobs (or one) with their status from the flag files."""
+    """List staged jobs (or one) with their status from the flag files and live telemetry
+    (iterations, elapsed_s, last_rms_rho) from heartbeat.json, history.csv, or result.json."""
     return _json(queue.status(case_id))
 
 
 @mcp.tool()
-def list_results(tag: str | None = None, status: str | None = None) -> str:
+def list_results(
+    tag: str | None = None,
+    status: str | None = None,
+    family: str | None = None,
+) -> str:
     """Table of staged jobs with metrics from result.json where available (null otherwise),
-    optionally filtered by tag or status."""
-    return _json(queue.list_results(tag=tag, status=status))
+    optionally filtered by tag, status, or family."""
+    return _json(queue.list_results(tag=tag, status=status, family=family))
 
 
 @mcp.tool()
-def queue_batch(design_csv: str, tag: str, mesh_level: str = "medium") -> str:
-    """Create and submit one inlet2r job per row (theta1_deg, theta2_deg) of a committed design
-    CSV, in file order. Rows that fail the schema or a physics gate are listed under "skipped";
-    a later-stage failure stops the batch. Never chooses the points itself."""
-    return _json(queue.queue_batch(design_csv, tag, mesh_level))
+def queue_batch(
+    design_csv: str,
+    tag: str,
+    mesh_level: str = "medium",
+    family: str = "inlet2r",
+) -> str:
+    """Create and submit one job per row of a committed design CSV, in file order, for the
+    given geometry family (default inlet2r). Rows that fail the schema or a physics gate are
+    listed under "skipped"; a later-stage failure stops the batch. Never chooses the points
+    itself."""
+    return _json(queue.queue_batch(design_csv, tag, mesh_level, family=family))
 
 
 @mcp.tool()

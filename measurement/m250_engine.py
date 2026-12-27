@@ -42,7 +42,7 @@ SFC) and the MGT drop. The brochure gives no data below 70 % power and none at a
 
 Python 3.13; no seeds (the calculation is deterministic).
 """
-# ruff: noqa: ISC004  (the report text is a list of adjacent string pieces, as in info_gap)
+
 import argparse
 import hashlib
 import itertools

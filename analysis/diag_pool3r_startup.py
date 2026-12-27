@@ -68,7 +68,7 @@ def one(args):
     t0 = time.monotonic()
     with open(case / "log_stage1.txt", "wb") as log:
         rc1 = subprocess.run([*su2_cmd.split(), "stage1.cfg"], cwd=case, stdout=log, stderr=subprocess.STDOUT,
-                             timeout=3600).returncode
+                             timeout=3600, check=False).returncode
     stage1 = {"exit_code": rc1, "wall_s": round(time.monotonic() - t0)}
     (case / "history.csv").rename(case / "history_stage1.csv")
     restart = case / "restart_flow.dat"

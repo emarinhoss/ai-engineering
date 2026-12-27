@@ -18,11 +18,10 @@ so they are the numbers the mission code used."""
 import argparse
 import json
 import platform
-import subprocess
 import sys
 from pathlib import Path
 
-from conceptual import sizing, uav
+from conceptual import sizing
 from conceptual.units import KT
 from measurement import info_gap as ig
 from measurement import stage3_perf as sp
@@ -87,8 +86,8 @@ def split(rec_old, rec_new):
 
 
 def run(old_dir, new_dir):
-    d_old, t_old = read(old_dir)
-    d_new, t_new = read(new_dir)
+    _d_old, t_old = read(old_dir)
+    _d_new, t_new = read(new_dir)
     b_old, b_new = ig.Built(Path(old_dir) / "design_pusher.json"), ig.Built(Path(new_dir) / "design_pusher.json")
     w_old, w_new = (t["worst_at_target"]["endurance"] for t in (t_old, t_new))
     th_old, th_new = dict(w_old["moved"]), dict(w_new["moved"])

@@ -23,8 +23,6 @@ built. `gatea` reads Gate A's items on r2. `compliance` is the matrix of action 
 acceptance rows; `report` writes the report. Each command but `report` starts from a clean committed tree.
 """
 import argparse
-import copy
-import json
 import time
 from pathlib import Path
 
@@ -281,7 +279,7 @@ def matrix_r2(stage1_rows, d, L, ig, r3_r0, rr, cl, stab, ep3_kt):
                 "limit": "none: no minimum speed", "margin": "none: by construction", "rule": "by construction",
                 "verdict": "not tested: by construction", "evidence_class": STAGE1_CLASS, "step": "step 1: speed choice"})
     g4 = rr["p3"]["gates"]["4"]
-    name, box = min(((k, r) for k, r in g4["boxes"].items() if k.startswith("main_gear_")), key=lambda kr: kr[1]["clearance_in"])
+    _name, box = min(((k, r) for k, r in g4["boxes"].items() if k.startswith("main_gear_")), key=lambda kr: kr[1]["clearance_in"])
     out.append(row("R8", "R8 retracted main gear inside its sponson with the box clearance: P3's gate 4 on r2 (the box with the least clearance)",
                    "in", box["clearance_in"], g4["clearance_required_in"], ">=",
                    "P3's gate 4 on r2's loft; the value is the lower end of a bisection bracket (Gate C review N-1)",
@@ -374,7 +372,7 @@ def acceptance(rob, comp, tbl):
 
 def cmd_summary(out, log):
     t0 = time.time()
-    ps, last = passes()
+    ps, _last = passes()
     files = dict(RECORDS, design=design())
     own, inputs = start(out, "summary", files)
     R = {k: p9.load(v) for k, v in RECORDS.items()}

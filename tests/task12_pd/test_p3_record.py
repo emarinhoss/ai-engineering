@@ -104,7 +104,7 @@ def test_gate_8_verdict_follows_from_its_numbers(p):
     assert vsp["openvsp"].startswith("OpenVSP 3.57") and g8["openvsp"] == vsp["openvsp"]
     again = gates.gate8_openvsp(p["gates"]["3"]["components"], vsp)
     assert again["failing"] == g8["failing"] and again["verdict"] == g8["verdict"]
-    for k, r in g8["components"].items():
+    for r in g8["components"].values():
         assert r["verdict"] == ("pass" if abs(r["loft_wetted_ft2"] / r["openvsp_default_mesh_wetted_ft2"] - 1.0) <= 0.02 else "fail")
         assert abs(r["whole_rel_fine"]) < 0.02                     # the two tools draw the same surfaces
 

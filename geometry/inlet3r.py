@@ -15,11 +15,29 @@ import math
 import numpy as np
 
 from geometry.inlet import (
-    DELTA_EXT_DEG, GROWTH_MAX, L_D, MAX_YP_FRACTION, MIN_H, MIN_RAMP2_LEN, X1, X_IN, Y_TOP,
-    _hand_over, _n_capped, _n_low, _n_up, _ramp2_distribution,
+    DELTA_EXT_DEG,
+    GROWTH_MAX,
+    L_D,
+    MAX_YP_FRACTION,
+    MIN_H,
+    MIN_RAMP2_LEN,
+    X1,
+    X_IN,
+    Y_TOP,
+    _hand_over,
+    _n_capped,
+    _n_low,
+    _n_up,
+    _ramp2_distribution,
 )
 from geometry.inlet import sizes as sizes_inlet2r
-from geometry.structured import Block, Mesh, stretch_capped, stretch_one_sided, stretch_two_sided_smooth
+from geometry.structured import (
+    Block,
+    Mesh,
+    stretch_capped,
+    stretch_one_sided,
+    stretch_two_sided_smooth,
+)
 from physics.shock import oblique
 
 DESIGN_MACH = 4.0

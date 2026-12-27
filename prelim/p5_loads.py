@@ -229,7 +229,7 @@ def operating_speed(W_S, h_ft, V_C, V_D, slope, chord, n_pos, n_neg_gust, grid=4
 def context():
     """r0 rebuilt (measurement/stage3_perf.rebuild raises if the rebuild does not reproduce it), P2's negative
     section lift, P4b's ballast and r1 empty-weight change, and the sources."""
-    d, L, b, ledger_path, check = sp.rebuild(R0 / "design_pusher.json")
+    d, L, b, _ledger_path, check = sp.rebuild(R0 / "design_pusher.json")
     src = load_sources()
     p2 = json.loads(P2_RECORD.read_text())
     neg_set = next(m for m in p2["measured"] if m["set"] == 2)
@@ -274,7 +274,7 @@ def gust_points(c, W, U_cap=None, rule="ruled"):
     """Gust load factors at V_C, V_D and the level top speed at sea level and 20,000 ft for one weight.
     rule "ruled": Stage 1's formula and the ruled speeds (U_cap holds the gust at a value); "cs23": CS 23.341(c)
     with its own chord and CS 23.333(c) speeds."""
-    d, S = c["d"], c["b"]["geom"]["S"]
+    S = c["b"]["geom"]["S"]
     V_C, V_D, top = speeds(c)
     slope = slope_fn(c)
     mac, mgc = c["b"]["geom"]["wing"].mac, S / c["b"]["geom"]["wing"].span

@@ -123,7 +123,7 @@ def report_text(out):
     w("")
     w(f"- Sponsons, turret and spinner are ellipsoids. The spinner base radius is {lo['spinner_radius_ft']:.3f} ft (a judgement, "
       "`data/task12/pd_p3_arrangement.yaml`). No wing-body fairing, inlet or exhaust.")
-    w(f"- **Export (E5).** ASCII STL by `geometry3d/mesh.py`, one solid per part, 17 significant digits.\n")
+    w("- **Export (E5).** ASCII STL by `geometry3d/mesh.py`, one solid per part, 17 significant digits.\n")
 
     w("## 4. Gate 3: wetted areas against the drag build-up\n")
     w("Loft wetted area: the triangles of a part whose middle is not inside another part. Stage 1: the areas `conceptual/uav.py` puts into "

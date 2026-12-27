@@ -114,7 +114,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--report")
     a = ap.parse_args(argv)
-    rows, check, L = rebuild(a.design)
+    rows, check, _L = rebuild(a.design)
     for r in rows:
         r["verdict"] = {True: "pass", False: "fail", None: "not tested"}[r["met"]]
     dirty = sp.git_dirty_files()

@@ -259,7 +259,7 @@ def r7(work, su2_cmd):
     lines = mesh.read_text().splitlines()
     i = next(k for k, line in enumerate(lines) if line.startswith("NELEM")) + 1
     kind, a, b, c, d, eid = lines[i].split()
-    lines[i] = " ".join([kind, a, d, c, b, eid])         # 9 = quad: a b c d -> a d c b flips orientation
+    lines[i] = f"{kind} {a} {d} {c} {b} {eid}"         # 9 = quad: a b c d -> a d c b flips orientation
     mesh.write_text("\n".join(lines) + "\n")
     result = run(case, su2_cmd, timeout_s=900)
     m = result.get("metrics", {})
@@ -283,7 +283,7 @@ def r7b(work, su2_cmd):
     e0 = next(k for k, line in enumerate(lines) if line.startswith("NELEM"))
     p0 = next(k for k, line in enumerate(lines) if line.startswith("NPOIN"))
     n_elem = int(lines[e0].split("=")[1])
-    _, a, b, c, d, _ = lines[e0 + 1 + n_elem // 2].split()        # a cell in the middle of the list
+    _, a, _b, c, _d, _ = lines[e0 + 1 + n_elem // 2].split()        # a cell in the middle of the list
     xa, ya = map(float, lines[p0 + 1 + int(a)].split()[:2])
     xc, yc = map(float, lines[p0 + 1 + int(c)].split()[:2])
     moved = (xa + 2 * (xc - xa), ya + 2 * (yc - ya))             # node a jumps past the opposite corner c

@@ -37,7 +37,7 @@ def test_report_says_what_the_package_is_and_is_not():
         assert a in text
     for finding in p["findings_for_r1"]:
         assert finding in text
-    for name, rows in p["selection"]["failed_step_1"].items():      # a failed row is named
+    for rows in p["selection"]["failed_step_1"].values():      # a failed row is named
         assert rows and ("fails" in text)
     assert ".pdf" not in text
 

@@ -285,7 +285,7 @@ def report_text(out):
     w(f"- Of that, r1's weights and maximum lift alone on r0's layout and centre of gravity give {f(wo['root_M_env_ult_lbft'], 0)} lb ft ({pct(wo['root_M_env_ult_lbft'] / r1['root_M_env_ult_lbft_r0'] - 1)}) and {f(wo['spar_lb'], 2)} lb; the rest is the layout. "
       f"In '{g1['name']}' the tail lift is {f(g0['L_tail_lb'], 0)} lb on r0 and {f(g1['L_tail_lb'], 0)} lb on r1, the wing lift {f(g0['L_wing_lb'], 0)} and {f(g1['L_wing_lb'], 0)} lb (positive up).")
     pos = [c for c in r["cases"] if c["kind"] == "ruled" and c["n"] > 0 and "positive_corner" in c["speeds_kt"]]
-    w(f"- The lower maximum lift moves only the positive corner speed. The +3.8 cases keep their largest root moment at: "
+    w("- The lower maximum lift moves only the positive corner speed. The +3.8 cases keep their largest root moment at: "
       + "; ".join(f"{c['name']} {c['speed']}" for c in pos) + " (r0), "
       + "; ".join(f"{c['name']} {c['speed']}" for c in r1["cases"] if c["kind"] == "ruled" and "positive_corner" in c["speeds_kt"]) + " (r1).")
     w("- P9 re-runs P7 on r1 with the same code if r1 changes the wing, its weight, the tanks or the gear station.")

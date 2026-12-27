@@ -76,6 +76,7 @@ def test_validation_data_files_exist_with_sources():
 def test_assumptions_document_is_not_stale():
     """docs/drone_assumptions.md is generated; a byte comparison, as in tanker_comparison."""
     import subprocess
-    out = subprocess.run(["python", "scripts/make_drone_assumptions.py", "--check"], capture_output=True, text=True, check=False)
+    import sys
+    out = subprocess.run([sys.executable, "scripts/make_drone_assumptions.py", "--check"], capture_output=True, text=True, check=False)
     assert out.returncode == 0, out.stdout + out.stderr
     assert glob.glob("docs/drone_assumptions.md")

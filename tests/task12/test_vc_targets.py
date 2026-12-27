@@ -164,7 +164,7 @@ def test_dirty_note_separates_untracked_outputs_from_modified_code():
 # ---- review fixes: V_C outside the weight loop, unresolved cells, built ledger only ---------------------------------
 def test_limit_cycle_case_converges_and_vc_satisfies_the_rule():
     """420 hp, W/S 12.5, A 8, 8.5 h: V_C inside the weight iteration cycled between 110 and 115 kt (did not converge)."""
-    a, L, rec = rs.sized_aircraft_guess(420.0, 12.5, 8.0, 8.5, rs.first_guess(420.0, 8.0), "per_design")
+    _a, _L, rec = rs.sized_aircraft_guess(420.0, 12.5, 8.0, 8.5, rs.first_guess(420.0, 8.0), "per_design")
     vc = rec["V_c_eas_kt"]["sea_level"]
     info = rec["vc_placard"]
     assert vc >= uav.per_design_vc_kt(rec["fastest_step_eas_kt"])
@@ -210,7 +210,7 @@ def test_bisection_stops_at_unresolved():
 
 def test_built_refuses_a_per_design_ledger_and_sized_aircraft_drops_the_rule():
     from conceptual.engine_model import TP100_TABLE
-    a, L, rec = rs.sized_aircraft(400.0, 13.0, 8.0, 8.0)
+    _a, L, rec = rs.sized_aircraft(400.0, 13.0, 8.0, 8.0)
     assert "vc_placard_rule" not in L and L["vc_placard_kt_eas"] == pytest.approx(rec["V_c_eas_kt"]["sea_level"])
     with pytest.raises(ValueError, match="per_design"):
         info_gap.Built("in memory", True, record=(rec, dict(L, vc_placard_rule="per_design"), TP100_TABLE))

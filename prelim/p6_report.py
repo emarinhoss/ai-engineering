@@ -4,6 +4,7 @@ report_text(out) returns the Markdown of docs/validation/<date>_task12_pd_p6.md;
 figures it links. Both read OUT/p6.json. No number is typed here: each is formatted from a record field, and a
 sentence that states a finding is chosen by the record's own values.
 """
+import itertools
 import json
 from pathlib import Path
 
@@ -56,7 +57,7 @@ def advance_ratio_where(curve, eta, rising):
     pts = [(c["J"], c["eta"]) for c in curve if c.get("eta") is not None]
     top = max(range(len(pts)), key=lambda k: pts[k][1])
     side = pts[:top + 1] if rising else pts[top:]
-    for (j0, e0), (j1, e1) in zip(side[:-1], side[1:]):
+    for (j0, e0), (j1, e1) in itertools.pairwise(side):
         if min(e0, e1) <= eta <= max(e0, e1) and e0 != e1:
             return j0 + (eta - e0) / (e1 - e0) * (j1 - j0)
     return None
@@ -335,7 +336,7 @@ def report_text(out):
           "- Row 2: " + "; ".join(f"C_L/C_D = {c['lift_to_drag']:g}: (L.15) gives {n(c['computed'], 4)} at {n(c['phi_at_maximum_deg'], 2)} deg; "
                                   f"Fig. L.5 reads {n(c['reading_eye'])} (eye) and {n(c['reading_pixel'])} (pixel)" for c in val[2]["curves"])
           + f". Tolerance {val[2]['tolerance']:g}. **{val[2]['verdict']}**.",
-          f"- Row 4: " + "; ".join(f"{n(c['thrust_lbf'], 0)} lbf from {n(c['hp'], 0)} hp, {c['blades']} blades: {n(c['computed_ft'], 3)} ft, "
+          "- Row 4: " + "; ".join(f"{n(c['thrust_lbf'], 0)} lbf from {n(c['hp'], 0)} hp, {c['blades']} blades: {n(c['computed_ft'], 3)} ft, "
                                    f"printed {c['printed_ft']:g} ft" for c in val[4]["cases"]) + f". **{val[4]['verdict']}**.",
           f"- Row 3, Table L.1 (D = 14 ft, N = 663.4 rpm, ISA): **{val[3]['verdict']}**.", ""]
     t += table(["Row", "M_0", "Altitude (ft)", "Power (hp)", "J printed", "J computed", "C_P printed", "C_P computed", "C_P computed/printed"],

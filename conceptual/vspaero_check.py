@@ -140,7 +140,7 @@ def relative_change(a, b):
 
 def ledger_value(text, key):
     """The 'value:' of one ledger.yaml line, read without a YAML library."""
-    m = re.search(rf"^\s*{key}:\s*{{value:\s*([-0-9.eE+]+)", text, re.M)
+    m = re.search(rf"^\s*{key}:\s*{{value:\s*([-0-9.eE+]+)", text, re.MULTILINE)
     if not m:
         raise KeyError(f"{key} not in the ledger")
     return float(m.group(1))
@@ -317,7 +317,7 @@ def main(argv=None):
                 "CL_alpha_per_rad", "K_trefftz", "K_surface", "Cm_alpha_per_rad", "x_np_ft")}
             sens[key]["CL0_abs_change"] = p2["CL0"] - p1["CL0"]
             sens[key]["static_margin_full_abs_change"] = p2["static_margin_full"] - p1["static_margin_full"]
-    git = lambda *c: subprocess.run(["git", *c], capture_output=True, text=True).stdout.strip()
+    git = lambda *c: subprocess.run(["git", *c], capture_output=True, text=True, check=False).stdout.strip()
     tree = tree_state(repo_path(a.out))            # the whole tree with its file list; the output folder is not counted
     record = {"design": a.design, "model": a.model, "commit": tree["commit"],
               "git_dirty_in_conceptual": bool(git("status", "--porcelain", "conceptual")),

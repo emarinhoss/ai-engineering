@@ -5,24 +5,40 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aerothermal"
 version = "0.1.0"
-description = "Supersonic-inlet aero-thermal design workflow: SU2 cases, surrogate, active learning"
+description = "Gated physics-ML & aircraft design workflow: SU2 CFD, surrogates, active learning, conceptual & preliminary design"
 requires-python = ">=3.10"
 dependencies = [
     "numpy",
     "scipy",
     "pydantic>=2",
     "matplotlib",
-    "pytest",
-    "ruff",
     "mcp>=2",
     "torch",
+    "pyyaml",
+    "pillow",
 ]
 
 [project.optional-dependencies]
+dev = ["pytest", "ruff"]
 test = ["cantera>=3.1"]
+talk = ["python-pptx", "lxml"]
 
 [tool.setuptools.packages.find]
-include = ["physics*", "geometry*", "cases*", "postprocess*", "mcp_server*", "worker*", "surrogate*", "analysis*", "conceptual*", "measurement*", "prelim*"]
+include = [
+    "physics*",
+    "geometry*",
+    "geometry3d*",
+    "cases*",
+    "postprocess*",
+    "mcp_server*",
+    "worker*",
+    "surrogate*",
+    "analysis*",
+    "drone*",
+    "conceptual*",
+    "measurement*",
+    "prelim*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -33,3 +49,4 @@ extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 exclude = ["notebooks/*"]
+ignore = ["ISC004"]

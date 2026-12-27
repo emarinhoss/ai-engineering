@@ -4,6 +4,8 @@ altitude, true airspeed and power fraction. The tables are generated from the Ma
 python -m measurement.m250_engine data/task12/m250_table.json) so the sizing loop does not run the
 cycle itself. Linear interpolation; inputs are clamped to the table.
 """
+import contextlib
+import contextvars
 import copy
 import json
 from pathlib import Path
@@ -17,6 +19,8 @@ ENGINE_TABLES = {"PBS_TP100": ("tp100", TP100_TABLE), "RR_M250_B17F": ("m250", M
 # engine name -> form of the power band (info-gap power multiplier): the TP100 records rescale the power and the
 # fraction axis together; the M250 records cap the available power only (owner ruling R-c, review M-2, MD-5)
 ENGINE_POWER_BAND = {"PBS_TP100": "rescale", "RR_M250_B17F": "cap"}
+
+_THROTTLE_OBSERVER = contextvars.ContextVar("table_engine_throttle_observer", default=None)
 
 
 def table_for_run(run_dir):
@@ -56,7 +60,7 @@ def _locate(axis, x):
 
 
 class TableEngine:
-    def __init__(self, path=TP100_TABLE):
+    def __init__(self, path=TP100_TABLE, throttle_observer=None):
         t = json.loads(Path(path).read_text())
         self.h = np.array(t["h_ft"])
         self.v = np.array(t["V_kt"])
@@ -70,6 +74,17 @@ class TableEngine:
         self.lp_ratio = np.array(t["lp_turbine_pressure_ratio"])
         self.crit = t["critical_pressure_ratio"]
         self.hp_ratio = t["hp_turbine_pressure_ratio"]
+        self.throttle_observer = throttle_observer
+
+    @classmethod
+    @contextlib.contextmanager
+    def observe_throttle(cls, callback):
+        """Observe `_full_throttle(engine, h_ft, V_kt)` calls within the current context."""
+        token = _THROTTLE_OBSERVER.set(callback)
+        try:
+            yield
+        finally:
+            _THROTTLE_OBSERVER.reset(token)
 
     def scaled(self, sfc=1.0, power=1.0, rerate=False, power_cap=1.0):
         """A copy with every SFC and every full-throttle power multiplied. rerate=False (band-end
@@ -84,6 +99,7 @@ class TableEngine:
         out.sfc_scale, out.power_scale = self.sfc_scale * sfc, self.power_scale * power
         out.power_cap = self.power_cap * power_cap
         out.rating_scale = getattr(self, "rating_scale", 1.0) * (power if rerate else 1.0)
+        out.throttle_observer = getattr(self, "throttle_observer", None)
         return out
 
     def power_available(self, h_ft, V_kt):
@@ -104,8 +120,14 @@ class TableEngine:
         i, a = _locate(self.h, h_ft)
         j, b = _locate(self.v, V_kt)
         p = self.p_full
-        return float((1 - a) * ((1 - b) * p[i, j] + b * p[i, j + 1])
-                     + a * ((1 - b) * p[i + 1, j] + b * p[i + 1, j + 1]))
+        val = float((1 - a) * ((1 - b) * p[i, j] + b * p[i, j + 1])
+                    + a * ((1 - b) * p[i + 1, j] + b * p[i + 1, j + 1]))
+        if self.throttle_observer is not None:
+            self.throttle_observer(self, h_ft, V_kt)
+        ctx_observer = _THROTTLE_OBSERVER.get()
+        if ctx_observer is not None:
+            ctx_observer(self, h_ft, V_kt)
+        return val
 
     def lapse(self, h_ft, V_kt):
         """Full-throttle power over the rated sea-level value."""

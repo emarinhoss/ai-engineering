@@ -178,7 +178,7 @@ def cmd_size(out, log):
             res["sizing"]["record"] = str(path.relative_to(REPO))
             d, L = p9.load(path), uav.load_ledger(path.parent / "ledger.yaml")[0]
             A = yaml.safe_load(p9.ARRANGEMENT.read_text())
-            name, rule = gb.chosen()
+            _name, rule = gb.chosen()
             values, detail, route = measure_on(d, L, A, rule, log)
             kinds = gb.measured_kinds(rule)
             rows, ok = compare(L, values, kinds, R["padded"])

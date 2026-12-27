@@ -4,7 +4,6 @@ import json
 import subprocess
 import sys
 import time
-from pathlib import Path
 
 from tests.test_worker_end_to_end import PARAMS, flags, stage_job, worker
 from worker.make_case import make

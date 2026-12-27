@@ -49,7 +49,7 @@ def fuselage(length, sections):
         # OpenVSP wants the outline from the right-hand point down through the bottom, round the left side and
         # over the top, closed; the loft's outline starts at the top and runs the same way round
         k = max(range(len(ys)), key=lambda j: ys[j])
-        order = list(range(k, len(ys))) + list(range(0, k)) + [k]
+        order = list(range(k, len(ys))) + list(range(k)) + [k]
         pts = [vsp.vec3d(ys[j], zs[j] - zc, 0.0) for j in order]
         vsp.SetXSecPnts(xs, pts)
         vsp.SetParmVal(vsp.GetXSecParm(xs, "Width"), width)

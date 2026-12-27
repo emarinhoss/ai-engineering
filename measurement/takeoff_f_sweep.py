@@ -47,7 +47,7 @@ def at_f(d, L, b, f):
 
 def run(record_dir, f_values=F_VALUES):
     record_dir = Path(record_dir)
-    d, L, b, ledger_path, check = sp.rebuild(record_dir / "design_pusher.json")
+    d, L, b, ledger_path, _check = sp.rebuild(record_dir / "design_pusher.json")
     return {"record_takeoff_ft": d["performance"]["takeoff_ft"], "record_landing_ft": d["performance"]["landing_ft"],
             "record_f": L["prop_real_to_ideal"], "propeller_diameter_ft": b["D_prop"], "bhp": b["bhp"],
             "W0_lb": d["W0_lb"], "field_length_ft": L["field_length_ft"],

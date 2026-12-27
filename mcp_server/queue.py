@@ -15,6 +15,7 @@ import csv
 import functools
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -35,6 +36,151 @@ RUN_BLOCKS = ("params", "mesh", "solver", "run", "convergence", "metrics")
 NOT_A_RESULT = ("diverged", "timeout", "error")         # these are reported with ingest_error
 COMMITTED = ("params.json", "geometry.json", "case.cfg", "result.json", "mesh_quality.json",
              "solver_version.txt")
+
+
+def _parse_str(value):
+    text = str(value).strip()
+    if not text:
+        raise ValueError("empty string value")
+    return text
+
+
+def _parse_int(value):
+    return int(str(value).strip())
+
+
+def _parse_bool(value):
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in ("1", "true", "yes"):
+        return True
+    if text in ("0", "false", "no"):
+        return False
+    raise ValueError(f"invalid boolean value: {value!r}")
+
+
+FAMILY_SPECS = {
+    "inlet2r": {
+        "required": {"theta1_deg": float, "theta2_deg": float},
+        "optional": {
+            "mach": float,
+            "altitude_km": float,
+            "T_wall_K": float,
+            "solver": _parse_str,
+            "max_iter": _parse_int,
+            "save_volume": _parse_bool,
+        },
+        "uses_mesh_level": True,
+        "metrics": (
+            "recovery_total",
+            "recovery_throat",
+            "capture_ratio",
+            "q_peak_W_m2",
+            "q_peak_cowl_W_m2",
+        ),
+    },
+    "inlet3r": {
+        "required": {"theta1_deg": float, "theta2_deg": float, "theta3_deg": float},
+        "optional": {
+            "mach": float,
+            "altitude_km": float,
+            "T_wall_K": float,
+            "solver": _parse_str,
+            "max_iter": _parse_int,
+            "save_volume": _parse_bool,
+        },
+        "uses_mesh_level": True,
+        "metrics": (
+            "recovery_total",
+            "recovery_throat",
+            "capture_ratio",
+            "q_peak_W_m2",
+            "q_peak_cowl_W_m2",
+            "q_peak_lf_W_m2",
+        ),
+    },
+    "wedge": {
+        "required": {"theta1_deg": float},
+        "optional": {
+            "mach": float,
+            "altitude_km": float,
+            "T_wall_K": float,
+            "solver": _parse_str,
+            "max_iter": _parse_int,
+            "save_volume": _parse_bool,
+        },
+        "uses_mesh_level": True,
+        "metrics": (
+            "heat_load_body_W_per_m",
+            "su2_avg_totalpress_Pa",
+        ),
+    },
+    "cylinder": {
+        "required": {"radius_m": float},
+        "optional": {
+            "mach": float,
+            "altitude_km": float,
+            "T_wall_K": float,
+            "solver": _parse_str,
+            "max_iter": _parse_int,
+            "save_volume": _parse_bool,
+        },
+        "uses_mesh_level": True,
+        "metrics": (
+            "q_stag_W_m2",
+            "standoff_over_R",
+        ),
+    },
+    "airfoil2d": {
+        "required": {"reynolds": float, "alpha_deg": float},
+        "optional": {
+            "camber_pct": float,
+            "thickness_pct": float,
+            "airfoil": _parse_str,
+            "transition": _parse_str,
+            "save_restart": _parse_bool,
+            "restart_from": _parse_str,
+            "cfl_max": float,
+            "linear_tol": float,
+            "cauchy_elems": _parse_int,
+            "cauchy_eps": float,
+            "max_iter": _parse_int,
+            "save_volume": _parse_bool,
+        },
+        "uses_mesh_level": True,
+        "metrics": (
+            "cl",
+            "cd",
+            "cm",
+            "cl_drift_pct",
+            "cd_drift_pct",
+        ),
+    },
+    "drone": {
+        "required": {
+            "span_m": float,
+            "aspect_ratio": float,
+            "taper_ratio": float,
+            "battery_fraction": float,
+            "camber_pct": float,
+            "thickness_pct": float,
+        },
+        "optional": {
+            "fidelity": _parse_str,
+            "save_volume": _parse_bool,
+        },
+        "uses_mesh_level": False,
+        "metrics": (
+            "endurance_h",
+            "mtow_kg",
+            "cl",
+            "cd",
+            "ld",
+            "range_km",
+        ),
+    },
+}
 
 
 def queue_dir():
@@ -221,6 +367,125 @@ def submit(case_id, force=False):
     return {"ok": True, "case_id": case_id, "status": "pending", "job_json": str(d / "job.json")}
 
 
+def _parse_float(value):
+    try:
+        x = float(str(value).strip().strip('"').strip())
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def _read_heartbeat(case_dir):
+    for path in (case_dir / "heartbeat.json", queue_dir() / "runs" / case_dir.name / "heartbeat.json"):
+        if not path.is_file():
+            continue
+        try:
+            data = json.loads(path.read_text())
+            if isinstance(data, dict):
+                return data
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
+def _extract_last_rms(headers, data_rows):
+    lower_headers = [h.lower() for h in headers]
+    col_idx = None
+    for target in ("rms[rho]", "rms[p]"):
+        exact = [i for i, h in enumerate(lower_headers) if h == target]
+        if len(exact) == 1:
+            col_idx = exact[0]
+            break
+        sub = [i for i, h in enumerate(lower_headers) if target in h]
+        if len(sub) == 1:
+            col_idx = sub[0]
+            break
+    if col_idx is None:
+        return None
+    last_row = data_rows[-1]
+    if col_idx >= len(last_row):
+        return None
+    return _parse_float(last_row[col_idx])
+
+
+def _read_history(case_dir):
+    """Return (data_row_count, last_rms_rho) from history.csv, or (None, None) when unavailable."""
+    for path in (case_dir / "history.csv", queue_dir() / "runs" / case_dir.name / "history.csv"):
+        if not path.is_file():
+            continue
+        try:
+            with open(path, newline="") as f:
+                rows = [r for r in csv.reader(f) if any(cell.strip() for cell in r)]
+        except (OSError, csv.Error, UnicodeDecodeError):
+            continue
+        if len(rows) < 2:
+            continue
+        headers = [h.strip().strip('"').strip() for h in rows[0]]
+        data_rows = rows[1:]
+        if len(headers) < 2 and _parse_float(data_rows[-1][0]) is None:
+            continue
+        return len(data_rows), _extract_last_rms(headers, data_rows)
+    return None, None
+
+
+def _read_result(case_dir):
+    for path in (case_dir / "result.json", queue_dir() / "runs" / case_dir.name / "result.json"):
+        if not path.is_file():
+            continue
+        try:
+            data = json.loads(path.read_text())
+            if isinstance(data, dict):
+                return data
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
+def _telemetry(case_dir):
+    """Live telemetry {iterations, elapsed_s, last_rms_rho} from heartbeat.json, history.csv,
+    and result.json (under case_dir or runs/<case_id>/). Never raises on corrupt/partial files."""
+    hb = _read_heartbeat(case_dir)
+    hist_iters, last_rms_rho = _read_history(case_dir)
+    res = _read_result(case_dir)
+    run_block = res.get("run") if isinstance(res.get("run"), dict) else {}
+    conv_block = res.get("convergence") if isinstance(res.get("convergence"), dict) else {}
+
+    iterations = None
+    hb_iters = hb.get("iterations")
+    if _is_number(hb_iters) and math.isfinite(hb_iters):
+        iterations = int(hb_iters)
+    elif hist_iters is not None:
+        iterations = hist_iters
+    elif _is_number(run_block.get("iterations")) and math.isfinite(run_block["iterations"]):
+        iterations = int(run_block["iterations"])
+
+    elapsed_s = None
+    hb_elapsed = hb.get("elapsed_s")
+    if _is_number(hb_elapsed) and math.isfinite(hb_elapsed):
+        elapsed_s = float(hb_elapsed)
+    elif isinstance(hb.get("started_at"), str) and isinstance(hb.get("last_seen"), str):
+        try:
+            started = datetime.fromisoformat(hb["started_at"])
+            last_seen = datetime.fromisoformat(hb["last_seen"])
+            elapsed_s = max(0.0, (last_seen - started).total_seconds())
+        except ValueError:
+            elapsed_s = None
+    if (elapsed_s is None and _is_number(run_block.get("wall_time_s"))
+            and math.isfinite(run_block["wall_time_s"])):
+        elapsed_s = float(run_block["wall_time_s"])
+
+    if last_rms_rho is None:
+        end_rms = conv_block.get("rms_rho_log10_end")
+        if _is_number(end_rms) and math.isfinite(end_rms):
+            last_rms_rho = float(end_rms)
+
+    return {
+        "iterations": iterations,
+        "elapsed_s": elapsed_s,
+        "last_rms_rho": last_rms_rho,
+    }
+
+
 def _rows(case_id=None):
     """Status rows (oldest first) for one case or all staged jobs."""
     root = queue_dir() / "jobs"
@@ -240,43 +505,80 @@ def _rows(case_id=None):
     for cid in ids:
         d = root / cid
         params = _read(d / "params.json") if (d / "params.json").exists() else {}
-        rows.append({"case_id": cid, "status": _status_of(d) if d.is_dir() else "unknown",
-                     "tag": params.get("tag"), "iterations": None, "elapsed_s": None,
-                     "last_rms_rho": None})
+        telem = _telemetry(d)
+        rows.append({
+            "case_id": cid,
+            "status": _status_of(d) if d.is_dir() else "unknown",
+            "tag": params.get("tag"),
+            "iterations": telem["iterations"],
+            "elapsed_s": telem["elapsed_s"],
+            "last_rms_rho": telem["last_rms_rho"],
+        })
     return rows
 
 
 @audited
 def status(case_id=None):
-    """List of {case_id, status, tag, ...} from flag files, oldest first.
-
-    TODO (worker half): iterations, elapsed_s and last_rms_rho from heartbeat.json and history.csv.
-    """
+    """List of {case_id, status, tag, iterations, elapsed_s, last_rms_rho}, oldest first."""
     return _rows(case_id)
 
 
 @audited
-def list_results(tag=None, status=None):
+def list_results(tag=None, status=None, family=None):
     """One row per staged job; metrics come from result.json when it exists, else null."""
     out = []
     for row in _rows():
         if (tag and row["tag"] != tag) or (status and row["status"] != status):
             continue
         d = queue_dir() / "jobs" / row["case_id"]
+        params = _read(d / "params.json") if (d / "params.json").exists() else {}
+        row_family = params.get("family")
+        if family and row_family != family:
+            continue
         res = _read(d / "result.json") if (d / "result.json").exists() else {}
-        params = _read(d / "params.json")
-        out.append({"case_id": row["case_id"], "tag": row["tag"], "status": row["status"],
-                    "theta1_deg": params.get("theta1_deg"), "theta2_deg": params.get("theta2_deg"),
-                    "convergence": res.get("convergence", {}).get("status"),
-                    "recovery_total": res.get("metrics", {}).get("recovery_total"),
-                    "q_peak_W_m2": res.get("metrics", {}).get("q_peak_W_m2"),
-                    "wall_time_s": res.get("run", {}).get("wall_time_s")})
+        raw_metrics = res.get("metrics")
+        if not isinstance(raw_metrics, dict):
+            raw_metrics = {}
+        spec = FAMILY_SPECS.get(row_family)
+        if spec:
+            metrics = {k: raw_metrics[k] for k in spec["metrics"] if k in raw_metrics}
+        else:
+            metrics = dict(raw_metrics)
+        out.append({
+            "case_id": row["case_id"],
+            "tag": row["tag"],
+            "family": row_family,
+            "status": row["status"],
+            "theta1_deg": params.get("theta1_deg"),
+            "theta2_deg": params.get("theta2_deg"),
+            "convergence": (res.get("convergence") or {}).get("status"),
+            "recovery_total": raw_metrics.get("recovery_total"),
+            "q_peak_W_m2": raw_metrics.get("q_peak_W_m2"),
+            "metrics": metrics,
+            "wall_time_s": (res.get("run") or {}).get("wall_time_s"),
+        })
     return out
+
+
+def _parse_csv_row(row, spec):
+    parsed = {}
+    for col, parser in spec["required"].items():
+        if col not in row:
+            raise KeyError(col)
+        raw = row[col]
+        if raw is None or str(raw).strip() == "":
+            raise ValueError(f"missing required value for {col!r}")
+        parsed[col] = parser(raw)
+    for col, parser in spec["optional"].items():
+        raw = row.get(col)
+        if raw is not None and str(raw).strip() != "":
+            parsed[col] = parser(raw)
+    return parsed
 
 
 @audited
 def queue_batch(csv_path, tag, mesh_level="medium", family="inlet2r", skip_gated=True):
-    """create + submit every row (theta1_deg, theta2_deg) of a design CSV, in order.
+    """create + submit every row of a design CSV for `family`, in order.
 
     With skip_gated, a row that fails at stage "gates" or "schema" is recorded under "skipped" and
     the loop goes on; a failure at a later stage (geometry, mesh_quality, config) stops the batch.
@@ -286,30 +588,39 @@ def queue_batch(csv_path, tag, mesh_level="medium", family="inlet2r", skip_gated
     part of the params.
     """
     out = {"ok": True, "case_ids": [], "pool_index": [], "skipped": [], "failed": None}
+    spec = FAMILY_SPECS.get(family)
+    if spec is None:
+        return {**out, "ok": False, "failed": {"row": None, "stage": "schema",
+                                               "errors": [f"unknown family {family!r}"]}}
     try:
         with open(csv_path, newline="") as f:
-            rows = list(csv.DictReader(f))
-        points = [(float(r["theta1_deg"]), float(r["theta2_deg"])) for r in rows]
+            reader = csv.DictReader(f)
+            if reader.fieldnames is None:
+                raise ValueError("CSV file has no header row")
+            missing = [c for c in spec["required"] if c not in reader.fieldnames]
+            if missing:
+                raise KeyError(missing[0])
+            rows = list(reader)
+        parsed_rows = [_parse_csv_row(r, spec) for r in rows]
     except (OSError, KeyError, ValueError) as exc:
         return {**out, "ok": False, "failed": {"row": None, "stage": "csv", "errors": [repr(exc)]}}
-    for i, (t1, t2) in enumerate(points):
+    for i, row_params in enumerate(parsed_rows):
         index = rows[i].get("index", str(i))
-        params = {"family": family, "theta1_deg": t1, "mesh_level": mesh_level, "tag": tag}
-        if family == "inlet2r":
-            params["theta2_deg"] = t2
+        params = {"family": family, **row_params, "tag": tag}
+        if spec["uses_mesh_level"]:
+            params["mesh_level"] = mesh_level
         res = create(params)
         if not res["ok"] and res["stage"] == "exists":
             res = {"ok": True, "case_id": res["case_id"]}
         if res["ok"] and _status_of(_job_dir(res["case_id"])) == "created":
             res = submit(res["case_id"])
         if not res["ok"] and skip_gated and res["stage"] in ("gates", "schema"):
-            out["skipped"].append({"row": i, "index": index, "theta1_deg": t1, "theta2_deg": t2,
+            out["skipped"].append({"row": i, "index": index, **row_params,
                                    "stage": res["stage"], "errors": res["errors"]})
             continue
         if not res["ok"]:
             return {**out, "ok": False, "failed": {"row": i, "stage": res["stage"],
-                                                   "errors": res["errors"], "theta1_deg": t1,
-                                                   "theta2_deg": t2}}
+                                                   "errors": res["errors"], **row_params}}
         _write_text(_job_dir(res["case_id"]) / "pool_index.txt", f"{index}\n")
         out["case_ids"].append(res["case_id"])
         out["pool_index"].append(index)

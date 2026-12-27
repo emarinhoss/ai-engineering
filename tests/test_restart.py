@@ -27,14 +27,21 @@ def test_old_params_and_case_id_unchanged():
 
 
 def test_recorded_batch_config_sha_still_reproduces(tmp_path):
-    batch = json.loads((REPO / "su2queue_local/batches/e387_fine.batch.json").read_text())
-    job = batch["jobs"][0]
-    made = make(job["params"], tmp_path)
-    assert made["case_id"] == job["case_id"]
-    assert made["config_sha256"] == job["config_sha256"]
-    text = (tmp_path / "case.cfg").read_text()
+    rec_dir = REPO / "runs/e387/airfoil2d-7de8a51345"
+    recorded = json.loads((rec_dir / "params.json").read_text())
+    result = json.loads((rec_dir / "result.json").read_text())
+    made = make(recorded, tmp_path / "rec")
+    assert made["case_id"] == result["case_id"]
+    assert made["config_sha256"] == result["solver"]["config_sha256"]
+    text = (tmp_path / "rec" / "case.cfg").read_text()
     assert "RESTART_SOL" not in text and "READ_BINARY_RESTART" not in text
     assert "OUTPUT_FILES= ( SURFACE_TECPLOT_ASCII )\n" in text
+    batch_file = REPO / "su2queue_local/batches/e387_fine.batch.json"
+    if batch_file.is_file():
+        job = json.loads(batch_file.read_text())["jobs"][0]
+        made_b = make(job["params"], tmp_path / "batch")
+        assert made_b["case_id"] == job["case_id"]
+        assert made_b["config_sha256"] == job["config_sha256"]
 
 
 def test_schema_accepts_and_rejects():

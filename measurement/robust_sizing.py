@@ -32,7 +32,7 @@ that cannot be flown counts as 0 h. The engine is hypothetical (see the reports)
 
 Nothing is tuned: grids, tolerances and iteration counts are those in the code.
 """
-# ruff: noqa: ISC004  (the report text is a list of adjacent string pieces, as in info_gap)
+
 import argparse
 import hashlib
 import json

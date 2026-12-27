@@ -95,7 +95,7 @@ def test_integrated_climb_equals_p0_s_integration_on_r0(built, state):
 
 
 def test_the_mission_flies_the_integrated_climb_when_the_ledger_says_so(built, state):
-    b, L = state
+    b, _L = state
     b2, _ = built.build({"climb_model": "integrated"}, 11.0, W0=built.d["W0_lb"])
     two = next(r for r in b["mission"] if r[0] == "climb")
     one = next(r for r in b2["mission"] if r[0] == "climb")
@@ -206,12 +206,12 @@ def test_ledger_in_use_switches_the_sizing_s_ledger_and_restores_it(tmp_path):
 @pytest.fixture(scope="module")
 def reference():
     A = yaml.safe_load(p9.ARRANGEMENT.read_text())
-    d, L0, ext, mult, src = p9.reference_record()
+    d, L0, ext, mult, _src = p9.reference_record()
     return d, dict(L0, **{k: v["value"] for k, v in p9.fixed_entries().items()}), A, ext, mult
 
 
 def test_the_reference_is_p4b_s_chosen_layout_on_r0(reference):
-    d, L, A, ext, mult = reference
+    d, _L, _A, ext, mult = reference
     assert d["layout"]["x_le"] == BS["layout"]["x_le"] and d["layout"]["x_main"] == BS["layout"]["x_main"]
     assert d["horizontal_tail"]["area"] == BS["layout"]["ht_area"] and "le_slope" in d["horizontal_tail"]
     assert ext == BS["measures"]["extension_ft"]

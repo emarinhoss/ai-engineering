@@ -20,17 +20,14 @@ chosen stowage. Units: ft, lb, in where a name says so.
 """
 import argparse
 import copy
-import json
 import math
 import time
-from pathlib import Path
 
 import numpy as np
 import yaml
 from scipy.optimize import brentq
 
-from conceptual import stage1
-from conceptual import uav
+from conceptual import stage1, uav
 from geometry3d import aircraft as ac
 from geometry3d.surfaces import Ellipsoid
 from measurement import info_gap
@@ -759,8 +756,6 @@ def ledger_r1b_text(inputs_path):
     rec = p9.load(inputs_path)
     if "rule" not in rec:                               # a sizing pass's record: the rule is the study's choice
         rec["chosen"], rec["rule"] = chosen()
-    path = Path(inputs_path)
-    where = str(path.relative_to(REPO)) if path.is_absolute() and path.is_relative_to(REPO) else str(path)
     kinds = measured_kinds(rec["rule"])
     text = p9.ledger_r1_text(rec["values"], inputs_path, measured=kinds,
                              extra=fixed_stowage_entries(rec["rule"], f"chosen in {STUDY.relative_to(REPO)} (candidate {rec['chosen']})"),
@@ -795,7 +790,7 @@ def cmd_size(out, log):
             log(f"P4's route on r1: wing leading edge {route['layout']['x_le']:.4f} ft (Stage 1 {d['layout']['x_le']:.4f}), "
                 f"extension needed {route['extension_needed_ft']:.4f} ft (used {L['fuselage_extension_ft']:.4f}), "
                 f"Multhopp over (16.22) {route['multhopp_over_16_22']:.4f}")
-            name, rule = chosen()
+            _name, rule = chosen()
             values, detail = measure_inputs_b(d, L, A, route["extension_needed_ft"], route["multhopp_over_16_22"], rule, log)
             kinds = measured_kinds(rule)
             rows, ok = p9.compare_inputs({k: L[k] for k in kinds}, values, kinds)

@@ -7,7 +7,6 @@ import csv
 import json
 
 import pytest
-import yaml
 
 from designs import make_task12_polars as mk
 from mcp_server import queue

@@ -74,7 +74,7 @@ class Body:
     def rings(self, n_x=120, n=13):
         """Section outlines at n_x stations from just behind the nose point to the end, as points (x, y, z).
         The stations are closer together in the nose (cosine spacing over the nose length)."""
-        k = max(8, int(round(n_x * self.nose_length / self.length)) + 6)
+        k = max(8, round(n_x * self.nose_length / self.length) + 6)
         nose_x = self.nose_length * (1.0 - np.cos(np.linspace(0.0, np.pi / 2, k + 1)[1:]))
         xs = np.concatenate([nose_x, np.linspace(self.nose_length, self.length, n_x - k + 1)[1:]])
         half, top, bottom, rho = self.lines(xs)

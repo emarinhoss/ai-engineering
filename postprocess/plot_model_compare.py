@@ -16,7 +16,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-from postprocess.plot_replay import COLOURS, ERROR_PANELS, LEVELS, STRATEGIES, load, md_table, values
+from postprocess.plot_replay import (
+    COLOURS,
+    ERROR_PANELS,
+    LEVELS,
+    STRATEGIES,
+    load,
+    md_table,
+    values,
+)
 
 STYLE = {"GP": "-", "MLP ensemble": "--"}
 

@@ -95,22 +95,17 @@ def buildup_with_loft_areas(d, components):
             "vertical_tail": "s_wet_vt", "sponsons": "s_wet_sponsons"}
     stage1 = {k: components[k]["stage1_ft2"] for k in keys}
     loft = {k: components[k]["loft_wetted_ft2"] for k in keys}
-    original = uav._geometry
     seen = {}
 
     def case(areas):
         def geometry(*args, **kw):
-            g = original(*args, **kw)
+            g = uav._geometry(*args, **kw)
             seen.update({k: g[q] for k, q in keys.items()})          # what Stage 1 itself computes
             if areas is not None:
                 g.update({keys[k]: v for k, v in areas.items()})
             return g
-        uav._geometry = geometry
-        try:
-            state = built.build({}, W0=d["W0_lb"])[0]
-            hours = hours_for_fuel(lambda h: built.fuel_at({}, h, d["W0_lb"])[0], d["fuel_lb"])
-        finally:
-            uav._geometry = original
+        state = built.build({}, W0=d["W0_lb"], geometry_fn=geometry)[0]
+        hours = hours_for_fuel(lambda h: built.fuel_at({}, h, d["W0_lb"], geometry_fn=geometry)[0], d["fuel_lb"])
         return {"CD0_mission_altitude": state["CD0_alt"], "CD0_sea_level": state["CD0_sl"], "hours_on_station": hours}
 
     base, new = case(None), case(loft)
@@ -172,9 +167,10 @@ def sponson_need(m, g4):
 # ---- the run -------------------------------------------------------------------------------------------------
 def vsp_input(m, n_sections=40):
     f = m["fuselage"]
-    surf = [dict(name=n, code=s.code, x_le=s.x_le, z0=s.z0, half_span=s.half_span, c_root=s.c_root, c_tip=s.c_tip,
-                 le_slope=s.le_slope, vertical=s.vertical) for n, s in ((k, m[k]) for k in ("wing", "horizontal_tail", "vertical_tail"))]
-    ell = [dict(name=n, centre=m[n].centre.tolist(), a=m[n].a, b=m[n].b, c=m[n].c)
+    surf = [{"name": n, "code": s.code, "x_le": s.x_le, "z0": s.z0, "half_span": s.half_span, "c_root": s.c_root,
+             "c_tip": s.c_tip, "le_slope": s.le_slope, "vertical": s.vertical}
+            for n, s in ((k, m[k]) for k in ("wing", "horizontal_tail", "vertical_tail"))]
+    ell = [{"name": n, "centre": m[n].centre.tolist(), "a": m[n].a, "b": m[n].b, "c": m[n].c}
            for n in ("sponson_left", "sponson_right", "turret", "spinner")]
     return {"fuselage": {"length": f.length, "sections": [{"x": float(r[0, 0]), "yz": r[:, 1:].tolist()} for r in f.rings(n_sections, 9)]},
             "surfaces": surf, "ellipsoids": ell}
@@ -189,7 +185,7 @@ def run_openvsp(m, out, python):
     (folder / "input.json").write_text(json.dumps(vsp_input(m)))
     try:
         r = subprocess.run([python, "-m", "geometry3d.openvsp_check", str(folder / "input.json"), str(folder)],
-                           capture_output=True, text=True, cwd=REPO, timeout=1800)
+                           capture_output=True, text=True, cwd=REPO, timeout=1800, check=False)
     except (OSError, subprocess.TimeoutExpired) as e:
         return f"the OpenVSP interpreter could not be run: {e}"
     if r.returncode != 0 or not (folder / "openvsp_check.json").exists():
@@ -225,7 +221,7 @@ def acceptance_rows(res):
 
 def findings(res):
     """The findings for r1 (PD-7), each with its numbers from this record."""
-    g, d = res["gates"], res["r0"]
+    g = res["gates"]
     out = []
     c3 = g["3"]["components"]
     for k in g["3"]["failing"]:

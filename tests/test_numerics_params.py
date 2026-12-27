@@ -15,8 +15,12 @@ def test_recorded_params_id_and_config_sha_unchanged(tmp_path):
     model, errors, _ = validate(recorded)
     assert errors == [] and to_params(model) == recorded
     assert case_id(recorded) == "airfoil2d-7de8a51345"
-    job = json.loads((REPO / "su2queue_local/batches/e387_fine.batch.json").read_text())["jobs"][0]
-    assert make(job["params"], tmp_path)["config_sha256"] == job["config_sha256"]
+    result = json.loads((REPO / "runs/e387/airfoil2d-7de8a51345/result.json").read_text())
+    assert make(recorded, tmp_path)["config_sha256"] == result["solver"]["config_sha256"]
+    batch_file = REPO / "su2queue_local/batches/e387_fine.batch.json"
+    if batch_file.is_file():
+        job = json.loads(batch_file.read_text())["jobs"][0]
+        assert make(job["params"], tmp_path / "batch")["config_sha256"] == job["config_sha256"]
 
 
 def _cfg(params, tmp_path):

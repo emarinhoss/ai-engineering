@@ -1,5 +1,8 @@
 """The talk deck builds, has 51 slides, and every figure it places exists."""
 import pytest
+
+pytest.importorskip("pptx")
+
 from pptx import Presentation
 
 from docs.talk import build_deck, equations

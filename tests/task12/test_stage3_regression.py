@@ -26,7 +26,7 @@ def close(a, b, rel=1e-9):
         return len(a) == len(b) and all(close(x, y, rel) for x, y in zip(a, b))
     if isinstance(a, dict):
         return set(a) == set(b) and all(close(a[k], b[k], rel) for k in a)
-    if isinstance(a, bool) or isinstance(a, str):
+    if isinstance(a, (bool, str)):
         return a == b
     return abs(a - b) <= rel * max(abs(a), abs(b), 1e-300) if a != b else True
 

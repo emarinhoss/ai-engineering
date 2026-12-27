@@ -118,5 +118,5 @@ def test_su2_job_specs_are_written_from_p2s_record_and_pass_the_schema_after_the
 def test_the_draft_generators_for_r2_say_they_never_ran():
     for name in ("r2_checks.py", "r2_report.py"):
         assert (REPO / "prelim" / name).read_text().startswith('"""NOT YET RUN: A DRAFT.')
-    from prelim import r2_checks, r2_report                                     # they import; nothing more is claimed
+    from prelim import r2_checks, r2_report  # they import; nothing more is claimed
     assert r2_checks.OUT == dg.OUT and r2_report.REPORT_P9 == str(REPORT.relative_to(REPO))

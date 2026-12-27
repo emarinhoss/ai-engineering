@@ -24,7 +24,13 @@ Plan: [PLAN.md](PLAN.md). Decisions and specs: [docs/specs/](docs/specs/).
 - **Task 9: three-ramp inlet over a flight envelope.** Six inputs (three ramp angles, flight Mach 3.5 to 4.5, altitude 28 to 35 km, wall temperature 300 to 600 K), spec `docs/specs/task9_inlet3r_envelope.md`. Validation gate V5 (`docs/validation/2026-11-03_inlet3r_v5.md`) failed as first specified and passed after two recorded changes (plateaus measured off the wall; a pressure outlet on the duct for viscous runs). Pools in `runs/pool3r/`: laminar NS at 159 points (152 converged, 7 solver errors, all seven diagnosed as one numerical start-up failure at the duct outlet: each converges under a two-stage start, `runs/dev/2026-11-04_pool3r_startup_diag/README.md`; the pool records stay failed) and Euler + Eckert at 316 points (all converged); table `runs/pool3r/pool3r_table.csv`. Results (`docs/validation/2026-11-04_task9_report.md`): EHVI reaches zero hypervolume regret by 24 runs while random and LHS are still at 0.057 and 0.113 at 96 (the pool front has 7 points, all at Mach 3.50 to 3.71); the two-level model reaches with 12 NS runs the q_peak error NS alone needs 48 for; the convergence classifier does not beat "always converges" (0.950 against 0.956); the robust heat-flux query has no feasible design (22 of 125 envelope points cannot meet the cap), so no confirmation run was made. Talk section 5b (S20a to S20d), study-guide entry 23b.
 - **Not run yet.** A turbulent (RANS_SA) pool and Pareto front. No result is claimed for it. A Task 9 NS pool re-run with the two-stage start.
 
-Verdicts and measured values as reported in `docs/validation/2026-11-01_report.md`. PASS and FAIL are checked against the tolerance, REPORT is informational, and "not run" means the check could not run.
+### Status update (2026-12-27)
+
+- **Task 10 (electric fixed-wing drone sizing):** Validation gate V6a–d pass; V6e lift-slope fail at Re 203,800 (+5.49%) and Re 305,200 (+6.44%) accepted with recorded bias under Decision 8; online EHVI vs feasibility-weighted EHVI (plain EHVI loses due to gateway rejections, feasibility-weighted reaches 0.092 regret vs LHS 0.271); two-level GP shows significant error reduction at small budgets (e.g. 0.824 h vs 1.525 h RMSE at n=8) with an under-coverage caveat on intervals; 32-design inverse confirmation passes on mass (3.936 kg inside interval, cap 4 kg) but misses on endurance (8.955 h below interval 9.116 to 11.163).
+- **Task 11 (FNO / learned starts):** E0 fails, S1/S2 fail, S2R fails on 8 deg condition 1; W1 campaign stopped at 50/123 jobs with no result produced.
+- **Task 12 (single-turboprop endurance UAV):** Conceptual + preliminary design P0–P10 completed; Gate C passed with actions ("pass with actions"); r2 re-size found no design at 450 shp (0/20 Gate B cells and 0/16 extended W/S cells feasible); Stage 1 return showed 0/36 feasible cells at 450 shp and 8 feasible cells at hypothetical 500–550 shp; O-1 high-Re SU2 polar validation batch (2026-12-02) verdict FAIL (31/31 cases kept, failed on lift slope at Re 3M/6M, max lift, rough-set drag at Re 6M, and medium-vs-fine drag at 0 & 8 deg; y+ missing on one Re 3M case; low-Re batch not staged).
+
+Verdict and measured values as reported in `docs/validation/2026-11-01_report.md`. PASS and FAIL are checked against the tolerance, REPORT is informational, and "not run" means the check could not run.
 
 | Check | Type | Verdict | Measured | Records |
 |---|---|---|---|---|
@@ -112,6 +118,7 @@ python -m worker.run_worker --queue /content/drive/MyDrive/su2queue \
 - `geometry/`, `cases/`, `postprocess/`: parametric geometry and mesh, SU2 configs, metrics and validation checks.
 - `mcp_server/`, `worker/`: the MCP tools and the Colab queue worker.
 - `surrogate/`, `analysis/`: models (GP, two-level GP, feasibility classifier), acquisition and the replay harnesses; Pareto front and inverse queries.
+- `drone/`, `conceptual/`, `measurement/`, `prelim/`, `geometry3d/`, `data/`, `specs/`: drone sizing, conceptual & preliminary design, measurement routines, preliminary solvers, 3D geometry, design data tables, and specifications.
 - `notebooks/`: Colab notebooks. `designs/`: committed design tables, including the 96-point Sobol pool. `tests/`: pytest.
 - `runs/`: committed run records (inputs, configuration, solver version, history, result). See `runs/README.md`.
 - `docs/specs/`: decisions (`00_decisions.md`), interfaces (`01_interfaces.md`) and per-task specs. `docs/validation/`: generated validation reports. `docs/transcripts/`: recorded agent sessions.

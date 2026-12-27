@@ -447,7 +447,7 @@ def row2(c):
     levels = {}
     for lev in lt["levels_reported"]:
         y, load, dy = lattice_span_load(pf, lev, alpha)
-        levels[lev] = {"ybar_ft": float(np.sum(load * dy * y) / np.sum(load * dy)), "strips": int(len(y)),
+        levels[lev] = {"ybar_ft": float(np.sum(load * dy * y) / np.sum(load * dy)), "strips": len(y),
                        "y_ft": y.tolist(), "cl_c_ft": load.tolist(), "dy_ft": dy.tolist()}
     lat = levels[lt["level_for_verdict"]]["ybar_ft"]
     dev = lat / Ms[0] - 1.0

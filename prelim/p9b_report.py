@@ -68,7 +68,7 @@ def report_text(study_path):
         w("- P9 is then run again with this stowage (r1); its report is separate.")
     else:
         w(f"- **Nothing is chosen**: {ch['reason']}. The table is recorded and the work stops here (brief).")
-    w(f"- Excluded: " + "; ".join(f"`{n}` ({', '.join(r)})" for n, r in ch["excluded"].items() if r) + ".")
+    w("- Excluded: " + "; ".join(f"`{n}` ({', '.join(r)})" for n, r in ch["excluded"].items() if r) + ".")
     w("")
     w("## 1. The criterion (fixed in the code before the run)")
     w("")

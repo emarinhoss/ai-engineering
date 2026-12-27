@@ -152,7 +152,7 @@ def measure(d, L):
     # what the margins depend on: the downwash gradient (everything else as Stage 1)
     sens = {}
     for label, cg in (("full", lay["cg_full"]), ("empty", lay["cg_empty"])):
-        m = lambda g: (np_with(1.0 - g) - cg) / mac
+        m = lambda g, cg=cg: (np_with(1.0 - g) - cg) / mac
         g0, g1 = de_v, de_v + 0.1
         sens[f"{label}_margin_per_0.1_gradient"] = m(g1) - m(g0)
         by_z = {k: m(v) for k, v in dw.items()}
@@ -232,7 +232,7 @@ def report(res, path, commit, record):
     if an:
         ra = {(r["fuel"], r["anderson"]): r for r in res["rows"] if "anderson" in r}
         out.append(
-            ("- **Static margin by Anderson (8.76)-(8.78), p. 444** (owner ruling G-5). Wing-body aerodynamic center "
+            "- **Static margin by Anderson (8.76)-(8.78), p. 444** (owner ruling G-5). Wing-body aerodynamic center "
              f"{an['x_acwb_ft']:.3f} ft (the wing's, moved by the fuselage moment of Stage 1), tail arm from it "
              f"{an['l_ht_ft']:.3f} ft, tail volume V_HT {an['V_HT']:.4f}, a_t {an['a_t']:.3f}. With the lattice downwash and "
              "the tail efficiency the margins are "
@@ -244,7 +244,7 @@ def report(res, path, commit, record):
              f"{ra[('full', 'printed')]['measured']:.3f} and {ra[('empty', 'printed')]['measured']:.3f}, "
              f"{ra[('full', 'printed')]['deviation']:+.3f} and {ra[('empty', 'printed')]['deviation']:+.3f} from Stage 1: "
              "the downwash the book leaves out moves the neutral point aft; this is shown, not judged. The book's worked "
-             "number (8.79) subtracts V_HT in feet; the function here uses V_HT dimensionless times the MAC."))
+             "number (8.79) subtracts V_HT in feet; the function here uses V_HT dimensionless times the MAC.")
     se = i.get("static_margin_sensitivity")
     if se:
         lo_, hi_ = R13_BAND

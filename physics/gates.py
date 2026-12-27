@@ -92,7 +92,7 @@ def _chain_attached(thetas, M):
 def _check_inlet3r(params):
     """The five gates for the three-ramp inlet (Task 9 spec, section 4). Gate 1 at the design Mach
     (the geometry) and at the flight Mach (the run)."""
-    from geometry import inlet3r                         # here, so that inlet2r never needs it
+    from geometry import inlet3r  # here, so that inlet2r never needs it
 
     th = [float(params[f"theta{i}_deg"]) for i in (1, 2, 3)]
     M = float(params.get("mach", DESIGN_MACH_3R))

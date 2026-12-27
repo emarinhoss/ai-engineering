@@ -22,7 +22,7 @@ from conceptual import raymer_propulsion as prop
 from conceptual import raymer_stability as stab
 from conceptual import raymer_weights as wts
 from conceptual import sizing
-from conceptual.units import GAL_FT3, HP, KT, NM, RHO0, G, isa
+from conceptual.units import GAL_FT3, KT, NM, RHO0, G, isa
 
 LEDGER = Path(__file__).resolve().parents[1] / "data" / "task12" / "ledger.yaml"
 CATEGORY = "general_aviation_single"
@@ -369,13 +369,14 @@ def _cruise_speed(W, S, rho, CD0, K, clmax_clean, L, mode):
     return (V, False) if V >= floor else (floor, True)
 
 
-def _mission(W0, geom, A, e, L, bhp, clmax, model=None):
+def _mission(W0, geom, A, e, L, bhp, clmax, model=None, leg_speed_fn=None):
     """Mission fuel (R5): take-off at full power (DR-1 p. 586), climb by the energy method (19.8),
     cruise out and back by (6.12) and loiter by (6.15) in sub-segments at the current weight,
     landing 0.995 (Table 3.2), 6 % reserve and trapped fuel (3.11). Returns (fuel, rows); a row is
     (segment, W start, W end, mean TAS ft/s, fraction of sub-segments where the floor set speed, mean
     C_bhp, fraction of sub-steps in unchoked table cells, top speed, time, fuel lb burned in those
     unchoked sub-steps); see unchoked_fuel_share."""
+    leg_speed = _leg_speed if leg_speed_fn is None else leg_speed_fn
     S = geom["S"]
     K = aero.induced_drag_factor(A, e)
     alt = isa(L["mission_altitude_ft"])
@@ -430,7 +431,7 @@ def _mission(W0, geom, A, e, L, bhp, clmax, model=None):
         for _ in range(n):
             step_unchoked, W_before = False, W
             CD0, _ = _polar(geom, L, 250.0, alt, bhp)
-            V, floored, c_tab = _leg_speed(W, S, alt, h_alt, CD0, K, clmax["clean"], L, mode, model, bhp)
+            V, floored, c_tab = leg_speed(W, S, alt, h_alt, CD0, K, clmax["clean"], L, mode, model, bhp)
             if c_tab is not None:
                 cbhp = c_tab
                 shp = prop.shaft_hp(perf.drag(W, S, alt["rho"], V, CD0, K) * V, V, eta_alt)
@@ -487,7 +488,7 @@ def integrated_climb(W_start, geom, K, bhp, D_prop, clmax, L, model, V_end, step
     if model is None:
         raise ValueError("the integrated climb needs an engine table")
     S, h_top = geom["S"], L["mission_altitude_ft"]
-    n = int(round(h_top / step_ft))
+    n = round(h_top / step_ft)
     altitudes = [h_top * i / n for i in range(n + 1)]
     state = {"geom": geom, "K": K, "bhp": bhp, "D_prop": D_prop, "clmax": clmax, "engine_model": model}
 
@@ -524,11 +525,11 @@ def unchoked_fuel_share(rows):
     return sum(u for u, _ in by.values()) / burned, by
 
 
-def _build(W0, concept, W_S, A, L, fuel_guess, engine=None, mission=True):
+def _build(W0, concept, W_S, A, L, fuel_guess, engine=None, mission=True, geometry_fn=None, leg_speed_fn=None):
     """Everything that depends on W0 at one guess. engine: None for a rubber engine (power from
     the binding requirement, weight from Table 10.4), or {"bhp", "weight_lb"} for a fixed engine
     (Raymer 6.3, p. 108-109)."""
-    geom = _geometry(W0, W_S, A, concept, L)
+    geom = (_geometry if geometry_fn is None else geometry_fn)(W0, W_S, A, concept, L)
     S, wing = geom["S"], geom["wing"]
     e = aero.oswald_straight_wing(A)                              # (12.49)
     K = aero.induced_drag_factor(A, e)
@@ -579,7 +580,8 @@ def _build(W0, concept, W_S, A, L, fuel_guess, engine=None, mission=True):
     # aircraft where a member of the uncertainty set cannot fly the transit (info-gap review IG-5); the
     # per-design rule still runs it, because size_with_vc_rule reads the fastest cruise sub-step from it
     per_design = L.get("vc_placard_rule") == "per_design"
-    fuel, rows = (_mission(W0, geom, A, e, L, bhp, clmax, model) if mission or per_design else (fuel_guess, []))
+    fuel, rows = (_mission(W0, geom, A, e, L, bhp, clmax, model, leg_speed_fn=leg_speed_fn)
+                  if mission or per_design else (fuel_guess, []))
     fastest_eas_kt = max((m[7] * math.sqrt(alt["sigma"]) for m in rows), default=0.0) / KT
     if not mission:
         fuel, rows = fuel_guess, []

@@ -1,3 +1,4 @@
+# ruff: noqa: N999
 """Gate A re-check (items A1 to A12, spec section 6) of the W/S 13, A 8 baseline, as a record.
 
 Verdicts are those of docs/reviews/2026-11-27_task12_gateB_ws13a8_review.md section 5 and ruling B-9a (A9 and
@@ -178,7 +179,7 @@ ITEMS = [
      "pass on the recorded rows; the payload bay is not testable (no row has ever checked it)", [COMPLIANCE], a10, ""),
     ("A11", "Every risk names how Stage 3 will measure it", "inherited (B-9a)",
      "not testable on this design; inherited. The 2026-11-25 package's risk list is the same configuration", [PACKAGE],
-     lambda: [], "No value is read: the item is a list in the package, not a number."),
+     list, "No value is read: the item is a list in the package, not a number."),
     ("A12", "Defaults R10 to R15 confirmed or changed by the owner", "pass",
      "pass; confirmed at rounds 1 and 2, R12 revised at round 4, R13 ruled at Gate B (B-6)", [LEDGER], a12, ""),
 ]

@@ -59,7 +59,7 @@ def test_mesh_quality_gate(angles, level):
     params = dict(zip(("theta1_deg", "theta2_deg", "theta3_deg"), map(float, angles)), mesh_level=level)
     d0 = sizes(level)["d0"]
     try:
-        geo, mesh = build(params)
+        _geo, mesh = build(params)
     except ValueError as e:                                      # a length check refuses the corner
         assert "m is below" in str(e) or "above" in str(e) or "does not exist" in str(e)
         print(f"REFUSED {angles} {level}: {e}")

@@ -116,7 +116,7 @@ def acceptance(rob, comp, tbl):
 def cmd_summary(out, log):
     t0 = time.time()
     own, inputs = p9.start(out, "summary")
-    ps, last = passes()
+    ps, _last = passes()
     R = {k: p9.load(v) for k, v in RECORDS.items()}
     built = R["built"]
     diaglike = {"r0_built": built["r0_built"], "r0_built_with_findings": built["r0_built_with_findings"],
@@ -164,7 +164,7 @@ def report_text(summary_path):
     w(f"- **r1 exists.** Sized as r0 was (ruling B-2b: W/S 13, A 8, 450 shp, h_T {p9.H_T:g}, seed {rob['inputs']['seed']}, "
       f"{rob['inputs']['n_samples']} samples) in {len(ps)} passes: L_sized {f(row1['L_sized_h'], '.4f')} h, W0 "
       f"{f(d1['W0_lb'], ',.1f')} lb (r0: {f(r0row['L_sized_h'], '.3f')} h, {f(r0d['W0_lb'], ',.1f')} lb).")
-    w(f"- Acceptance: " + "; ".join(f"{a['row']} **{a['verdict']}**" for a in s["acceptance"]) + ".")
+    w("- Acceptance: " + "; ".join(f"{a['row']} **{a['verdict']}**" for a in s["acceptance"]) + ".")
     w(f"- R5 guarantee horizon **{f(hh['R5_guarantee'], '.4f')}**, R7 **{f(hh['R7'], '.4f')}** (r0: "
       f"{f(r0ig['h_hat']['R5_guarantee']['h_hat'], '.4f')}, {f(r0ig['h_hat']['R7']['h_hat'], '.4f')}); the guarantee is above 1 "
       f"by {f(hh['R5_guarantee'] - 1.0, '.4f')}, R7 by {f(hh['R7'] - 1.0, '.4f')}. Labelled sensitivity (not a band): with the "
@@ -270,7 +270,7 @@ def report_text(summary_path):
     w("| Case | " + " | ".join(hh) + " |")
     w("|---|" + "---|" * len(hh))
     w("| r1 as recorded | " + " | ".join(f(v, '.4f') for v in hh.values()) + " |")
-    for tag, c in cd0["cases"].items():
+    for c in cd0["cases"].values():
         w(f"| CD0 x {c['cd0_factor']:g} (leakage_fraction {f(c['leakage_fraction'], '.4f')}) | " + " | ".join(f(c["h_hat"][k], '.4f') for k in hh) + " |")
     w("")
     fp = built["faired_peak"]
@@ -333,7 +333,7 @@ def report_text(summary_path):
     w("## 8. P3, P4, P5, P7 and P8 re-run on r1")
     w("")
     g3 = rr["p3"]["gates"]
-    w(f"- **P3's gates on r1's loft:** " + ", ".join(
+    w("- **P3's gates on r1's loft:** " + ", ".join(
         f"gate {k} {g3[k].get('verdict_against_r1_build_up', g3[k]['verdict']) if k == '3' else g3[k]['verdict']}" for k in sorted(g3, key=int))
       + (f" (gate 3 against r1's build-up fails for {', '.join(g3['3']['failing_against_r1_build_up'])})" if g3["3"]["failing_against_r1_build_up"] else "") + "."
       # review 2026-11-30, F-4: the two comparisons of gate 3 are named, with the record's own verdict against Stage 1's areas
@@ -346,7 +346,7 @@ def report_text(summary_path):
       f"need {f(p4['extension_needed_ft'], '.3f')} ft against {f(p4['extension_used_ft'], '.3f')} ft used; Multhopp over (16.22) "
       f"{f(p4['multhopp_over_16_22'], '.4f')}; ballast for payload off {f(p4['ballast']['ballast_every_loading_lb'], '.0f')} lb; rows: "
       + ", ".join(f"{k} {v}" for k, v in p4["rows"].items()) + ".")
-    w(f"- **P5 on r1:** " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"])
+    w("- **P5 on r1:** " + ", ".join(f"row {a['row']} {a['verdict']}" for a in rr["p5"]["acceptance"])
       + f"; row 4 (second text's gust speeds) largest load factor at V_C/V_D {f(rr['p5']['row4']['cases']['cs23_speeds']['largest_up_V_C_V_D'], '.3f')}, "
       "reported, no verdict (O-2).")
     w(f"- **P7 on r1:** spar {f(rr['p7']['row5']['spar_lb'], '.2f')} lb ({f(100 * rr['p7']['row5']['share'], '.1f')} % of r1's wing); "
