@@ -1,6 +1,6 @@
 # Compliance matrix on r2
 
-Record `runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.json`, commit 6834f17, clean tree: False. 50 rows: 13 not tested, 36 pass, 1 not run on r2. Blank cells: 0. Requirements R1 to R19 without a row: none.
+Record `runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.json`, commit a584381, clean tree: True. 50 rows: 13 not tested, 36 pass, 1 not run on r2. Blank cells: 0. Requirements R1 to R19 without a row: none.
 
 | Req. | Requirement | Units | r2 value | Limit | Margin | Verdict | Evidence class |
 |---|---|---|---|---|---|---|---|
