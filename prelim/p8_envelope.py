@@ -457,9 +457,14 @@ def rows(res, records):
     held = p5r["row4"]["cases"]["ruled_held_30"]["points"]
     h_vd_up = extreme_index(held, "n_up", True, speed="V_D")
     h_vd_dn = extreme_index(held, "n_down", False, speed="V_D")
-    last_clear = max(i for i, x in enumerate(ob["operating_limit"]) if x["at_or_above_V_C"]
-                     and x["altitude_ft"] < ob["lowest_altitude_limited_below_V_C_ft"])
-    first_below = index_of(ob["operating_limit"], altitude_ft=ob["lowest_altitude_limited_below_V_C_ft"])
+    lowest_below = ob["lowest_altitude_limited_below_V_C_ft"]
+    if lowest_below is None:
+        last_clear = max(i for i, x in enumerate(ob["operating_limit"]) if x["at_or_above_V_C"])
+        first_below = None
+    else:
+        last_clear = max(i for i, x in enumerate(ob["operating_limit"]) if x["at_or_above_V_C"]
+                         and x["altitude_ft"] < lowest_below)
+        first_below = index_of(ob["operating_limit"], altitude_ft=lowest_below)
     ep4b = res["ep4"]["by_angle"]
     k_full45 = index_of(ep4b, power="full", descent_deg=45.0)
     k_idle45 = index_of(ep4b, power="idle", descent_deg=45.0)
@@ -562,17 +567,22 @@ def rows(res, records):
                      n("mis", "r0_ledger", "requirements.mission_altitude_ft.value", "ft", ",.0f")],
          "headline": "alt"},
         {"id": "EP-9", "title": "Payload-off operating limit",
-         "text": "Payload off, the aircraft flies only with at least {bal} lb of ballast at the payload station (P4b; PD-13). At "
-                 "{W} lb the ruled gust at V_C and V_D stays inside: {up} / {dn}. The gust speed limit stays at V_D up to {clear} ft "
-                 "and falls below V_C from {below} ft ({vbelow} kt EAS), above EP-8's altitude limit. Payload off without "
-                 "ballast is not flown.",
-         "numbers": [n("bal", "p4b", f"candidates.{chosen}.measures.payload_off.ballast_every_loading_lb", "lb", ".0f"),
-                     n("W", "p5", "weights.payload_off_with_ballast", "lb", ",.1f"),
-                     n("up", "p5", "row5.cases.payload_off_with_ballast.largest_up", "-", ".3f"),
-                     n("dn", "p5", "row5.cases.payload_off_with_ballast.lowest_down", "-", ".3f"),
-                     n("clear", "p5", f"row5.cases.payload_off_with_ballast.operating_limit.{last_clear}.altitude_ft", "ft", ",.0f"),
-                     n("below", "p5", "row5.cases.payload_off_with_ballast.lowest_altitude_limited_below_V_C_ft", "ft", ",.0f"),
-                     n("vbelow", "p5", f"row5.cases.payload_off_with_ballast.operating_limit.{first_below}.V_eas_kt", "kt EAS", f)],
+         "text": ("Payload off, the aircraft flies only with at least {bal} lb of ballast at the payload station (P4b; PD-13). At "
+                  "{W} lb the ruled gust at V_C and V_D stays inside: {up} / {dn}. The gust speed limit stays at or above V_C at "
+                  "every evaluated altitude up to {clear} ft (no altitude limited below V_C). Payload off without ballast is not flown."
+                  if lowest_below is None else
+                  "Payload off, the aircraft flies only with at least {bal} lb of ballast at the payload station (P4b; PD-13). At "
+                  "{W} lb the ruled gust at V_C and V_D stays inside: {up} / {dn}. The gust speed limit stays at V_D up to {clear} ft "
+                  "and falls below V_C from {below} ft ({vbelow} kt EAS), above EP-8's altitude limit. Payload off without "
+                  "ballast is not flown."),
+         "numbers": ([n("bal", "p4b", f"candidates.{chosen}.measures.payload_off.ballast_every_loading_lb", "lb", ".0f"),
+                      n("W", "p5", "weights.payload_off_with_ballast", "lb", ",.1f"),
+                      n("up", "p5", "row5.cases.payload_off_with_ballast.largest_up", "-", ".3f"),
+                      n("dn", "p5", "row5.cases.payload_off_with_ballast.lowest_down", "-", ".3f"),
+                      n("clear", "p5", f"row5.cases.payload_off_with_ballast.operating_limit.{last_clear}.altitude_ft", "ft", ",.0f")]
+                     + ([] if lowest_below is None else [
+                         n("below", "p5", "row5.cases.payload_off_with_ballast.lowest_altitude_limited_below_V_C_ft", "ft", ",.0f"),
+                         n("vbelow", "p5", f"row5.cases.payload_off_with_ballast.operating_limit.{first_below}.V_eas_kt", "kt EAS", f)])),
          "headline": "bal"},
     ]
     words = {"cross_lo_w": WEIGHT_NAMES[min(res["ep2"]["crossover_ft"], key=res["ep2"]["crossover_ft"].get)],
@@ -680,11 +690,11 @@ def r1_findings(c, res):
 
 
 # ---- the run ----------------------------------------------------------------------------------------------------
-def run(out, log=print, c5=None):
+def run(out, log=print, c5=None, allow_dirty=False):
     t0 = time.time()
     own = str(out.relative_to(REPO))
     tree = tree_state(own)
-    if tree["git_dirty"]:
+    if tree["git_dirty"] and not allow_dirty:
         raise SystemExit("P8 starts from a clean committed tree; uncommitted: " + "; ".join(tree["git_dirty_files"]))
     out.mkdir(parents=True, exist_ok=True)
     import matplotlib

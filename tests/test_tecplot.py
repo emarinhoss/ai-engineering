@@ -31,6 +31,34 @@ def test_truncated_file_raises(tmp_path):
         read_tecplot_ascii(tmp_path / "a.dat")
 
 
+def test_dropped_e_three_digit_exponents_are_parsed(tmp_path):
+    p = tmp_path / "surface_flow.dat"
+    p.write_text(
+        'TITLE = "surface"\n'
+        'VARIABLES = "x","y","Y_Plus"\n'
+        "ZONE NODES= 2, ELEMENTS= 1, DATAPACKING=POINT, ZONETYPE=FELINESEG\n"
+        "0.0 0.0 1.2345-100\n"
+        "1.0 0.0 -0.123+101\n"
+        "1 2\n"
+    )
+    d = read_tecplot_ascii(p)
+    assert d["data"]["Y_Plus"].tolist() == pytest.approx([1.2345e-100, -0.123e101])
+
+
+def test_bad_float_token_raises_with_filename_and_token(tmp_path):
+    p = tmp_path / "surface_flow.dat"
+    p.write_text(
+        'TITLE = "surface"\n'
+        'VARIABLES = "x","y","Y_Plus"\n'
+        "ZONE NODES= 2, ELEMENTS= 1, DATAPACKING=POINT, ZONETYPE=FELINESEG\n"
+        "0.0 0.0 not_a_num\n"
+        "1.0 0.0 0.5\n"
+        "1 2\n"
+    )
+    with pytest.raises(ValueError, match=r"surface_flow\.dat.*not_a_num"):
+        read_tecplot_ascii(p)
+
+
 def test_marker_rows_are_ordered_and_unmatched_node_raises(tmp_path):
     # mesh with 5 nodes on y = 0; marker "wall" is nodes 1..3, surface file has them shuffled
     (tmp_path / "mesh.su2").write_text("NDIME= 2\nNPOIN= 5\n" + "".join(

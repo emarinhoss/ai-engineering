@@ -1,0 +1,786 @@
+{
+ "inputs": {
+  "commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+  "git_dirty": true,
+  "git_dirty_files": [
+   " M cases/config.py",
+   " M cases/templates/inc_rans_airfoil.cfg",
+   " M cases/templates/inc_sst_lm_airfoil.cfg",
+   " M mcp_server/schemas.py",
+   " M postprocess/metrics.py",
+   " M postprocess/tecplot.py",
+   " M prelim/p8_envelope.py",
+   " M prelim/p9_study.py",
+   " M prelim/r2_checks.py",
+   " M tests/task12_o1/test_high_reynolds_range.py",
+   " M tests/test_numerics_params.py",
+   " M tests/test_schemas.py",
+   " M tests/test_tecplot.py",
+   "?? cases/templates/inc_sst_airfoil.cfg",
+   "?? designs/make_task12_o1_diagnostic.py",
+   "?? designs/task12_o1_diagnostic_batch.json",
+   "?? docs/validation/2026-12-27_task12_o1_su2_root_cause.md",
+   "?? prelim/r2_ellipsoid_closure.py",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/clearance/clearance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p4b_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/requirement_r2.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes_summary.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "?? specs/003-task12-r2-closure/plan.md",
+   "?? specs/003-task12-r2-closure/spec.md",
+   "?? specs/003-task12-r2-closure/tasks.md",
+   "?? specs/004-task12-o1-su2-audit/plan.md",
+   "?? specs/004-task12-o1-su2-audit/review.md",
+   "?? specs/004-task12-o1-su2-audit/spec.md",
+   "?? specs/004-task12-o1-su2-audit/tasks.md",
+   "?? tests/task12_o1/test_o1_audit_fixes.py"
+  ],
+  "excluded": "runs/task12/pd/2026-12-27/r2_closure/stability",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.5",
+  "review": "Built on Fable 5.2 under the owner's Gate C rulings of 2026-11-30 (PD-31 to PD-36)",
+  "command": "python -m prelim.r2_checks stability --out runs/task12/pd/2026-12-27/r2_closure/stability",
+  "seed": null,
+  "seed_note": "no random numbers are drawn",
+  "files": {
+   "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "ledger": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "arrangement": "data/task12/pd_p3_arrangement.yaml",
+   "reruns": "runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "p4_sources": "data/task12/pd_p4_sources.yaml",
+   "p4_choices": "data/task12/pd_p4_choices.yaml"
+  },
+  "sha256": {
+   "design": "69fd4fc3a3b2ae3df7b78018a9ab3715b8c09e24a273736d056f17beadd5c9c1",
+   "ledger": "bdf9926aedc759ce0935276eb1cccda6ac0e5f653c15c58d212480011df42a31",
+   "arrangement": "2e57c5a7629036e56410fe70926ee5be99c3b3a372e61959337c73f901f24cb7",
+   "reruns": "a0599be8d340a64bc5cff31c3e420eb00d2fdaea84a6809b5e79a3c65d283744",
+   "p4_sources": "36d08d93a14e6db24fdb29d648c8371d0588c59844c542ba941f5abee40e72cd",
+   "p4_choices": "55e926b27b9f61202c3a4ae952ba3fb6b9b5a117aee8c91fa91133b5a1ca2ae7"
+  },
+  "tree_unchanged_during_run": false
+ },
+ "what": "PD-34: r2's neutral point by P4's route. `with_sponsons_3_7` on `p4_route` is the case r2 is sized and judged with (the re-run record's); `fuselage_only` and `with_sponsons_3_7_and_3_10` are sensitivities",
+ "evidence_class": "P4's route (Multhopp's strip integral on the loft, partly independent of Stage 1) on r2; the sponsons' terms are estimates by the same report's method for nacelles, not a measurement",
+ "R13_band": [
+  0.05,
+  0.15
+ ],
+ "mac_ft": 6.389097379527261,
+ "wing_le_ft": {
+  "r2_record_and_loft": 10.067465260806369,
+  "p4_route": 9.955478982641507,
+  "p4_route_as_recorded": 9.955478982641507
+ },
+ "cases": {
+  "recorded_position": {
+   "layout": {
+    "x_le": 10.067465260806369,
+    "x_main": 14.92833223867046,
+    "arm": 13.455455619630511,
+    "ht_area": 138.21618113321085
+   },
+   "sponson_one": {
+    "span_station_ft": 4.915117624841114,
+    "local_chord_ft": 7.343905019245588,
+    "nose_ft": 3.9071519534120185,
+    "tail_ft": 15.508394358947221,
+    "ahead_of_leading_edge_ft": 6.16031330739435,
+    "ahead_of_leading_edge_chords": 0.8388334668341308,
+    "pure_3_7": {
+     "ahead_of_wing_ft3": 31.875161383626974,
+     "behind_wing_ft3": 0.0,
+     "total_ft3": 31.875161383626974
+    },
+    "widths_at_le_mid_te_ft": [
+     1.487561562275972,
+     1.0715806497351443,
+     0.0
+    ],
+    "wing_3_10_ft3": 38.44829561955405
+   },
+   "sponsons_both": {
+    "pure_3_7_ft3": 63.75032276725395,
+    "wing_3_10_ft3": 76.8965912391081
+   },
+   "fuselage_moment_ft3": 319.3033879296506,
+   "sponsons_3_7_over_fuselage": 0.19965438882627676,
+   "ground_payload_on": {
+    "tipback_min_deg": 14.407975471433506,
+    "overturn_max_deg": 62.87341536836324,
+    "nose_load_min": 0.1422230467987817,
+    "nose_load_max": 0.1549579176012441
+   },
+   "variants": {
+    "fuselage_only": {
+     "x_np_ft": 13.523964829259873,
+     "static_margin": {
+      "full": 0.11298798374292252,
+      "empty": 0.11928908403258277
+     },
+     "R13_verdict": "pass",
+     "row1": {
+      "gear_up/empty_weight_x0.95": {
+       "sm_full": 0.12286433121532417,
+       "sm_empty": 0.1333837888311124
+      },
+      "gear_up/empty_weight_x1": {
+       "sm_full": 0.11298798374292252,
+       "sm_empty": 0.11928908403258277
+      },
+      "gear_up/empty_weight_x1.05": {
+       "sm_full": 0.10366302452743135,
+       "sm_empty": 0.10627246379416434
+      },
+      "gear_down/empty_weight_x0.95": {
+       "sm_full": 0.10957959540455564,
+       "sm_empty": 0.11477590686916724
+      },
+      "gear_down/empty_weight_x1": {
+       "sm_full": 0.09940561648804977,
+       "sm_empty": 0.1004807285916961
+      },
+      "gear_down/empty_weight_x1.05": {
+       "sm_full": 0.08979964234418839,
+       "sm_empty": 0.08727896881466739
+      }
+     },
+     "payload_on": {
+      "loadings": 132,
+      "outside_envelope": 0,
+      "too_far_aft": 0,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 12.671762813567595,
+      "x_cg_max_ft": 12.96633099831824,
+      "static_margin_min": 0.08727896881466739,
+      "static_margin_max": 0.1333837888311124,
+      "nose_load_min": 0.1422230467987817,
+      "nose_load_max": 0.1549579176012441,
+      "nose_load_outside_limits": 0,
+      "nose_load_outside_optimum": 22,
+      "tipback_min_deg": 14.407975471433506,
+      "overturn_max_deg": 62.87341536836324
+     },
+     "payload_off": {
+      "loadings": 132,
+      "outside_envelope": 132,
+      "too_far_aft": 132,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 14.251517347540787,
+      "x_cg_max_ft": 15.087470593124543,
+      "static_margin_min": -0.2447146554495553,
+      "static_margin_max": -0.11387406938141661,
+      "nose_load_min": -0.011535742775035638,
+      "nose_load_max": 0.041804332830952105,
+      "nose_load_outside_limits": 66,
+      "nose_load_outside_optimum": 66,
+      "tipback_min_deg": -1.1937337971438087,
+      "overturn_max_deg": 59.84720436040657
+     },
+     "aft_limit_ft": 13.20450996028351,
+     "row3_envelope_payload_on": "pass",
+     "ballast": {
+      "ballast_every_loading_lb": 432.0,
+      "with_that_ballast": {
+       "loadings": 132,
+       "outside_envelope": 0,
+       "too_far_aft": 0,
+       "too_far_forward": 0,
+       "nose_load_min": 0.12496659875813626,
+       "nose_load_max": 0.13951208787591152,
+       "nose_load_outside_limits": 0,
+       "tipback_min_deg": 12.720380686219587
+      }
+     },
+     "Cma_bodies_per_rad": 0.19207700032429495,
+     "neutral_point_shift_mac": 0.0
+    },
+    "with_sponsons_3_7": {
+     "x_np_ft": 13.483541339665425,
+     "static_margin": {
+      "full": 0.1066610353191941,
+      "empty": 0.11296213560885437
+     },
+     "R13_verdict": "pass",
+     "row1": {
+      "gear_up/empty_weight_x0.95": {
+       "sm_full": 0.11653738279159576,
+       "sm_empty": 0.127056840407384
+      },
+      "gear_up/empty_weight_x1": {
+       "sm_full": 0.1066610353191941,
+       "sm_empty": 0.11296213560885437
+      },
+      "gear_up/empty_weight_x1.05": {
+       "sm_full": 0.09733607610370294,
+       "sm_empty": 0.09994551537043593
+      },
+      "gear_down/empty_weight_x0.95": {
+       "sm_full": 0.10325264698082723,
+       "sm_empty": 0.10844895844543882
+      },
+      "gear_down/empty_weight_x1": {
+       "sm_full": 0.09307866806432136,
+       "sm_empty": 0.09415378016796769
+      },
+      "gear_down/empty_weight_x1.05": {
+       "sm_full": 0.08347269392045997,
+       "sm_empty": 0.08095202039093898
+      }
+     },
+     "payload_on": {
+      "loadings": 132,
+      "outside_envelope": 0,
+      "too_far_aft": 0,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 12.671762813567595,
+      "x_cg_max_ft": 12.96633099831824,
+      "static_margin_min": 0.08095202039093898,
+      "static_margin_max": 0.127056840407384,
+      "nose_load_min": 0.1422230467987817,
+      "nose_load_max": 0.1549579176012441,
+      "nose_load_outside_limits": 0,
+      "nose_load_outside_optimum": 22,
+      "tipback_min_deg": 14.407975471433506,
+      "overturn_max_deg": 62.87341536836324
+     },
+     "payload_off": {
+      "loadings": 132,
+      "outside_envelope": 132,
+      "too_far_aft": 132,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 14.251517347540787,
+      "x_cg_max_ft": 15.087470593124543,
+      "static_margin_min": -0.2510416038732837,
+      "static_margin_max": -0.12020101780514503,
+      "nose_load_min": -0.011535742775035638,
+      "nose_load_max": 0.041804332830952105,
+      "nose_load_outside_limits": 66,
+      "nose_load_outside_optimum": 66,
+      "tipback_min_deg": -1.1937337971438087,
+      "overturn_max_deg": 59.84720436040657
+     },
+     "aft_limit_ft": 13.164086470689062,
+     "row3_envelope_payload_on": "pass",
+     "ballast": {
+      "ballast_every_loading_lb": 444.0,
+      "with_that_ballast": {
+       "loadings": 132,
+       "outside_envelope": 0,
+       "too_far_aft": 0,
+       "too_far_forward": 0,
+       "nose_load_min": 0.12808051419791724,
+       "nose_load_max": 0.14185302953164483,
+       "nose_load_outside_limits": 0,
+       "tipback_min_deg": 13.026660724797749
+      }
+     },
+     "Cma_bodies_per_rad": 0.2304260164316266,
+     "neutral_point_shift_mac": -0.006326948423728408
+    },
+    "with_sponsons_3_7_and_3_10": {
+     "x_np_ft": 13.43478192291469,
+     "static_margin": {
+      "full": 0.09902937565675467,
+      "empty": 0.10533047594641494
+     },
+     "R13_verdict": "pass",
+     "row1": {
+      "gear_up/empty_weight_x0.95": {
+       "sm_full": 0.10890572312915632,
+       "sm_empty": 0.11942518074494457
+      },
+      "gear_up/empty_weight_x1": {
+       "sm_full": 0.09902937565675467,
+       "sm_empty": 0.10533047594641494
+      },
+      "gear_up/empty_weight_x1.05": {
+       "sm_full": 0.08970441644126351,
+       "sm_empty": 0.0923138557079965
+      },
+      "gear_down/empty_weight_x0.95": {
+       "sm_full": 0.09562098731838779,
+       "sm_empty": 0.10081729878299939
+      },
+      "gear_down/empty_weight_x1": {
+       "sm_full": 0.08544700840188192,
+       "sm_empty": 0.08652212050552825
+      },
+      "gear_down/empty_weight_x1.05": {
+       "sm_full": 0.07584103425802054,
+       "sm_empty": 0.07332036072849954
+      }
+     },
+     "payload_on": {
+      "loadings": 132,
+      "outside_envelope": 0,
+      "too_far_aft": 0,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 12.671762813567595,
+      "x_cg_max_ft": 12.96633099831824,
+      "static_margin_min": 0.07332036072849954,
+      "static_margin_max": 0.11942518074494457,
+      "nose_load_min": 0.1422230467987817,
+      "nose_load_max": 0.1549579176012441,
+      "nose_load_outside_limits": 0,
+      "nose_load_outside_optimum": 22,
+      "tipback_min_deg": 14.407975471433506,
+      "overturn_max_deg": 62.87341536836324
+     },
+     "payload_off": {
+      "loadings": 132,
+      "outside_envelope": 132,
+      "too_far_aft": 132,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 14.251517347540787,
+      "x_cg_max_ft": 15.087470593124543,
+      "static_margin_min": -0.2586732635357232,
+      "static_margin_max": -0.12783267746758445,
+      "nose_load_min": -0.011535742775035638,
+      "nose_load_max": 0.041804332830952105,
+      "nose_load_outside_limits": 66,
+      "nose_load_outside_optimum": 66,
+      "tipback_min_deg": -1.1937337971438087,
+      "overturn_max_deg": 59.84720436040657
+     },
+     "aft_limit_ft": 13.115327053938326,
+     "row3_envelope_payload_on": "pass",
+     "ballast": {
+      "ballast_every_loading_lb": 458.0,
+      "with_that_ballast": {
+       "loadings": 132,
+       "outside_envelope": 0,
+       "too_far_aft": 0,
+       "too_far_forward": 0,
+       "nose_load_min": 0.13167559939648465,
+       "nose_load_max": 0.14494775037703014,
+       "nose_load_outside_limits": 0,
+       "tipback_min_deg": 13.37932707529889
+      }
+     },
+     "Cma_bodies_per_rad": 0.2766831722862507,
+     "neutral_point_shift_mac": -0.013958608086167843
+    }
+   }
+  },
+  "p4_route": {
+   "layout": {
+    "x_le": 9.955478982641507,
+    "x_main": 14.89255708806477,
+    "arm": 13.455455619630511,
+    "ht_area": 138.21618113321085
+   },
+   "sponson_one": {
+    "span_station_ft": 4.915117624841114,
+    "local_chord_ft": 7.343905019245588,
+    "nose_ft": 3.871376802806328,
+    "tail_ft": 15.47261920834153,
+    "ahead_of_leading_edge_ft": 6.084102179835179,
+    "ahead_of_leading_edge_chords": 0.828456000437241,
+    "pure_3_7": {
+     "ahead_of_wing_ft3": 31.514996951697906,
+     "behind_wing_ft3": 0.0,
+     "total_ft3": 31.514996951697906
+    },
+    "widths_at_le_mid_te_ft": [
+     1.4886488804311797,
+     1.0901704472370985,
+     0.0
+    ],
+    "wing_3_10_ft3": 38.85353106318741
+   },
+   "sponsons_both": {
+    "pure_3_7_ft3": 63.02999390339581,
+    "wing_3_10_ft3": 77.70706212637482
+   },
+   "fuselage_moment_ft3": 317.2885054595648,
+   "sponsons_3_7_over_fuselage": 0.19865199280415893,
+   "ground_payload_on": {
+    "tipback_min_deg": 14.42037233223507,
+    "overturn_max_deg": 62.89929005038711,
+    "nose_load_min": 0.14272085765984927,
+    "nose_load_max": 0.15565060178807416
+   },
+   "variants": {
+    "fuselage_only": {
+     "x_np_ft": 13.413256169419563,
+     "static_margin": {
+      "full": 0.10473172842504504,
+      "empty": 0.10777918926973076
+     },
+     "R13_verdict": "pass",
+     "row1": {
+      "gear_up/empty_weight_x0.95": {
+       "sm_full": 0.11465999879339049,
+       "sm_empty": 0.12181188306554343
+      },
+      "gear_up/empty_weight_x1": {
+       "sm_full": 0.10473172842504504,
+       "sm_empty": 0.10777918926973076
+      },
+      "gear_up/empty_weight_x1.05": {
+       "sm_full": 0.0953577451256624,
+       "sm_empty": 0.09481983689782757
+      },
+      "gear_down/empty_weight_x0.95": {
+       "sm_full": 0.10137526298262224,
+       "sm_empty": 0.10320400110359797
+      },
+      "gear_down/empty_weight_x1": {
+       "sm_full": 0.09114936117017229,
+       "sm_empty": 0.08897083382884409
+      },
+      "gear_down/empty_weight_x1.05": {
+       "sm_full": 0.08149436294241971,
+       "sm_empty": 0.07582634191833032
+      }
+     },
+     "payload_on": {
+      "loadings": 132,
+      "outside_envelope": 0,
+      "too_far_aft": 0,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 12.634988186530219,
+      "x_cg_max_ft": 12.928794286970021,
+      "static_margin_min": 0.07582634191833032,
+      "static_margin_max": 0.12181188306554343,
+      "nose_load_min": 0.14272085765984927,
+      "nose_load_max": 0.15565060178807416,
+      "nose_load_outside_limits": 0,
+      "nose_load_outside_optimum": 24,
+      "tipback_min_deg": 14.42037233223507,
+      "overturn_max_deg": 62.89929005038711
+     },
+     "payload_off": {
+      "loadings": 132,
+      "outside_envelope": 132,
+      "too_far_aft": 132,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 14.182763116397659,
+      "x_cg_max_ft": 15.040732597915174,
+      "static_margin_min": -0.25472712839071326,
+      "static_margin_max": -0.12044063523649608,
+      "nose_load_min": -0.01076898688489554,
+      "nose_load_max": 0.04430985423844378,
+      "nose_load_outside_limits": 66,
+      "nose_load_outside_optimum": 66,
+      "tipback_min_deg": -1.1115203447896522,
+      "overturn_max_deg": 59.91960546635167
+     },
+     "aft_limit_ft": 13.0938013004432,
+     "row3_envelope_payload_on": "pass",
+     "ballast": {
+      "ballast_every_loading_lb": 453.0,
+      "with_that_ballast": {
+       "loadings": 132,
+       "outside_envelope": 0,
+       "too_far_aft": 0,
+       "too_far_forward": 0,
+       "nose_load_min": 0.13091477357654582,
+       "nose_load_max": 0.1456685393720709,
+       "nose_load_outside_limits": 0,
+       "tipback_min_deg": 13.27149686846076
+      }
+     },
+     "Cma_bodies_per_rad": 0.19086494747584426,
+     "neutral_point_shift_mac": 0.0
+    },
+    "with_sponsons_3_7": {
+     "x_np_ft": 13.373289433690337,
+     "static_margin": {
+      "full": 0.0984762695777135,
+      "empty": 0.10152373042239922
+     },
+     "R13_verdict": "pass",
+     "row1": {
+      "gear_up/empty_weight_x0.95": {
+       "sm_full": 0.10840453994605895,
+       "sm_empty": 0.11555642421821188
+      },
+      "gear_up/empty_weight_x1": {
+       "sm_full": 0.0984762695777135,
+       "sm_empty": 0.10152373042239922
+      },
+      "gear_up/empty_weight_x1.05": {
+       "sm_full": 0.08910228627833086,
+       "sm_empty": 0.08856437805049602
+      },
+      "gear_down/empty_weight_x0.95": {
+       "sm_full": 0.0951198041352907,
+       "sm_empty": 0.09694854225626642
+      },
+      "gear_down/empty_weight_x1": {
+       "sm_full": 0.08489390232284075,
+       "sm_empty": 0.08271537498151255
+      },
+      "gear_down/empty_weight_x1.05": {
+       "sm_full": 0.07523890409508817,
+       "sm_empty": 0.06957088307099878
+      }
+     },
+     "payload_on": {
+      "loadings": 132,
+      "outside_envelope": 0,
+      "too_far_aft": 0,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 12.634988186530219,
+      "x_cg_max_ft": 12.928794286970021,
+      "static_margin_min": 0.06957088307099878,
+      "static_margin_max": 0.11555642421821188,
+      "nose_load_min": 0.14272085765984927,
+      "nose_load_max": 0.15565060178807416,
+      "nose_load_outside_limits": 0,
+      "nose_load_outside_optimum": 24,
+      "tipback_min_deg": 14.42037233223507,
+      "overturn_max_deg": 62.89929005038711
+     },
+     "payload_off": {
+      "loadings": 132,
+      "outside_envelope": 132,
+      "too_far_aft": 132,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 14.182763116397659,
+      "x_cg_max_ft": 15.040732597915174,
+      "static_margin_min": -0.2609825872380448,
+      "static_margin_max": -0.12669609408382762,
+      "nose_load_min": -0.01076898688489554,
+      "nose_load_max": 0.04430985423844378,
+      "nose_load_outside_limits": 66,
+      "nose_load_outside_optimum": 66,
+      "tipback_min_deg": -1.1115203447896522,
+      "overturn_max_deg": 59.91960546635167
+     },
+     "aft_limit_ft": 13.053834564713974,
+     "row3_envelope_payload_on": "pass",
+     "ballast": {
+      "ballast_every_loading_lb": 464.0,
+      "with_that_ballast": {
+       "loadings": 132,
+       "outside_envelope": 0,
+       "too_far_aft": 0,
+       "too_far_forward": 0,
+       "nose_load_min": 0.1337176289960903,
+       "nose_load_max": 0.1477783239183607,
+       "nose_load_outside_limits": 0,
+       "tipback_min_deg": 13.545270792660649
+      }
+     },
+     "Cma_bodies_per_rad": 0.22878064964838185,
+     "neutral_point_shift_mac": -0.006255458847331546
+    },
+    "with_sponsons_3_7_and_3_10": {
+     "x_np_ft": 13.324016104851692,
+     "static_margin": {
+      "full": 0.09076417412640102,
+      "empty": 0.09381163497108674
+     },
+     "R13_verdict": "pass",
+     "row1": {
+      "gear_up/empty_weight_x0.95": {
+       "sm_full": 0.10069244449474647,
+       "sm_empty": 0.10784432876689941
+      },
+      "gear_up/empty_weight_x1": {
+       "sm_full": 0.09076417412640102,
+       "sm_empty": 0.09381163497108674
+      },
+      "gear_up/empty_weight_x1.05": {
+       "sm_full": 0.08139019082701837,
+       "sm_empty": 0.08085228259918353
+      },
+      "gear_down/empty_weight_x0.95": {
+       "sm_full": 0.08740770868397822,
+       "sm_empty": 0.08923644680495395
+      },
+      "gear_down/empty_weight_x1": {
+       "sm_full": 0.07718180687152827,
+       "sm_empty": 0.07500327953020007
+      },
+      "gear_down/empty_weight_x1.05": {
+       "sm_full": 0.0675268086437757,
+       "sm_empty": 0.0618587876196863
+      }
+     },
+     "payload_on": {
+      "loadings": 132,
+      "outside_envelope": 0,
+      "too_far_aft": 0,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 12.634988186530219,
+      "x_cg_max_ft": 12.928794286970021,
+      "static_margin_min": 0.0618587876196863,
+      "static_margin_max": 0.10784432876689941,
+      "nose_load_min": 0.14272085765984927,
+      "nose_load_max": 0.15565060178807416,
+      "nose_load_outside_limits": 0,
+      "nose_load_outside_optimum": 24,
+      "tipback_min_deg": 14.42037233223507,
+      "overturn_max_deg": 62.89929005038711
+     },
+     "payload_off": {
+      "loadings": 132,
+      "outside_envelope": 132,
+      "too_far_aft": 132,
+      "too_far_forward": 0,
+      "x_cg_min_ft": 14.182763116397659,
+      "x_cg_max_ft": 15.040732597915174,
+      "static_margin_min": -0.2686946826893573,
+      "static_margin_max": -0.1344081895351401,
+      "nose_load_min": -0.01076898688489554,
+      "nose_load_max": 0.04430985423844378,
+      "nose_load_outside_limits": 66,
+      "nose_load_outside_optimum": 66,
+      "tipback_min_deg": -1.1115203447896522,
+      "overturn_max_deg": 59.91960546635167
+     },
+     "aft_limit_ft": 13.004561235875329,
+     "row3_envelope_payload_on": "pass",
+     "ballast": {
+      "ballast_every_loading_lb": 478.0,
+      "with_that_ballast": {
+       "loadings": 132,
+       "outside_envelope": 0,
+       "too_far_aft": 0,
+       "too_far_forward": 0,
+       "nose_load_min": 0.13724947837178833,
+       "nose_load_max": 0.15082096767165198,
+       "nose_load_outside_limits": 0,
+       "tipback_min_deg": 13.889353776169532
+      }
+     },
+     "Cma_bodies_per_rad": 0.27552534438533893,
+     "neutral_point_shift_mac": -0.013967554298644023
+    }
+   }
+  }
+ },
+ "same_route_check": {
+  "largest_difference": 0.0,
+  "tolerance": 1e-09,
+  "verdict": "pass",
+  "what": "static margins and ballast with the (3.7) term on P4's route, computed here by action A-6's code, against the re-run record's (computed by prelim/p4_methods.stability with the ledger entry)"
+ },
+ "sponson_on_the_loft": {
+  "semi_axes_ft": [
+   5.800621202767601,
+   0.7452148909657981,
+   1.120257679229631
+  ],
+  "centre_ft": [
+   9.70777315617962,
+   -4.915117624841114,
+   -1.3623228486653658
+  ],
+  "wing_chord_plane_z_ft": -0.3540909373586977,
+  "widest_section_below_wing_chord_plane_ft": 1.0082319113066682
+ },
+ "method": {
+  "report": "NACA TM 1036, H. Multhopp, 'Aerodynamics of the Fuselage' (data/task12/pd_p4_sources.yaml `reports.tm1036`)",
+  "opened": "2026-11-30 from the url of that record; the file's sha256 equals the recorded one (b0c558a61cb53485e3893f56e69ee429ee69f94a03c0d0667da7a1abab33637f); the PDF is not committed",
+  "pure_moment": "printed p. 12: for engine nacelles 'the pure nacelle moment ... is readily computable from equation (3.7)'. (3.7) is the strip integral P4 uses for the fuselage (prelim/p4_methods.fuselage_moment)",
+  "wing_moment_3_10": "printed p. 12-13: besides the pure moment there is 'a wing moment due to the effect of the nacelle', 'a further unstable contribution', 'of the order of magnitude of' (3.10): M/q = -(pi/16) alpha_G [b_Gv + 2 b_Gm - 3 b_Gh] t_G^2, with the nacelle widths at the wing's leading edge, centre and trailing edge and t_G the wing chord in the nacelle region. The report's own example (b_Gh = 0, b_Gm = 3/4 b_Gv) is printed as about 0.5 b_G t_G^2, which the formula gives (0.49)",
+  "not_quantified": "printed p. 13: 'the transverse flow to the engine nacelle is already under the influence of the fuselage, so that the nacelle moments must be often increased in proportion'. The report gives no factor, so none is applied",
+  "wing_height": "printed p. 15: the formulas 'are not restricted to the midwing monoplane; the dependence ... on the location of the wing relative to the fuselage is very slight'"
+ },
+ "not_run": {
+  "sensor_turret_masking": "not run. It is not a simple check: it needs the turret's line of sight against both sponson surfaces over azimuth and depression, and R1 to R19 state no field of regard to judge it by",
+  "directional_stability": "not run. It is not a simple check: PD-11 excludes lateral-directional analysis, and no yawing-moment build-up (fin, fuselage, sponsons) exists in this repository to add the sponsons to"
+ },
+ "tree_at_end": {
+  "commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+  "git_dirty": true,
+  "git_dirty_files": [
+   " M cases/config.py",
+   " M cases/templates/inc_rans_airfoil.cfg",
+   " M cases/templates/inc_sst_lm_airfoil.cfg",
+   " M mcp_server/schemas.py",
+   " M postprocess/metrics.py",
+   " M postprocess/tecplot.py",
+   " M prelim/p8_envelope.py",
+   " M prelim/p9_study.py",
+   " M prelim/r2_checks.py",
+   " M tests/task12_o1/test_high_reynolds_range.py",
+   " M tests/test_numerics_params.py",
+   " M tests/test_schemas.py",
+   " M tests/test_tecplot.py",
+   "?? cases/templates/inc_sst_airfoil.cfg",
+   "?? designs/make_task12_o1_diagnostic.py",
+   "?? designs/task12_o1_diagnostic_batch.json",
+   "?? docs/validation/2026-12-27_task12_o1_su2_root_cause.md",
+   "?? prelim/r2_ellipsoid_closure.py",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/clearance/clearance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p4b_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/requirement_r2.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes_summary.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "?? specs/003-task12-r2-closure/plan.md",
+   "?? specs/003-task12-r2-closure/spec.md",
+   "?? specs/003-task12-r2-closure/tasks.md",
+   "?? specs/004-task12-o1-su2-audit/plan.md",
+   "?? specs/004-task12-o1-su2-audit/review.md",
+   "?? specs/004-task12-o1-su2-audit/spec.md",
+   "?? specs/004-task12-o1-su2-audit/tasks.md",
+   "?? tests/task12_o1/test_o1_audit_fixes.py"
+  ],
+  "excluded": "runs/task12/pd/2026-12-27/r2_closure/stability"
+ },
+ "runtime_s": 0.8714561462402344
+}

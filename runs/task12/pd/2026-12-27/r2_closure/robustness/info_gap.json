@@ -1,0 +1,338 @@
+{
+  "inputs": {
+    "timestamp_utc": "2026-12-27T23:17:35+00:00",
+    "git_commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+    "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+    "ruling_set": "ellipsoid_r_3",
+    "ruling_geometry": "ellipsoid",
+    "ruling_radius_scale": 3.0,
+    "seed": 20261227
+  },
+  "n_variables": 62,
+  "nominal": {
+    "R5_hours": 8.659369838685087,
+    "takeoff_ft": 720.8184849664416,
+    "landing_ft": 1359.5903340649909
+  },
+  "h_hat": {
+    "R5_guarantee": {
+      "h_hat": 1.044921875
+    },
+    "R5_cliff": {
+      "h_hat": 1.38671875
+    },
+    "R7_TO": {
+      "h_hat": 1.748046875
+    },
+    "R7_LD": {
+      "h_hat": 1.73828125
+    },
+    "R7": {
+      "h_hat": 1.73828125
+    }
+  },
+  "sets": {
+    "box": {
+      "geometry": "box",
+      "gamma": 1.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 0.80078125,
+      "R5_cliff_h_hat": 1.044921875,
+      "R7_to_h_hat": 1.162109375,
+      "R7_ld_h_hat": 1.54296875,
+      "R7_h_hat": 1.162109375,
+      "gate_b_pass": false,
+      "meets_h_T_1_05": false,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.8099609375000001,
+          "u": -0.8008
+        },
+        {
+          "name": "airfoil_cl_max",
+          "nominal": 1.41777,
+          "value": 1.266393515625,
+          "u": -0.8008
+        },
+        {
+          "name": "wing_t_c",
+          "nominal": 0.15,
+          "value": 0.1740234375,
+          "u": 0.8008
+        },
+        {
+          "name": "laminar_fraction_wing",
+          "nominal": 0.15,
+          "value": 0.1099609375,
+          "u": -0.8008
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.7203125,
+          "u": 0.8008
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 6.3984375,
+          "u": -0.8008
+        },
+        {
+          "name": "fuselage_fill",
+          "nominal": 0.8,
+          "value": 0.8400390625,
+          "u": 0.8008
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 0.9900390625,
+          "u": 0.8008
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 118
+    },
+    "budgeted_gamma_5": {
+      "geometry": "budgeted",
+      "gamma": 5.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 1.5625,
+      "R5_cliff_h_hat": 2.060546875,
+      "R7_to_h_hat": 2.5,
+      "R7_ld_h_hat": 1.923828125,
+      "R7_h_hat": 1.923828125,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.7718750000000001,
+          "u": -1.5625
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 4.875,
+          "u": -1.5625
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.1562500000000002,
+          "u": 1.5625
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.15625,
+          "u": 1.5625
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 1.0,
+          "u": 1.0
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 82
+    },
+    "budgeted_gamma_8": {
+      "geometry": "budgeted",
+      "gamma": 8.0,
+      "radius_scale": 1.0,
+      "R5_guarantee_h_hat": 1.19140625,
+      "R5_cliff_h_hat": 1.6796875,
+      "R7_to_h_hat": 2.16796875,
+      "R7_ld_h_hat": 1.787109375,
+      "R7_h_hat": 1.787109375,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.7904296875000001,
+          "u": -1.1914
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.8765625,
+          "u": 1.1914
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 5.6171875,
+          "u": -1.1914
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.0595703125,
+          "u": 1.1914
+        },
+        {
+          "name": "avionics_uninstalled_lb",
+          "nominal": 60.0,
+          "value": 107.65625,
+          "u": 1.1914
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.119140625,
+          "u": 1.1914
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.119140625,
+          "u": 1.1914
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 1.0,
+          "u": 1.0
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 190
+    },
+    "ellipsoid_r_2": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 2.0,
+      "R5_guarantee_h_hat": 1.455078125,
+      "R5_cliff_h_hat": 1.9140625,
+      "R7_to_h_hat": 2.40234375,
+      "R7_ld_h_hat": 1.953125,
+      "R7_h_hat": 1.953125,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": true,
+      "r5_top_moved": [
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 5.08984375,
+          "u": -1.4551
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.1455078125,
+          "u": 1.4551
+        },
+        {
+          "name": "composite_factor",
+          "nominal": 0.95,
+          "value": 0.994601680003215,
+          "u": 0.892
+        },
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.8090876848644093,
+          "u": -0.8182
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.074533969918795,
+          "u": 0.7453
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.6349715679577721,
+          "u": 0.5874
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.0279392507660612,
+          "u": 0.5588
+        },
+        {
+          "name": "avionics_uninstalled_lb",
+          "nominal": 60.0,
+          "value": 79.61690450901878,
+          "u": 0.4904
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 207
+    },
+    "ellipsoid_r_3": {
+      "geometry": "ellipsoid",
+      "gamma": 1.0,
+      "radius_scale": 3.0,
+      "R5_guarantee_h_hat": 1.044921875,
+      "R5_cliff_h_hat": 1.38671875,
+      "R7_to_h_hat": 1.748046875,
+      "R7_ld_h_hat": 1.73828125,
+      "R7_h_hat": 1.73828125,
+      "gate_b_pass": true,
+      "meets_h_T_1_05": false,
+      "r5_top_moved": [
+        {
+          "name": "prop_real_to_ideal",
+          "nominal": 0.85,
+          "value": 0.7998940030214594,
+          "u": -1.0021
+        },
+        {
+          "name": "sensor_drag_area_ft2",
+          "nominal": 0.4,
+          "value": 0.8008479758283249,
+          "u": 1.0021
+        },
+        {
+          "name": "fuselage_fineness",
+          "nominal": 8.0,
+          "value": 5.995760120858376,
+          "u": -1.0021
+        },
+        {
+          "name": "empty_weight_factor",
+          "nominal": 1.0,
+          "value": 1.0501059969785407,
+          "u": 1.0021
+        },
+        {
+          "name": "avionics_uninstalled_lb",
+          "nominal": 60.0,
+          "value": 100.08479758283248,
+          "u": 1.0021
+        },
+        {
+          "name": "sponson_length_per_tyre",
+          "nominal": 3.6,
+          "value": 4.802543927484974,
+          "u": 1.0021
+        },
+        {
+          "name": "cd0_factor",
+          "nominal": 1.0,
+          "value": 1.1002119939570814,
+          "u": 1.0021
+        },
+        {
+          "name": "engine_sfc_mult",
+          "nominal": 1.0,
+          "value": 1.1002119939570811,
+          "u": 1.0021
+        }
+      ],
+      "r5_status": "found",
+      "r5_evals": 288
+    }
+  }
+}

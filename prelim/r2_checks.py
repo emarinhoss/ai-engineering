@@ -45,11 +45,41 @@ REPO = p9.REPO
 REVIEW = r2.REVIEW
 OUT = REPO / "runs/task12/pd/2026-11-30/r2"
 P9B = REPO / "runs/task12/pd/2026-11-29/p9b"
-RECORDS = {"pass0": OUT / "pass0/inputs.json", "reruns": OUT / "reruns/reruns.json", "robustness": OUT / "robustness/robustness.json",
-           "info_gap": OUT / "robustness/info_gap.json", "built": OUT / "built/built.json", "p8": OUT / "p8_r2/p8.json",
-           "compliance": OUT / "checks/compliance.json", "vn": OUT / "checks/vn.json", "stage3": OUT / "checks/perf.json",
-           "gatea": OUT / "gatea/gateA.json", "clearance": OUT / "clearance/clearance.json",
-           "stability": OUT / "stability/stability.json", "matrix": OUT / "compliance_matrix/compliance_matrix.json"}
+
+
+def records_for(root):
+    """Map of r2 check record paths under a run root directory."""
+    root = Path(root)
+    return {
+        "pass0": root / "pass0/inputs.json",
+        "reruns": root / "reruns/reruns.json",
+        "robustness": root / "robustness/robustness.json",
+        "info_gap": root / "robustness/info_gap.json",
+        "built": root / "built/built.json",
+        "p8": root / "p8_r2/p8.json",
+        "compliance": root / "checks/compliance.json",
+        "vn": root / "checks/vn.json",
+        "stage3": root / "checks/perf.json",
+        "gatea": root / "gatea/gateA.json",
+        "clearance": root / "clearance/clearance.json",
+        "stability": root / "stability/stability.json",
+        "matrix": root / "compliance_matrix/compliance_matrix.json",
+    }
+
+
+RECORDS = records_for(OUT)
+ALLOW_DIRTY = False
+
+
+def set_root(root, allow_dirty=False):
+    """Point OUT and RECORDS to a new r2 run directory (non-destructive runs)."""
+    global OUT, ALLOW_DIRTY
+    OUT = Path(root).resolve()
+    RECORDS.clear()
+    RECORDS.update(records_for(OUT))
+    ALLOW_DIRTY = bool(allow_dirty)
+
+
 R1 = {"design": r2.R1, "cell": r2.R1.parent / "robust_candidate.json", "robustness": P9B / "robustness/robustness.json",
       "reruns": P9B / "reruns/reruns.json", "stability": REPO / ga.A4_RECORD, "clearance": REPO / ga.A1_RECORD,
       "compliance": P9B / "checks/compliance.json", "cd0": P9B / "cd0/cd0.json", "p8": P9B / "p8_r1/p8.json"}
@@ -86,7 +116,18 @@ def r2_record():
 
 
 def start(out, what, files):
-    own, inputs = p9.start(out, what)
+    if ALLOW_DIRTY:
+        import platform
+
+        import numpy as np
+        import scipy
+        own = str(out.relative_to(REPO))
+        out.mkdir(parents=True, exist_ok=True)
+        tree = p9.tree_state(own)
+        inputs = dict(tree, python=platform.python_version(), numpy=np.__version__,
+                      scipy=scipy.__version__, pyyaml=yaml.__version__, review=REVIEW)
+    else:
+        own, inputs = p9.start(out, what)
     files = {k: rel(v) for k, v in files.items()}
     return own, dict(inputs, command=f"python -m prelim.r2_checks {what} --out {own}", review=REVIEW, seed=None,
                      seed_note="no random numbers are drawn", files=files, sha256={k: p9.sha256(REPO / v) for k, v in files.items()})
@@ -175,10 +216,15 @@ def cmd_stability(out, log):
 
 
 # ---- r1 as built with r2's entries, r2 as built, the CD0 band's ends --------------------------------------------------
-def changed_entries():
-    """{entry: r2's value} of every ledger entry whose value in data/task12/ledger_r2.yaml is not r1's."""
-    L1, L2 = uav.load_ledger(gb.LEDGER_R1B)[0], uav.load_ledger(r2.LEDGER_R2)[0]
-    return {k: v for k, v in L2.items() if L1.get(k) != v and not (k == "cd0_factor" and v == 1.0)}
+def changed_entries(ledger_path=None):
+    """{entry: r2's value} of every ledger entry whose value differs from r1's (excluding sizing outputs)."""
+    L1 = uav.load_ledger(gb.LEDGER_R1B)[0]
+    L2 = uav.load_ledger(ledger_path or r2.LEDGER_R2)[0]
+    ignore = {"loiter_h", "vc_placard_kt_eas", "vc_placard_rule"}
+    return {
+        k: v for k, v in L2.items()
+        if k not in ignore and L1.get(k) != v and not (k == "cd0_factor" and v == 1.0)
+    }
 
 
 def worst_point_theta(design_path, moved):
@@ -190,10 +236,11 @@ def worst_point_theta(design_path, moved):
 def cmd_built(out, log):
     t0 = time.time()
     path = design()
-    own, inputs = start(out, "built", {"design": path, "r1": R1["design"], "ledger_r2": r2.LEDGER_R2, "ledger_r1": gb.LEDGER_R1B,
+    ledger_r2 = path.parent / "ledger.yaml"
+    own, inputs = start(out, "built", {"design": path, "r1": R1["design"], "ledger_r2": ledger_r2, "ledger_r1": gb.LEDGER_R1B,
                                        "robustness": RECORDS["robustness"]})
     rs.use_engine_as_is(True)
-    entries = changed_entries()
+    entries = changed_entries(ledger_r2)
     grouped = {k for keys in GROUPS.values() for k in keys}
     if set(entries) - grouped:
         raise SystemExit(f"r2 ledger entries that differ from r1's and have no group: {sorted(set(entries) - grouped)}")
@@ -390,7 +437,11 @@ def main(argv=None):
     ap.add_argument("command", choices=("clearance", "stability", "built", "gatea", "compliance", "summary", "report"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--report")
+    ap.add_argument("--root", help="r2 run root directory (default runs/task12/pd/2026-11-30/r2)")
+    ap.add_argument("--allow-dirty", action="store_true", help="allow running from an uncommitted working tree")
     a = ap.parse_args(argv)
+    if a.root or a.allow_dirty:
+        set_root(REPO / a.root if a.root else OUT, allow_dirty=a.allow_dirty)
     out = (REPO / a.out).resolve()
     if a.command == "report":
         from prelim import r2_report

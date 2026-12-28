@@ -1,0 +1,384 @@
+{
+ "inputs": {
+  "commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+  "git_dirty": true,
+  "git_dirty_files": [
+   " M cases/config.py",
+   " M cases/templates/inc_rans_airfoil.cfg",
+   " M cases/templates/inc_sst_lm_airfoil.cfg",
+   " M mcp_server/schemas.py",
+   " M postprocess/metrics.py",
+   " M postprocess/tecplot.py",
+   " M prelim/p8_envelope.py",
+   " M prelim/p9_study.py",
+   " M prelim/r2_checks.py",
+   " M tests/task12_o1/test_high_reynolds_range.py",
+   " M tests/test_numerics_params.py",
+   " M tests/test_schemas.py",
+   " M tests/test_tecplot.py",
+   "?? cases/templates/inc_sst_airfoil.cfg",
+   "?? designs/make_task12_o1_diagnostic.py",
+   "?? designs/task12_o1_diagnostic_batch.json",
+   "?? docs/validation/2026-12-27_task12_o1_su2_root_cause.md",
+   "?? prelim/r2_ellipsoid_closure.py",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p4b_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/requirement_r2.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes_summary.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "?? specs/003-task12-r2-closure/plan.md",
+   "?? specs/003-task12-r2-closure/spec.md",
+   "?? specs/003-task12-r2-closure/tasks.md",
+   "?? specs/004-task12-o1-su2-audit/plan.md",
+   "?? specs/004-task12-o1-su2-audit/review.md",
+   "?? specs/004-task12-o1-su2-audit/spec.md",
+   "?? specs/004-task12-o1-su2-audit/tasks.md",
+   "?? tests/task12_o1/test_o1_audit_fixes.py"
+  ],
+  "excluded": "runs/task12/pd/2026-12-27/r2_closure/clearance",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.5",
+  "review": "Built on Fable 5.2 under the owner's Gate C rulings of 2026-11-30 (PD-31 to PD-36)",
+  "command": "python -m prelim.r2_checks clearance --out runs/task12/pd/2026-12-27/r2_closure/clearance",
+  "seed": null,
+  "seed_note": "no random numbers are drawn",
+  "files": {
+   "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "ledger": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "arrangement": "data/task12/pd_p3_arrangement.yaml",
+   "reruns": "runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json"
+  },
+  "sha256": {
+   "design": "69fd4fc3a3b2ae3df7b78018a9ab3715b8c09e24a273736d056f17beadd5c9c1",
+   "ledger": "bdf9926aedc759ce0935276eb1cccda6ac0e5f653c15c58d212480011df42a31",
+   "arrangement": "2e57c5a7629036e56410fe70926ee5be99c3b3a372e61959337c73f901f24cb7",
+   "reruns": "a0599be8d340a64bc5cff31c3e420eb00d2fdaea84a6809b5e79a3c65d283744"
+  },
+  "tree_unchanged_during_run": false
+ },
+ "what": "P3 gate 4's inside test (geometry3d/aircraft.inside_at) at exactly the required clearance on r2's loft, and every box's clearance refined to tolerance_ft (the gate records a bracket's lower end)",
+ "evidence_class": "geometry: on r2's loft built with the re-run's code",
+ "required_in": 1.0,
+ "tolerance_ft": 1e-09,
+ "boxes": {
+  "engine": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.3359375,
+   "gate_bracket_in": [
+    1.3359375,
+    1.34765625
+   ],
+   "refined_bracket_in": [
+    1.3416197374463081,
+    1.341619748622179
+   ],
+   "reruns_record_in": 1.3359375,
+   "reruns_verdict": "pass"
+  },
+  "payload_bay_forward": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.08984375,
+   "gate_bracket_in": [
+    1.08984375,
+    1.1015625
+   ],
+   "refined_bracket_in": [
+    1.0988816320896149,
+    1.0988816432654858
+   ],
+   "reruns_record_in": 1.08984375,
+   "reruns_verdict": "pass"
+  },
+  "payload_bay_aft": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.01953125,
+   "gate_bracket_in": [
+    1.01953125,
+    1.03125
+   ],
+   "refined_bracket_in": [
+    1.0217102766036987,
+    1.0217102877795696
+   ],
+   "reruns_record_in": 1.01953125,
+   "reruns_verdict": "pass"
+  },
+  "avionics_bay": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 2.53125,
+   "gate_bracket_in": [
+    2.53125,
+    2.54296875
+   ],
+   "refined_bracket_in": [
+    2.5364469923079014,
+    2.5364470034837723
+   ],
+   "reruns_record_in": 2.53125,
+   "reruns_verdict": "pass"
+  },
+  "nose_gear_leg_1": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.55859375,
+   "gate_bracket_in": [
+    1.55859375,
+    1.5703125
+   ],
+   "refined_bracket_in": [
+    1.5674834847450256,
+    1.5674834959208965
+   ],
+   "reruns_record_in": 1.55859375,
+   "reruns_verdict": "pass"
+  },
+  "nose_gear_leg_2": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 9.22265625,
+   "gate_bracket_in": [
+    9.22265625,
+    9.234375
+   ],
+   "refined_bracket_in": [
+    9.224758319556713,
+    9.224758330732584
+   ],
+   "reruns_record_in": 9.22265625,
+   "reruns_verdict": "pass"
+  },
+  "nose_gear_wheel": {
+   "inside": "fuselage",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 5.109375,
+   "gate_bracket_in": [
+    5.109375,
+    5.12109375
+   ],
+   "refined_bracket_in": [
+    5.109688550233841,
+    5.109688561409712
+   ],
+   "reruns_record_in": 5.109375,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_left_leg_1": {
+   "inside": "sponson_left",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.21875,
+   "gate_bracket_in": [
+    1.21875,
+    1.23046875
+   ],
+   "refined_bracket_in": [
+    1.2235198840498924,
+    1.2235198952257633
+   ],
+   "reruns_record_in": 1.21875,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_left_leg_2": {
+   "inside": "sponson_left",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 6.2578125,
+   "gate_bracket_in": [
+    6.2578125,
+    6.26953125
+   ],
+   "refined_bracket_in": [
+    6.261975310742855,
+    6.261975321918726
+   ],
+   "reruns_record_in": 6.2578125,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_left_wheel": {
+   "inside": "sponson_left",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.0078125,
+   "gate_bracket_in": [
+    1.0078125,
+    1.01953125
+   ],
+   "refined_bracket_in": [
+    1.0181622058153152,
+    1.0181622169911861
+   ],
+   "reruns_record_in": 1.0078125,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_right_leg_1": {
+   "inside": "sponson_right",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.21875,
+   "gate_bracket_in": [
+    1.21875,
+    1.23046875
+   ],
+   "refined_bracket_in": [
+    1.2235198840498924,
+    1.2235198952257633
+   ],
+   "reruns_record_in": 1.21875,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_right_leg_2": {
+   "inside": "sponson_right",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 6.2578125,
+   "gate_bracket_in": [
+    6.2578125,
+    6.26953125
+   ],
+   "refined_bracket_in": [
+    6.261975310742855,
+    6.261975321918726
+   ],
+   "reruns_record_in": 6.2578125,
+   "reruns_verdict": "pass"
+  },
+  "main_gear_right_wheel": {
+   "inside": "sponson_right",
+   "required_in": 1.0,
+   "inside_at_required": true,
+   "gate_value_in": 1.0078125,
+   "gate_bracket_in": [
+    1.0078125,
+    1.01953125
+   ],
+   "refined_bracket_in": [
+    1.0181622058153152,
+    1.0181622169911861
+   ],
+   "reruns_record_in": 1.0078125,
+   "reruns_verdict": "pass"
+  }
+ },
+ "same_loft_check": {
+  "largest_difference_in": 0.0,
+  "tolerance": 1e-09,
+  "verdict": "pass",
+  "what": "the gate's value computed here against the re-run record's, every box"
+ },
+ "main_gear_boxes": {
+  "all_inside_at_required": true,
+  "gate_value_in": 1.0078125,
+  "gate_verdicts": [
+   "pass"
+  ],
+  "refined_clearance_in": 1.0181622058153152,
+  "refined_minus_required_in": 0.018162205815315247
+ },
+ "every_box_inside_at_required": true,
+ "tree_at_end": {
+  "commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+  "git_dirty": true,
+  "git_dirty_files": [
+   " M cases/config.py",
+   " M cases/templates/inc_rans_airfoil.cfg",
+   " M cases/templates/inc_sst_lm_airfoil.cfg",
+   " M mcp_server/schemas.py",
+   " M postprocess/metrics.py",
+   " M postprocess/tecplot.py",
+   " M prelim/p8_envelope.py",
+   " M prelim/p9_study.py",
+   " M prelim/r2_checks.py",
+   " M tests/task12_o1/test_high_reynolds_range.py",
+   " M tests/test_numerics_params.py",
+   " M tests/test_schemas.py",
+   " M tests/test_tecplot.py",
+   "?? cases/templates/inc_sst_airfoil.cfg",
+   "?? designs/make_task12_o1_diagnostic.py",
+   "?? designs/task12_o1_diagnostic_batch.json",
+   "?? docs/validation/2026-12-27_task12_o1_su2_root_cause.md",
+   "?? prelim/r2_ellipsoid_closure.py",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p4b_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/requirement_r2.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes_summary.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "?? specs/003-task12-r2-closure/plan.md",
+   "?? specs/003-task12-r2-closure/spec.md",
+   "?? specs/003-task12-r2-closure/tasks.md",
+   "?? specs/004-task12-o1-su2-audit/plan.md",
+   "?? specs/004-task12-o1-su2-audit/review.md",
+   "?? specs/004-task12-o1-su2-audit/spec.md",
+   "?? specs/004-task12-o1-su2-audit/tasks.md",
+   "?? tests/task12_o1/test_o1_audit_fixes.py"
+  ],
+  "excluded": "runs/task12/pd/2026-12-27/r2_closure/clearance"
+ },
+ "runtime_s": 0.20421409606933594
+}

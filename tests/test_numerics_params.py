@@ -48,3 +48,45 @@ def test_bounds_and_family():
     assert validate({**BASE, "cfl_max": 5000.0})[1] and validate({**BASE, "linear_tol": 0.5})[1]
     _, errors, _ = validate({"family": "wedge", "theta1_deg": 10.0, "tag": "x", "cfl_max": 50.0})
     assert any("cfl_max" in e for e in errors)
+
+
+def test_muscl_turb_and_conv_residual_minval(tmp_path):
+    base = _cfg(BASE, tmp_path / "base")
+    assert "MUSCL_TURB= NO" in base
+    assert "CONV_RESIDUAL_MINVAL" not in base
+
+    body = lambda t: [x for x in t.splitlines() if not x.startswith("%")]
+
+    muscl_on = _cfg({**BASE, "muscl_turb": True}, tmp_path / "muscl_yes")
+    assert "MUSCL_TURB= YES" in muscl_on
+    changed = [a for a, b in zip(body(base), body(muscl_on), strict=True) if a != b]
+    assert changed == ["MUSCL_TURB= NO"]
+
+    muscl_off = _cfg({**BASE, "muscl_turb": False}, tmp_path / "muscl_no")
+    assert body(base) == body(muscl_off)
+
+    res = _cfg({**BASE, "conv_residual_minval": -8.0}, tmp_path / "res")
+    assert "CONV_STARTITER= 500\nCONV_RESIDUAL_MINVAL= -8\n" in res
+    assert len(body(res)) == len(body(base)) + 1
+
+
+def test_fully_turbulent_sst_routing_and_su2_keys(tmp_path):
+    from cases.check_keys import unknown_keys
+
+    tpl = (REPO / "cases/su2_v8.2.0_config_template.cfg").read_text()
+
+    sa_none = _cfg({**BASE, "transition": "NONE"}, tmp_path / "sa_none")
+    assert "KIND_TURB_MODEL= SA" in sa_none and "SA_OPTIONS= NONE" in sa_none
+
+    sst_none = _cfg(
+        {**BASE, "transition": "NONE", "turb_model": "SST", "muscl_turb": True, "conv_residual_minval": -9.5},
+        tmp_path / "sst_none",
+    )
+    assert "KIND_TURB_MODEL= SST" in sst_none
+    assert "SST_OPTIONS= V2003m" in sst_none
+    assert "KIND_TRANS_MODEL= NONE" in sst_none
+    assert "LM_OPTIONS" not in sst_none
+    assert "MUSCL_TURB= YES" in sst_none
+    assert "CONV_RESIDUAL_MINVAL= -9.5" in sst_none
+    assert unknown_keys(sst_none, tpl) == []
+

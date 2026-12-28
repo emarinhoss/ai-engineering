@@ -162,6 +162,9 @@ class Airfoil2DParams(_BaseCase):
     linear_tol: float | None = Field(None, ge=1e-8, le=1e-1, allow_inf_nan=False)
     cauchy_elems: int | None = Field(None, ge=50, le=2000)
     cauchy_eps: float | None = Field(None, ge=1e-9, le=1e-3, allow_inf_nan=False)
+    turb_model: Literal["SA", "SST"] | None = None
+    muscl_turb: bool | None = None
+    conv_residual_minval: float | None = Field(default=None, ge=-15.0, le=-2.0, allow_inf_nan=False)
     mesh_level: Literal["coarse", "medium", "fine"] | None = "medium"
     max_iter: int | None = Field(MAX_ITER_DEFAULT["airfoil2d"], ge=100, le=20000)
 
@@ -195,6 +198,10 @@ class Airfoil2DParams(_BaseCase):
             _check_bounds(name, getattr(self, name), bounds, self.family, errs)
         if self.transition is None:
             self.transition = "BCM"
+        if self.turb_model == "SST" and self.transition == "BCM":
+            errs.append("turb_model: SST is incompatible with transition BCM")
+        if self.turb_model == "SA" and self.transition == "LM":
+            errs.append("turb_model: SA is incompatible with transition LM")
         if self.restart_from is not None and self.start_file is not None:
             errs.append("start_file: give either restart_from or start_file, not both")
         if errs:

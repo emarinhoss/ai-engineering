@@ -1,4 +1,20 @@
-# Handoff: Task 12 preliminary design (P0 to P9b, Gate C, and the re-size that found no r2)
+# Handoff: Task 12 preliminary design (P0 to P9b, Gate C, and r2 closure)
+
+## 0c. Pipeline hardening, 450 shp decision study, real-450-shp r2 closure & O-1 audit (2026-12-27)
+
+Executed under the Spec Kit workflow (`.specify/memory/constitution.md`, `specs/001..004-*`); all numbers below are read verbatim from the recorded JSONs and generated reports. No physical uncertainty band in `data/task12/ledger_r2.yaml` and no historical record under `runs/` prior to `2026-12-27` was modified.
+
+- **Spec 001 (`001-pipeline-hardening`, commits `8d4634c`, `f0ebbb2`):** Hardened MCP Pydantic v2 multi-family schemas & queue telemetry; upgraded `surrogate/` (MAP GP + LOO conformal calibration, nonlinear `KernelFeasibility`, multi-fidelity GP); added Bertsimas–Sim budgeted and $L_2$ ellipsoidal info-gap sets (`measurement/info_gap_sets.py`), unified `AircraftState`/`DesignManifest` (`prelim/design_state.py`), and continuous surrogate sizing (`prelim/surrogate_sizing.py`); removed module-global monkey-patching; resolved all `ruff` findings and split CI into 5 parallel jobs (all green on `6834f17`).
+- **Spec 002 (`002-task12-decision-study`, commit `6834f17`, report `docs/validation/2026-12-27_task12_decision_study.md`):**
+  - Q1 (`runs/task12/pd/2026-12-27/decision_study/r1_sets.json`): Committed `r1` (450 shp, `W0 = 3690.0 lb`) fails Gate B under the 62-variable $L_\infty$ box (`R5 = 0.9668`) but passes Gate B and $h_T = 1.05$ on all 7 budgeted ($\Gamma \in \{3, 5, 8, 12\}$, `R5 = 2.2656..1.2012`) and ellipsoidal ($r \in \{1, 2, 3\}$, `R5 = 2.5000..1.2988`) sets.
+  - Q2 (`resize_450.json`): Real 450 shp M250-B17F closes **7/7** `(W/S, A)` cells across all 6 budgeted and ellipsoidal sets, lightest at `(W/S = 13, A = 7)` (`3292.3 lb` through $\Gamma = 8$, `3361.9 lb` at $r = 3$).
+  - Q3 (`surrogate_box.json`): Under the unchanged $L_\infty$ box rule, continuous surrogate search places minimum hypothetical photo-scaled power at **492.41 shp** (`4152.9 lb`) and minimum weight at **4012.7 lb** (`559.19 shp`), confirming no hidden low-weight valley exists under the box rule.
+- **Spec 003 (`003-task12-r2-closure`, report `docs/validation/2026-12-27_task12_r2_closure.md`, records `runs/task12/pd/2026-12-27/r2_closure/`):**
+  - Closed real-450-shp `r2` (`W/S = 13, A = 7`, M250-B17F as-is) under the $L_2$ ellipsoid ($r = 3$, $3\sigma$ RSS) ruling (`prelim/r2_ellipsoid_closure.py`, `prelim/r2_checks.py`): PD-26 3D loft measurement converged in **3 passes** to **`W0 = 3382.5 lb`**, `We = 1942.6 lb`, `fuel = 939.8 lb`, `L_sized = 8.6594 h`, `span = 42.68 ft`, `V_C = 110 kt EAS` (**307.5 lb lighter** and **4.98 ft shorter span** than `r1`).
+  - Verification: `ellipsoid_r_3` `R5 = 1.0449` (within `h_tol = 0.01` of `1.05`), `cliff = 1.3867`, `R7 = 1.7383` (`budgeted_gamma_8`: `R5 = 1.1914`, `R7 = 1.7871`); NR-13 step-doubling `+0.0285%` / `+0.0282%` (< 0.5%); P3 gates G1–G6 & G9 pass; Gate 4 refined main-gear clearance `1.0182 in`; P4 overturn `62.90 deg` (pass) and static margin `0.0985 / 0.1015 MAC` (`0.0908 / 0.0938` with `(3.10)` sensitivity); P5 rows 1–3 pass; P7 spar `51.32 lb` (rows 1–4 pass); P8 EP-1..EP-9 8/8 pass; compliance matrix **36 pass, 0 failed, 13 not tested, 1 not run**; P9 acceptance **1 pass, 2 pass, 3 tabulated, 4 pass**.
+- **Spec 004 (`004-task12-o1-su2-audit`, report `docs/validation/2026-12-27_task12_o1_su2_root_cause.md`):**
+  - Audited the 2026-12-02 O-1 **FAIL** (`runs/t12_o1_val/`): early Cauchy stop (`1E-5 / 200 elems`, leaving `cd_drift_pct = 0.86%–5.44%`), first-order `MUSCL_TURB = NO`, plain `SA` stall delay, and dropped-`E` Tecplot `ValueError` hiding `y+` on `airfoil2d-c94675f17f`.
+  - Phase 2A complete: wired opt-in fully turbulent `SST` (`cases/templates/inc_sst_airfoil.cfg`), `muscl_turb`, and `conv_residual_minval` with zero default-hash drift; hardened `postprocess/tecplot.py` and `postprocess/metrics.py`; staged validated 8-case diagnostic batch (`designs/task12_o1_diagnostic_batch.json`, 8/8 schema- and SU2-key-valid) ready for Phase 2B execution on an `SU2_CFD` + `gmsh` workstation/Colab worker.
 
 ## 0b. Task 12 O-1 SU2 validation batch (2026-12-02)
 

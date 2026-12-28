@@ -213,7 +213,9 @@ def _wall_y_plus(case):
     try:
         y = read_tecplot_ascii(path)["data"]["Y_Plus"]
     except (OSError, KeyError, ValueError) as exc:
-        return {"y_plus_mean": None, "y_plus_max": None}, [f"wall y+ not read from {path.name}: {type(exc).__name__}"]
+        detail = f": {exc}" if str(exc) else ""
+        note = f"wall y+ not read from {path.name}: {type(exc).__name__}{detail}"
+        return {"y_plus_mean": None, "y_plus_max": None}, [note]
     return {"y_plus_mean": float(np.mean(y)), "y_plus_max": float(np.max(y))}, []
 
 

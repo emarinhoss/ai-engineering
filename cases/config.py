@@ -145,16 +145,24 @@ def _restart_lines(params):
 # Solver-setting defaults of every recorded airfoil2d case, as the text the templates held. An
 # optional param (experiment S1/S2, docs/specs/task11_fno_exploration.md) replaces one of them; with
 # the param unset the rendered case.cfg is byte-identical to before.
-AIRFOIL_NUMERICS = {"cfl_max": "20.0", "linear_tol": "1E-6", "cauchy_elems": "200", "cauchy_eps": "1E-5"}
+AIRFOIL_NUMERICS = {
+    "cfl_max": "20.0",
+    "linear_tol": "1E-6",
+    "cauchy_elems": "200",
+    "cauchy_eps": "1E-5",
+    "muscl_turb": "NO",
+}
 
 
 def _numerics(params):
-    """Template values for the four optional solver settings: the recorded default text, or the
+    """Template values for the optional solver settings: the recorded default text, or the
     param's own value when it is given."""
     out = dict(AIRFOIL_NUMERICS)
-    for name in out:
+    for name in ("cfl_max", "linear_tol", "cauchy_elems", "cauchy_eps"):
         if params.get(name) is not None:
             out[name] = repr(params[name])
+    if params.get("muscl_turb") is not None:
+        out["muscl_turb"] = "YES" if params["muscl_turb"] else "NO"
     return out
 
 
@@ -166,6 +174,13 @@ def _render_airfoil(params, geometry, roles):
     transition = params.get("transition", "BCM")
     if transition not in AIRFOIL_TEMPLATE:
         raise ValueError(f"unknown transition {transition!r}")
+    turb_model = params.get("turb_model")
+    if turb_model not in (None, "SA", "SST"):
+        raise ValueError(f"unknown turb_model {turb_model!r}")
+    if turb_model == "SST" and transition == "BCM":
+        raise ValueError("turb_model 'SST' is incompatible with transition 'BCM'")
+    if turb_model == "SA" and transition == "LM":
+        raise ValueError("turb_model 'SA' is incompatible with transition 'LM'")
     chord = float(geometry.get("chord_m", 1.0))
     alpha = float(params["alpha_deg"])
     speed = float(params["reynolds"]) * AIR_VISCOSITY / (AIR_DENSITY * chord)
@@ -194,5 +209,14 @@ def _render_airfoil(params, geometry, roles):
         "restart": _restart_lines(params),
         **_numerics(params),
     }
-    text = (TEMPLATES / AIRFOIL_TEMPLATE[transition]).read_text()
-    return Template(text).substitute(values)
+    template_name = "inc_sst_airfoil.cfg" if (transition == "NONE" and turb_model == "SST") else AIRFOIL_TEMPLATE[transition]
+    text = (TEMPLATES / template_name).read_text()
+    rendered = Template(text).substitute(values)
+    res_minval = params.get("conv_residual_minval")
+    if res_minval is not None:
+        rendered = rendered.replace(
+            "CONV_STARTITER= 500\n",
+            f"CONV_STARTITER= 500\nCONV_RESIDUAL_MINVAL= {float(res_minval):g}\n",
+            1,
+        )
+    return rendered

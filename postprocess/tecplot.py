@@ -21,6 +21,30 @@ NODES_PER_ELEMENT = {"FELINESEG": 2, "FETRIANGLE": 3, "FEQUADRILATERAL": 4,
                      "FETETRAHEDRON": 4, "FEBRICK": 8}
 
 
+_EXP_RE = re.compile(r"(?<=[0-9])([+-]\d{3})$")
+
+
+def _parse_float_tokens(tokens, path=None):
+    """Parse float tokens, sanitizing Fortran/C++ 3-digit exponents missing 'E' on fallback."""
+    try:
+        return np.array(tokens, dtype=float)
+    except ValueError:
+        fixed = [_EXP_RE.sub(r"E\1", t) for t in tokens]
+        try:
+            return np.array(fixed, dtype=float)
+        except ValueError as exc:
+            bad = []
+            for orig, cand in zip(tokens, fixed):
+                try:
+                    float(cand)
+                except ValueError:
+                    bad.append(orig)
+                    if len(bad) == 3:
+                        break
+            prefix = f"{Path(path).name}: " if path is not None else ""
+            raise ValueError(f"{prefix}cannot parse float token(s) {bad!r}") from exc
+
+
 def _zone_header(line):
     """NODES, ELEMENTS and ZONETYPE from a ZONE line."""
     try:
@@ -78,7 +102,7 @@ def read_tecplot_ascii(path):
         n_nodes, n_elem, zonetype = _zone_header(lines[pos])
         npe = NODES_PER_ELEMENT[zonetype]
         tokens, pos = _take(lines, pos + 1, n_nodes * nvar)
-        blocks.append(np.array(tokens, dtype=float).reshape(n_nodes, nvar))
+        blocks.append(_parse_float_tokens(tokens, path).reshape(n_nodes, nvar))
         tokens, pos = _take(lines, pos, n_elem * npe)
         connectivity = np.array(tokens, dtype=int).reshape(n_elem, npe) - 1
         if n_elem and (connectivity.min() < 0 or connectivity.max() >= n_nodes):

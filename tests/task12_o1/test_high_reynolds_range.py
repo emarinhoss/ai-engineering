@@ -164,7 +164,22 @@ def test_a_high_reynolds_case_records_the_wall_y_plus(tmp_path):
 def test_a_missing_surface_file_gives_a_note_and_keeps_the_forces(tmp_path):
     m = metrics.compute(case_dir(tmp_path, "high_reynolds"))
     assert m["y_plus_mean"] is None and m["y_plus_max"] is None and len(m["notes"]) == 1 and "y+" in m["notes"][0]
+    assert "FileNotFoundError:" in m["notes"][0]
     assert m["cl"] > 0.5 and m["cd"] == pytest.approx(0.01)
+
+
+def test_a_corrupt_surface_file_includes_the_reason_in_the_note(tmp_path):
+    case = case_dir(tmp_path, "high_reynolds")
+    (case / "surface_flow.dat").write_text(
+        'TITLE = "surface"\nVARIABLES = "x","y","Y_Plus"\n'
+        "ZONE NODES= 2, ELEMENTS= 1, DATAPACKING=POINT, ZONETYPE=FELINESEG\n"
+        "0.0 0.0 bad_tok\n1.0 0.0 0.5\n1 2\n"
+    )
+    m = metrics.compute(case)
+    assert m["y_plus_mean"] is None and m["y_plus_max"] is None
+    assert len(m["notes"]) == 1
+    assert m["notes"][0].startswith("wall y+ not read from surface_flow.dat: ValueError: ")
+    assert "bad_tok" in m["notes"][0]
 
 
 def test_a_first_range_case_records_nothing_new(tmp_path):

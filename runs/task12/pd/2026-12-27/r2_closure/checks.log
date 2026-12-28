@@ -1,0 +1,64 @@
+[2026-12-27T23:11:04+00:00] [Spec 003 checks] verifying converged r2 design: runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json
+[2026-12-27T23:11:04+00:00] [Spec 003 checks] running stage1_compliance, vn_check, stage3_perf ...
+[2026-12-27T23:11:15+00:00] [Spec 003 checks] running P3 gates, P4 route, P5 loads, P7 spar ...
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 1: pass
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 2: pass
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 3: pass (['vertical_tail', 'sponsons'])
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 4: pass
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 5: pass
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 6: pass
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 8: not run
+[2026-12-27T23:11:16+00:00] P3 on r1, gate 9: pass
+[2026-12-27T23:11:16+00:00] r1, P4's route: neutral point independent 13.3733 ft, Stage 1's method 13.5036 ft (-0.0204 MAC); Cma_fus 0.2288 against 0.1052 per rad
+[2026-12-27T23:11:16+00:00] r1, P4's route: static margin full 0.0985, empty 0.1015 (row 1 pass); row 3 fail (0 payload-on and 132 payload-off loadings outside); row 4 fail; rotation 0.879 of the tail limit; trim largest 0.089
+[2026-12-27T23:11:17+00:00]   P5 acceptance: row 1 pass, row 2 pass, row 3 pass, row 5 reported (no verdict; operating limit for P8 under PD-13)
+[2026-12-27T23:11:19+00:00] P7 on r1: spar 51.32 lb (13.6 % of r1's wing), rows 1 pass, 2 pass, 3 pass, 4 pass, 5 reported (no tolerance)
+[2026-12-27T23:11:19+00:00] [Spec 003 checks] running P8 envelope protection on r2 ...
+[2026-12-27T23:11:19+00:00] commit 6834f17b6d54786c904ebfffd10105df312d3942, clean tree; r0 rebuilt
+[2026-12-27T23:11:19+00:00] EP-2: power for level flight at V_C
+[2026-12-27T23:11:59+00:00] EP-2 P6 reading at 0 ft: 104.6 hp against App. L 94.8 hp
+[2026-12-27T23:12:21+00:00] EP-2 P6 reading at 10000 ft: 115.7 hp against App. L 113.7 hp
+[2026-12-27T23:12:38+00:00] EP-2 P6 reading at 20000 ft: 134.9 hp against App. L 138.4 hp
+[2026-12-27T23:12:58+00:00] EP-2 P6 reading at 23000 ft: 142.6 hp against App. L 147.2 hp
+[2026-12-27T23:12:58+00:00] EP-3: overspeed margin
+[2026-12-27T23:12:59+00:00] EP-4: dives
+[2026-12-27T23:13:01+00:00] acceptance: 1 pass, 2 pass, 3 pass, 4 pass, 5 pass, 6 pass, 7 pass, 8 pass
+[2026-12-27T23:13:01+00:00] done (102 s)
+[2026-12-27T23:13:01+00:00] [Spec 003 robustness] evaluating horizons across box, budgeted(5, 8), ellipsoid(2, 3) (workers=4) ...
+[2026-12-27T23:13:33+00:00]   computed 4 OAT sensitivity vectors in 31.7s (workers=4)
+[2026-12-27T23:16:06+00:00]   completed 20 horizon bisections in 153.4s
+[2026-12-27T23:16:06+00:00]   box               : R5=0.8008  cliff=1.0449  R7=1.1621  gateB=False  h_T=False
+[2026-12-27T23:16:06+00:00]   budgeted_gamma_5  : R5=1.5625  cliff=2.0605  R7=1.9238  gateB=True  h_T=True
+[2026-12-27T23:16:06+00:00]   budgeted_gamma_8  : R5=1.1914  cliff=1.6797  R7=1.7871  gateB=True  h_T=True
+[2026-12-27T23:16:06+00:00]   ellipsoid_r_2     : R5=1.4551  cliff=1.9141  R7=1.9531  gateB=True  h_T=True
+[2026-12-27T23:16:06+00:00]   ellipsoid_r_3     : R5=1.0449  cliff=1.3867  R7=1.7383  gateB=True  h_T=False
+[2026-12-27T23:16:52+00:00] [Spec 003 robustness] running NR-13 step-doubling check ...
+[2026-12-27T23:17:35+00:00]   step doubling (cruise_and_loiter): 3382.45 -> 3383.42 lb (+0.0285 %, within=True)
+[2026-12-27T23:17:35+00:00]   step doubling (cruise_loiter_and_climb): 3382.45 -> 3383.41 lb (+0.0282 %, within=True)
+[2026-12-27T23:17:35+00:00] [Spec 003 r2_checks] running clearance ...
+[2026-12-27T23:17:35+00:00] main-gear boxes: all inside at 1.0 in: True; gate value 1.00781 in (pass); refined clearance 1.018162 in; same loft as the re-run: pass
+[2026-12-27T23:17:35+00:00] [Spec 003 r2_checks] running stability ...
+[2026-12-27T23:17:36+00:00] wing at r2's recorded position: neutral point independent 13.5240 ft, Stage 1's method 13.6155 ft (-0.0143 MAC); Cma_fus 0.1921 against 0.1052 per rad
+[2026-12-27T23:17:36+00:00] wing at r2's recorded position: static margin full 0.1130, empty 0.1193 (row 1 pass); row 3 fail (0 payload-on and 132 payload-off loadings outside); row 4 fail; rotation 0.874 of the tail limit; trim largest 0.081
+[2026-12-27T23:17:36+00:00] wing at r2's recorded position, fuselage_only: static margin full 0.11299, empty 0.11929 (R13 pass); over the payload-on loadings 0.08728 to 0.13338, 0 outside the envelope; payload-off ballast 432 lb
+[2026-12-27T23:17:36+00:00] wing at r2's recorded position, with_sponsons_3_7: static margin full 0.10666, empty 0.11296 (R13 pass); over the payload-on loadings 0.08095 to 0.12706, 0 outside the envelope; payload-off ballast 444 lb
+[2026-12-27T23:17:36+00:00] wing at r2's recorded position, with_sponsons_3_7_and_3_10: static margin full 0.09903, empty 0.10533 (R13 pass); over the payload-on loadings 0.07332 to 0.11943, 0 outside the envelope; payload-off ballast 458 lb
+[2026-12-27T23:17:36+00:00] wing placed by P4's rule with the (3.7) term: neutral point independent 13.4133 ft, Stage 1's method 13.5036 ft (-0.0141 MAC); Cma_fus 0.1909 against 0.1052 per rad
+[2026-12-27T23:17:36+00:00] wing placed by P4's rule with the (3.7) term: static margin full 0.1047, empty 0.1078 (row 1 pass); row 3 fail (0 payload-on and 132 payload-off loadings outside); row 4 fail; rotation 0.879 of the tail limit; trim largest 0.089
+[2026-12-27T23:17:36+00:00] wing placed by P4's rule with the (3.7) term, fuselage_only: static margin full 0.10473, empty 0.10778 (R13 pass); over the payload-on loadings 0.07583 to 0.12181, 0 outside the envelope; payload-off ballast 453 lb
+[2026-12-27T23:17:36+00:00] wing placed by P4's rule with the (3.7) term, with_sponsons_3_7: static margin full 0.09848, empty 0.10152 (R13 pass); over the payload-on loadings 0.06957 to 0.11556, 0 outside the envelope; payload-off ballast 464 lb
+[2026-12-27T23:17:36+00:00] wing placed by P4's rule with the (3.7) term, with_sponsons_3_7_and_3_10: static margin full 0.09076, empty 0.09381 (R13 pass); over the payload-on loadings 0.06186 to 0.10784, 0 outside the envelope; payload-off ballast 478 lb
+[2026-12-27T23:17:36+00:00] same as the re-run on P4's route: largest difference 0 (pass)
+[2026-12-27T23:17:36+00:00] [Spec 003 r2_checks] running built ...
+[2026-12-27T23:17:47+00:00] GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added: W0 +11.81 lb, hours -0.056 h
+[2026-12-27T23:17:51+00:00] GC-9 (PD-34): the sponsons' (3.7) term in the bodies' moment slope: W0 +0.00 lb, hours +0.000 h
+[2026-12-27T23:17:54+00:00] loft wetted areas and tank volume, measured again: W0 +0.00 lb, hours +0.011 h
+[2026-12-27T23:17:58+00:00] aft-fuselage extension and its skin, measured again: W0 +0.17 lb, hours -0.001 h
+[2026-12-27T23:18:20+00:00] r2 as built: W0 3382.5 lb, hours 8.659; CD0 band ends: hours 9.181 and 8.178; worst endurance point at h = 1: 3.709 h, with cd0_factor 1: 4.106 h
+[2026-12-27T23:18:20+00:00] [Spec 003 r2_checks] running gatea ...
+[2026-12-27T23:18:20+00:00] gate A values on r2 written; read errors: A1, A7
+[2026-12-27T23:18:20+00:00] [Spec 003 r2_checks] running compliance ...
+[2026-12-27T23:18:20+00:00] 50 rows: 13 not tested, 36 pass, 1 not run on r2
+[2026-12-27T23:18:20+00:00] failed: none. not run: R3 rubber-engine sizing first, then a production turboprop and a fixed-engine re-size
+[2026-12-27T23:18:20+00:00] [Spec 003 r2_checks] running summary ...
+[2026-12-27T23:18:20+00:00] acceptance: 1 pass; 2 pass; 3 tabulated; 4 pass

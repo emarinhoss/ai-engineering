@@ -197,3 +197,40 @@ def test_drone_case_id_hash_stability():
     model, errors, _ = validate(BASE["drone"])
     assert errors == []
     assert case_id(to_params(model)) == "drone-de2517659e"
+
+
+def test_airfoil2d_turb_model_and_numerics_options():
+    base_id = case_id(to_params(validate(BASE["airfoil2d"])[0]))
+
+    # Valid combinations and optional fields
+    for extra in (
+        {"turb_model": "SA"},
+        {"turb_model": "SA", "transition": "NONE"},
+        {"turb_model": "SST", "transition": "NONE"},
+        {"turb_model": "SST", "transition": "LM"},
+        {"muscl_turb": True},
+        {"muscl_turb": False},
+        {"conv_residual_minval": -15.0},
+        {"conv_residual_minval": -2.0},
+        {"conv_residual_minval": -8},
+    ):
+        model, errors, _ = validate({**BASE["airfoil2d"], **extra})
+        assert errors == [] and model is not None, (extra, errors)
+
+    # Unset fields are omitted by to_params(), preserving existing case_id
+    assert case_id(to_params(validate(BASE["airfoil2d"])[0])) == base_id
+
+    # Incompatible (turb_model, transition) pairs and out-of-bounds/invalid values
+    for bad in (
+        {"turb_model": "SST", "transition": "BCM"},
+        {"turb_model": "SST"},  # defaults transition to BCM
+        {"turb_model": "SA", "transition": "LM"},
+        {"turb_model": "kOmega"},
+        {"muscl_turb": "YES"},
+        {"conv_residual_minval": -15.1},
+        {"conv_residual_minval": -1.9},
+        {"mach": 4.0},
+    ):
+        model, errors, _ = validate({**BASE["airfoil2d"], **bad})
+        assert model is None and errors, bad
+

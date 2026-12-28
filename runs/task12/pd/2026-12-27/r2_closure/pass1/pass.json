@@ -1,0 +1,193 @@
+{
+  "inputs": {
+    "timestamp_utc": "2026-12-27T22:57:13+00:00",
+    "git_commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+    "ledger": "data/task12/ledger_r2.yaml",
+    "ledger_sha256": "8eed250ec407e5d306dbf004f54acad618cdab97b13e5da7e7921607e8b34538",
+    "ruling_set": "ellipsoid_r_3",
+    "ruling_geometry": "ellipsoid",
+    "ruling_radius_scale": 3.0,
+    "h_T": 1.05,
+    "seed": 20261227
+  },
+  "pass": 1,
+  "sizing": {
+    "record": "runs/task12/pd/2026-12-27/r2_closure/pass1/r2/design_pusher.json",
+    "design": {
+      "P_hp": 450.0,
+      "W_S": 13.0,
+      "A": 7.0,
+      "L_sized_h": 8.625,
+      "W0_lb": 3364.0852893615006,
+      "fuel_lb": 934.8498925215937,
+      "We_lb": 1929.23367620792,
+      "span_ft": 42.560903895775326,
+      "V_C_eas_kt": 110.0,
+      "power_margin": 0.38549320549143307,
+      "worst_r5_fuel_lb": 933.162403303276,
+      "worst_to_ft": 1150.1974441014381,
+      "worst_ld_ft": 1629.4620573949303,
+      "raw_engine": "RR_M250_B17F"
+    },
+    "converged": true,
+    "iterations": [
+      {
+        "L_sized_h": 8.625,
+        "W0_lb": 3364.0852893615006
+      }
+    ]
+  },
+  "values": {
+    "loft_wetted_factor_wing": 0.9993585991666608,
+    "loft_wetted_factor_fuselage": 0.9908464910866471,
+    "loft_wetted_factor_horizontal_tail": 0.9553678150884055,
+    "loft_wetted_factor_vertical_tail": 0.8712151845529758,
+    "loft_wetted_factor_sponsons": 0.8109718537648061,
+    "tank_volume_factor": 0.9326592778647904,
+    "sponson_length_factor": 1.98671875,
+    "main_gear_half_track_factor": 1.002931754970645,
+    "fuselage_extension_ft": 2.091167195775938,
+    "fuselage_added_skin_ft2": 13.56935945210381,
+    "fuselage_cm_alpha_factor": 2.308514845419335
+  },
+  "detail": {
+    "clearance_in": 1.0078125,
+    "track": {
+      "overturn_max_deg_before": 62.96215756096456,
+      "factor": 1.002931754970645,
+      "half_track_ft_before": 4.907031041657827
+    }
+  },
+  "p4_route": {
+    "x_le_ft": 9.938867501449636,
+    "x_main_ft": 14.87886958612062,
+    "extension_needed_ft": 2.091167195775938,
+    "tail_rearmost_ft": {
+      "horizontal_tail": 29.532984600617834,
+      "vertical_tail": 28.60646249758636
+    },
+    "multhopp_over_16_22": 2.308514845419335,
+    "sponsons_moment": {
+      "one": {
+        "ahead_of_wing_ft3": 29.13766845399698,
+        "behind_wing_ft3": 0.0,
+        "total_ft3": 29.13766845399698
+      },
+      "both_ft3": 58.27533690799396,
+      "local_chord_ft": 7.322792068956003,
+      "centre_x_ft": 9.925869582796894,
+      "nose_ahead_of_leading_edge_ft": 5.516331255679105
+    }
+  },
+  "comparison": {
+    "loft_wetted_factor_wing": {
+      "used": 1.001518145533153,
+      "measured": 0.9993585991666608,
+      "difference": -0.002156272830526218,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": true
+    },
+    "loft_wetted_factor_fuselage": {
+      "used": 0.9943599309426151,
+      "measured": 0.9908464910866471,
+      "difference": -0.003533368297169215,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": true
+    },
+    "loft_wetted_factor_horizontal_tail": {
+      "used": 0.9520758670236074,
+      "measured": 0.9553678150884055,
+      "difference": 0.0034576530913335013,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": true
+    },
+    "loft_wetted_factor_vertical_tail": {
+      "used": 0.8850854188658961,
+      "measured": 0.8712151845529758,
+      "difference": -0.01567106859662537,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": false
+    },
+    "loft_wetted_factor_sponsons": {
+      "used": 0.8099669882724738,
+      "measured": 0.8109718537648061,
+      "difference": 0.0012406252438454946,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": true
+    },
+    "tank_volume_factor": {
+      "used": 0.9326593915409223,
+      "measured": 0.9326592778647904,
+      "difference": -1.2188386555589403e-07,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": true
+    },
+    "fuselage_cm_alpha_factor": {
+      "used": 2.315744613125324,
+      "measured": 2.308514845419335,
+      "difference": -0.003122005624027535,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": true
+    },
+    "fuselage_extension_ft": {
+      "used": 2.1615323832014006,
+      "measured": 2.091167195775938,
+      "difference": -0.0703651874254625,
+      "kind": "length",
+      "tolerance": 0.02,
+      "within": false
+    },
+    "fuselage_added_skin_ft2": {
+      "used": 14.2381849468606,
+      "measured": 13.56935945210381,
+      "difference": -0.04697406988692465,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": false
+    },
+    "sponson_length_factor": {
+      "used": 1.87734375,
+      "measured": 1.98671875,
+      "difference": 0.05826050769870994,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": false,
+      "sized_with": 1.88673046875,
+      "sized_with_at_least_measured": false
+    },
+    "main_gear_half_track_factor": {
+      "used": 0.9997794527709019,
+      "measured": 1.002931754970645,
+      "difference": 0.003152997584623618,
+      "kind": "ratio",
+      "tolerance": 0.005,
+      "within": true,
+      "sized_with": 1.0047783500347562,
+      "sized_with_at_least_measured": true
+    }
+  },
+  "inputs_unchanged": false,
+  "padded": {
+    "names": [
+      "sponson_length_factor",
+      "main_gear_half_track_factor"
+    ],
+    "factor": 1.005,
+    "every_padded_value_at_least_measured": false
+  },
+  "converged": false,
+  "changed_entries": [
+    "loft_wetted_factor_vertical_tail",
+    "fuselage_extension_ft",
+    "fuselage_added_skin_ft2",
+    "sponson_length_factor"
+  ],
+  "runtime_s": 264.532949924469
+}

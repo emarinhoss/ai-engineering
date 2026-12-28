@@ -1,0 +1,776 @@
+{
+ "inputs": {
+  "commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+  "git_dirty": true,
+  "git_dirty_files": [
+   " M cases/config.py",
+   " M cases/templates/inc_rans_airfoil.cfg",
+   " M cases/templates/inc_sst_lm_airfoil.cfg",
+   " M mcp_server/schemas.py",
+   " M postprocess/metrics.py",
+   " M postprocess/tecplot.py",
+   " M prelim/p8_envelope.py",
+   " M prelim/p9_study.py",
+   " M prelim/r2_checks.py",
+   " M tests/task12_o1/test_high_reynolds_range.py",
+   " M tests/test_numerics_params.py",
+   " M tests/test_schemas.py",
+   " M tests/test_tecplot.py",
+   "?? cases/templates/inc_sst_airfoil.cfg",
+   "?? designs/make_task12_o1_diagnostic.py",
+   "?? designs/task12_o1_diagnostic_batch.json",
+   "?? docs/validation/2026-12-27_task12_o1_su2_root_cause.md",
+   "?? prelim/r2_ellipsoid_closure.py",
+   "?? runs/task12/pd/2026-12-27/r2_closure/built/built.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/clearance/clearance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/gatea/gateA.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p4b_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/requirement_r2.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes_summary.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/stability/stability.json",
+   "?? specs/003-task12-r2-closure/plan.md",
+   "?? specs/003-task12-r2-closure/spec.md",
+   "?? specs/003-task12-r2-closure/tasks.md",
+   "?? specs/004-task12-o1-su2-audit/plan.md",
+   "?? specs/004-task12-o1-su2-audit/review.md",
+   "?? specs/004-task12-o1-su2-audit/spec.md",
+   "?? specs/004-task12-o1-su2-audit/tasks.md",
+   "?? tests/task12_o1/test_o1_audit_fixes.py"
+  ],
+  "excluded": "runs/task12/pd/2026-12-27/r2_closure/summary",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pyyaml": "6.0.5",
+  "review": "Built on Fable 5.2 under the owner's Gate C rulings of 2026-11-30 (PD-31 to PD-36)",
+  "command": "python -m prelim.r2_checks summary --out runs/task12/pd/2026-12-27/r2_closure/summary",
+  "seed": null,
+  "seed_note": "no random numbers are drawn",
+  "files": {
+   "pass0": "runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "reruns": "runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "robustness": "runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "info_gap": "runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "built": "runs/task12/pd/2026-12-27/r2_closure/built/built.json",
+   "p8": "runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "compliance": "runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "vn": "runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "stage3": "runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "gatea": "runs/task12/pd/2026-12-27/r2_closure/gatea/gateA.json",
+   "clearance": "runs/task12/pd/2026-12-27/r2_closure/clearance/clearance.json",
+   "stability": "runs/task12/pd/2026-12-27/r2_closure/stability/stability.json",
+   "matrix": "runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.json",
+   "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json"
+  },
+  "sha256": {
+   "pass0": "b7f58af0af4b57d849ebe353ab899f73e9d7e67b8177fc46f6d107e7b2f39871",
+   "reruns": "a0599be8d340a64bc5cff31c3e420eb00d2fdaea84a6809b5e79a3c65d283744",
+   "robustness": "728f54cad373c8aa729fdd906f11f414855126b331c11a89336bcf08e7d89e21",
+   "info_gap": "cae72be7b405047cd643549b4bec213d31d32d888aa3d1b5b86d8c63e7227669",
+   "built": "8415d11262258572aa85aace7e6f3337e661d6cbcd6da1addc8eaad069aaebef",
+   "p8": "2359a13c9c13529017491c199309d320c2aa8785461c60b20c5b6a9cb4f1bccf",
+   "compliance": "24627c8f91c38f788f5ff68a336f0551f3b67cebd28cf39d94b8c20158036c76",
+   "vn": "1e32e1ebe1563bf65b660faaf6be1d3b4c13bc4d3eceb79e9509f0a27a654ac5",
+   "stage3": "070b51841e7ec14754f9cc4959048311ed4a2d9b88d1a74ffe7f02b8f7d75135",
+   "gatea": "ab63b865aa72444bcd3785c57198bea32b8bb09307b7ec7ef96e8fa41f3c75e2",
+   "clearance": "42155906bc8666ff4342775397c7c95a424703182450abc806b0fffd499b548c",
+   "stability": "54c73f1bbe71818964da492ef7ca917f116308bdd327362ff7fc5ef5da1ef1c4",
+   "matrix": "f59cea467a9745c294837671380229ee66f074fc81963a5015bec8b1dd5787fe",
+   "design": "69fd4fc3a3b2ae3df7b78018a9ab3715b8c09e24a273736d056f17beadd5c9c1"
+  },
+  "records": {
+   "pass0": "runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "reruns": "runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "robustness": "runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "info_gap": "runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "built": "runs/task12/pd/2026-12-27/r2_closure/built/built.json",
+   "p8": "runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "compliance": "runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "vn": "runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "stage3": "runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "gatea": "runs/task12/pd/2026-12-27/r2_closure/gatea/gateA.json",
+   "clearance": "runs/task12/pd/2026-12-27/r2_closure/clearance/clearance.json",
+   "stability": "runs/task12/pd/2026-12-27/r2_closure/stability/stability.json",
+   "matrix": "runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.json",
+   "passes": [
+    "runs/task12/pd/2026-12-27/r2_closure/pass1/pass.json",
+    "runs/task12/pd/2026-12-27/r2_closure/pass2/pass.json",
+    "runs/task12/pd/2026-12-27/r2_closure/pass3/pass.json"
+   ],
+   "r1": {
+    "design": "runs/task12/pd/2026-11-29/p9b/pass3/r1/design_pusher.json",
+    "cell": "runs/task12/pd/2026-11-29/p9b/pass3/r1/robust_candidate.json",
+    "robustness": "runs/task12/pd/2026-11-29/p9b/robustness/robustness.json",
+    "reruns": "runs/task12/pd/2026-11-29/p9b/reruns/reruns.json",
+    "stability": "runs/task12/pd/2026-11-30/gatec/a4_a6_stability/stability.json",
+    "clearance": "runs/task12/pd/2026-11-30/gatec/a1_clearance/clearance.json",
+    "compliance": "runs/task12/pd/2026-11-29/p9b/checks/compliance.json",
+    "cd0": "runs/task12/pd/2026-11-29/p9b/cd0/cd0.json",
+    "p8": "runs/task12/pd/2026-11-29/p9b/p8_r1/p8.json"
+   }
+  },
+  "tree_unchanged_during_run": false
+ },
+ "table": [
+  {
+   "field": "W0_lb",
+   "label": "take-off weight W0",
+   "unit": "lb",
+   "r1": 3689.9754631954193,
+   "r1_with_r2_entries": 3701.9622074379135,
+   "entries_change": 11.986744242494296,
+   "r2": 3382.4529622096006,
+   "resize_change": -319.5092452283129,
+   "r2_minus_r1": -307.5225009858186,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "We_lb",
+   "label": "empty weight",
+   "unit": "lb",
+   "r1": 2095.768568618594,
+   "r1_with_r2_entries": 2107.7573305365854,
+   "entries_change": 11.988761917991269,
+   "r2": 1942.6223792000894,
+   "resize_change": -165.134951336496,
+   "r2_minus_r1": -153.14618941850472,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "fuel_needed_at_record_loiter_lb",
+   "label": "mission fuel at the record's sized loiter",
+   "unit": "lb",
+   "r1": 1094.2058883408345,
+   "r1_with_r2_entries": 1096.7935676966138,
+   "entries_change": 2.5876793557793007,
+   "r2": 939.8297501505493,
+   "resize_change": -156.96381754606443,
+   "r2_minus_r1": -154.37613819028513,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "hours_on_station",
+   "label": "hours on station on the record's fuel",
+   "unit": "h",
+   "r1": 10.812508943444783,
+   "r1_with_r2_entries": 10.766864948505681,
+   "entries_change": -0.04564399493910187,
+   "r2": 8.659369838685087,
+   "resize_change": -2.1074951098205936,
+   "r2_minus_r1": -2.1531391047596955,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "takeoff_ft",
+   "label": "take-off over 50 ft",
+   "unit": "ft",
+   "r1": 751.2966010671876,
+   "r1_with_r2_entries": 754.4621402187141,
+   "entries_change": 3.165539151526559,
+   "r2": 720.8184849664416,
+   "resize_change": -33.64365525227254,
+   "r2_minus_r1": -30.47811610074598,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "landing_ft",
+   "label": "landing over 50 ft",
+   "unit": "ft",
+   "r1": 1359.6497670864728,
+   "r1_with_r2_entries": 1360.6946953207669,
+   "entries_change": 1.0449282342940478,
+   "r2": 1359.5903340649909,
+   "resize_change": -1.1043612557759843,
+   "r2_minus_r1": -0.05943302148193652,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "V_stall_clean_kt",
+   "label": "clean stall speed, sea level",
+   "unit": "kt",
+   "r1": 54.85606379660256,
+   "r1_with_r2_entries": 54.94509046847041,
+   "entries_change": 0.08902667186784896,
+   "r2": 54.856064613469584,
+   "resize_change": -0.08902585500082694,
+   "r2_minus_r1": 8.168670220243257e-07,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "service_ceiling_ft",
+   "label": "service ceiling",
+   "unit": "ft",
+   "r1": 30183.683464601927,
+   "r1_with_r2_entries": 30115.34331350049,
+   "entries_change": -68.3401511014381,
+   "r2": 30613.772958367917,
+   "resize_change": 498.4296448674286,
+   "r2_minus_r1": 430.0894937659905,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "power_margin",
+   "label": "power margin",
+   "unit": "-",
+   "r1": 0.36489098131168474,
+   "r1_with_r2_entries": 0.3621445728725482,
+   "entries_change": -0.0027464084391365384,
+   "r2": 0.38228464260590156,
+   "resize_change": 0.02014006973335336,
+   "r2_minus_r1": 0.017393661294216822,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "gear_length_in",
+   "label": "main gear length",
+   "unit": "in",
+   "r1": 70.66568633474174,
+   "r1_with_r2_entries": 70.70819712487364,
+   "entries_change": 0.04251079013189951,
+   "r2": 70.39946384173805,
+   "resize_change": -0.3087332831355809,
+   "r2_minus_r1": -0.2662224930036814,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "n_limit",
+   "label": "limit load factor used",
+   "unit": "-",
+   "r1": 3.8,
+   "r1_with_r2_entries": 3.8,
+   "entries_change": 0.0,
+   "r2": 3.8,
+   "resize_change": 0.0,
+   "r2_minus_r1": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "CD0.mission_altitude",
+   "label": "CD0 at 20,000 ft",
+   "unit": "-",
+   "r1": 0.019921309853134235,
+   "r1_with_r2_entries": 0.019910749489414584,
+   "entries_change": -1.0560363719651356e-05,
+   "r2": 0.02024389677974614,
+   "resize_change": 0.0003331472903315563,
+   "r2_minus_r1": 0.00032258692661190497,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again"
+   ]
+  },
+  {
+   "field": "CD0.sea_level",
+   "label": "CD0 at sea level",
+   "unit": "-",
+   "r1": 0.018548905980031814,
+   "r1_with_r2_entries": 0.018541194089865622,
+   "entries_change": -7.711890166191282e-06,
+   "r2": 0.01887335178036456,
+   "resize_change": 0.00033215769049893887,
+   "r2_minus_r1": 0.0003244458003327476,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "loft wetted areas and tank volume, measured again"
+   ]
+  },
+  {
+   "field": "CL_max.clean",
+   "label": "wing C_L,max clean",
+   "unit": "-",
+   "r1": 1.275993,
+   "r1_with_r2_entries": 1.275993,
+   "entries_change": 0.0,
+   "r2": 1.275993,
+   "resize_change": 0.0,
+   "r2_minus_r1": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "CL_max.takeoff",
+   "label": "wing C_L,max take-off",
+   "unit": "-",
+   "r1": 1.743993,
+   "r1_with_r2_entries": 1.743993,
+   "entries_change": 0.0,
+   "r2": 1.743993,
+   "resize_change": 0.0,
+   "r2_minus_r1": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "CL_max.landing",
+   "label": "wing C_L,max landing",
+   "unit": "-",
+   "r1": 2.055993,
+   "r1_with_r2_entries": 2.055993,
+   "entries_change": 0.0,
+   "r2": 2.055993,
+   "resize_change": 0.0,
+   "r2_minus_r1": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "layout.x_le",
+   "label": "wing leading edge (Stage 1's layout)",
+   "unit": "ft",
+   "r1": 10.26118794694601,
+   "r1_with_r2_entries": 10.339635236825153,
+   "entries_change": 0.07844728987914351,
+   "r2": 10.067463720886675,
+   "resize_change": -0.2721715159384779,
+   "r2_minus_r1": -0.19372422605933437,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "GC-9 (PD-34): the sponsons' (3.7) term in the bodies' moment slope",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "layout.x_main",
+   "label": "main wheels (Stage 1's layout)",
+   "unit": "ft",
+   "r1": 15.210079388690772,
+   "r1_with_r2_entries": 15.243694681825323,
+   "entries_change": 0.03361529313455058,
+   "r2": 14.928330672329352,
+   "resize_change": -0.3153640094959709,
+   "r2_minus_r1": -0.2817487163614203,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "GC-9 (PD-34): the sponsons' (3.7) term in the bodies' moment slope",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "layout.sm_full",
+   "label": "static margin, full fuel (Stage 1's layout)",
+   "unit": "MAC",
+   "r1": 0.10926622090695201,
+   "r1_with_r2_entries": 0.10815732967774062,
+   "entries_change": -0.0011088912292113867,
+   "r2": 0.1056291878645056,
+   "resize_change": -0.0025281418132350186,
+   "r2_minus_r1": -0.0036370330424464054,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "GC-9 (PD-34): the sponsons' (3.7) term in the bodies' moment slope",
+    "loft wetted areas and tank volume, measured again"
+   ]
+  },
+  {
+   "field": "layout.sm_empty",
+   "label": "static margin, empty fuel (Stage 1's layout)",
+   "unit": "MAC",
+   "r1": 0.09073377909304782,
+   "r1_with_r2_entries": 0.09184267032225978,
+   "entries_change": 0.0011088912292119557,
+   "r2": 0.09437081213549423,
+   "resize_change": 0.0025281418132344496,
+   "r2_minus_r1": 0.0036370330424464054,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "GC-9 (PD-34): the sponsons' (3.7) term in the bodies' moment slope",
+    "loft wetted areas and tank volume, measured again"
+   ]
+  },
+  {
+   "field": "layout.prop_clearance_in",
+   "label": "propeller clearance at rotation",
+   "unit": "in",
+   "r1": 16.606011396480014,
+   "r1_with_r2_entries": 16.658083103742243,
+   "entries_change": 0.05207170726222898,
+   "r2": 16.496229549995768,
+   "resize_change": -0.16185355374647514,
+   "r2_minus_r1": -0.10978184648424616,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "GC-9 (PD-34): the sponsons' (3.7) term in the bodies' moment slope",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "rotation_tail_cl",
+   "label": "tail lift coefficient at rotation",
+   "unit": "-",
+   "r1": -0.9315694231841782,
+   "r1_with_r2_entries": -0.9266934604957009,
+   "entries_change": 0.004875962688477342,
+   "r2": -0.9077170165649818,
+   "resize_change": 0.018976443930719067,
+   "r2_minus_r1": 0.02385240661919641,
+   "caused_by": [
+    "GC-9 (PD-34): the sponsons' (3.7) term in the bodies' moment slope",
+    "loft wetted areas and tank volume, measured again",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.wing",
+   "label": "weight: wing",
+   "unit": "lb",
+   "r1": 455.8720655566779,
+   "r1_with_r2_entries": 456.59709811385653,
+   "entries_change": 0.725032557178622,
+   "r2": 377.27025975669295,
+   "resize_change": -79.32683835716358,
+   "r2_minus_r1": -78.60180579998496,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.horizontal_tail",
+   "label": "weight: horizontal tail",
+   "unit": "lb",
+   "r1": 106.3376704075915,
+   "r1_with_r2_entries": 106.4094007928739,
+   "entries_change": 0.07173038528239317,
+   "r2": 97.27882574045383,
+   "resize_change": -9.13057505242007,
+   "r2_minus_r1": -9.058844667137677,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.vertical_tail",
+   "label": "weight: vertical tail",
+   "unit": "lb",
+   "r1": 33.10093098447918,
+   "r1_with_r2_entries": 33.11974562024579,
+   "entries_change": 0.01881463576660991,
+   "r2": 27.442076681871992,
+   "resize_change": -5.677668938373795,
+   "r2_minus_r1": -5.658854302607185,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.fuselage",
+   "label": "weight: fuselage",
+   "unit": "lb",
+   "r1": 253.28693443892965,
+   "r1_with_r2_entries": 253.78591358105777,
+   "entries_change": 0.4989791421281211,
+   "r2": 240.07732975033042,
+   "resize_change": -13.708583830727349,
+   "r2_minus_r1": -13.209604688599228,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.main_gear",
+   "label": "weight: main gear",
+   "unit": "lb",
+   "r1": 237.8436415930932,
+   "r1_with_r2_entries": 238.4954507141376,
+   "entries_change": 0.6518091210444084,
+   "r2": 222.12480805706352,
+   "resize_change": -16.370642657074086,
+   "r2_minus_r1": -15.718833536029678,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.nose_gear",
+   "label": "weight: nose gear",
+   "unit": "lb",
+   "r1": 103.34575336919049,
+   "r1_with_r2_entries": 103.5882621745117,
+   "entries_change": 0.2425088053212079,
+   "r2": 98.06575518883815,
+   "resize_change": -5.5225069856735445,
+   "r2_minus_r1": -5.279998180352337,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.installed_engine",
+   "label": "weight: installed engine",
+   "unit": "lb",
+   "r1": 296.79999999999995,
+   "r1_with_r2_entries": 296.79999999999995,
+   "entries_change": 0.0,
+   "r2": 296.79999999999995,
+   "resize_change": 0.0,
+   "r2_minus_r1": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "components_lb.sponsons",
+   "label": "weight: sponsons",
+   "unit": "lb",
+   "r1": 155.57919033100384,
+   "r1_with_r2_entries": 165.00063404262224,
+   "entries_change": 9.421443711618394,
+   "r2": 154.9258412330941,
+   "resize_change": -10.074792809528134,
+   "r2_minus_r1": -0.6533490979097394,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.fuel_system",
+   "label": "weight: fuel system",
+   "unit": "lb",
+   "r1": 92.56151721955372,
+   "r1_with_r2_entries": 92.56151721955372,
+   "entries_change": 0.0,
+   "r2": 82.88544163023607,
+   "resize_change": -9.676075589317648,
+   "r2_minus_r1": -9.676075589317648,
+   "caused_by": []
+  },
+  {
+   "field": "components_lb.flight_controls",
+   "label": "weight: flight controls",
+   "unit": "lb",
+   "r1": 78.64275862145979,
+   "r1_with_r2_entries": 78.98921543686875,
+   "entries_change": 0.34645681540895623,
+   "r2": 68.47614990022981,
+   "resize_change": -10.513065536638933,
+   "r2_minus_r1": -10.166608721229977,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.hydraulics",
+   "label": "weight: hydraulics",
+   "unit": "lb",
+   "r1": 3.6899754631954194,
+   "r1_with_r2_entries": 3.7019622074379135,
+   "entries_change": 0.01198674424249413,
+   "r2": 3.3824529622096007,
+   "resize_change": -0.3195092452283128,
+   "r2_minus_r1": -0.3075225009858187,
+   "caused_by": [
+    "GC-1 (PD-31): sponson length and track, measured again and sized with the tolerance added",
+    "aft-fuselage extension and its skin, measured again"
+   ]
+  },
+  {
+   "field": "components_lb.avionics",
+   "label": "weight: avionics",
+   "unit": "lb",
+   "r1": 96.54637556475544,
+   "r1_with_r2_entries": 96.54637556475544,
+   "entries_change": 0.0,
+   "r2": 96.54637556475544,
+   "resize_change": 0.0,
+   "r2_minus_r1": 0.0,
+   "caused_by": []
+  },
+  {
+   "field": "components_lb.electrical",
+   "label": "weight: electrical",
+   "unit": "lb",
+   "r1": 182.16175506866415,
+   "r1_with_r2_entries": 182.16175506866415,
+   "entries_change": 0.0,
+   "r2": 177.3470627343135,
+   "resize_change": -4.814692334350639,
+   "r2_minus_r1": -4.814692334350639,
+   "caused_by": []
+  }
+ ],
+ "acceptance": [
+  {
+   "row": 1,
+   "what": "R5 guarantee horizon and R7 horizon each at least 1 on r2 (spec 7.4)",
+   "value": {
+    "R5_guarantee": 1.044921875,
+    "R7": 1.73828125
+   },
+   "threshold": 1.0,
+   "verdict": "pass"
+  },
+  {
+   "row": 2,
+   "what": "no compliance row fails",
+   "value": {
+    "failed": [],
+    "rows": 30,
+    "not_tested": 11
+   },
+   "verdict": "pass"
+  },
+  {
+   "row": 3,
+   "what": "r2 minus r1 field by field with the ruling or measurement that caused each change",
+   "value": {
+    "fields": 35
+   },
+   "verdict": "tabulated"
+  },
+  {
+   "row": 4,
+   "what": "step doubling changes W0 by less than 0.5 %",
+   "value": {
+    "cruise_and_loiter": 0.00028474410271770513,
+    "cruise_loiter_and_climb": 0.000281867963812002
+   },
+   "threshold": 0.005,
+   "verdict": "pass"
+  }
+ ],
+ "stopped": false,
+ "tree_at_end": {
+  "commit": "6834f17b6d54786c904ebfffd10105df312d3942",
+  "git_dirty": true,
+  "git_dirty_files": [
+   " M cases/config.py",
+   " M cases/templates/inc_rans_airfoil.cfg",
+   " M cases/templates/inc_sst_lm_airfoil.cfg",
+   " M mcp_server/schemas.py",
+   " M postprocess/metrics.py",
+   " M postprocess/tecplot.py",
+   " M prelim/p8_envelope.py",
+   " M prelim/p9_study.py",
+   " M prelim/r2_checks.py",
+   " M tests/task12_o1/test_high_reynolds_range.py",
+   " M tests/test_numerics_params.py",
+   " M tests/test_schemas.py",
+   " M tests/test_tecplot.py",
+   "?? cases/templates/inc_sst_airfoil.cfg",
+   "?? designs/make_task12_o1_diagnostic.py",
+   "?? designs/task12_o1_diagnostic_batch.json",
+   "?? docs/validation/2026-12-27_task12_o1_su2_root_cause.md",
+   "?? prelim/r2_ellipsoid_closure.py",
+   "?? runs/task12/pd/2026-12-27/r2_closure/built/built.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/compliance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/perf.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/checks/vn.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/clearance/clearance.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/compliance_matrix/compliance_matrix.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/gatea/gateA.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p4b_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/p8.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/p8_r2/requirement_r2.md",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass0/inputs.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass1/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass2/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/ledger_input.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/pass.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/m250_table.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/pass3/r2/robust_candidate.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes.log",
+   "?? runs/task12/pd/2026-12-27/r2_closure/passes_summary.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/p5_r1.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/info_gap.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/robustness/robustness.json",
+   "?? runs/task12/pd/2026-12-27/r2_closure/stability/stability.json",
+   "?? specs/003-task12-r2-closure/plan.md",
+   "?? specs/003-task12-r2-closure/spec.md",
+   "?? specs/003-task12-r2-closure/tasks.md",
+   "?? specs/004-task12-o1-su2-audit/plan.md",
+   "?? specs/004-task12-o1-su2-audit/review.md",
+   "?? specs/004-task12-o1-su2-audit/spec.md",
+   "?? specs/004-task12-o1-su2-audit/tasks.md",
+   "?? tests/task12_o1/test_o1_audit_fixes.py"
+  ],
+  "excluded": "runs/task12/pd/2026-12-27/r2_closure/summary"
+ },
+ "runtime_s": 0.06676697731018066
+}
