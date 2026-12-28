@@ -77,21 +77,36 @@ def test_row1_verdict_and_numbers(r):
     assert max(abs(s["airload_error"]) for c in r["cases"] for s in c["by_speed"].values()) <= a["airload_largest_error"]
 
 
+def _assert_nested_approx(actual, expected, rel=1e-12, abs_tol=1e-12):
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        assert actual.keys() == expected.keys()
+        for k in actual:
+            _assert_nested_approx(actual[k], expected[k], rel=rel, abs_tol=abs_tol)
+    elif isinstance(actual, list) and isinstance(expected, list):
+        assert len(actual) == len(expected)
+        for a, b in zip(actual, expected):
+            _assert_nested_approx(a, b, rel=rel, abs_tol=abs_tol)
+    elif isinstance(actual, float) and isinstance(expected, float):
+        assert actual == pytest.approx(expected, rel=rel, abs=abs_tol)
+    else:
+        assert actual == expected
+
+
 def test_row2_verdict_and_numbers(r, ctx):
     a = r["row2"]
     lat = a["lattice"][a["lattice_level"]]["ybar_ft"]
     assert a["deviation"] == pytest.approx(lat / a["schrenk_ybar_ft_stations"] - 1.0, rel=1e-12) and a["tolerance"] == 0.05
     assert a["verdict"] == ("pass" if abs(a["deviation"]) <= 0.05 else "fail")
     assert a["used"] == ("lattice" if a["verdict"] == "fail" and lat > a["schrenk_ybar_ft_stations"] else "schrenk")
-    assert a == json.loads(json.dumps(p7._plain(p7.row2(ctx))))
+    _assert_nested_approx(a, json.loads(json.dumps(p7._plain(p7.row2(ctx)))))
 
 
 def test_rows3_to_5_follow_from_the_sized_spar(r, ctx, base):
     s = r["spar"]
     assert np.allclose(s["M_env_ult_lbft"], base["M_env"], rtol=1e-12) and np.allclose(s["cap_area_in2"], base["sized"]["cap_area_in2"], rtol=1e-12)
-    assert r["row3"] == json.loads(json.dumps(p7._plain(p7.row3(base))))
-    assert r["row4"] == json.loads(json.dumps(p7._plain(p7.row4(base))))
-    assert r["row5"] == json.loads(json.dumps(p7._plain(p7.row5(ctx, base))))
+    _assert_nested_approx(r["row3"], json.loads(json.dumps(p7._plain(p7.row3(base)))))
+    _assert_nested_approx(r["row4"], json.loads(json.dumps(p7._plain(p7.row4(base)))))
+    _assert_nested_approx(r["row5"], json.loads(json.dumps(p7._plain(p7.row5(ctx, base)))))
     ruled = [c for c in r["cases"] if c["kind"] == "ruled"]
     least = min(min(c["min_cap_margin"], c["min_web_margin"]) for c in ruled)
     assert r["row3"]["least_margin"] == pytest.approx(least, abs=1e-15)

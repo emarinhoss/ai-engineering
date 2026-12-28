@@ -92,6 +92,9 @@ def run_passes(out_dir: Path, max_passes: int = MAX_PASSES, workers: int = 4, lo
     pass0_dst = out_dir / "pass0" / "inputs.json"
     pass0_dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(PASS0_SRC, pass0_dst)
+    pass0_log = PASS0_SRC.with_suffix(".log")
+    if pass0_log.exists():
+        shutil.copyfile(pass0_log, pass0_dst.with_suffix(".log"))
 
     rs.use_engine_as_is(True)
     rs.use_photo_scaled_chosen(False)
@@ -264,7 +267,7 @@ def _run_gate_b_checks(out_dir: Path, design_path: Path, log=print) -> dict[str,
     }
 
 
-def _run_reruns_and_p8(out_dir: Path, design_path: Path, log=print) -> tuple[Path, Path]:
+def _run_reruns_and_p8(out_dir: Path, design_path: Path, allow_dirty: bool = False, log=print) -> tuple[Path, Path]:
     """Run P3/P4/P5/P7 re-runs and P8 envelope protection on the converged r2 design."""
     rdir = out_dir / "reruns"
     rdir.mkdir(parents=True, exist_ok=True)
@@ -295,22 +298,30 @@ def _run_reruns_and_p8(out_dir: Path, design_path: Path, log=print) -> tuple[Pat
     _write_json(rdir / "reruns.json", p9.plain(res))
     _write_json(rdir / "p5_r1.json", p9.plain(res["p5"]))
 
+    p8_path = _run_p8_only(out_dir, design_path, allow_dirty=allow_dirty, log=log)
+    return rdir / "reruns.json", p8_path
+
+
+def _run_p8_only(out_dir: Path, design_path: Path, allow_dirty: bool = False, log=print) -> Path:
+    """Run P8 envelope protection on r2 using existing reruns.json, writing p8_r2/p8.log."""
     p8dir = out_dir / "p8_r2"
     p8dir.mkdir(parents=True, exist_ok=True)
     log("[Spec 003 checks] running P8 envelope protection on r2 ...")
+    p8_log = ck.logger(p8dir, "p8")
     st.cmd_p8(
         p8dir,
         design_path,
-        rdir / "reruns.json",
-        log,
+        out_dir / "reruns/reruns.json",
+        p8_log,
         name="r2",
         status=(
             "**P8's code run on r2** (prelim/r2_ellipsoid_closure) under the Spec 003 ellipsoid r=3 "
             "ruling with data/task12/ledger_r2.yaml physical bands unchanged."
         ),
-        allow_dirty=True,
+        allow_dirty=allow_dirty,
+        own_root=out_dir,
     )
-    return rdir / "reruns.json", p8dir / "p8.json"
+    return p8dir / "p8.json"
 
 
 def _run_robustness_and_step_doubling(out_dir: Path, design_path: Path, workers: int = 4, log=print) -> tuple[Path, Path]:
@@ -427,18 +438,20 @@ def _run_robustness_and_step_doubling(out_dir: Path, design_path: Path, workers:
     return rob_path, ig_path
 
 
-def run_checks(out_dir: Path, workers: int = 4, log=print) -> dict[str, Any]:
-    """Run the full preliminary-design, Gate B, robustness, and Gate C r2_checks suite on converged r2."""
-    t0 = time.time()
-    ck.set_root(out_dir, allow_dirty=True)
-    design_path = ck.design()
-    log(f"[Spec 003 checks] verifying converged r2 design: {_rel(design_path)}")
+def _run_r2_checks_and_manifest(
+    out_dir: Path, design_path: Path, allow_dirty: bool = False, t0: float | None = None, log=print
+) -> dict[str, Any]:
+    """Run all six prelim/r2_checks.py commands with per-folder logs, then write manifest.yaml and closure_state.json."""
+    t_start = time.time() if t0 is None else t0
+    ck.set_root(out_dir, allow_dirty=allow_dirty, own_root=out_dir)
 
-    _run_gate_b_checks(out_dir, design_path, log=log)
-    _run_reruns_and_p8(out_dir, design_path, log=log)
-    _run_robustness_and_step_doubling(out_dir, design_path, workers=workers, log=log)
+    pass0_log = PASS0_SRC.with_suffix(".log")
+    pass0_dst_log = out_dir / "pass0" / "inputs.log"
+    if pass0_log.exists() and not pass0_dst_log.exists():
+        pass0_dst_log.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(pass0_log, pass0_dst_log)
 
-    # Execute all six prelim/r2_checks.py commands on real converged r2 records.
+    # Execute all six prelim/r2_checks.py commands on real converged r2 records, each with its own folder log.
     for cmd_name, fn, sub in (
         ("clearance", ck.cmd_clearance, "clearance"),
         ("stability", ck.cmd_stability, "stability"),
@@ -447,8 +460,10 @@ def run_checks(out_dir: Path, workers: int = 4, log=print) -> dict[str, Any]:
         ("compliance", ck.cmd_compliance, "compliance_matrix"),
         ("summary", ck.cmd_summary, "summary"),
     ):
+        sub_dir = out_dir / sub
+        sub_dir.mkdir(parents=True, exist_ok=True)
         log(f"[Spec 003 r2_checks] running {cmd_name} ...")
-        fn(out_dir / sub, log)
+        fn(sub_dir, ck.logger(sub_dir, cmd_name))
 
     # Save unified AircraftState & DesignManifest snapshot.
     state = AircraftState.from_records(design_path, loft_path=out_dir / "reruns/reruns.json")
@@ -473,10 +488,33 @@ def run_checks(out_dir: Path, workers: int = 4, log=print) -> dict[str, Any]:
         "ruling_set": RULING_KEY,
         "r2_state": state.to_dict(),
         "r2_consistency_warnings": state.consistency_warnings(),
-        "runtime_s": time.time() - t0,
+        "runtime_s": time.time() - t_start,
     }
     _write_json(out_dir / "closure_state.json", closure_meta)
     return closure_meta
+
+
+def run_checks(out_dir: Path, workers: int = 4, allow_dirty: bool = False, log=print) -> dict[str, Any]:
+    """Run the full preliminary-design, Gate B, robustness, and Gate C r2_checks suite on converged r2."""
+    t0 = time.time()
+    ck.set_root(out_dir, allow_dirty=allow_dirty, own_root=out_dir)
+    design_path = ck.design()
+    log(f"[Spec 003 checks] verifying converged r2 design: {_rel(design_path)}")
+
+    _run_gate_b_checks(out_dir, design_path, log=log)
+    _run_reruns_and_p8(out_dir, design_path, allow_dirty=allow_dirty, log=log)
+    _run_robustness_and_step_doubling(out_dir, design_path, workers=workers, log=log)
+    return _run_r2_checks_and_manifest(out_dir, design_path, allow_dirty=allow_dirty, t0=t0, log=log)
+
+
+def run_clean_checks(out_dir: Path, allow_dirty: bool = False, log=print) -> dict[str, Any]:
+    """Re-run P8 and the six r2_checks records from a clean committed tree without recomputing passes or robustness."""
+    t0 = time.time()
+    ck.set_root(out_dir, allow_dirty=allow_dirty, own_root=out_dir)
+    design_path = ck.design()
+    log(f"[Spec 003 clean-checks] refreshing provenance-tracked records for {_rel(design_path)}")
+    _run_p8_only(out_dir, design_path, allow_dirty=allow_dirty, log=log)
+    return _run_r2_checks_and_manifest(out_dir, design_path, allow_dirty=allow_dirty, t0=t0, log=log)
 
 
 # ---------------------------------------------------------------- Stage 3: Report generator (reads JSONs only)
@@ -653,11 +691,12 @@ def render_report(out_dir: Path) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Spec 003: Task 12 Real 450 shp r2 Closure")
-    ap.add_argument("cmd", choices=("passes", "checks", "report", "all"))
+    ap.add_argument("cmd", choices=("passes", "checks", "clean-checks", "report", "all"))
     ap.add_argument("--out", default="runs/task12/pd/2026-12-27/r2_closure")
     ap.add_argument("--report", default="docs/validation/2026-12-27_task12_r2_closure.md")
     ap.add_argument("--max-passes", type=int, default=MAX_PASSES)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--allow-dirty", action="store_true", help="Allow running checks on an uncommitted tree")
     args = ap.parse_args(argv)
 
     out_dir = Path(args.out)
@@ -675,7 +714,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd in ("passes", "all"):
         run_passes(out_dir, max_passes=args.max_passes, workers=args.workers, log=log)
     if args.cmd in ("checks", "all"):
-        run_checks(out_dir, workers=args.workers, log=log)
+        run_checks(out_dir, workers=args.workers, allow_dirty=args.allow_dirty, log=log)
+    if args.cmd == "clean-checks":
+        run_clean_checks(out_dir, allow_dirty=args.allow_dirty, log=log)
     if args.cmd in ("report", "all"):
         rep = Path(args.report)
         if not rep.is_absolute():

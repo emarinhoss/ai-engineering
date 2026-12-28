@@ -363,7 +363,7 @@ def cmd_cd0(out, design, log):
 
 
 # ---- P8 on r1 -----------------------------------------------------------------------------------------------------
-def cmd_p8(out, design, reruns_path, log, name="r1", status=None, allow_dirty=False):
+def cmd_p8(out, design, reruns_path, log, name="r1", status=None, allow_dirty=False, own_root=None):
     """prelim/p8_envelope.py on r1: its records are r1's (the design, its ledger, P5's rows on r1 and P4's ballast on
     r1 from the re-run record); P0, P2b and P6 stay. Its own requirement and report text are written by p8_report."""
     from prelim import p8_envelope as p8
@@ -384,7 +384,7 @@ def cmd_p8(out, design, reruns_path, log, name="r1", status=None, allow_dirty=Fa
     p8.RECORDS.update(records)
     try:
         c5 = p5_context(design, rr["p4"]["ballast"]["ballast_every_loading_lb"])
-        p8.run(out, log, c5=c5, allow_dirty=allow_dirty)
+        p8.run(out, log, c5=c5, allow_dirty=allow_dirty, own_root=own_root)
         from prelim import p8_report
         # baseline="r1": the text says r1 where P8's statements say r0 and names this record (Gate C review, E-5)
         # name: the design the text names (r1; r2 after the Gate C re-size, with its own status line)

@@ -690,9 +690,9 @@ def r1_findings(c, res):
 
 
 # ---- the run ----------------------------------------------------------------------------------------------------
-def run(out, log=print, c5=None, allow_dirty=False):
+def run(out, log=print, c5=None, allow_dirty=False, own_root=None):
     t0 = time.time()
-    own = str(out.relative_to(REPO))
+    own = str(Path(own_root).resolve().relative_to(REPO)) if own_root is not None else str(out.relative_to(REPO))
     tree = tree_state(own)
     if tree["git_dirty"] and not allow_dirty:
         raise SystemExit("P8 starts from a clean committed tree; uncommitted: " + "; ".join(tree["git_dirty_files"]))

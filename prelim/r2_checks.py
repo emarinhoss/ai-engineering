@@ -69,15 +69,17 @@ def records_for(root):
 
 RECORDS = records_for(OUT)
 ALLOW_DIRTY = False
+OWN_ROOT = None
 
 
-def set_root(root, allow_dirty=False):
+def set_root(root, allow_dirty=False, own_root=None):
     """Point OUT and RECORDS to a new r2 run directory (non-destructive runs)."""
-    global OUT, ALLOW_DIRTY
+    global OUT, ALLOW_DIRTY, OWN_ROOT
     OUT = Path(root).resolve()
     RECORDS.clear()
     RECORDS.update(records_for(OUT))
     ALLOW_DIRTY = bool(allow_dirty)
+    OWN_ROOT = Path(own_root).resolve() if own_root is not None else None
 
 
 R1 = {"design": r2.R1, "cell": r2.R1.parent / "robust_candidate.json", "robustness": P9B / "robustness/robustness.json",
@@ -116,14 +118,16 @@ def r2_record():
 
 
 def start(out, what, files):
-    if ALLOW_DIRTY:
+    own = str(OWN_ROOT.relative_to(REPO)) if OWN_ROOT is not None else str(out.relative_to(REPO))
+    if ALLOW_DIRTY or OWN_ROOT is not None:
         import platform
 
         import numpy as np
         import scipy
-        own = str(out.relative_to(REPO))
-        out.mkdir(parents=True, exist_ok=True)
         tree = p9.tree_state(own)
+        if tree["git_dirty"] and not ALLOW_DIRTY:
+            raise SystemExit(f"P9 {what} starts from a clean committed tree; uncommitted: " + "; ".join(tree["git_dirty_files"]))
+        out.mkdir(parents=True, exist_ok=True)
         inputs = dict(tree, python=platform.python_version(), numpy=np.__version__,
                       scipy=scipy.__version__, pyyaml=yaml.__version__, review=REVIEW)
     else:

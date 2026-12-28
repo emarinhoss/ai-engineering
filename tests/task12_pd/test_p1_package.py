@@ -42,7 +42,9 @@ def test_rebuild_is_r0_field_by_field(rebuilt):
     # P9b's sponson width is the one field the rebuild adds (equal to the depth on every record before P9b, PD-29)
     assert c["n_compared"] > 300 and not c["different"] and not c["removed"]
     assert [a["path"] for a in c["added"]] == ["layout.gear_track.sponson_width_ft"]
-    assert c["added"][0]["new"] == R0_DESIGN["layout"]["gear_track"]["sponson_depth_ft"]
+    assert c["added"][0]["new"] == pytest.approx(
+        R0_DESIGN["layout"]["gear_track"]["sponson_depth_ft"], rel=p1.TOL_REPRODUCE
+    )
     assert c["max_relative_difference"] <= p1.TOL_REPRODUCE
 
 

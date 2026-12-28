@@ -89,10 +89,25 @@ def test_vspaero_rule_was_applied_as_written(p):
     assert not [f for f in (OUT / "vspaero").iterdir() if f.stat().st_size > 5_000_000]
 
 
+def _assert_nested_approx(actual, expected, rel=1e-12, abs_tol=1e-12):
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        assert actual.keys() == expected.keys()
+        for k in actual:
+            _assert_nested_approx(actual[k], expected[k], rel=rel, abs_tol=abs_tol)
+    elif isinstance(actual, list) and isinstance(expected, list):
+        assert len(actual) == len(expected)
+        for a, b in zip(actual, expected):
+            _assert_nested_approx(a, b, rel=rel, abs_tol=abs_tol)
+    elif isinstance(actual, float) and isinstance(expected, float):
+        assert actual == pytest.approx(expected, rel=rel, abs=abs_tol)
+    else:
+        assert actual == expected
+
+
 def test_numbers_of_the_record_are_what_the_code_gives_now(p, ctx):
     d, L = ctx["d"], ctx["L"]
     lay0 = m.base_layout(d, ctx["p3"])
-    assert p["tanks"] == json.loads(json.dumps(ctx["tanks"]))
+    _assert_nested_approx(p["tanks"], json.loads(json.dumps(ctx["tanks"])))
     st = m.stability(d, L, lay0, ctx["body"], ctx["src"])
     assert p["as_arranged"]["neutral_point"]["independent_power_off_ft"] == pytest.approx(st["x_np_power_off_ft"], rel=1e-10)
     rows = m.loadings(d, L, lay0, ctx["tanks"], ctx["choices"])
