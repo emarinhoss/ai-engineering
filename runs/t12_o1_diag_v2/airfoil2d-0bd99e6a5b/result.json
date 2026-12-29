@@ -1,0 +1,121 @@
+{
+ "case_id": "airfoil2d-0bd99e6a5b",
+ "code": {
+  "dirty": true,
+  "git_commit": "06ee1761369038f1a4390f61b7094d069e4ff452"
+ },
+ "convergence": {
+  "drift_pct": {
+   "cd": 0.5161704312117913,
+   "cl": 0.16268140643389978,
+   "q_peak": null,
+   "recovery_total": null
+  },
+  "drop_orders": 5.015298584,
+  "iterations": 6991,
+  "residual_column": "rms[P]",
+  "rms_rho_log10_end": -8.82690831,
+  "rms_rho_log10_start": -3.811609726,
+  "status": "not_converged"
+ },
+ "files": {
+  "history": "history.csv",
+  "log": "log.txt",
+  "surface": "surface_flow.dat"
+ },
+ "geometry": {
+  "airfoil": "naca4",
+  "alpha_deg": 14.0,
+  "camber_pct": 4.0,
+  "cells": 52224,
+  "chord_m": 1.0,
+  "farfield_chords": 30.0,
+  "first_cell_m": 2.063160511792835e-06,
+  "level": "medium",
+  "mesh_rule": "high_reynolds",
+  "nodes": 52800,
+  "reynolds": 6000000.0,
+  "thickness_pct": 15.0,
+  "trailing_edge_closed": true,
+  "y_plus": 0.5
+ },
+ "job": {
+  "code_commit": "06ee1761369038f1a4390f61b7094d069e4ff452",
+  "config_sha256": "ebba434bd24fb81c3544b0a3a31207c92f8235a2995c5a19261ba24ba74d7d75",
+  "mesh_fingerprint": "d1319e4730f33fc51f0ad200154d8cbb84339a7b7f71fb3d1d8476b476033bcc"
+ },
+ "mesh": {
+  "cells": 52224,
+  "level": "medium",
+  "nodes": 52800,
+  "quality": {
+   "failures": [],
+   "first_cell_height": {
+    "airfoil": 2.0631594470336284e-06
+   },
+   "max_aspect_ratio": 4362.2406866043875,
+   "max_growth": 1.1655214129736942,
+   "min_angle_deg": 67.69079664140239,
+   "n_inverted": 0,
+   "pass": true,
+   "requested_first_cell_m": {
+    "airfoil": 2.063160511792835e-06
+   }
+  }
+ },
+ "metrics": {
+  "alpha_deg": 14.0,
+  "cd": 0.02706417077235714,
+  "cd_drift_pct": 0.5161704312117913,
+  "cl": 1.6794194311528574,
+  "cl_drift_pct": 0.16268140643389978,
+  "cm": 0.05718036791582857,
+  "notes": [],
+  "reynolds": 6000000.0,
+  "transition": "NONE",
+  "y_plus_max": 1.482365,
+  "y_plus_mean": 0.6011870031009615
+ },
+ "params": {
+  "alpha_deg": 14.0,
+  "camber_pct": 4.0,
+  "cauchy_elems": 400,
+  "cauchy_eps": 1e-06,
+  "cfl_adapt_down": 0.7,
+  "cfl_adapt_min": 10.0,
+  "cfl_adapt_up": 1.15,
+  "cfl_max": 100.0,
+  "conv_residual_minval": -10.0,
+  "family": "airfoil2d",
+  "linear_solver_iter": 40,
+  "max_iter": 10000,
+  "mesh_level": "medium",
+  "muscl_turb": true,
+  "reynolds": 6000000.0,
+  "save_volume": false,
+  "tag": "t12_o1_diag_v2_validation_sst_v2",
+  "thickness_pct": 15.0,
+  "transition": "NONE",
+  "turb_model": "SST"
+ },
+ "run": {
+  "exit_code": 0,
+  "finished_at": "2026-12-28T23:33:49+00:00",
+  "iterations": 6991,
+  "runtime": {
+   "nproc": 4,
+   "ram_gb": 15.63
+  },
+  "started_at": "2026-12-28T18:54:00+00:00",
+  "timeout": false,
+  "wall_time_s": 2237.867066507002,
+  "worker_id": "devbox-su2-serial"
+ },
+ "solver": {
+  "command": "/home/antigravity/tools/su2/bin/SU2_CFD case.cfg",
+  "config_sha256": "ebba434bd24fb81c3544b0a3a31207c92f8235a2995c5a19261ba24ba74d7d75",
+  "n_cores": 1,
+  "name": "SU2_CFD",
+  "version": "SU2 v8.2.0 \"Harrier\", The Open-Source CFD Code"
+ }
+}

@@ -159,12 +159,17 @@ class Airfoil2DParams(_BaseCase):
     restart_from: str | None = Field(None, pattern=r"^airfoil2d-[0-9a-f]{10}$")
     start_file: str | None = Field(None, pattern=r"^[a-z0-9_.-]{1,64}\.csv$")
     cfl_max: float | None = Field(None, ge=1.0, le=1000.0, allow_inf_nan=False)
+    cfl_adapt_down: float | None = Field(None, ge=0.1, le=0.95, allow_inf_nan=False)
+    cfl_adapt_up: float | None = Field(None, ge=1.01, le=2.0, allow_inf_nan=False)
+    cfl_adapt_min: float | None = Field(None, ge=0.1, le=50.0, allow_inf_nan=False)
     linear_tol: float | None = Field(None, ge=1e-8, le=1e-1, allow_inf_nan=False)
+    linear_solver_iter: int | None = Field(None, ge=5, le=200)
     cauchy_elems: int | None = Field(None, ge=50, le=2000)
     cauchy_eps: float | None = Field(None, ge=1e-9, le=1e-3, allow_inf_nan=False)
     turb_model: Literal["SA", "SST"] | None = None
     muscl_turb: bool | None = None
     conv_residual_minval: float | None = Field(default=None, ge=-15.0, le=-2.0, allow_inf_nan=False)
+    n_normal: int | None = Field(None, ge=65, le=257)
     mesh_level: Literal["coarse", "medium", "fine"] | None = "medium"
     max_iter: int | None = Field(MAX_ITER_DEFAULT["airfoil2d"], ge=100, le=20000)
 
@@ -202,6 +207,12 @@ class Airfoil2DParams(_BaseCase):
             errs.append("turb_model: SST is incompatible with transition BCM")
         if self.turb_model == "SA" and self.transition == "LM":
             errs.append("turb_model: SA is incompatible with transition LM")
+        if self.n_normal is not None and self.n_normal % 2 == 0:
+            errs.append(f"n_normal: must be an odd integer, got {self.n_normal}")
+        if self.cfl_adapt_min is not None:
+            eff_max = self.cfl_max if self.cfl_max is not None else 20.0
+            if self.cfl_adapt_min > eff_max:
+                errs.append(f"cfl_adapt_min: {self.cfl_adapt_min} exceeds cfl_max {eff_max}")
         if self.restart_from is not None and self.start_file is not None:
             errs.append("start_file: give either restart_from or start_file, not both")
         if errs:

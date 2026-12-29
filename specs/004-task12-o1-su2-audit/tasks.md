@@ -12,3 +12,10 @@
 - [x] T408 [main] Implement `analysis/task12_o1_diagnostic.py` (`run` / `evaluate` / `all`) and execute all 8 cases of `designs/task12_o1_diagnostic_batch.json` into `runs/t12_o1_diag/`.
 - [x] T409 [main] Evaluate recorded `runs/t12_o1_diag/` results against `runs/t12_o1_val/` SA baseline and NACA Report 824 (`runs/t12_o1_diag/summary.json`, `docs/validation/2026-12-27_task12_o1_diagnostic_results.md`).
 - [x] T410 [flash] Add unit & recorded-result consistency tests for `analysis/task12_o1_diagnostic.py` and `runs/t12_o1_diag/`, update `specs/004-task12-o1-su2-audit/review.md` and `handoff.md`, and run `ruff` + `pytest`.
+
+## Phase 2C: Solver Acceleration, Post-Stall Turnover & 0° Mesh-Drag Root Cause
+- [x] T411 [main] Run controlled SU2 v8.2.0 solver ablations (`CFL_ADAPT_PARAM`, `LINEAR_SOLVER_ITER`, `SLOPE_LIMITER_FLOW`, `CFL_REDUCTION_TURB`, `VENKAT_LIMITER_COEFF`) and 0° mesh factorial (`d0` vs `n_surf` vs `n_normal`) to isolate the convergence and 0° drag bottlenecks.
+- [x] T412 [main] Add opt-in `linear_solver_iter`, `n_normal`, `cfl_adapt_down`, `cfl_adapt_up`, `cfl_adapt_min` (`None`-defaulted, zero default-config/mesh drift) to `mcp_server/schemas.py`, `cases/config.py`, `cases/templates/inc_{rans,sst,sst_lm}_airfoil.cfg`, and `geometry/airfoil2d.py`; extend `tests/task12_o1/test_o1_audit_fixes.py` via `flash` subagent.
+- [x] T413 [main] Generate 10-case Phase 2C batch (`designs/make_task12_o1_diagnostic.py --v2`, `designs/task12_o1_diagnostic_v2_batch.json`) adding `18°` and `20°` medium for stall turnover and execute all 10 cases into `runs/t12_o1_diag_v2/`.
+- [x] T414 [main] Add `render_report_v2()` + `--v2` CLI flag to `analysis/task12_o1_diagnostic.py` and evaluate `runs/t12_o1_diag_v2/` (`runs/t12_o1_diag_v2/summary.json`, `docs/validation/2026-12-28_task12_o1_diagnostic_v2_results.md`).
+- [x] T415 [flash] Add Phase 2C recorded-result consistency tests (`tests/task12_o1/test_o1_diagnostic_v2.py`), update `specs/004-task12-o1-su2-audit/review.md` and `handoff.md`, and run `ruff` + affected `pytest` suites.

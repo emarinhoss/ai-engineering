@@ -147,7 +147,11 @@ def _restart_lines(params):
 # the param unset the rendered case.cfg is byte-identical to before.
 AIRFOIL_NUMERICS = {
     "cfl_max": "20.0",
+    "cfl_adapt_down": "0.5",
+    "cfl_adapt_up": "1.05",
+    "cfl_adapt_min": "1.0",
     "linear_tol": "1E-6",
+    "linear_solver_iter": "15",
     "cauchy_elems": "200",
     "cauchy_eps": "1E-5",
     "muscl_turb": "NO",
@@ -158,7 +162,16 @@ def _numerics(params):
     """Template values for the optional solver settings: the recorded default text, or the
     param's own value when it is given."""
     out = dict(AIRFOIL_NUMERICS)
-    for name in ("cfl_max", "linear_tol", "cauchy_elems", "cauchy_eps"):
+    for name in (
+        "cfl_max",
+        "cfl_adapt_down",
+        "cfl_adapt_up",
+        "cfl_adapt_min",
+        "linear_tol",
+        "linear_solver_iter",
+        "cauchy_elems",
+        "cauchy_eps",
+    ):
         if params.get(name) is not None:
             out[name] = repr(params[name])
     if params.get("muscl_turb") is not None:

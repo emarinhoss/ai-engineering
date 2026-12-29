@@ -231,6 +231,11 @@ def build(params):
     high = high_reynolds(reynolds)
     d0 = first_cell(reynolds, level)
     nj = s["n_normal"]
+    if params.get("n_normal") is not None:
+        nj = int(params["n_normal"])
+        if nj < 65 or nj % 2 == 0:
+            raise ValueError(f"n_normal must be an odd integer >= 65, got {nj}")
+        extra["n_normal"] = nj
 
     # ---- wall blocks: one array of columns, lower TE -> LE -> upper TE ----
     wall = _wall(x, y, s)
