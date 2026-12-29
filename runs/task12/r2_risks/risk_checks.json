@@ -1,0 +1,403 @@
+{
+  "generated_at": "2026-12-29T18:11:09+00:00",
+  "inputs": {
+    "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+    "design_sha256": "69fd4fc3a3b2ae3df7b78018a9ab3715b8c09e24a273736d056f17beadd5c9c1",
+    "reruns": "runs/task12/pd/2026-12-27/r2_closure/reruns/reruns.json",
+    "stability": "runs/task12/pd/2026-12-27/r2_closure/stability/stability.json",
+    "loft_json": "runs/task12/pd/2026-12-29/r2_p10/loft/loft.json",
+    "loft_stl": "runs/task12/pd/2026-12-29/r2_p10/loft/loft.stl",
+    "loft_stl_sha256": "966c3691c2791d8303c017ef451300e039a92365c57c15d99c049059896c8f26",
+    "record_path": "runs/task12/r2_risks/risk_checks.json"
+  },
+  "turret_masking": {
+    "method": "Vectorized Moller-Trumbore ray-triangle intersection against r2 loft.stl (sponson_left + sponson_right isolated from fuselage/wing/tails/spinner, turret excluded), cross-checked against closed-form analytical ray-ellipsoid intersection",
+    "grid": {
+      "az_step_deg": 2.0,
+      "dep_step_deg": 1.0,
+      "n_rays": 16380
+    },
+    "turret_box_ft": {
+      "lo": [
+        2.3827274988695812,
+        -0.45,
+        -2.2204546867934885
+      ],
+      "hi": [
+        3.2827274988695816,
+        0.45,
+        -1.3204546867934883
+      ]
+    },
+    "turret_center": {
+      "label": "turret_center",
+      "origin_ft": [
+        2.8327274988695814,
+        0.0,
+        -1.7704546867934883
+      ],
+      "hemisphere_solid_angle_sr": 6.283025809061802,
+      "sponson_occluded_pct": 1.917897211114888,
+      "sponson_unique_occluded_pct": 1.917897211114888,
+      "other_airframe_occluded_pct": 0.004848259883754883,
+      "total_airframe_occluded_pct": 1.9227454709986427,
+      "clear_hemisphere_pct": 98.07725452900135,
+      "analytic_ellipsoid_sponson_occluded_pct": 1.937216454279558,
+      "stl_vs_analytic_agreement_pct": 99.98778998779,
+      "stl_vs_analytic_solid_angle_diff_pct_pts": -0.01931924316466999,
+      "starboard_sponson_bounds_deg": {
+        "az_min_deg": 108.0,
+        "az_max_deg": 158.0,
+        "dep_min_deg": 0.0,
+        "dep_max_deg": 5.0
+      },
+      "sponson_max_depression_deg": 5.0,
+      "clear_nadir_cone_half_angle_deg_sponsons": 85.0,
+      "clear_nadir_cone_half_angle_deg_all": 85.0,
+      "forward_unobstructed_half_azimuth_deg": 108.0
+    },
+    "turret_bottom_lens": {
+      "label": "turret_bottom_lens",
+      "origin_ft": [
+        2.8327274988695814,
+        0.0,
+        -2.2204546867934885
+      ],
+      "hemisphere_solid_angle_sr": 6.283025809061802,
+      "sponson_occluded_pct": 0.36843526097298274,
+      "sponson_unique_occluded_pct": 0.36843526097298274,
+      "other_airframe_occluded_pct": 0.0,
+      "total_airframe_occluded_pct": 0.36843526097298274,
+      "clear_hemisphere_pct": 99.63156473902701,
+      "analytic_ellipsoid_sponson_occluded_pct": 0.36843526097298274,
+      "stl_vs_analytic_agreement_pct": 100.0,
+      "stl_vs_analytic_solid_angle_diff_pct_pts": 0.0,
+      "starboard_sponson_bounds_deg": {
+        "az_min_deg": 124.0,
+        "az_max_deg": 154.0,
+        "dep_min_deg": 0.0,
+        "dep_max_deg": 1.0
+      },
+      "sponson_max_depression_deg": 1.0,
+      "clear_nadir_cone_half_angle_deg_sponsons": 89.0,
+      "clear_nadir_cone_half_angle_deg_all": 89.0,
+      "forward_unobstructed_half_azimuth_deg": 124.0
+    }
+  },
+  "directional_stability": {
+    "method": "Two independent open-source routes: (1) USAF DATCOM (1978, Sec. 5.2.1.1 & 5.3.1.1, Figs. 5.3.1.1-22a/b/c for fuselage reflection and root-HT endplate A_v,eff) / Raymer Ch. 16 empirical build-up; (2) Munk slender-body / Lamb elliptic-section lateral apparent-mass integration on the lofted fuselage and both forward ellipsoid sponsons.",
+    "geometry": {
+      "S_w_ft2": 260.1888337097027,
+      "b_w_ft": 42.676947359996575,
+      "S_v_ft2": 33.00985257961202,
+      "h_v_ft": 7.0366738498681345,
+      "A_v": 1.5,
+      "d_fus_at_vt_ft": 2.36001609749572,
+      "bv_over_2r1": 2.9816211242520545,
+      "A_v_eff_fus_only": 2.175,
+      "A_v_eff_datcom_with_ht": 2.533875,
+      "x_vt_ac_ft": 25.84992436530502,
+      "CLa_v_fus_only_per_rad": 2.667905045941002,
+      "CLa_v_datcom_ht_per_rad": 2.9290360701249627,
+      "sidewash_datcom": 0.9411093079465347,
+      "sidewash_conservative": 0.9,
+      "fuselage_side_area_ft2": 91.42915831212083,
+      "fuselage_volume_ft3": 236.1756734015847,
+      "fuselage_h_025_over_h_075": 1.3939964756323235,
+      "sponson_side_area_each_ft2": 20.41466736898834,
+      "sponson_volume_each_ft3": 20.284418823311572,
+      "sponson_ellipticity_c_over_b": 1.5032679738562091
+    },
+    "nominal_empty_cg": {
+      "label": "nominal_empty_cg",
+      "x_cg_ft": 12.881983669521677,
+      "l_v_ft": 12.967940695783344,
+      "V_v": 0.03855072934688017,
+      "cn_beta_v_conservative_per_rad": 0.09256471681432273,
+      "cn_beta_v_datcom_per_rad": 0.10626674732443286,
+      "cn_beta_fuselage_datcom_per_rad": -0.04115140326485586,
+      "cn_beta_fuselage_munk_per_rad": -0.039305920725594835,
+      "cn_beta_sponsons_munk_elliptic_per_rad": -0.009257975451303432,
+      "cn_beta_sponsons_datcom_per_rad": -0.005579012093053746,
+      "sponson_share_of_body_instability_pct": 18.365581340393874,
+      "total_cn_beta_without_sponsons_nominal_per_rad": 0.065115344059577,
+      "total_cn_beta_nominal_per_rad": 0.05585736860827357,
+      "total_cn_beta_conservative_per_rad": 0.04215533809816343,
+      "target_min_per_rad": 0.0573,
+      "margin_nominal_per_rad": -0.0014426313917264288,
+      "margin_conservative_per_rad": -0.015144661901836567,
+      "sv_growth_to_meet_target_nominal_pct": 1.3575567409832057,
+      "sv_growth_to_meet_target_conservative_pct": 16.3611605188784,
+      "sv_delta_nominal_ft2": 0.44812747888314164,
+      "sv_delta_conservative_ft2": 5.400794967595446,
+      "verdict_nominal": "fail",
+      "verdict_conservative": "fail"
+    },
+    "worst_payload_on_aft_cg": {
+      "label": "worst_payload_on_aft_cg",
+      "x_cg_ft": 12.96633099831824,
+      "l_v_ft": 12.883593366986782,
+      "V_v": 0.038299983980298886,
+      "cn_beta_v_conservative_per_rad": 0.09196264846844904,
+      "cn_beta_v_datcom_per_rad": 0.1055755569120932,
+      "cn_beta_fuselage_datcom_per_rad": -0.04133886484983043,
+      "cn_beta_fuselage_munk_per_rad": -0.039305920725594835,
+      "cn_beta_sponsons_munk_elliptic_per_rad": -0.009257975451303432,
+      "cn_beta_sponsons_datcom_per_rad": -0.0056524561125500215,
+      "sponson_share_of_body_instability_pct": 18.29753675566172,
+      "total_cn_beta_without_sponsons_nominal_per_rad": 0.06423669206226276,
+      "total_cn_beta_nominal_per_rad": 0.05497871661095933,
+      "total_cn_beta_conservative_per_rad": 0.04136580816731517,
+      "target_min_per_rad": 0.0573,
+      "margin_nominal_per_rad": -0.002321283389040668,
+      "margin_conservative_per_rad": -0.015934191832684824,
+      "sv_growth_to_meet_target_nominal_pct": 2.1986939561905126,
+      "sv_growth_to_meet_target_conservative_pct": 17.32680832713468,
+      "sv_delta_nominal_ft2": 0.7257856336153276,
+      "sv_delta_conservative_ft2": 5.719553885539098,
+      "verdict_nominal": "fail",
+      "verdict_conservative": "fail"
+    }
+  },
+  "drive_shaft": {
+    "method": "Euler-Bernoulli pinned-pinned first lateral whirling critical speed (N_cr1 / N_op >= 2.0), torsional shear stress at 2.25x rated torque (K_s=1.5 x ult=1.5), and Timoshenko/Donnell thin-wall torsional buckling (SF >= 1.5) across 4130 steel, 7075-T6 aluminum, and Raymer Table 14.4 CFRP.",
+    "operating_point": {
+      "power_hp": 450.0,
+      "rpm": 2030.0,
+      "rated_torque_inlb": 13971.138354175246,
+      "service_factor": 1.5,
+      "ultimate_factor": 1.5,
+      "hardware_allowance_lb": 9.0,
+      "hardware_note": "2 flexible disc couplings (~2.5 lb each) + 2 bearing/housing blocks (~2.0 lb each)"
+    },
+    "pd21_assumption": {
+      "length_used_ft": 2.1038524893762443,
+      "nominal_lb_per_ft": 5.0,
+      "band_lb_per_ft": [
+        2.0,
+        10.0
+      ],
+      "nominal_mass_lb": 10.519262446881221,
+      "band_mass_lb": [
+        4.2077049787524885,
+        21.038524893762443
+      ],
+      "physical_engine_to_prop_span_ft": 3.7812921546864047,
+      "note": "PD-21 weighed only the fuselage extension length (2.104 ft x 5 lb/ft = 10.52 lb), whereas the physical span from the engine box aft face (26.80 ft) to the propeller plane (30.58 ft) is 3.781 ft. Both spans are sized here."
+    },
+    "cases": {
+      "aft_extension_only": {
+        "label": "aft_extension_only",
+        "length_ft": 2.1038524893762443,
+        "length_in": 25.24622987251493,
+        "materials": {
+          "4130_chromoly_steel": {
+            "material_label": "4130 Normalized Steel (MMPDS / Shigley)",
+            "feasible": true,
+            "lightest": {
+              "d_o_in": 3.0,
+              "wall_in": 0.065,
+              "d_i_in": 2.87,
+              "length_in": 25.24622987251493,
+              "area_in2": 0.5993373384885925,
+              "J_in4": 1.2913397212242521,
+              "torque_rated_inlb": 13971.138354175246,
+              "torque_design_inlb": 31435.061296894302,
+              "tau_design_psi": 36514.47498311175,
+              "sf_shear": 1.1851464390495836,
+              "tau_cr_buckling_psi": 114823.785748447,
+              "sf_buckling": 3.1446100704324507,
+              "n_cr1_rpm": 30894.14204462676,
+              "whirl_ratio": 15.218789184545201,
+              "bare_tube_mass_lb": 4.282075325881995,
+              "bare_tube_lb_per_ft": 2.0353496015072596,
+              "installed_mass_lb": 13.282075325881994,
+              "installed_lb_per_ft": 6.313216060989094
+            }
+          },
+          "7075_t6_aluminum": {
+            "material_label": "7075-T6 Aluminum (MMPDS / Shigley)",
+            "feasible": true,
+            "lightest": {
+              "d_o_in": 2.75,
+              "wall_in": 0.083,
+              "d_i_in": 2.584,
+              "length_in": 25.24622987251493,
+              "area_in2": 0.69542609139129,
+              "J_in4": 1.2378198465284238,
+              "torque_rated_inlb": 13971.138354175246,
+              "torque_design_inlb": 31435.061296894302,
+              "tau_design_psi": 34918.820702748475,
+              "sf_shear": 1.2062549408114644,
+              "tau_cr_buckling_psi": 59656.05055890695,
+              "sf_buckling": 1.7084211138382288,
+              "n_cr1_rpm": 27814.14777956679,
+              "whirl_ratio": 13.701550630328468,
+              "bare_tube_mass_lb": 1.7732455832235174,
+              "bare_tube_lb_per_ft": 0.8428564227662435,
+              "installed_mass_lb": 10.773245583223517,
+              "installed_lb_per_ft": 5.120722882248079
+            }
+          },
+          "cfrp_hybrid_table14_4": {
+            "material_label": "CFRP 50/50 0/+-45 Hybrid (Raymer Table 14.4, verified PD-35)",
+            "feasible": true,
+            "lightest": {
+              "d_o_in": 3.5,
+              "wall_in": 0.065,
+              "d_i_in": 3.37,
+              "length_in": 25.24622987251493,
+              "area_in2": 0.70143909973026,
+              "J_in4": 2.0698503354277853,
+              "torque_rated_inlb": 13971.138354175246,
+              "torque_design_inlb": 31435.061296894302,
+              "tau_design_psi": 26577.45650880385,
+              "sf_shear": 1.2322473367288356,
+              "tau_cr_buckling_psi": 40258.858620961175,
+              "sf_buckling": 1.5147746966541107,
+              "n_cr1_rpm": 50947.44929628347,
+              "whirl_ratio": 25.097265663193827,
+              "bare_tube_mass_lb": 0.991686794188164,
+              "bare_tube_lb_per_ft": 0.47136707501873476,
+              "installed_mass_lb": 9.991686794188164,
+              "installed_lb_per_ft": 4.74923353450057
+            }
+          }
+        }
+      },
+      "full_engine_to_prop_span": {
+        "label": "full_engine_to_prop_span",
+        "length_ft": 3.7812921546864047,
+        "length_in": 45.375505856236856,
+        "materials": {
+          "4130_chromoly_steel": {
+            "material_label": "4130 Normalized Steel (MMPDS / Shigley)",
+            "feasible": true,
+            "lightest": {
+              "d_o_in": 3.0,
+              "wall_in": 0.065,
+              "d_i_in": 2.87,
+              "length_in": 45.375505856236856,
+              "area_in2": 0.5993373384885925,
+              "J_in4": 1.2913397212242521,
+              "torque_rated_inlb": 13971.138354175246,
+              "torque_design_inlb": 31435.061296894302,
+              "tau_design_psi": 36514.47498311175,
+              "sf_shear": 1.1851464390495836,
+              "tau_cr_buckling_psi": 85648.42631960269,
+              "sf_buckling": 2.3456020210948068,
+              "n_cr1_rpm": 9563.706599530198,
+              "whirl_ratio": 4.71118551700995,
+              "bare_tube_mass_lb": 7.696251480223502,
+              "bare_tube_lb_per_ft": 2.03534960150726,
+              "installed_mass_lb": 16.696251480223502,
+              "installed_lb_per_ft": 4.4154883561511475
+            }
+          },
+          "7075_t6_aluminum": {
+            "material_label": "7075-T6 Aluminum (MMPDS / Shigley)",
+            "feasible": true,
+            "lightest": {
+              "d_o_in": 2.5,
+              "wall_in": 0.095,
+              "d_i_in": 2.31,
+              "length_in": 45.375505856236856,
+              "area_in2": 0.717775381528928,
+              "J_in4": 1.0395271684915386,
+              "torque_rated_inlb": 13971.138354175246,
+              "torque_design_inlb": 31435.061296894302,
+              "tau_design_psi": 37799.71107261899,
+              "sf_shear": 1.1143206867131643,
+              "tau_cr_buckling_psi": 68488.1114784654,
+              "sf_buckling": 1.811868650183313,
+              "n_cr1_rpm": 7766.695440148693,
+              "whirl_ratio": 3.825958344900834,
+              "bare_tube_mass_lb": 3.2895115238308796,
+              "bare_tube_lb_per_ft": 0.8699437624130606,
+              "installed_mass_lb": 12.28951152383088,
+              "installed_lb_per_ft": 3.250082517056948
+            }
+          },
+          "cfrp_hybrid_table14_4": {
+            "material_label": "CFRP 50/50 0/+-45 Hybrid (Raymer Table 14.4, verified PD-35)",
+            "feasible": true,
+            "lightest": {
+              "d_o_in": 3.0,
+              "wall_in": 0.083,
+              "d_i_in": 2.834,
+              "length_in": 45.375505856236856,
+              "area_in2": 0.7606141389532783,
+              "J_in4": 1.6193052877468177,
+              "torque_rated_inlb": 13971.138354175246,
+              "torque_design_inlb": 31435.061296894302,
+              "tau_design_psi": 29119.02548712845,
+              "sf_shear": 1.124694231765296,
+              "tau_cr_buckling_psi": 46250.47572868364,
+              "sf_buckling": 1.5883249852962231,
+              "n_cr1_rpm": 13396.157166799001,
+              "whirl_ratio": 6.599092200393597,
+              "bare_tube_mass_lb": 1.932742073719018,
+              "bare_tube_lb_per_ft": 0.511132701376603,
+              "installed_mass_lb": 10.932742073719018,
+              "installed_lb_per_ft": 2.89127145602049
+            }
+          }
+        }
+      }
+    }
+  },
+  "wing_le_reconciliation": {
+    "x_le_stage1_loft_ft": 10.067465260806369,
+    "x_le_p4_route_ft": 9.955478982641507,
+    "delta_x_le_ft": 0.11198627816486173,
+    "delta_x_le_mac": 0.017527715029622505,
+    "decomposition_at_recorded_wing": {
+      "x_np_stage1_ft": 13.484927982755684,
+      "x_np_p4_multhopp_3_7_ft": 13.483541339665425,
+      "delta_x_np_ft": 0.001386643090258488,
+      "delta_x_np_mac": 0.00021703270554331228,
+      "cg_mean_stage1_ft": 12.84601824480296,
+      "cg_mean_p4_boxed_ft": 12.781944426735494,
+      "delta_cg_mean_ft": 0.06407381806746493,
+      "d_xnp_d_xle": 0.9845126365640989,
+      "d_xcg_d_xle": 0.42473713545709274,
+      "placement_amplification": 1.7864304493898184,
+      "reconstructed_delta_x_le_ft": 0.11198627816550907
+    },
+    "comparison": {
+      "recorded_loft_position": {
+        "x_le_ft": 10.067465260806369,
+        "sm_full_empty_3_7": [
+          0.1066610353191941,
+          0.11296213560885437
+        ],
+        "R13_3_7": "pass",
+        "sm_full_empty_3_7_and_3_10": [
+          0.09902937565675467,
+          0.10533047594641494
+        ],
+        "R13_3_7_and_3_10": "pass",
+        "payload_on_outside_envelope": 0,
+        "overturn_max_deg": 62.87341536836324,
+        "ballast_payload_off_lb": 444.0
+      },
+      "p4_route_position": {
+        "x_le_ft": 9.955478982641507,
+        "sm_full_empty_3_7": [
+          0.0984762695777135,
+          0.10152373042239922
+        ],
+        "R13_3_7": "pass",
+        "sm_full_empty_3_7_and_3_10": [
+          0.09076417412640102,
+          0.09381163497108674
+        ],
+        "R13_3_7_and_3_10": "pass",
+        "payload_on_outside_envelope": 0,
+        "overturn_max_deg": 62.89929005038711,
+        "ballast_payload_off_lb": 464.0
+      }
+    },
+    "conclusion": "No aerodynamic contradiction: at the recorded loft station (10.0675 ft), Stage 1 and P4 Multhopp+(3.7) neutral points agree to 0.0014 ft (0.0002 MAC). The 0.112 ft delta arises solely because P4's boxed-component CG build-up sits 0.064 ft forward of Stage 1's fractional CG stations, amplified by ~1.7x when P4 shifts the wing to enforce mean SM = 0.100. Both stations pass R13 (even with (3.10)), CG envelope (0/132), and overturn (< 63 deg); keeping the recorded loft station (10.0675 ft) as CAD baseline provides +0.010 MAC higher stability margin and 20 lb less payload-off ballast (444 lb vs 464 lb)."
+  }
+}
