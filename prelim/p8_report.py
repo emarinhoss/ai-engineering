@@ -46,11 +46,28 @@ def requirement_text(out, baseline=None, command="python -m prelim.p8_envelope -
     r = load(out)
     own = str((Path(out) / "p8.json").resolve().relative_to(p8.REPO))
     where = dict(p8.RECORDS, **r["inputs"]["files"], p8=own)
-    said = (lambda text: text) if baseline is None else (lambda text: text.replace("r0's", f"{baseline}'s"))
+    ws_val, ar_val = 13, 8
+    design_rel = where.get("r0_design")
+    if design_rel and (p8.REPO / design_rel).exists():
+        d_meta = json.loads((p8.REPO / design_rel).read_text(encoding="utf-8"))
+        ws_val = d_meta.get("W_S", ws_val)
+        ar_val = d_meta.get("A", ar_val)
+
+    def said(text):
+        if baseline is None:
+            return text
+        out_t = text.replace("r0's", f"{baseline}'s")
+        if baseline != "r1":
+            out_t = out_t.replace("the r1 value", f"the {baseline} value")
+        return out_t
+
     lines = []
     w = lines.append
-    w("# Envelope protection requirement, W/S 13, A 8 " + ("baseline" if baseline is None else f"design {baseline}")
-      + " (Task 12 preliminary design P8)")
+    w(
+        f"# Envelope protection requirement, W/S {ws_val:g}, A {ar_val:g} "
+        + ("baseline" if baseline is None else f"design {baseline}")
+        + " (Task 12 preliminary design P8)"
+    )
     w("")
     w(PD11_LINE)
     w("")

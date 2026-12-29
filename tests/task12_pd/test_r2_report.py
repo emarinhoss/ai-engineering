@@ -42,8 +42,8 @@ def F():
 
 
 # ---- 1. data/task12/pd_r2_closure_rulings.yaml structure & honesty ---------------------------------------------------
-def test_closure_rulings_contains_pd37_to_pd39_with_owner_ruling_metadata(CR):
-    expected = ["PD-37", "PD-38", "PD-39"]
+def test_closure_rulings_contains_pd37_to_pd40_with_owner_ruling_metadata(CR):
+    expected = ["PD-37", "PD-38", "PD-39", "PD-40"]
     assert [r["decision"] for r in CR["rulings"]] == expected
     for r in CR["rulings"]:
         assert r["item"] and r["ruling"] and r["on_r2"], r
@@ -62,6 +62,11 @@ def test_closure_rulings_paths_exist_on_disk(CR):
         "o1_diag_v2_report",
         "o1_diag_v2_summary",
         "o1_validation_spec",
+        "independent_review",
+        "risk_retirement_report",
+        "risk_checks_record",
+        "gatea_clean_record",
+        "requirement_r2_corrected",
     )
     for key in path_keys:
         assert key in rc and (REPO / rc[key]).exists(), (key, rc.get(key))
@@ -82,9 +87,9 @@ def test_closure_rulings_words_carry_no_number_of_the_aircraft(CR):
 
 
 # ---- 2. docs/specs/00_decisions.md -----------------------------------------------------------------------------------
-def test_decisions_doc_records_pd38_and_pd39():
+def test_decisions_doc_records_pd38_pd39_and_pd40():
     text = (REPO / p10.DECISIONS).read_text(encoding="utf-8")
-    assert "**PD-38" in text and "**PD-39" in text
+    assert "**PD-38" in text and "**PD-39" in text and "**PD-40" in text
 
 
 # ---- 3. Clean-tree r2 loft record ------------------------------------------------------------------------------------
@@ -142,6 +147,7 @@ def test_closure_checklist_c1_to_c14_and_honesty(F):
     assert by["C10"][2] == "yes"
     assert "ellipsoid_r_3" in by["C10"][3] and ell_h in by["C10"][3]
     assert "box" in by["C10"][3] and box_h in by["C10"][3]
+    assert "PD-40" in by["C10"][3]
 
     d2 = json.loads((REPO / rep.O1_DIAG_V2_SUMMARY).read_text(encoding="utf-8"))
     pol = d2["polar_re6m_exit0_diagnostic"]
@@ -166,8 +172,12 @@ def test_closure_checklist_c1_to_c14_and_honesty(F):
     for cid in ("C7", "C13"):
         for token in o1_tokens:
             assert token in by[cid][3], (cid, token)
+    assert "PD-40" in by["C13"][3]
 
-    assert by["C14"][2] == "yes"
+    aud = rep.closure_records_audit(rep.CLOSURE_ROOT)
+    assert len(aud["ellipsoid_closure_partial"]) == 8
+    assert "documented partial metadata on 8 r2_ellipsoid_closure.py files" in by["C14"][2]
+    assert "AC-4" in by["C14"][3] and "PD-40" in by["C14"][3]
 
 
 def test_closure_report_includes_uncertainty_table_figures_rulings_and_consistency_note():
@@ -178,11 +188,34 @@ def test_closure_report_includes_uncertainty_table_figures_rulings_and_consisten
     stem = rep.CLOSURE_FIGURES.split("/")[-1]
     for name in FIGURE_NAMES:
         assert f"figures/{stem}/{name}.png)" in text, name
-    assert "PD-38" in text and "PD-39" in text
+    assert "PD-38" in text and "PD-39" in text and "PD-40" in text
     cs = json.loads((CLOSURE_ROOT / "closure_state.json").read_text(encoding="utf-8"))
     assert "closure_state.json" in text
     for warning in cs["r2_consistency_warnings"]:
         assert warning in text
+
+
+def test_ac2_clean_multiset_gatea_record_and_ac4_labels():
+    ga = json.loads((REPO / rep.CLOSURE_GATEA_CLEAN).read_text(encoding="utf-8"))
+    assert len(ga["items"]) == 12
+    assert [x["id"] for x in ga["items"] if x.get("read_error")] == []
+    a1 = {v["name"]: v["value"] for v in next(x for x in ga["items"] if x["id"] == "A1")["values"]}
+    a7 = {v["name"]: v["value"] for v in next(x for x in ga["items"] if x["id"] == "A7")["values"]}
+    assert a1["R5 guarantee horizon (ellipsoid_r_3)"] == pytest.approx(1.044921875)
+    assert a1["R5 guarantee horizon (box)"] == pytest.approx(0.80078125)
+    assert a7["info-gap variables"] == 62
+    assert a7["info-gap ruling set"] == "ellipsoid_r_3"
+    assert a7["info-gap sets evaluated"] == 5
+
+    req_txt = (REPO / rep.CLOSURE_REQ_R2).read_text(encoding="utf-8")
+    assert req_txt.splitlines()[0] == "# Envelope protection requirement, W/S 13, A 7 design r2 (Task 12 preliminary design P8)"
+    assert "the r1 value" not in req_txt
+
+    for doc in (REPORT, GATEC):
+        txt = doc.read_text(encoding="utf-8")
+        assert "not re-run on r1" not in txt, doc
+        assert "r1 changes neither" not in txt, doc
+        assert "All from clean trees" not in txt, doc
 
 
 # ---- 6. Byte-for-byte reproducibility --------------------------------------------------------------------------------

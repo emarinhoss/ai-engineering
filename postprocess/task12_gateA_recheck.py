@@ -55,13 +55,29 @@ def arith(name, value, formula, units=""):
 def a1():
     rows = load(COMPLIANCE)["rows"]
     n = {k: sum(r["verdict"] == k for r in rows) for k in ("pass", "fail", "not tested")}
-    curve = load(INFO)["worst_case_curve"]
-    h1 = next(i for i, p in enumerate(curve) if p["h"] == 1.0)
-    return [arith("compliance rows", len(rows), "count of rows"),
-            arith("rows pass", n["pass"], "count of verdict pass"), arith("rows fail", n["fail"], "count of verdict fail"),
-            arith("rows not tested", n["not tested"], "count of verdict not tested"),
-            val("R5 guarantee horizon", INFO, ["h_hat", "R5_guarantee", "h_hat"]),
-            val("worst endurance at h = 1", INFO, ["worst_case_curve", h1, "R5", "hours"], "h")]
+    ig = load(INFO)
+    base_vals = [
+        arith("compliance rows", len(rows), "count of rows"),
+        arith("rows pass", n["pass"], "count of verdict pass"),
+        arith("rows fail", n["fail"], "count of verdict fail"),
+        arith("rows not tested", n["not tested"], "count of verdict not tested"),
+        val("R5 guarantee horizon", INFO, ["h_hat", "R5_guarantee", "h_hat"]),
+    ]
+    if "worst_case_curve" in ig:
+        curve = ig["worst_case_curve"]
+        h1 = next(i for i, p in enumerate(curve) if p["h"] == 1.0)
+        base_vals.append(val("worst endurance at h = 1", INFO, ["worst_case_curve", h1, "R5", "hours"], "h"))
+    elif "sets" in ig:
+        ruling_set = ig.get("inputs", {}).get("ruling_set") or next(iter(ig["sets"]))
+        base_vals.extend([
+            val(f"R5 guarantee horizon ({ruling_set})", INFO, ["sets", ruling_set, "R5_guarantee_h_hat"]),
+            val(f"R5 cliff horizon ({ruling_set})", INFO, ["sets", ruling_set, "R5_cliff_h_hat"]),
+            val(f"R7 horizon ({ruling_set})", INFO, ["sets", ruling_set, "R7_h_hat"]),
+            val("R5 nominal hours", INFO, ["nominal", "R5_hours"], "h"),
+        ])
+        if "box" in ig["sets"] and ruling_set != "box":
+            base_vals.append(val("R5 guarantee horizon (box)", INFO, ["sets", "box", "R5_guarantee_h_hat"]))
+    return base_vals
 
 
 def a2():
@@ -111,13 +127,23 @@ def a6():
 
 def a7():
     led = load(LEDGER)
+    ig = load(INFO)
     ents = {**led["requirements"], **led["assumptions"]}
-    return [arith("ledger entries", len(ents), "requirements + assumptions"),
-            arith("entries without a source", sum(not e.get("source") for e in ents.values()), "count"),
-            arith("requirements without a band", sum("band" not in e for e in led["requirements"].values()), "count"),
-            arith("assumptions without a band", sum("band" not in e for e in led["assumptions"].values()), "count"),
-            val("info-gap variables", INFO, ["n_variables"]), val("info-gap active variables", INFO, ["n_act"]),
-            arith("info-gap inert variables", len(load(INFO)["inert_variables"]), "length of inert_variables")]
+    out = [
+        arith("ledger entries", len(ents), "requirements + assumptions"),
+        arith("entries without a source", sum(not e.get("source") for e in ents.values()), "count"),
+        arith("requirements without a band", sum("band" not in e for e in led["requirements"].values()), "count"),
+        arith("assumptions without a band", sum("band" not in e for e in led["assumptions"].values()), "count"),
+        val("info-gap variables", INFO, ["n_variables"]),
+    ]
+    if "n_act" in ig:
+        out.append(val("info-gap active variables", INFO, ["n_act"]))
+        out.append(arith("info-gap inert variables", len(ig["inert_variables"]), "length of inert_variables"))
+    elif "sets" in ig:
+        if "ruling_set" in ig.get("inputs", {}):
+            out.append(val("info-gap ruling set", INFO, ["inputs", "ruling_set"]))
+        out.append(arith("info-gap sets evaluated", len(ig["sets"]), "count of sets"))
+    return out
 
 
 def a8():

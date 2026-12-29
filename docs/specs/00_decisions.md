@@ -930,3 +930,27 @@ data in `data/task12/pd_r2_rulings.yaml`.
   (3) keep absolute stall `C_L,max` anchored to NACA Report 824 and the PD-33 re-centred uncertainty band in
   `data/task12/ledger_r2.yaml`. Data words: `data/task12/pd_r2_closure_rulings.yaml`. Override: pursuing unsteady URANS
   or transitional (`SST+LM`) stall validation requires a new validation batch against the unchanged frozen spec.
+- **PD-40 (2026-12-29, owner rulings closing Gate C actions `AC-1` to `AC-4` on `r2`).** Background: the independent
+  read-only Gate C review at `cc86ee7` (`docs/reviews/2026-12-29_task12_gateC_r2_independent_review.md`) verified 24/24
+  numerical spot-checks and recommended "Pass with actions" (`AC-1` to `AC-4`), while Spec 006
+  (`docs/validation/2026-12-29_task12_r2_risk_retirement.md`, `runs/task12/r2_risks/risk_checks.json`) quantified the
+  open PD-33/PD-34 risks and reconciled the `0.112 ft` wing-LE offset. Ruling (Éder, 2026-12-29):
+  (a) **Robustness horizon (`AC-3`):** accept `R5_guarantee = 1.0449` under `ellipsoid_r_3` as final for Gate C
+  (`>= 1.0` specification pass; `0.0051` below the `h_T = 1.05` sizing target; no re-size).
+  (b) **Wing root leading-edge CAD baseline (`AC-3`):** keep the recorded loft station `x_le = 10.0675 ft` as the CAD
+  baseline (Stage 1 and P4 Multhopp+(3.7) neutral points agree to `+0.0014 ft` / `+0.0002 MAC`; keeping `10.0675 ft`
+  gives `+0.010 MAC` higher static margin and `20 lb` less payload-off ballast, `444 lb` vs `464 lb`).
+  (c) **Directional stability action (`AC-3` / PD-34):** `r2` stays statically weathercock-stable (`C_n_beta > 0`) with
+  both forward sponsons, but drops below the `0.0573 /rad` (`0.001 /deg`) target (`+0.0550 /rad` nominal DATCOM,
+  `+0.0414 /rad` conservative without HT endplate; `+0.0642 /rad` without sponsons); carry a detailed-design action to
+  grow the vertical tail by `+2.2%` to `+17.3%` (`+0.7` to `+5.7 ft^2`) or add a ventral fin and verify with 3D VLM or
+  CFD.
+  (d) **Gate C close-out (`AC-1`, `AC-2`, `AC-4`):** `AC-1` is closed by the clean-tree `cc86ee7` pytest record
+  (`runs/task12/pd/2026-12-29/r2_p10/pytest/`: `1065 passed, 1 xfailed, 0 failed, 0 errors, 3 skipped`, `exit 0`);
+  `AC-2` is closed by multi-set support in `postprocess/task12_gateA_recheck.py` and the clean Gate A record
+  (`runs/task12/r2_risks/gatea/gateA.json`, `0` read errors across `A1`–`A12`); `AC-4` is closed by fixing dynamic
+  `W/S` and `A` labels in `prelim/p8_report.py` (`runs/task12/r2_risks/p8_r2/requirement_r2.md`), replacing stale `r1`
+  strings in `prelim/r2_report.py`, and explicitly documenting the partial C14 metadata on the 8
+  `r2_ellipsoid_closure.py` JSON files (waived as historical `2026-12-27` closure records with verified ancestor
+  commits and matching `manifest.yaml` SHA-256 hashes). Data words: `data/task12/pd_r2_closure_rulings.yaml`. Override:
+  the owner's.
