@@ -902,3 +902,31 @@ data in `data/task12/pd_r2_rulings.yaml`.
   and confirmed by the owner on 2026-11-30. (d) The validation batch runs on **two sharded Colab CPU runtimes**,
   started from the session with the Colab command-line interface; the owner signs in for Drive on each. The polars
   stay non-blocking for the Stage 1 return. Override: the owner's.
+- **PD-38 (2026-12-27, formalized 2026-12-29, owner ruling on r2 closure: real 450 shp M250-B17F at W/S 13, A 7 under
+  the L2 ellipsoid r = 3 uncertainty set).** Background: the Stage 1 return (`docs/validation/2026-12-01_task12_stage1_return.md`)
+  and the Spec 002 decision study (`docs/validation/2026-12-27_task12_decision_study.md`) established that under the
+  62-variable L-infinity box rule no real 450 shp design exists (minimum photo-scaled power 492.41 shp), whereas under
+  Bertsimas-Sim budgeted sets and L2 ellipsoidal sets (`measurement/info_gap_sets.py`) the real 450 shp RR_M250_B17F
+  closes all 7/7 candidate `(W/S, A)` cells. Ruling (Éder, 2026-12-27; formalized for P10/Gate C 2026-12-29): close r2
+  at cell `W/S = 13, A = 7`, real 450 shp `RR_M250_B17F`, `h_T = 1.05`, under the L2 ellipsoid `r = 3` (3-sigma RSS)
+  uncertainty set (`ellipsoid_r_3`), with all PD-31 to PD-35 ledger bands preserved unchanged in
+  `data/task12/ledger_r2.yaml`. The 62-variable L-infinity box horizon and budgeted/ellipsoidal comparison horizons are
+  reported alongside in all r2 records and P10/Gate C documents (`runs/task12/pd/2026-12-27/r2_closure/`,
+  `docs/validation/2026-12-27_task12_r2_closure.md`, `docs/validation/2026-12-29_task12_preliminary_design_r2.md`,
+  `docs/reviews/2026-12-29_task12_gateC_r2.md`). Data words: `data/task12/pd_r2_closure_rulings.yaml`. Override:
+  choosing another uncertainty set or engine requires a re-size with `prelim/r2_ellipsoid_closure.py`.
+- **PD-39 (2026-12-29, owner ruling on O-1 SU2 section polars after Spec 004 Phase 2A-2C).** Background: the
+  2026-12-02 31-case SA validation batch (`runs/t12_o1_val/`, `docs/validation/2026-12-02_task12_o1_su2_polars.md`)
+  failed O-1. Spec 004 Phase 2A-2C (`runs/t12_o1_diag/`, `runs/t12_o1_diag_v2/`,
+  `docs/validation/2026-12-28_task12_o1_diagnostic_v2_results.md`) resolved solver convergence (`8/8` attached/pre-stall
+  kept, `0` timeouts, ~2x speedup with `CFL_ADAPT_PARAM=(0.7, 1.15, 10, 100)` and `LINEAR_SOLVER_ITER=40`), wall `y+`
+  (`10/10` populated), linear aerodynamics (`cl_alpha`, `CL(0)`, `Cm,c/4`), and gated 8-deg mesh convergence (`3/3`
+  pass), while two gates still fail honestly under the frozen `data/task12/o1_su2_polar_validation.yaml`: 0-deg
+  medium-vs-fine drag (`-5.67%` vs `+-5.0%`) and steady 2D RANS `C_L,max` (`1.7475` at 16 deg vs NACA 824 `1.5699` at
+  14.3 deg, `+0.1777` vs `+-0.10`, reflecting the steady-RANS stall-delay floor). Ruling (Éder, 2026-12-29): (1) keep
+  the frozen tolerances in `data/task12/o1_su2_polar_validation.yaml` untouched (no post-hoc tolerance relaxation; the
+  2026-12-02 absolute gate remains FAIL); (2) scope steady 2D SU2 `SST V2003m + MUSCL_TURB = YES` usage in Task 12 to
+  attached linear polars/moments and relative Reynolds-number scaling (`Delta C_L,max(Re)` anchored to NACA Report 824);
+  (3) keep absolute stall `C_L,max` anchored to NACA Report 824 and the PD-33 re-centred uncertainty band in
+  `data/task12/ledger_r2.yaml`. Data words: `data/task12/pd_r2_closure_rulings.yaml`. Override: pursuing unsteady URANS
+  or transitional (`SST+LM`) stall validation requires a new validation batch against the unchanged frozen spec.

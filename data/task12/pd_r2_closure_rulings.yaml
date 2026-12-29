@@ -1,0 +1,60 @@
+# Owner rulings post-Stage-1-return that close r2 and scope O-1 SU2 polars (PD-37 to PD-39).
+# Kept separate from data/task12/pd_gatec_outcome.yaml and data/task12/pd_p10_dispositions.yaml so r1's
+# committed P10 documents and their tests remain byte-for-byte unchanged.
+# Words only: every aircraft and CFD number is read programmatically from its committed record.
+
+r2_closure:
+  date: "2026-12-29"
+  by: "Éder (owner)"
+  ruling_set: "ellipsoid_r_3"
+  closure_report: "docs/validation/2026-12-27_task12_r2_closure.md"
+  decision_study_report: "docs/validation/2026-12-27_task12_decision_study.md"
+  o1_baseline_report: "docs/validation/2026-12-02_task12_o1_su2_polars.md"
+  o1_diag_v2_report: "docs/validation/2026-12-28_task12_o1_diagnostic_v2_results.md"
+  o1_diag_v2_summary: "runs/t12_o1_diag_v2/summary.json"
+  o1_validation_spec: "data/task12/o1_su2_polar_validation.yaml"
+
+rulings:
+  - item: "Stage 1 return"
+    decision: "PD-37"
+    ruling: "Return to the Stage 1 grid with r2's ledger after the box-rule r2 re-size found no design; widen airfoil2d bounds and validate SU2 polars against NACA Report 824 before staging low-Reynolds stall runs."
+    on_r2: "Stage 1 return grid and decision study completed; 31-case SA validation batch ran and failed O-1, prompting the Spec 004 audit and diagnostic runs."
+  - item: "r2 uncertainty set & cell"
+    decision: "PD-38"
+    ruling: "Close real-450-shp r2 (RR_M250_B17F as-is) at cell W/S 13, A 7 under the L2 ellipsoid (r = 3, 3-sigma RSS) uncertainty set with all PD-31 to PD-35 ledger bands unchanged, while reporting the 62-variable L-infinity box horizon alongside for full transparency."
+    on_r2: "PD-26 loft measurement converged in three passes under ellipsoid_r_3 with all PD-31 to PD-35 bands active; box, budgeted, and ellipsoidal horizons are all reported side by side."
+  - item: "O-1 SU2 polars scope"
+    decision: "PD-39"
+    ruling: "Keep the frozen O-1 validation tolerances in data/task12/o1_su2_polar_validation.yaml untouched (no post-hoc relaxation; the 2026-12-02 absolute gate remains FAIL). Scope steady 2D SU2 SST (V2003m, MUSCL_TURB = YES) in Task 12 to attached linear polars/moments and relative Reynolds-number scaling anchored to NACA Report 824, keeping absolute stall C_L,max anchored to NACA Report 824 and ledger_r2.yaml bands."
+    on_r2: "r2 retains NACA Report 824 for section C_L,max and its PD-33 re-centred uncertainty band; steady 2D SU2 SST is cleared as a non-blocking cross-check for attached polars and relative Re-scaling only."
+
+decisions:
+  - id: "PD-37"
+    kind: "owner ruling"
+    what: "Return to the Stage 1 grid after the box-rule r2 re-size found no design; widen airfoil2d bounds and validate SU2 polars before low-Reynolds runs"
+    cost: "r1 remained design of record until the decision study quantified the trade-off between hypothetical photo-scaled power under the box rule and real-450-shp closure under correlated/budgeted sets."
+  - id: "PD-38"
+    kind: "owner ruling"
+    what: "Close real-450-shp r2 (RR_M250_B17F) at W/S 13, A 7 under the L2 ellipsoid (r = 3) uncertainty set, reporting the L-infinity box horizon alongside"
+    cost: "Relies on root-sum-square (3-sigma ellipsoidal) aggregation of the 62 ledger uncertainties rather than simultaneous worst-case corner alignment across all variables; under the unrelaxed box rule the aircraft remains short of h = 1 on R5."
+  - id: "PD-39"
+    kind: "owner ruling"
+    what: "Keep frozen O-1 tolerances untouched (absolute gate FAIL) and scope steady 2D SU2 SST to attached linear polars/moments and relative Re-scaling anchored to NACA Report 824"
+    cost: "Steady 2D RANS over-predicts absolute stall C_L,max beyond the frozen tolerance and retains a small zero-alpha mesh drag offset; absolute low-Reynolds stall still has no CFD or wind-tunnel validation below the NACA Report 824 Reynolds range."
+
+changes_to_dispositions:
+  - id: "item 1, NR-5 (updated by PD-39)"
+    words: "The 31-case O-1 SA validation batch ran and failed (2026-12-02); Spec 004 Phase 2A-2C SST diagnostics resolved solver convergence, wall y+, linear aero, and 8-deg mesh convergence, while absolute steady-RANS C_L,max and 0-deg mesh drag still fail the frozen tolerances. By PD-39 the frozen tolerances stay untouched, steady 2D SU2 SST is scoped to attached polars and relative Re-scaling anchored to NACA Report 824, and absolute stall stays anchored to NACA Report 824 plus its PD-33 uncertainty band."
+  - id: "PD-26, PD-36 (updated by PD-38)"
+    words: "The 2026-11-30 box-rule re-size at W/S 13, A 8 found no design. Following the decision study, PD-38 closes real-450-shp r2 at W/S 13, A 7 under the L2 ellipsoid (r = 3) uncertainty set with all PD-31 to PD-35 bands unchanged and the box horizon reported alongside."
+
+still_open:
+  - "O-1 SU2 low-Reynolds relative Re-scaling sweep under PD-39 (steady 2D SU2 SST cleared for attached polars and relative Re-scaling only; absolute stall stays anchored to NACA Report 824 and PD-33 bands, and the frozen absolute O-1 gate stays FAIL)."
+  - "The turret's masking by the forward sponsons, and directional stability: named open risks, not computed (PD-34)."
+  - "The shaft, its bearings, supports and critical speed, and the tail cone round it: not designed; a named risk (PD-33)."
+  - "The result with CS-23's gust speeds: a named risk; its weight cost is recorded on r0 only (PD-35)."
+  - "The propeller: P6's validation failed, and no maker's map or engine curve is supplied (O-3, carried)."
+  - "P3's gate 8: OpenVSP's wetted areas disagree with the loft's on some parts, unresolved since P3 (PD-14)."
+  - "CD0 has no second route (item 14); the band's width is a ruling (PD-32)."
+  - "The Stage 1 vs P4 wing-root leading-edge placement offset noted in closure_state.json (consistent neutral-point terms, minor geometry delta to reconcile before detailed CAD)."
+  - "The re-check of the closed actions and PD-38/PD-39 closure records by an independent reviewer, which the spec asks for after a pass with actions."
