@@ -1,0 +1,1403 @@
+{
+  "generated_at": "2026-12-30T19:26:26Z",
+  "inputs": {
+    "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+    "design_sha256": "69fd4fc3a3b2ae3df7b78018a9ab3715b8c09e24a273736d056f17beadd5c9c1",
+    "ledger": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+    "ledger_sha256": "bdf9926aedc759ce0935276eb1cccda6ac0e5f653c15c58d212480011df42a31",
+    "arrangement": "data/task12/pd_p3_arrangement.yaml",
+    "arrangement_sha256": "2e57c5a7629036e56410fe70926ee5be99c3b3a372e61959337c73f901f24cb7"
+  },
+  "cs23_gust_r2": {
+    "r2_limits": {
+      "positive_limit": 3.8,
+      "negative_limit": -1.8,
+      "positive_ultimate": 5.699999999999999,
+      "negative_ultimate": -2.7,
+      "V_C_eas_kt": 110.0,
+      "V_D_eas_kt": 165.0,
+      "cs23_vc_min_kt": 118.98319209031165,
+      "loiter_h_r2": 8.65936279296875
+    },
+    "baseline_rebuild_check": {
+      "recorded_W0_lb": 3382.454838226135,
+      "rebuilt_W0_lb": 3382.454838226135,
+      "abs_diff_lb": 0.0,
+      "power_ok": true,
+      "power_margin_hp": 172.0278718440095
+    },
+    "cases": {
+      "ruled": {
+        "points": [
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 2.520450303109316,
+            "n_down": -0.5204503031093162,
+            "K": 0.5825782903434703,
+            "mu": 10.381437664338987,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 15.0,
+            "n_up": 2.150365647683068,
+            "n_down": -0.15036564768306793,
+            "K": 0.5799628185024257,
+            "mu": 10.24474007761503,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 126.49999999999999,
+            "U_de_fps": 25.500000000000004,
+            "n_up": 2.489569455233296,
+            "n_down": -0.48956945523329587,
+            "K": 0.5819120445094076,
+            "mu": 10.346388638293012,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 2.823025865647962,
+            "n_down": -0.8230258656479621,
+            "K": 0.6898767091645671,
+            "mu": 19.231449984405494,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 15.0,
+            "n_up": 2.399939003627899,
+            "n_down": -0.39993900362789914,
+            "K": 0.6853338936076946,
+            "mu": 18.65897306642979,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 115.5,
+            "U_de_fps": 28.499999999999996,
+            "n_up": 2.821893992095979,
+            "n_down": -0.8218939920959789,
+            "K": 0.6895185485811396,
+            "mu": 19.18532371660727,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 2.863173142309644,
+            "n_down": -0.8631731423096438,
+            "K": 0.5155368273210693,
+            "mu": 7.496903362603096,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 15.0,
+            "n_up": 2.4082430620932747,
+            "n_down": -0.40824306209327466,
+            "K": 0.5127034973054168,
+            "mu": 7.3981878830418335,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 126.49999999999999,
+            "U_de_fps": 25.500000000000004,
+            "n_up": 2.824861065720964,
+            "n_down": -0.8248610657209641,
+            "K": 0.5148145417294759,
+            "mu": 7.471592883484907,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 3.3307124901292986,
+            "n_down": -1.3307124901292986,
+            "K": 0.6369300924553102,
+            "mu": 13.88789556104346,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 15.0,
+            "n_up": 2.786525824126434,
+            "n_down": -0.7865258241264339,
+            "K": 0.6315777292790995,
+            "mu": 13.474484213776272,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 115.5,
+            "U_de_fps": 28.499999999999996,
+            "n_up": 3.328928688718146,
+            "n_down": -1.328928688718146,
+            "K": 0.6365073935132193,
+            "mu": 13.85458570711555,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          }
+        ],
+        "largest_up_V_C_V_D": 3.3307124901292986,
+        "largest_up_all": 3.3307124901292986,
+        "lowest_down_V_C_V_D": -1.3307124901292986,
+        "lowest_down_all": -1.3307124901292986,
+        "exceeds_pos_limit": false,
+        "exceeds_neg_limit": false,
+        "exceeds_pos_ultimate": false,
+        "stage1_raised": {
+          "limit_load_factor": 3.8,
+          "loiter_h": 8.65936279296875,
+          "W0_lb": 3382.454838226135,
+          "We_lb": 1942.622868859197,
+          "fuel_lb": 939.8301500768705,
+          "n_limit": 3.8,
+          "Nz_ultimate": 5.699999999999999,
+          "power_ok": true,
+          "bhp_sl": 450.0,
+          "worst_power_required_hp": 277.9721281559905,
+          "power_margin_hp": 172.0278718440095,
+          "V_c_eas_kt": 110.0,
+          "components_lb": {
+            "wing": 377.2703631029925,
+            "horizontal_tail": 97.27883695855587,
+            "vertical_tail": 27.4420793486119,
+            "fuselage": 240.07741150833783,
+            "main_gear": 222.1249050955627,
+            "nose_gear": 98.06578818370505,
+            "installed_engine": 296.79999999999995,
+            "sponsons": 154.92590121001209,
+            "fuel_system": 82.88547880310578,
+            "flight_controls": 68.4761927731239,
+            "hydraulics": 3.3824548382261352,
+            "avionics": 96.54637556475544,
+            "electrical": 177.34708147220795
+          },
+          "gusts": {
+            "sea_level/takeoff_weight": 2.520450303109316,
+            "sea_level/zero_fuel_weight": 2.863172588775984,
+            "mission_altitude/takeoff_weight": 2.823025865647962,
+            "mission_altitude/zero_fuel_weight": 3.3307116346459376
+          }
+        },
+        "W0_change_lb": 0.0,
+        "We_change_lb": 0.0,
+        "fuel_change_lb": 0.0,
+        "wing_change_lb": 0.0,
+        "structure_change_lb": 0.0
+      },
+      "cs23": {
+        "points": [
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 50.0,
+            "n_up": 3.5738949898579975,
+            "n_down": -1.5738949898579975,
+            "K": 0.5917307548883246,
+            "mu": 10.879318741384177,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 25.0,
+            "n_up": 2.947666088360542,
+            "n_down": -0.9476660883605421,
+            "K": 0.5891555870338603,
+            "mu": 10.736065305277103,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 126.49999999999999,
+            "U_de_fps": 42.50000000000001,
+            "n_up": 3.521707076683497,
+            "n_down": -1.521707076683497,
+            "K": 0.5910748433346102,
+            "mu": 10.8425888068358,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 50.0,
+            "n_up": 4.068717695469674,
+            "n_down": -2.068717695469674,
+            "K": 0.6967658237871123,
+            "mu": 20.153766848501036,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 25.0,
+            "n_up": 3.3570937609951224,
+            "n_down": -1.3570937609951224,
+            "K": 0.6923428409244727,
+            "mu": 19.553834636401252,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 115.5,
+            "U_de_fps": 47.49999999999999,
+            "n_up": 4.066870095268662,
+            "n_down": -2.0668700952686625,
+            "K": 0.6964171875918281,
+            "mu": 20.105428421208725,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 50.0,
+            "n_up": 4.1652825094534105,
+            "n_down": -2.165282509453411,
+            "K": 0.5254969596037541,
+            "mu": 7.856445695886874,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 25.0,
+            "n_up": 3.3927763958224055,
+            "n_down": -1.3927763958224055,
+            "K": 0.5226873937164442,
+            "mu": 7.7529959424346435,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 126.49999999999999,
+            "U_de_fps": 42.50000000000001,
+            "n_up": 4.10031410875232,
+            "n_down": -2.1003141087523196,
+            "K": 0.5247808122261101,
+            "mu": 7.829921357088423,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 50.0,
+            "n_up": 4.9342526756922895,
+            "n_down": -2.9342526756922895,
+            "K": 0.6450844360469944,
+            "mu": 14.553942078239753,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 25.0,
+            "n_up": 4.016513637996887,
+            "n_down": -2.0165136379968867,
+            "K": 0.639843927727298,
+            "mu": 14.120704027437359,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 115.5,
+            "U_de_fps": 47.49999999999999,
+            "n_up": 4.931329137167487,
+            "n_down": -2.931329137167487,
+            "K": 0.6446706782211541,
+            "mu": 14.519034724381097,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          }
+        ],
+        "largest_up_V_C_V_D": 4.9342526756922895,
+        "largest_up_all": 4.9342526756922895,
+        "lowest_down_V_C_V_D": -2.9342526756922895,
+        "lowest_down_all": -2.9342526756922895,
+        "exceeds_pos_limit": true,
+        "exceeds_neg_limit": true,
+        "exceeds_pos_ultimate": false,
+        "stage1_raised": {
+          "limit_load_factor": 4.9342526756922895,
+          "loiter_h": 8.65936279296875,
+          "W0_lb": 3624.2483469561707,
+          "We_lb": 2141.774994997785,
+          "fuel_lb": 982.4718098042977,
+          "n_limit": 4.9342526756922895,
+          "Nz_ultimate": 7.401379013538435,
+          "power_ok": true,
+          "bhp_sl": 450.0,
+          "worst_power_required_hp": 298.0051469671387,
+          "power_margin_hp": 151.99485303286127,
+          "V_c_eas_kt": 115.0,
+          "components_lb": {
+            "wing": 467.6907411375528,
+            "horizontal_tail": 119.82225111742883,
+            "vertical_tail": 33.90787014434109,
+            "fuselage": 267.2879446944159,
+            "main_gear": 234.54159797015578,
+            "nose_gear": 102.26230608982019,
+            "installed_engine": 296.79999999999995,
+            "sponsons": 162.57517089640805,
+            "fuel_system": 85.59905104446912,
+            "flight_controls": 92.40754448429003,
+            "hydraulics": 3.6242483469561706,
+            "avionics": 96.54637556475544,
+            "electrical": 178.7098935071917
+          },
+          "gusts": {
+            "sea_level/takeoff_weight": 2.5714512168896784,
+            "sea_level/zero_fuel_weight": 2.910172416293829,
+            "mission_altitude/takeoff_weight": 2.8940828659223703,
+            "mission_altitude/zero_fuel_weight": 3.400107534143867
+          }
+        },
+        "W0_change_lb": 241.79350873003568,
+        "We_change_lb": 199.15212613858807,
+        "fuel_change_lb": 42.64165972742717,
+        "wing_change_lb": 90.42037803456026,
+        "structure_change_lb": 194.83394835351078
+      },
+      "ruled_held_30": {
+        "points": [
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 2.520450303109316,
+            "n_down": -0.5204503031093162,
+            "K": 0.5825782903434703,
+            "mu": 10.381437664338987,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 30.0,
+            "n_up": 3.3007312953661354,
+            "n_down": -1.3007312953661354,
+            "K": 0.5799628185024257,
+            "mu": 10.24474007761503,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 126.49999999999999,
+            "U_de_fps": 30.0,
+            "n_up": 2.7524346532156425,
+            "n_down": -0.7524346532156425,
+            "K": 0.5819120445094076,
+            "mu": 10.346388638293012,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 2.823025865647962,
+            "n_down": -0.8230258656479621,
+            "K": 0.6898767091645671,
+            "mu": 19.231449984405494,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 30.0,
+            "n_up": 3.7998780072557983,
+            "n_down": -1.7998780072557983,
+            "K": 0.6853338936076946,
+            "mu": 18.65897306642979,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "takeoff",
+            "W_lb": 3382.454838226135,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 115.5,
+            "U_de_fps": 30.0,
+            "n_up": 2.9177831495747144,
+            "n_down": -0.9177831495747144,
+            "K": 0.6895185485811396,
+            "mu": 19.18532371660727,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 2.863173142309644,
+            "n_down": -0.8631731423096438,
+            "K": 0.5155368273210693,
+            "mu": 7.496903362603096,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 30.0,
+            "n_up": 3.8164861241865493,
+            "n_down": -1.8164861241865493,
+            "K": 0.5127034973054168,
+            "mu": 7.3981878830418335,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "sea_level",
+            "altitude_ft": 0.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 126.49999999999999,
+            "U_de_fps": 30.0,
+            "n_up": 3.146895371436428,
+            "n_down": -1.146895371436428,
+            "K": 0.5148145417294759,
+            "mu": 7.471592883484907,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_C",
+            "V_eas_kt": 110.0,
+            "U_de_fps": 30.0,
+            "n_up": 3.3307124901292986,
+            "n_down": -1.3307124901292986,
+            "K": 0.6369300924553102,
+            "mu": 13.88789556104346,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "V_D",
+            "V_eas_kt": 165.0,
+            "U_de_fps": 30.0,
+            "n_up": 4.573051648252868,
+            "n_down": -2.573051648252868,
+            "K": 0.6315777292790995,
+            "mu": 13.474484213776272,
+            "above_pos_limit": true,
+            "below_neg_limit": true,
+            "above_pos_ultimate": false
+          },
+          {
+            "weight": "zero_fuel",
+            "W_lb": 2442.6228688591973,
+            "altitude": "mission_altitude",
+            "altitude_ft": 20000.0,
+            "speed": "level_top_speed",
+            "V_eas_kt": 115.5,
+            "U_de_fps": 30.0,
+            "n_up": 3.4515038828612066,
+            "n_down": -1.4515038828612066,
+            "K": 0.6365073935132193,
+            "mu": 13.85458570711555,
+            "above_pos_limit": false,
+            "below_neg_limit": false,
+            "above_pos_ultimate": false
+          }
+        ],
+        "largest_up_V_C_V_D": 4.573051648252868,
+        "largest_up_all": 4.573051648252868,
+        "lowest_down_V_C_V_D": -2.573051648252868,
+        "lowest_down_all": -2.573051648252868,
+        "exceeds_pos_limit": true,
+        "exceeds_neg_limit": true,
+        "exceeds_pos_ultimate": false,
+        "stage1_raised": {
+          "limit_load_factor": 4.573051648252868,
+          "loiter_h": 8.65936279296875,
+          "W0_lb": 3551.540798304582,
+          "We_lb": 2081.88880222513,
+          "fuel_lb": 969.650223259117,
+          "n_limit": 4.573051648252868,
+          "Nz_ultimate": 6.859577472379302,
+          "power_ok": true,
+          "bhp_sl": 450.0,
+          "worst_power_required_hp": 291.9641324313992,
+          "power_margin_hp": 158.0358675686008,
+          "V_c_eas_kt": 115.0,
+          "components_lb": {
+            "wing": 439.31647844255536,
+            "horizontal_tail": 113.23236710471578,
+            "vertical_tail": 31.975667820528464,
+            "fuselage": 260.5777050388654,
+            "main_gear": 230.82649491500865,
+            "nose_gear": 101.01193595140731,
+            "installed_engine": 296.79999999999995,
+            "sponsons": 160.2916953959658,
+            "fuel_system": 84.78658630326511,
+            "flight_controls": 84.66904827980441,
+            "hydraulics": 3.551540798304582,
+            "avionics": 96.54637556475544,
+            "electrical": 178.30290660995342
+          },
+          "gusts": {
+            "sea_level/takeoff_weight": 2.5770860683629335,
+            "sea_level/zero_fuel_weight": 2.9214256007980732,
+            "mission_altitude/takeoff_weight": 2.898531163813475,
+            "mission_altitude/zero_fuel_weight": 3.4117927181244885
+          }
+        },
+        "W0_change_lb": 169.085960078447,
+        "We_change_lb": 139.26593336593282,
+        "fuel_change_lb": 29.82007318224646,
+        "wing_change_lb": 62.046115339562846,
+        "structure_change_lb": 136.23991476794936
+      }
+    },
+    "r0_comparison": {
+      "r0_cs23_largest_up_V_C_V_D": 5.227308073526218,
+      "r0_cs23_W0_change_lb": 317.4297164693817,
+      "r0_cs23_wing_change_lb": 129.89764266101383,
+      "r0_cs23_structure_change_lb": 247.69695224581693
+    }
+  },
+  "p3_gate8_r2": {
+    "openvsp_version": "OpenVSP 3.57.1",
+    "components": {
+      "wing": {
+        "loft_wetted_ft2": 472.96404529327145,
+        "loft_whole_ft2": 541.1175337341363,
+        "stage1_recorded_wetted_ft2": 472.96361542332227,
+        "openvsp_default_wetted_ft2": 485.33748070101626,
+        "openvsp_fine_wetted_ft2": 488.18543477108824,
+        "openvsp_fine_whole_ft2": 540.4740499629692,
+        "openvsp_closed_fus_fine_wetted_ft2": 472.7364696220073,
+        "wetted_rel_default": -0.0254944979519669,
+        "wetted_rel_fine": -0.031179523995741754,
+        "whole_rel_fine": 0.0011905914284158214,
+        "diff_loft_minus_vsp_fine_ft2": -15.221389477816786,
+        "verdict_2pct": "fail"
+      },
+      "fuselage": {
+        "loft_wetted_ft2": 270.38081058359796,
+        "loft_whole_ft2": 302.8574388648597,
+        "stage1_recorded_wetted_ft2": 270.3781671220737,
+        "openvsp_default_wetted_ft2": 269.1735757012087,
+        "openvsp_fine_wetted_ft2": 271.2615952859956,
+        "openvsp_fine_whole_ft2": 302.3142910402774,
+        "openvsp_closed_fus_fine_wetted_ft2": 274.0698131608913,
+        "wetted_rel_default": 0.004484968033152459,
+        "wetted_rel_fine": -0.0032469937422178186,
+        "whole_rel_fine": 0.0017966329766063716,
+        "diff_loft_minus_vsp_fine_ft2": -0.8807847023976478,
+        "verdict_2pct": "pass"
+      },
+      "horizontal_tail": {
+        "loft_wetted_ft2": 269.09625206077453,
+        "loft_whole_ft2": 285.103794777295,
+        "stage1_recorded_wetted_ft2": 269.09625206077453,
+        "openvsp_default_wetted_ft2": 267.69971458496826,
+        "openvsp_fine_wetted_ft2": 268.47885619405776,
+        "openvsp_fine_whole_ft2": 284.8231360311973,
+        "openvsp_closed_fus_fine_wetted_ft2": 267.29409702979734,
+        "wetted_rel_default": 0.005216805994624929,
+        "wetted_rel_fine": 0.002299607035983975,
+        "whole_rel_fine": 0.0009853790320843991,
+        "diff_loft_minus_vsp_fine_ft2": 0.6173958667167767,
+        "verdict_2pct": "pass"
+      },
+      "vertical_tail": {
+        "loft_wetted_ft2": 58.6504617958306,
+        "loft_whole_ft2": 71.58286018715708,
+        "stage1_recorded_wetted_ft2": 58.65046179583062,
+        "openvsp_default_wetted_ft2": 60.128303585157475,
+        "openvsp_fine_wetted_ft2": 60.28536830529217,
+        "openvsp_fine_whole_ft2": 71.48863757489983,
+        "openvsp_closed_fus_fine_wetted_ft2": 58.342608077345126,
+        "wetted_rel_default": -0.024578138766776614,
+        "wetted_rel_fine": -0.02711945792853432,
+        "whole_rel_fine": 0.0013180082241535107,
+        "diff_loft_minus_vsp_fine_ft2": -1.6349065094615653,
+        "verdict_2pct": "fail"
+      },
+      "sponsons": {
+        "loft_wetted_ft2": 100.0108649156206,
+        "loft_whole_ft2": 107.60549574178546,
+        "stage1_recorded_wetted_ft2": 99.63319510445014,
+        "openvsp_default_wetted_ft2": 95.32789989377707,
+        "openvsp_fine_wetted_ft2": 97.9005874215913,
+        "openvsp_fine_whole_ft2": 108.99524151177505,
+        "openvsp_closed_fus_fine_wetted_ft2": 97.9005874215913,
+        "wetted_rel_default": 0.04912481054404538,
+        "wetted_rel_fine": 0.02155530982609699,
+        "whole_rel_fine": -0.012750517827325947,
+        "diff_loft_minus_vsp_fine_ft2": 2.1102774940293045,
+        "verdict_2pct": "fail"
+      }
+    },
+    "failing_2pct": [
+      "wing",
+      "vertical_tail",
+      "sponsons"
+    ],
+    "total_loft_wetted_ft2": 1171.1024346490951,
+    "total_openvsp_fine_wetted_ft2": 1186.111841978025,
+    "total_wetted_rel_diff": -0.012654293463506328,
+    "loft_hiding_breakdown": {
+      "fuselage": {
+        "whole_ft2": 302.8574388648597,
+        "wetted_ft2": 270.38081058359796,
+        "total_hidden_ft2": 32.47662828126181,
+        "hidden_by_part_ft2": {
+          "wing": 13.539224575719107,
+          "horizontal_tail": 17.04798665777708,
+          "vertical_tail": 3.1865575054817574,
+          "turret": 0.39961914009142085,
+          "spinner": 1.489797907674197
+        }
+      },
+      "wing": {
+        "whole_ft2": 541.1175337341363,
+        "wetted_ft2": 472.96404529327145,
+        "total_hidden_ft2": 68.15348844086478,
+        "hidden_by_part_ft2": {
+          "fuselage": 60.18366383912572,
+          "sponson_left": 3.984912300869523,
+          "sponson_right": 3.984912300869523
+        }
+      },
+      "horizontal_tail": {
+        "whole_ft2": 285.103794777295,
+        "wetted_ft2": 269.09625206077453,
+        "total_hidden_ft2": 16.00754271652045,
+        "hidden_by_part_ft2": {
+          "fuselage": 14.28741561506304,
+          "vertical_tail": 2.477413099916911
+        }
+      },
+      "vertical_tail": {
+        "whole_ft2": 71.58286018715708,
+        "wetted_ft2": 58.6504617958306,
+        "total_hidden_ft2": 12.932398391326494,
+        "hidden_by_part_ft2": {
+          "fuselage": 10.56183685297733,
+          "horizontal_tail": 10.5493401462004
+        }
+      },
+      "sponson_left": {
+        "whole_ft2": 53.80274787089273,
+        "wetted_ft2": 50.12391105525352,
+        "total_hidden_ft2": 3.6788368156392037,
+        "hidden_by_part_ft2": {
+          "wing": 3.6788368156392037
+        }
+      },
+      "sponson_right": {
+        "whole_ft2": 53.80274787089273,
+        "wetted_ft2": 49.88695386036708,
+        "total_hidden_ft2": 3.915794010525648,
+        "hidden_by_part_ft2": {
+          "wing": 3.915794010525648
+        }
+      },
+      "turret": {
+        "whole_ft2": 2.500089840464486,
+        "wetted_ft2": 1.9417257670983414,
+        "total_hidden_ft2": 0.5583640733661446,
+        "hidden_by_part_ft2": {
+          "fuselage": 0.5583640733661446
+        }
+      },
+      "spinner": {
+        "whole_ft2": 7.949707541013053,
+        "wetted_ft2": 3.9748537705065266,
+        "total_hidden_ft2": 3.974853770506526,
+        "hidden_by_part_ft2": {
+          "fuselage": 3.974853770506526
+        }
+      }
+    },
+    "root_cause_metrics": {
+      "wing_hidden_by_fuselage_loft_ft2": 60.18366383912572,
+      "wing_hidden_by_fuselage_openvsp_ft2": 42.39355834944473,
+      "wing_hidden_by_sponsons_loft_ft2": 7.969824601739046,
+      "wing_hidden_by_sponsons_openvsp_ft2": 9.89505684243619,
+      "vt_hidden_by_fuselage_loft_ft2": 10.56183685297733,
+      "vt_hidden_by_ht_loft_ft2": 10.5493401462004,
+      "sponsons_hidden_by_wing_loft_ft2": 7.594630826164852,
+      "sponsons_hidden_by_wing_openvsp_ft2": 11.094654090183752
+    },
+    "r2_drag_and_mission_impact": {
+      "loft_CD0_alt": 0.02025260394876094,
+      "openvsp_CD0_alt": 0.0204755146742977,
+      "delta_CD0_alt_pct": 1.1006521734228558,
+      "loft_loiter_h": 8.656894796348846,
+      "openvsp_loiter_h": 8.604043790831158,
+      "delta_loiter_h": -0.052851005517688066
+    }
+  },
+  "cd0_second_route_r2": {
+    "pd32_band_pct": 10.0,
+    "misc_and_sensor_CD0": 0.0018832476129498385,
+    "leakage_fraction": 0.05,
+    "conditions": {
+      "mission_alt_ref_250fps": {
+        "altitude_ft": 20000.0,
+        "V_fps": 250.0,
+        "stage1_raymer": {
+          "geom_CD0": 0.01739665487383355,
+          "misc_CD0": 0.0018832476129498385,
+          "total_CD0": 0.02024389761112256,
+          "components_CD0": {
+            "wing": 0.007215759117677975,
+            "fuselage": 0.0030256935639703885,
+            "horizontal_tail": 0.00405704678497918,
+            "vertical_tail": 0.0009202402843729991,
+            "sponsons": 0.0021779151228330084
+          }
+        },
+        "openvsp_hoerner_15lam": {
+          "geom_CD0": 0.015562285377374863,
+          "total_CD0": 0.018317809639840935,
+          "rel_vs_stage1_pct": -9.514412729608834,
+          "components": {
+            "fuselage": {
+              "Swet_ft2": 271.73523694265435,
+              "CD": 0.0028762327489721524,
+              "Cf": 0.002546624050555079,
+              "FF": 1.0814386484011445,
+              "PercLam": 0.0
+            },
+            "wing": {
+              "Swet_ft2": 488.93927399419846,
+              "CD": 0.006958419662545805,
+              "Cf": 0.0027824028017702476,
+              "FF": 1.3308354064578263,
+              "PercLam": 15.0
+            },
+            "horizontal_tail": {
+              "Swet_ft2": 268.94972770296863,
+              "CD": 0.003633815120910313,
+              "Cf": 0.0028066876669729534,
+              "FF": 1.2525246652949082,
+              "PercLam": 15.0
+            },
+            "vertical_tail": {
+              "Swet_ft2": 60.118684357578765,
+              "CD": 0.0008473443822268067,
+              "Cf": 0.0029278771751662085,
+              "FF": 1.2525246652949082,
+              "PercLam": 15.0
+            },
+            "sponson_left": {
+              "Swet_ft2": 48.938617098462856,
+              "CD": 0.0006232367313598927,
+              "Cf": 0.0029559692279134543,
+              "FF": 1.1209599440731766,
+              "PercLam": 0.0
+            },
+            "sponson_right": {
+              "Swet_ft2": 48.938617098462856,
+              "CD": 0.0006232367313598927,
+              "Cf": 0.0029559692279134543,
+              "FF": 1.1209599440731766,
+              "PercLam": 0.0
+            }
+          }
+        },
+        "openvsp_torenbeek_15lam": {
+          "geom_CD0": 0.016285700043456943,
+          "total_CD0": 0.019077395039227122,
+          "rel_vs_stage1_pct": -5.762242994424794
+        },
+        "openvsp_hoerner_all_turb": {
+          "geom_CD0": 0.01750014410111377,
+          "total_CD0": 0.02035256129976679,
+          "rel_vs_stage1_pct": 0.5367725658942613
+        },
+        "hoerner_torenbeek_loft_areas": {
+          "geom_CD0": 0.016102451362766224,
+          "misc_CD0": 0.0018832476129498385,
+          "leakage_CD0": 0.0008992849487858032,
+          "total_CD0": 0.018884983924501865,
+          "components_CD0": {
+            "wing": 0.006989097235641846,
+            "fuselage": 0.0028734658589743118,
+            "horizontal_tail": 0.0038854609136823896,
+            "vertical_tail": 0.0008813202917366907,
+            "sponsons": 0.0014731070627309883
+          },
+          "rel_vs_stage1_pct": -6.712707763716752
+        },
+        "hoerner_torenbeek_vsp_areas": {
+          "geom_CD0": 0.016321311189324225,
+          "misc_CD0": 0.0018832476129498385,
+          "leakage_CD0": 0.0009102279401137031,
+          "total_CD0": 0.019114786742387768,
+          "components_CD0": {
+            "wing": 0.007214027168859226,
+            "fuselage": 0.002882826378184176,
+            "horizontal_tail": 0.0038765463803508158,
+            "vertical_tail": 0.0009058874688357687,
+            "sponsons": 0.0014420237930942382
+          },
+          "rel_vs_stage1_pct": -5.577536946810213
+        },
+        "max_matched_laminar_spread_pct": 9.514412729608834,
+        "inside_pd32_10pct_band_matched_laminar": true,
+        "inside_pd32_10pct_band_all_turb": true
+      },
+      "loiter_actual": {
+        "altitude_ft": 20000.0,
+        "V_fps": 153.00497723789968,
+        "stage1_raymer": {
+          "geom_CD0": 0.01786281744015437,
+          "misc_CD0": 0.0018832476129498385,
+          "total_CD0": 0.02073336830575942,
+          "components_CD0": {
+            "wing": 0.007232496870989499,
+            "fuselage": 0.0032727722763492106,
+            "horizontal_tail": 0.0040677567387890105,
+            "vertical_tail": 0.0009241156354727829,
+            "sponsons": 0.0023656759185538678
+          }
+        },
+        "openvsp_hoerner_15lam": {
+          "geom_CD0": 0.017004187254678983,
+          "total_CD0": 0.019831806611010264,
+          "rel_vs_stage1_pct": -4.348360967950948,
+          "components": {
+            "fuselage": {
+              "Swet_ft2": 271.73523694265435,
+              "CD": 0.0030996092363220597,
+              "Cf": 0.00274440218072103,
+              "FF": 1.0814386484011445,
+              "PercLam": 0.0
+            },
+            "wing": {
+              "Swet_ft2": 488.93927399419846,
+              "CD": 0.00763468934662026,
+              "Cf": 0.0030528168835551083,
+              "FF": 1.3308354064578263,
+              "PercLam": 15.0
+            },
+            "horizontal_tail": {
+              "Swet_ft2": 268.94972770296863,
+              "CD": 0.003988597411303649,
+              "Cf": 0.003080714563161867,
+              "FF": 1.2525246652949082,
+              "PercLam": 15.0
+            },
+            "vertical_tail": {
+              "Swet_ft2": 60.118684357578765,
+              "CD": 0.0009319310403303853,
+              "Cf": 0.003220154259643019,
+              "FF": 1.2525246652949082,
+              "PercLam": 15.0
+            },
+            "sponson_left": {
+              "Swet_ft2": 48.938617098462856,
+              "CD": 0.0006746801100513153,
+              "Cf": 0.003199961657659917,
+              "FF": 1.1209599440731766,
+              "PercLam": 0.0
+            },
+            "sponson_right": {
+              "Swet_ft2": 48.938617098462856,
+              "CD": 0.0006746801100513153,
+              "Cf": 0.003199961657659917,
+              "FF": 1.1209599440731766,
+              "PercLam": 0.0
+            }
+          }
+        },
+        "openvsp_torenbeek_15lam": {
+          "geom_CD0": 0.017823713072790855,
+          "total_CD0": 0.020692308720027728,
+          "rel_vs_stage1_pct": -0.19803625308815187
+        },
+        "openvsp_hoerner_all_turb": {
+          "geom_CD0": 0.01897800374842671,
+          "total_CD0": 0.021904313929445376,
+          "rel_vs_stage1_pct": 5.647638176382008
+        },
+        "hoerner_torenbeek_loft_areas": {
+          "geom_CD0": 0.01758332491612873,
+          "misc_CD0": 0.0018832476129498385,
+          "leakage_CD0": 0.0009733286264539284,
+          "total_CD0": 0.020439901155532497,
+          "components_CD0": {
+            "wing": 0.007652608772220537,
+            "fuselage": 0.0031081136279863977,
+            "horizontal_tail": 0.004255687236054613,
+            "vertical_tail": 0.0009668098087130981,
+            "sponsons": 0.0016001054711540861
+          },
+          "rel_vs_stage1_pct": -1.4154340283696332
+        },
+        "hoerner_torenbeek_vsp_areas": {
+          "geom_CD0": 0.017823156806025503,
+          "misc_CD0": 0.0018832476129498385,
+          "leakage_CD0": 0.0009853202209487671,
+          "total_CD0": 0.02069172463992411,
+          "components_CD0": {
+            "wing": 0.007898892479835348,
+            "fuselage": 0.0031182385289767276,
+            "horizontal_tail": 0.004245923281003369,
+            "vertical_tail": 0.0009937600423732993,
+            "sponsons": 0.0015663424738367594
+          },
+          "rel_vs_stage1_pct": -0.20085335494544054
+        },
+        "max_matched_laminar_spread_pct": 4.348360967950948,
+        "inside_pd32_10pct_band_matched_laminar": true,
+        "inside_pd32_10pct_band_all_turb": true
+      },
+      "sea_level_ref_180fps": {
+        "altitude_ft": 0.0,
+        "V_fps": 180.0,
+        "stage1_raymer": {
+          "geom_CD0": 0.01609137395282972,
+          "misc_CD0": 0.0018832476129498385,
+          "total_CD0": 0.018873352644068538,
+          "components_CD0": {
+            "wing": 0.0065203597043216295,
+            "fuselage": 0.002952415901431429,
+            "horizontal_tail": 0.003665637229402517,
+            "vertical_tail": 0.0008309888925866725,
+            "sponsons": 0.0021219722250874714
+          }
+        },
+        "openvsp_hoerner_15lam": {
+          "geom_CD0": 0.015069926367047145,
+          "total_CD0": 0.017800832678996834,
+          "rel_vs_stage1_pct": -5.682720952118558,
+          "components": {
+            "fuselage": {
+              "Swet_ft2": 271.73523694265435,
+              "CD": 0.002798516717989303,
+              "Cf": 0.0024778140720561784,
+              "FF": 1.0814386484011445,
+              "PercLam": 0.0
+            },
+            "wing": {
+              "Swet_ft2": 488.93927399419846,
+              "CD": 0.006728615039397935,
+              "Cf": 0.0026905128241151125,
+              "FF": 1.3308354064578263,
+              "PercLam": 15.0
+            },
+            "horizontal_tail": {
+              "Swet_ft2": 268.94972770296863,
+              "CD": 0.0035133007545151466,
+              "Cf": 0.0027136047294542063,
+              "FF": 1.2525246652949082,
+              "PercLam": 15.0
+            },
+            "vertical_tail": {
+              "Swet_ft2": 60.118684357578765,
+              "CD": 0.0008186633723080919,
+              "Cf": 0.00282877405244173,
+              "FF": 1.2525246652949082,
+              "PercLam": 15.0
+            },
+            "sponson_left": {
+              "Swet_ft2": 48.938617098462856,
+              "CD": 0.0006054152414183352,
+              "Cf": 0.0028714431189534343,
+              "FF": 1.1209599440731766,
+              "PercLam": 0.0
+            },
+            "sponson_right": {
+              "Swet_ft2": 48.938617098462856,
+              "CD": 0.0006054152414183352,
+              "Cf": 0.0028714431189534343,
+              "FF": 1.1209599440731766,
+              "PercLam": 0.0
+            }
+          }
+        },
+        "openvsp_torenbeek_15lam": {
+          "geom_CD0": 0.015761965822421793,
+          "total_CD0": 0.018527474107140212,
+          "rel_vs_stage1_pct": -1.832629016429821
+        },
+        "openvsp_hoerner_all_turb": {
+          "geom_CD0": 0.01698907163505876,
+          "total_CD0": 0.01981593521040903,
+          "rel_vs_stage1_pct": 4.994250804913158
+        },
+        "hoerner_torenbeek_loft_areas": {
+          "geom_CD0": 0.01565904335599966,
+          "misc_CD0": 0.0018832476129498385,
+          "leakage_CD0": 0.000877114548447475,
+          "total_CD0": 0.018419405517396976,
+          "components_CD0": {
+            "wing": 0.006789956668818741,
+            "fuselage": 0.0028038749182265517,
+            "horizontal_tail": 0.0037743172623366118,
+            "vertical_tail": 0.000855626327925277,
+            "sponsons": 0.0014352681786924816
+          },
+          "rel_vs_stage1_pct": -2.405227811044086
+        },
+        "hoerner_torenbeek_vsp_areas": {
+          "geom_CD0": 0.015871604738363475,
+          "misc_CD0": 0.0018832476129498385,
+          "leakage_CD0": 0.0008877426175656657,
+          "total_CD0": 0.01864259496887898,
+          "components_CD0": {
+            "wing": 0.007008477666391619,
+            "fuselage": 0.002813008740002143,
+            "horizontal_tail": 0.0037656577293271438,
+            "vertical_tail": 0.0008794772748805006,
+            "sponsons": 0.0014049833277620695
+          },
+          "rel_vs_stage1_pct": -1.2226639301527675
+        },
+        "max_matched_laminar_spread_pct": 5.682720952118558,
+        "inside_pd32_10pct_band_matched_laminar": true,
+        "inside_pd32_10pct_band_all_turb": true
+      }
+    }
+  },
+  "propeller_r2": {
+    "r2_propeller": {
+      "diameter_ft": 6.908669027395361,
+      "blades": 3,
+      "rpm": 2030.0,
+      "bhp_sl": 450.0,
+      "ledger_prop_f": 0.85,
+      "ledger_prop_f_band": [
+        0.8,
+        0.9
+      ]
+    },
+    "p6_validation_audit": {
+      "row3_verdict": "fail",
+      "row3_cp_ratios": [
+        0.507,
+        0.521,
+        0.529,
+        0.522
+      ],
+      "row3_diagnosis": "Raymer Eq. (L.18) evaluates standard C_P = P / (rho n^3 D^5) = 0.507-0.529x the printed Table L.1 C_P values across all four rows (systematic ~2x textbook table discrepancy, not a code bug).",
+      "row5_verdict": "fail",
+      "row5_max_eta_error": 0.1426561034146594,
+      "row5_diagnosis": "NACA TR 640 propeller 5868-9 BEMT misses measured efficiency by up to 0.143 (6 of 21 points within 0.03 tolerance) due to 2D section polar / 3D blade-root & tip-loss idealization; therefore BEMT outputs remain non-governing until validated against a vendor propeller map."
+    },
+    "r2_bemt_diagnostic": {
+      "climb_sea_level": {
+        "status": "computed",
+        "eta_bemt": 0.7201850980586232,
+        "eta_ideal": 0.8383352019073447,
+        "implied_f": 0.8590657966170198,
+        "eta_record": 0.7135067328870144,
+        "delta_eta": 0.006678365171608802,
+        "helical_tip_mach": 0.67379852682355,
+        "stations_outside_data": 0
+      },
+      "cruise_out": {
+        "status": "computed",
+        "eta_bemt": 0.8355685106438302,
+        "eta_ideal": 0.9539271879627945,
+        "implied_f": 0.8759248307287153,
+        "eta_record": 0.8118541481236322,
+        "delta_eta": 0.023714362520197985,
+        "helical_tip_mach": 0.7415555451298719,
+        "stations_outside_data": 0
+      },
+      "loiter": {
+        "status": "computed",
+        "eta_bemt": 0.7872737941157928,
+        "eta_ideal": 0.9166017027862253,
+        "implied_f": 0.8589050093652345,
+        "eta_record": 0.7796900079550798,
+        "delta_eta": 0.00758378616071298,
+        "helical_tip_mach": 0.723398249937976,
+        "stations_outside_data": 0
+      },
+      "cruise_back": {
+        "status": "computed",
+        "eta_bemt": 0.8208123750662416,
+        "eta_ideal": 0.9561474107200004,
+        "implied_f": 0.8584579802900386,
+        "eta_record": 0.8130485000266038,
+        "delta_eta": 0.007763875039637824,
+        "helical_tip_mach": 0.7366889123177318,
+        "stations_outside_data": 0
+      },
+      "takeoff_0707_VTO": {
+        "status": "no_pitch_absorbs_power",
+        "error": "no blade pitch between -30.0 and 30.0 deg of change absorbs the shaft power 450.0 hp"
+      },
+      "static": {
+        "status": "no_pitch_absorbs_power",
+        "error": "no blade pitch between -30.0 and 30.0 deg of change absorbs the shaft power 450.0 hp"
+      }
+    },
+    "r2_prop_f_sensitivity": [
+      {
+        "prop_f": 0.75,
+        "hours_on_station": 7.506676084552932,
+        "takeoff_ground_roll_ft": 756.5568615817514,
+        "landing_distance_ft": 1359.5903340649909,
+        "passes_r5_8h": false,
+        "passes_r2_1500ft": true
+      },
+      {
+        "prop_f": 0.78,
+        "hours_on_station": 7.864819135867745,
+        "takeoff_ground_roll_ft": 743.8969464766227,
+        "landing_distance_ft": 1359.5903340649909,
+        "passes_r5_8h": false,
+        "passes_r2_1500ft": true
+      },
+      {
+        "prop_f": 0.8,
+        "hours_on_station": 8.097246696498354,
+        "takeoff_ground_roll_ft": 736.4527202906813,
+        "landing_distance_ft": 1359.5903340649909,
+        "passes_r5_8h": true,
+        "passes_r2_1500ft": true
+      },
+      {
+        "prop_f": 0.82,
+        "hours_on_station": 8.324482628036193,
+        "takeoff_ground_roll_ft": 729.719813785475,
+        "landing_distance_ft": 1359.5903340649909,
+        "passes_r5_8h": true,
+        "passes_r2_1500ft": true
+      },
+      {
+        "prop_f": 0.85,
+        "hours_on_station": 8.659369838685087,
+        "takeoff_ground_roll_ft": 720.8184849664416,
+        "landing_distance_ft": 1359.5903340649909,
+        "passes_r5_8h": true,
+        "passes_r2_1500ft": true
+      },
+      {
+        "prop_f": 0.88,
+        "hours_on_station": 8.988102285863771,
+        "takeoff_ground_roll_ft": 712.8977597500481,
+        "landing_distance_ft": 1359.5903340649909,
+        "passes_r5_8h": true,
+        "passes_r2_1500ft": true
+      },
+      {
+        "prop_f": 0.9,
+        "hours_on_station": 9.202703353984258,
+        "takeoff_ground_roll_ft": 707.9056503124064,
+        "landing_distance_ft": 1359.5903340649909,
+        "passes_r5_8h": true,
+        "passes_r2_1500ft": true
+      }
+    ],
+    "o3_status": "open (carried): no manufacturer propeller map or engine deck supplied; ledger prop_f = 0.85 [0.80, 0.90] remains governing."
+  },
+  "figure": "docs/validation/figures/2026-12-30_task12_r2_carried_risks/carried_risks_summary.png"
+}

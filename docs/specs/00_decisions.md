@@ -954,3 +954,25 @@ data in `data/task12/pd_r2_rulings.yaml`.
   `r2_ellipsoid_closure.py` JSON files (waived as historical `2026-12-27` closure records with verified ancestor
   commits and matching `manifest.yaml` SHA-256 hashes). Data words: `data/task12/pd_r2_closure_rulings.yaml`. Override:
   the owner's.
+- **PD-41 — Detailed-design vertical-tail sizing (`vt_span_p10`) and Spec 007 carried-risk dispositions (owner ruling,
+  2026-12-30).** Following the 3D OpenVSP 3.57.1 / `VSPAERO v.7.2.2` sideslip study
+  (`docs/validation/2026-12-30_task12_r2_cnbeta_sizing.md`, `runs/task12/r2_risks/cnbeta/cnbeta_vspaero.json`) and the
+  Spec 007 carried-risk package (`docs/validation/2026-12-30_task12_r2_carried_risks.md`,
+  `runs/task12/r2_risks/carried_risks/carried_risks.json`), ruling (Éder, 2026-12-30):
+  (a) **Directional stability (`PD-34` / `PD-40` action closed):** adopt **`vt_span_p10`** — grow dorsal vertical-tail
+  span by `+10%` (`h_v = 7.0367 -> 7.7403 ft`, `S_v = 33.0099 -> 36.3108 ft^2`, `A_v = 1.50 -> 1.65`, chords unchanged
+  at `c_root = 6.2548 ft`, `c_tip = 3.1274 ft`, straight trailing edge fixed at `x_te = 28.7688 ft`, `1.81 ft` ahead
+  of the pusher propeller plane). At worst payload-on aft CG (`x_cg = 12.9663 ft`, including the `+0.0180 ft` CG shift
+  from `+3.41 lb` added tail weight), 3D VSPAERO L2 `C_n_beta` rises from `+0.0623` to **`+0.0791 /rad`** (`L1`:
+  `+0.0757 /rad`; `L2 C_l_beta = -0.0185 /rad`; DATCOM nominal `+0.0733 /rad`, conservative `+0.0556 /rad`), clearing
+  both the `0.0573 /rad` (`0.001 /deg`) floor and the `0.0650 /rad` inviscid-to-viscous margin target for `+3.41 lb`,
+  `+0.55%` `CD0`, `-0.0028` aft static margin, and `-3.3 min` (`-0.055 h`) fixed-MTOW loiter endurance. No re-size of
+  the closed Gate C `r2` baseline is required; `vt_span_p10` is the detailed-design CAD vertical-tail baseline.
+  (b) **Carried-risk status recorded on `r2`:** `PD-35` (CS-23 Amendment 4 gust weight cost now quantified directly on
+  `r2`: `4.934 g` peak, `+241.8 lb` MTOW, `+90.4 lb` wing, `power_ok = True`, `+152.0 hp` margin; gust-rule selection
+  remains owner risk O-2); `PD-14` (P3 Gate 8 OpenVSP 3.57.1 wetted-area discrepancy diagnosed to intersection-trimming
+  discretization and bounded at `+1.10%` `CD0` / `-0.053 h` loiter); `PD-32` (`CD0` independent second routes via
+  OpenVSP `ParasiteDrag` and textbook Hoerner/Torenbeek verified inside the ruled `±10%` band across all three flight
+  conditions, `4.3–9.5%` max spread); `O-3` / P6 (validation failures audited and r2 `prop_real_to_ideal` sensitivity
+  quantified; stays open pending a manufacturer propeller map and engine deck). Data words:
+  `data/task12/pd_r2_detailed_design_rulings.yaml`. Override: the owner's.

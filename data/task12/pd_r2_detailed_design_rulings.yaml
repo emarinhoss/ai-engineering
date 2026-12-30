@@ -1,0 +1,60 @@
+# Post-Gate-C detailed-design owner rulings on Task 12 r2 (PD-41 onward).
+# Preserves the historical 2026-12-29 Gate C snapshot in data/task12/pd_r2_closure_rulings.yaml untouched.
+
+r2_detailed_design:
+  date: "2026-12-30"
+  by: "Éder (owner)"
+  baseline_gatec_decision: "PD-40"
+  cnbeta_record: "runs/task12/r2_risks/cnbeta/cnbeta_vspaero.json"
+  cnbeta_report: "docs/validation/2026-12-30_task12_r2_cnbeta_sizing.md"
+  carried_risks_record: "runs/task12/r2_risks/carried_risks/carried_risks.json"
+  carried_risks_report: "docs/validation/2026-12-30_task12_r2_carried_risks.md"
+
+adopted_vertical_tail:
+  decision: "PD-41"
+  candidate: "vt_span_p10"
+  vt_height_factor: 1.10
+  vt_chord_factor: 1.00
+  vt_height_ft: 7.740341234854949
+  vt_area_ft2: 36.31083783757323
+  vt_aspect_ratio: 1.65
+  c_root_ft: 6.254821199882786
+  c_tip_ft: 3.127410599941393
+  x_te_ft: 28.768840925250318
+  vspaero_L2_cn_beta_per_rad: 0.07906820616061358
+  vspaero_L2_cl_beta_per_rad: -0.018489260966448776
+  datcom_nominal_cn_beta_per_rad: 0.07329881719002221
+  datcom_conservative_cn_beta_per_rad: 0.055556562221736445
+  delta_weight_lb: 3.413238070241885
+  delta_CD0_pct: 0.5501689154294133
+  delta_sm_aft: -0.0028138517922348468
+  delta_loiter_h_fixed_mtow: -0.05526929342925949
+
+rulings:
+  - item: "Detailed-design vertical-tail sizing"
+    decision: "PD-41"
+    ruling: "Adopt vt_span_p10 (+10% dorsal vertical-tail span to h_v = 7.7403 ft, S_v = 36.3108 ft^2, A_v = 1.65, chords and straight TE at x_te = 28.7688 ft unchanged) as the detailed-design CAD vertical-tail baseline, closing the carried PD-34/PD-40 directional-stability action without re-sizing r2."
+    evidence: "3D OpenVSP 3.57.1 / VSPAERO L2 raises C_n_beta at worst payload-on aft CG (with +3.41 lb weight CG shift) from +0.0623 to +0.0791 /rad (DATCOM nominal +0.0733 /rad) for +0.55% CD0, -0.0028 aft SM, and -3.3 min fixed-MTOW loiter."
+
+carried_risk_dispositions:
+  - decision: "PD-34 / PD-40 -> PD-41"
+    status: "closed (detailed-design baseline adopted)"
+    summary: "Adopted vt_span_p10 (+10% dorsal span); 3D VSPAERO L2 C_n_beta = +0.0791 /rad."
+  - decision: "PD-35"
+    status: "quantified on r2 (O-2 gust-rule choice remains owner risk)"
+    summary: "CS-23 Amdt 4 gust peaks at 4.934 g on r2 and adds +241.8 lb MTOW (+90.4 lb wing, power_ok = True, +152.0 hp margin)."
+  - decision: "PD-14"
+    status: "diagnosed & bounded on r2"
+    summary: "OpenVSP 3.57.1 CompGeom whole areas agree 0.1-1.3%; wetted discrepancy (-1.27% total) traced to intersection-trimming discretization and shifts r2 CD0 by +1.10% (-0.053 h loiter)."
+  - decision: "PD-32"
+    status: "second route established"
+    summary: "OpenVSP ParasiteDrag (Hoerner & Torenbeek) and textbook Hoerner/Torenbeek buildups all fall inside the ruled +/-10% PD-32 band across 20,000 ft ref (9.5%), actual loiter (4.3%), and sea level (5.7%)."
+  - decision: "O-3 / P6"
+    status: "open (carried, audited & bounded)"
+    summary: "P6 validation rows 3 & 5 remain FAIL; r2 stays >= 8.0 h down to prop_real_to_ideal = 0.80 (8.10 h); awaits vendor propeller map and engine deck."
+
+still_open:
+  - "O-1 SU2 low-Reynolds relative Re-scaling sweep under PD-39 (steady 2D SU2 SST cleared for attached polars and relative Re-scaling only; absolute stall stays anchored to NACA Report 824 and PD-33 bands, and the frozen absolute O-1 gate stays FAIL)."
+  - "Detailed mechanical design of the pusher drive shaft (couplings, bearings, housing, tail cone, and torsional vibration) following the feasible preliminary tube sizing in Spec 006 (PD-33)."
+  - "O-2 gust-rule selection (CS-23 Amdt 4 weight cost now quantified on r2 at +241.8 lb MTOW under PD-35)."
+  - "O-3 propeller map and engine deck from supplier (P6 validation remains FAIL; r2 sensitivity bounded down to prop_real_to_ideal = 0.80)."
