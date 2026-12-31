@@ -1,0 +1,448 @@
+{
+  "generated_at": "2026-12-30T21:24:40Z",
+  "inputs": {
+    "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+    "design_sha256": "69fd4fc3a3b2ae3df7b78018a9ab3715b8c09e24a273736d056f17beadd5c9c1",
+    "ledger": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+    "ledger_sha256": "bdf9926aedc759ce0935276eb1cccda6ac0e5f653c15c58d212480011df42a31",
+    "loft_json": "runs/task12/pd/2026-12-29/r2_p10/loft/loft.json",
+    "loft_json_sha256": "4de18d67443abefb3452c4bd9b043d4b09b51b9c75d04b18b4b2e01d0b99d85a",
+    "spec006_risks": "runs/task12/r2_risks/risk_checks.json",
+    "spec006_risks_sha256": "022149323b629c930e123c6e4893de529280f6b728b96e0a1312ac5b6ab6a27a"
+  },
+  "operating_point": {
+    "power_hp": 450.0,
+    "rpm": 2030.0,
+    "rated_torque_inlb": 13971.138354175246,
+    "ultimate_torque_inlb": 31435.061296894302,
+    "full_span_ft": 3.7812921546864047,
+    "full_span_in": 45.375505856236856
+  },
+  "pd21_nominal_lb": 10.519262446881221,
+  "pd21_band_lb": [
+    4.2077049787524885,
+    21.038524893762443
+  ],
+  "coupling": {
+    "designation": "Flexible stainless disc-pack coupling (Series 52 / Size 225 class, zero-backlash)",
+    "rated_continuous_torque_inlb": 17500.0,
+    "peak_overload_torque_inlb": 35000.0,
+    "max_angular_misalignment_deg": 0.75,
+    "torsional_stiffness_inlb_rad": 400000.0,
+    "mass_lb": 2.8
+  },
+  "propeller_loads": {
+    "rpm": 2030.0,
+    "omega_rad_s": 212.58110289290934,
+    "prop_diameter_ft": 6.908669027395361,
+    "prop_radius_in": 41.452014164372166,
+    "prop_assembly_mass_lb": 60.0,
+    "j_prop_in_lb_s2": 20.39254820820841,
+    "i_diam_prop_in_lb_s2": 10.196274104104205,
+    "j_eng_reflected_in_lb_s2": 4.033908015000001,
+    "gearbox_ratio": 16.399,
+    "thrust_lb": {
+      "climb_sea_level": 1081.9468094184247,
+      "cruise_out": 243.09417776366354,
+      "loiter": 218.66652698750073,
+      "cruise_back": 199.8733168735796,
+      "static_l19": 2017.3898828580607,
+      "static_momentum_limit": 2218.315547592853,
+      "mission_cubic_mean": 418.6234940984825
+    },
+    "imbalance_g25_lb": 3.2515858119988628,
+    "maneuver_rate_rad_s": 1.0,
+    "gyro_moment_peak_inlb": 4335.070388897766,
+    "aero_1p_moment_inlb": 650.2605583346649,
+    "prop_shear_1g_lb": 60.0,
+    "prop_shear_limit_lb": 228.0,
+    "prop_shear_ultimate_lb": 341.99999999999994
+  },
+  "bearings": {
+    "overhang_in": 4.0,
+    "bearing_span_in": 35.375505856236856,
+    "aft_thrust_pair": {
+      "designation": "7211-B-TVP (DB matched pair, 40 deg contact angle)",
+      "bore_mm": 55.0,
+      "od_mm": 100.0,
+      "width_each_mm": 21.0,
+      "Cr_single_lbf": 11015.638207,
+      "Cr_db_pair_lbf": 17900.412086375,
+      "C0_single_lbf": 8992.35772,
+      "C0_db_pair_lbf": 17984.71544,
+      "e_limit": 1.14,
+      "X_gt_e": 0.57,
+      "Y_gt_e": 0.93,
+      "X_le_e": 1.0,
+      "Y_le_e": 0.55,
+      "db_effective_spread_in": 3.15,
+      "mass_pair_lb": 2.7,
+      "k_radial_lb_in": 500000.0,
+      "mission_profile": {
+        "F_a_lbf": 418.6234940984825,
+        "F_r_lbf": 276.4678643745853,
+        "P_eq_lbf": 546.9065322051024,
+        "L10h_hours": 287874.01633669314
+      },
+      "continuous_climb_100pct": {
+        "F_a_lbf": 1081.9468094184247,
+        "F_r_lbf": 345.58483046823164,
+        "P_eq_lbf": 1203.1938861260269,
+        "L10h_hours": 27035.533833610472
+      },
+      "ultimate_static": {
+        "F_a_ult_lbf": 2218.315547592853,
+        "F_r_ult_lbf": 1756.883646978227,
+        "P0_ult_lbf": 2031.965908237397,
+        "static_sf_s0": 8.850894282769051
+      },
+      "passes_l10h_5000h": true,
+      "passes_static_s0_2": true
+    },
+    "forward_support": {
+      "designation": "6011-2RS (floating radial support, deep-groove)",
+      "bore_mm": 55.0,
+      "od_mm": 90.0,
+      "width_mm": 18.0,
+      "Cr_lbf": 6654.344712800001,
+      "C0_lbf": 4765.9495916,
+      "mass_lb": 0.84,
+      "k_radial_lb_in": 200000.0,
+      "mission_F_r_lbf": 21.78435528174043,
+      "L10h_hours": 234010024.43217978,
+      "ultimate_F_r_lbf": 84.27082510592044,
+      "static_sf_s0": 56.55515518697785,
+      "passes_l10h_5000h": true,
+      "passes_static_s0_2": true
+    }
+  },
+  "materials": {
+    "7075_t6_aluminum": {
+      "label": "7075-T6 Aluminum (baseline metallic)",
+      "spec006_tube": {
+        "d_o_in": 2.5,
+        "wall_in": 0.095,
+        "d_i_in": 2.31,
+        "length_in": 45.375505856236856,
+        "area_in2": 0.717775381528928,
+        "J_in4": 1.0395271684915386,
+        "torque_rated_inlb": 13971.138354175246,
+        "torque_design_inlb": 31435.061296894302,
+        "tau_design_psi": 37799.71107261899,
+        "sf_shear": 1.1143206867131643,
+        "tau_cr_buckling_psi": 68488.1114784654,
+        "sf_buckling": 1.811868650183313,
+        "n_cr1_rpm": 7766.695440148693,
+        "whirl_ratio": 3.825958344900834,
+        "bare_tube_mass_lb": 3.2895115238308796,
+        "bare_tube_lb_per_ft": 0.8699437624130606,
+        "installed_mass_lb": 12.28951152383088,
+        "installed_lb_per_ft": 3.250082517056948
+      },
+      "j_shaft_in_lb_s2": 0.012339333985209922,
+      "torsional": {
+        "k_coupling_inlb_rad": 400000.0,
+        "k_shaft_inlb_rad": 102961.36821502815,
+        "k_series_inlb_rad": 81884.1165319955,
+        "f_t1_hz": 24.78558299024317,
+        "f_t2_hz": 777.0696858641084,
+        "f_1p_hz": 33.833333333333336,
+        "f_3p_hz": 101.5,
+        "f_6p_hz": 203.0,
+        "sep_1p_pct": 26.742119240660585,
+        "sep_3p_pct": 75.58070641355353,
+        "sep_6p_pct": 87.79035320677677,
+        "rpm_cross_1p": 1487.1349794145904,
+        "rpm_cross_3p": 495.7116598048635,
+        "clears_20pct_1p_3p_6p": true
+      },
+      "lateral_whirl": {
+        "static_modes_hz": [
+          35.828635037463435,
+          198.1976154225047,
+          302.1311261092503
+        ],
+        "forward_whirl_modes_hz": [
+          170.06706672539613,
+          302.09393692247414,
+          938.348913940633
+        ],
+        "backward_whirl_modes_hz": [
+          21.721883530188745,
+          188.77060865592205,
+          302.11690198919143
+        ],
+        "first_forward_whirl_rpm": 10204.024003523768,
+        "first_backward_whirl_rpm": 1303.3130118113247,
+        "second_forward_whirl_rpm": 18125.636215348448,
+        "forward_whirl_margin_ratio": 5.026612809617619,
+        "backward_whirl_margin_ratio": 0.6420261141927708,
+        "clears_2x_forward_whirl": true
+      },
+      "bom": {
+        "items_lb": {
+          "bare_torque_tube": 3.2895115238308796,
+          "end_yokes_and_flanges": 1.6,
+          "forward_disc_coupling": 2.8,
+          "aft_7211B_DB_bearing_pair": 2.7,
+          "forward_6011_support_bearing": 0.84,
+          "bearing_housings_7075_machined": 3.4,
+          "fasteners_locknuts_seals_shims": 0.9
+        },
+        "total_installed_lb": 15.52951152383088
+      },
+      "inside_pd21_band": true
+    },
+    "cfrp_hybrid_table14_4": {
+      "label": "CFRP 50/50 0/+-45 Hybrid (Raymer Table 14.4)",
+      "spec006_tube": {
+        "d_o_in": 3.0,
+        "wall_in": 0.083,
+        "d_i_in": 2.834,
+        "length_in": 45.375505856236856,
+        "area_in2": 0.7606141389532783,
+        "J_in4": 1.6193052877468177,
+        "torque_rated_inlb": 13971.138354175246,
+        "torque_design_inlb": 31435.061296894302,
+        "tau_design_psi": 29119.02548712845,
+        "sf_shear": 1.124694231765296,
+        "tau_cr_buckling_psi": 46250.47572868364,
+        "sf_buckling": 1.5883249852962231,
+        "n_cr1_rpm": 13396.157166799001,
+        "whirl_ratio": 6.599092200393597,
+        "bare_tube_mass_lb": 1.932742073719018,
+        "bare_tube_lb_per_ft": 0.511132701376603,
+        "installed_mass_lb": 10.932742073719018,
+        "installed_lb_per_ft": 2.89127145602049
+      },
+      "j_shaft_in_lb_s2": 0.010657399901894795,
+      "torsional": {
+        "k_coupling_inlb_rad": 400000.0,
+        "k_shaft_inlb_rad": 143936.39862828967,
+        "k_series_inlb_rad": 105847.96236565268,
+        "f_t1_hz": 28.187562285936096,
+        "f_t2_hz": 824.4151747857151,
+        "f_1p_hz": 33.833333333333336,
+        "f_3p_hz": 101.5,
+        "f_6p_hz": 203.0,
+        "sep_1p_pct": 16.68700802186376,
+        "sep_3p_pct": 72.22900267395458,
+        "sep_6p_pct": 86.11450133697728,
+        "rpm_cross_1p": 1691.2537371561657,
+        "rpm_cross_3p": 563.7512457187219,
+        "clears_20pct_1p_3p_6p": false
+      },
+      "lateral_whirl": {
+        "static_modes_hz": [
+          42.667161403257246,
+          225.5301842004374,
+          491.2831441131323
+        ],
+        "forward_whirl_modes_hz": [
+          191.2920358613776,
+          490.9726149180974,
+          1518.881249938235
+        ],
+        "backward_whirl_modes_hz": [
+          25.966067850322176,
+          214.03337410332696,
+          491.1733888162958
+        ],
+        "first_forward_whirl_rpm": 11477.522151682657,
+        "first_backward_whirl_rpm": 1557.9640710193305,
+        "second_forward_whirl_rpm": 29458.356895085846,
+        "forward_whirl_margin_ratio": 5.653951798858451,
+        "backward_whirl_margin_ratio": 0.7674699857238081,
+        "clears_2x_forward_whirl": true
+      },
+      "bom": {
+        "items_lb": {
+          "bare_torque_tube": 1.932742073719018,
+          "end_yokes_and_flanges": 2.2,
+          "forward_disc_coupling": 2.8,
+          "aft_7211B_DB_bearing_pair": 2.7,
+          "forward_6011_support_bearing": 0.84,
+          "bearing_housings_7075_machined": 3.4,
+          "fasteners_locknuts_seals_shims": 0.9
+        },
+        "total_installed_lb": 14.772742073719018
+      },
+      "inside_pd21_band": true
+    },
+    "4130_chromoly_steel": {
+      "label": "4130 Normalized Steel (backup)",
+      "spec006_tube": {
+        "d_o_in": 3.0,
+        "wall_in": 0.065,
+        "d_i_in": 2.87,
+        "length_in": 45.375505856236856,
+        "area_in2": 0.5993373384885925,
+        "J_in4": 1.2913397212242521,
+        "torque_rated_inlb": 13971.138354175246,
+        "torque_design_inlb": 31435.061296894302,
+        "tau_design_psi": 36514.47498311175,
+        "sf_shear": 1.1851464390495836,
+        "tau_cr_buckling_psi": 85648.42631960269,
+        "sf_buckling": 2.3456020210948068,
+        "n_cr1_rpm": 9563.706599530198,
+        "whirl_ratio": 4.71118551700995,
+        "bare_tube_mass_lb": 7.696251480223502,
+        "bare_tube_lb_per_ft": 2.03534960150726,
+        "installed_mass_lb": 16.696251480223502,
+        "installed_lb_per_ft": 4.4154883561511475
+      },
+      "j_shaft_in_lb_s2": 0.042949829760404894,
+      "torsional": {
+        "k_coupling_inlb_rad": 400000.0,
+        "k_shaft_inlb_rad": 377148.3431425346,
+        "k_series_inlb_rad": 194119.10041136786,
+        "f_t1_hz": 38.18214357690802,
+        "f_t2_hz": 735.6756830611913,
+        "f_1p_hz": 33.833333333333336,
+        "f_3p_hz": 101.5,
+        "f_6p_hz": 203.0,
+        "sep_1p_pct": 12.853626335688716,
+        "sep_3p_pct": 62.38212455477042,
+        "sep_6p_pct": 81.19106227738521,
+        "rpm_cross_1p": 2290.928614614481,
+        "rpm_cross_3p": 763.6428715381603,
+        "clears_20pct_1p_3p_6p": false
+      },
+      "lateral_whirl": {
+        "static_modes_hz": [
+          55.965022943132375,
+          256.77208706616926,
+          343.5581877071149
+        ],
+        "forward_whirl_modes_hz": [
+          214.16501218445285,
+          339.98714816294716,
+          1019.1882439752594
+        ],
+        "backward_whirl_modes_hz": [
+          34.37980573242366,
+          242.63876575495803,
+          342.04511850449774
+        ],
+        "first_forward_whirl_rpm": 12849.900731067171,
+        "first_backward_whirl_rpm": 2062.78834394542,
+        "second_forward_whirl_rpm": 20399.22888977683,
+        "forward_whirl_margin_ratio": 6.330000360131611,
+        "backward_whirl_margin_ratio": 1.0161518935691722,
+        "clears_2x_forward_whirl": true
+      },
+      "bom": {
+        "items_lb": {
+          "bare_torque_tube": 7.696251480223502,
+          "end_yokes_and_flanges": 1.9,
+          "forward_disc_coupling": 2.8,
+          "aft_7211B_DB_bearing_pair": 2.7,
+          "forward_6011_support_bearing": 0.84,
+          "bearing_housings_7075_machined": 3.4,
+          "fasteners_locknuts_seals_shims": 0.9
+        },
+        "total_installed_lb": 20.2362514802235
+      },
+      "inside_pd21_band": true
+    }
+  },
+  "coupling_stiffness_sweep": [
+    {
+      "k_coupling_inlb_rad": 100000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 19.526512934320298,
+        "cfrp_hybrid_table14_4": 21.06253593988308,
+        "4130_chromoly_steel": 24.380275542059067
+      }
+    },
+    {
+      "k_coupling_inlb_rad": 150000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 21.41640405460322,
+        "cfrp_hybrid_table14_4": 23.495801766824226,
+        "4130_chromoly_steel": 28.406359030344877
+      }
+    },
+    {
+      "k_coupling_inlb_rad": 200000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 22.592530042449273,
+        "cfrp_hybrid_table14_4": 25.0770365634379,
+        "4130_chromoly_steel": 31.344670995360726
+      }
+    },
+    {
+      "k_coupling_inlb_rad": 300000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 23.985511907489922,
+        "cfrp_hybrid_table14_4": 27.026270230085924,
+        "4130_chromoly_steel": 35.43290815275186
+      }
+    },
+    {
+      "k_coupling_inlb_rad": 400000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 24.78558299024317,
+        "cfrp_hybrid_table14_4": 28.187562285936096,
+        "4130_chromoly_steel": 38.18214357690802
+      }
+    },
+    {
+      "k_coupling_inlb_rad": 550000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 25.502952902431634,
+        "cfrp_hybrid_table14_4": 29.257253516616483,
+        "4130_chromoly_steel": 40.97750266325126
+      }
+    },
+    {
+      "k_coupling_inlb_rad": 700000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 25.94174465163033,
+        "cfrp_hybrid_table14_4": 29.92567877002012,
+        "4130_chromoly_steel": 42.87741692385942
+      }
+    },
+    {
+      "k_coupling_inlb_rad": 850000.0,
+      "f_t1_hz": {
+        "7075_t6_aluminum": 26.23795676238853,
+        "cfrp_hybrid_table14_4": 30.383269950354755,
+        "4130_chromoly_steel": 44.25645996648219
+      }
+    }
+  ],
+  "tail_cone": {
+    "check_station_ft": 29.0,
+    "section_height_in": 24.52232956395472,
+    "section_width_in": 22.067791288961043,
+    "enclosed_area_in2": 425.0210834042491,
+    "assumed_skin_thickness_in": 0.06,
+    "bulkhead_ultimate_loads": {
+      "thrust_ult_lb": 3327.4733213892796,
+      "torque_ult_inlb": 31435.061296894302,
+      "shear_5_7g_lb": 341.99999999999994,
+      "gyro_moment_1rads_inlb": 4335.070388897766,
+      "bending_moment_at_x29_inlb": 10824.01755890548
+    },
+    "tail_cone_stresses": {
+      "torsional_shear_flow_lb_in": 36.98059052166544,
+      "torsional_shear_psi": 616.3431753610907,
+      "bending_stress_psi": 848.9004413780624,
+      "axial_thrust_stress_psi": 757.7913048382054,
+      "combined_axial_psi": 1606.6917462162678,
+      "sf_skin_shear": 56.786545871129185,
+      "sf_skin_axial": 31.119846179423753
+    }
+  },
+  "recommendation": {
+    "material": "7075_t6_aluminum",
+    "installed_mass_lb": 15.52951152383088,
+    "f_t1_hz": 24.78558299024317,
+    "first_forward_whirl_rpm": 10204.024003523768
+  },
+  "figures": {
+    "campbell_and_whirl": "docs/validation/figures/2026-12-30_task12_r2_shaft_detail/campbell_and_whirl.png",
+    "assembly_and_loads": "docs/validation/figures/2026-12-30_task12_r2_shaft_detail/assembly_and_loads.png"
+  }
+}

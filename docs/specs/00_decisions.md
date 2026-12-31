@@ -976,3 +976,29 @@ data in `data/task12/pd_r2_rulings.yaml`.
   conditions, `4.3–9.5%` max spread); `O-3` / P6 (validation failures audited and r2 `prop_real_to_ideal` sensitivity
   quantified; stays open pending a manufacturer propeller map and engine deck). Data words:
   `data/task12/pd_r2_detailed_design_rulings.yaml`. Override: the owner's.
+- **PD-42 — Spec 008 detailed-design rulings: gust basis (O-2/PD-35), `7075-T6` drive-shaft baseline (PD-33),
+  wing-tip low-Re washout (O-1/PD-39), and vendor RFQ gate (O-3) (owner ruling, 2026-12-31).** Following Spec 008
+  Part A (`docs/validation/2026-12-30_task12_r2_shaft_detail.md`,
+  `runs/task12/r2_risks/shaft_detail/shaft_detail.json`) and Part B
+  (`docs/validation/2026-12-30_task12_o1_lowre_sweep.md`, `runs/t12_o1_lowre/summary.json`), plus the `r2` CS-23 gust
+  quantification in Spec 007 (`runs/task12/r2_risks/carried_risks/carried_risks.json`), ruling (Éder, 2026-12-31):
+  (a) **Gust certification basis (`O-2` / `PD-35` closed):** keep the ruled STANAG 4671 gust envelope
+  (`U_de = 30 fps @ V_C`, `15 fps @ V_D`, peak gust `+3.33 / -1.33 g` inside `n_limit = +3.8 / -1.8`, `N_z = 5.7`) —
+  `r2` stays at `W0 = 3,382.5 lb` with no structural re-size (declining the `+241.8 lb` civil CS-23 `50/25 fps`
+  growth).
+  (b) **Pusher drive-shaft baseline (`PD-33` analytical design closed):** adopt **`7075_t6_aluminum`**
+  (`2.50 × 0.095 in` torque tube over the `3.781 ft` full span, forward stainless disc-pack coupling
+  `k_c = 4.0e+05 in·lb/rad`, forward floating `6011` radial bearing, aft `7211-B` DB angular-contact thrust pair in a
+  7075-T6 bulkhead housing; complete BOM `15.53 lb` inside PD-21 `[4.21, 21.04 lb]`, coupled torsional `f_t1 = 24.79 Hz`
+  clearing 1P by `26.7%` and 3P by `75.6%`, coupled FEM 1st forward whirl `10,204 rpm` = `5.03×`, aft `L10h = 287,874 h`,
+  static `s_0 = 8.85`), subject to a mandatory bench/ground torsional tap-test verification gate prior to first flight
+  once supplier M250-B17F and propeller inertias are confirmed.
+  (c) **Wing-tip low-Re stall detailing (`O-1` computational sweep closed under `PD-39`):** specify **`2°–3°` outboard
+  washout** for detailed wing lofting so stall initiates cleanly at the root, reflecting the NACA-824-anchored `Re = 1.8M`
+  wing-tip $C_{l,\max}$ (`1.3506` additive / `1.3605` ratio / `1.2977` slope-calibrated / `1.3057` log-Re, all inside
+  `r2`'s `[1.2287, 1.6068]` ledger band). Frozen `data/task12/o1_su2_polar_validation.yaml` remains untouched and the
+  2026-12-02 absolute O-1 gate stays `FAIL`.
+  (d) **External vendor RFQ gate (`O-3`):** carry `O-3` strictly as a procurement/RFQ gate requiring the supplier
+  propeller polar/efficiency map, Rolls-Royce M250-B17F engine deck, and gearbox output spline/inertia drawings prior to
+  PDR/CDR hardware freeze. Data words: `data/task12/pd_r2_detailed_design_rulings.yaml`. Override: the owner's.
+

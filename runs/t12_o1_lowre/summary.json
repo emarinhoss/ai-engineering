@@ -1,0 +1,653 @@
+{
+  "generated_at": "2026-12-31T02:38:40Z",
+  "pd39_absolute_o1_gate_status": "FAIL (frozen data/task12/o1_su2_polar_validation.yaml untouched)",
+  "inputs": {
+    "re6m_dir": "runs/t12_o1_diag_v2",
+    "lowre_dir": "runs/t12_o1_lowre",
+    "p2_json": "runs/task12/pd/2026-11-27/p2b/p2.json",
+    "p2_json_sha256": "ee57a987e59e1d3d5bbe456a1a4d195af1500a8a05f2a3842222e3143cf20f03",
+    "r2_ledger": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/ledger.yaml",
+    "r2_ledger_sha256": "bdf9926aedc759ce0935276eb1cccda6ac0e5f653c15c58d212480011df42a31",
+    "o1_spec_sha256": "a9fc3731ee92e240e205db6ab9597b14290bbbdc4706278d9eb4f155575fe83a"
+  },
+  "naca824_reference": {
+    "re_3m": {
+      "set": 1,
+      "reynolds": 3000000.0,
+      "cl_max": 1.41777,
+      "alpha_cl_max_deg": 12.0704,
+      "slope_per_deg": 0.1019195400791601,
+      "cl_at_zero": 0.43101391567172737,
+      "cm_c4_linear_range": -0.0911291,
+      "cd_min": 0.00741276,
+      "lift_curve": [
+        [
+          20.4159,
+          1.21442
+        ],
+        [
+          18.3288,
+          1.28014
+        ],
+        [
+          16.3073,
+          1.3343
+        ],
+        [
+          14.2874,
+          1.40822
+        ],
+        [
+          12.0704,
+          1.41777
+        ],
+        [
+          10.3729,
+          1.34001
+        ],
+        [
+          8.24961,
+          1.188
+        ],
+        [
+          4.13324,
+          0.828098
+        ],
+        [
+          2.14067,
+          0.639981
+        ],
+        [
+          -0.111017,
+          0.470024
+        ],
+        [
+          -2.10397,
+          0.24245
+        ],
+        [
+          -4.19608,
+          -0.0394624
+        ],
+        [
+          -6.05509,
+          -0.18947
+        ],
+        [
+          -10.1012,
+          -0.604706
+        ],
+        [
+          -12.2544,
+          -0.836957
+        ]
+      ]
+    },
+    "re_6m": {
+      "set": 2,
+      "reynolds": 6000000.0,
+      "cl_max": 1.56987,
+      "alpha_cl_max_deg": 14.2927,
+      "slope_per_deg": 0.09700280644989967,
+      "cl_at_zero": 0.43740700623919687,
+      "cm_c4_linear_range": -0.0901399,
+      "cd_min": 0.00661739,
+      "lift_curve": [
+        [
+          20.4847,
+          1.32501
+        ],
+        [
+          18.2997,
+          1.39235
+        ],
+        [
+          16.1817,
+          1.48441
+        ],
+        [
+          14.2927,
+          1.56987
+        ],
+        [
+          12.3351,
+          1.53161
+        ],
+        [
+          10.342,
+          1.39112
+        ],
+        [
+          8.31466,
+          1.18472
+        ],
+        [
+          6.15968,
+          1.03935
+        ],
+        [
+          4.06818,
+          0.82974
+        ],
+        [
+          2.20601,
+          0.64658
+        ],
+        [
+          -0.144834,
+          0.435408
+        ],
+        [
+          -4.38942,
+          0.0066787
+        ],
+        [
+          -6.15306,
+          -0.201007
+        ],
+        [
+          -8.33868,
+          -0.405351
+        ],
+        [
+          -10.1672,
+          -0.631069
+        ],
+        [
+          -12.449,
+          -0.830357
+        ],
+        [
+          -14.3019,
+          -0.879693
+        ],
+        [
+          -16.2157,
+          -0.848301
+        ],
+        [
+          -18.2869,
+          -0.716464
+        ]
+      ]
+    }
+  },
+  "polars": {
+    "re_6m": {
+      "n_cases": 8,
+      "n_exit0": 8,
+      "n_o1_kept": 6,
+      "fit_0_4": {
+        "n_points": 2,
+        "slope_per_deg": 0.10568978996493443,
+        "cl_at_zero": 0.4194256772251335
+      },
+      "fit_0_8": {
+        "n_points": 3,
+        "slope_per_deg": 0.10219183063863913,
+        "cl_at_zero": 0.4240896229935274
+      },
+      "cm_c4_0_4_mean": -0.08604475693627295,
+      "cd_alpha0": 0.007913148806518716,
+      "cl_max": 1.74753584928157,
+      "alpha_cl_max_deg": 16.0,
+      "turned_over": true,
+      "y_plus_max_worst": 1.66417,
+      "rows": [
+        {
+          "case_id": "airfoil2d-c2feddf3e1",
+          "reynolds": 6000000.0,
+          "alpha_deg": 0.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 3731,
+          "max_iter": 8000,
+          "wall_time_s": 1030.2413765300007,
+          "status": "not_converged",
+          "cl": 0.41942567722513363,
+          "cd": 0.007913148806518716,
+          "cm_nose_up": -0.0877345061189305,
+          "cd_drift_pct": 0.30683782469225207,
+          "y_plus_max": 0.7100842
+        },
+        {
+          "case_id": "airfoil2d-b76c58fb24",
+          "reynolds": 6000000.0,
+          "alpha_deg": 4.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 3893,
+          "max_iter": 8000,
+          "wall_time_s": 1218.0411512650026,
+          "status": "not_converged",
+          "cl": 0.8421848370848716,
+          "cd": 0.010287686156897437,
+          "cm_nose_up": -0.08435500775361539,
+          "cd_drift_pct": 0.266913899752657,
+          "y_plus_max": 0.841186
+        },
+        {
+          "case_id": "airfoil2d-8d7cef9eab",
+          "reynolds": 6000000.0,
+          "alpha_deg": 8.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 3644,
+          "max_iter": 8000,
+          "wall_time_s": 1249.2083772109982,
+          "status": "not_converged",
+          "cl": 1.2369603223342465,
+          "cd": 0.0141031674179726,
+          "cm_nose_up": -0.07804683072547945,
+          "cd_drift_pct": 0.5859473082947979,
+          "y_plus_max": 1.088792
+        },
+        {
+          "case_id": "airfoil2d-bbb463f0cd",
+          "reynolds": 6000000.0,
+          "alpha_deg": 12.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 7852,
+          "max_iter": 8000,
+          "wall_time_s": 2511.7106733399996,
+          "status": "not_converged",
+          "cl": 1.5590325878740459,
+          "cd": 0.021007001251424934,
+          "cm_nose_up": -0.06515925241362595,
+          "cd_drift_pct": 0.5800821245907903,
+          "y_plus_max": 1.358732
+        },
+        {
+          "case_id": "airfoil2d-0bd99e6a5b",
+          "reynolds": 6000000.0,
+          "alpha_deg": 14.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 6991,
+          "max_iter": 10000,
+          "wall_time_s": 2237.867066507002,
+          "status": "not_converged",
+          "cl": 1.6794194311528574,
+          "cd": 0.02706417077235714,
+          "cm_nose_up": -0.05718036791582857,
+          "cd_drift_pct": 0.5161704312117913,
+          "y_plus_max": 1.482365
+        },
+        {
+          "case_id": "airfoil2d-79b97a8f4e",
+          "reynolds": 6000000.0,
+          "alpha_deg": 16.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 5852,
+          "max_iter": 10000,
+          "wall_time_s": 1957.188074331003,
+          "status": "not_converged",
+          "cl": 1.74753584928157,
+          "cd": 0.03732308383365188,
+          "cm_nose_up": -0.0487665283867918,
+          "cd_drift_pct": 0.4599519170372791,
+          "y_plus_max": 1.581941
+        },
+        {
+          "case_id": "airfoil2d-4f0e7dfc6e",
+          "reynolds": 6000000.0,
+          "alpha_deg": 18.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 10000,
+          "max_iter": 10000,
+          "wall_time_s": 2703.5205868119956,
+          "status": "not_converged",
+          "cl": 1.737432556876,
+          "cd": 0.05551966553157,
+          "cm_nose_up": -0.042833770297659994,
+          "cd_drift_pct": 0.4453616554570691,
+          "y_plus_max": 1.644876
+        },
+        {
+          "case_id": "airfoil2d-b71874b50f",
+          "reynolds": 6000000.0,
+          "alpha_deg": 20.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 10000,
+          "max_iter": 10000,
+          "wall_time_s": 2784.989900005996,
+          "status": "not_converged",
+          "cl": 1.642768942572,
+          "cd": 0.08610243310433001,
+          "cm_nose_up": -0.044651593814440005,
+          "cd_drift_pct": 0.7342455769131226,
+          "y_plus_max": 1.66417
+        }
+      ]
+    },
+    "re_3m": {
+      "n_cases": 7,
+      "n_exit0": 7,
+      "n_o1_kept": 5,
+      "fit_0_4": {
+        "n_points": 2,
+        "slope_per_deg": 0.10401977066954211,
+        "cl_at_zero": 0.4089549092869563
+      },
+      "fit_0_8": {
+        "n_points": 3,
+        "slope_per_deg": 0.09989613922808535,
+        "cl_at_zero": 0.4144530845422321
+      },
+      "cm_c4_0_4_mean": -0.083342438946553,
+      "cd_alpha0": 0.008843757501744565,
+      "cl_max": 1.662460621547,
+      "alpha_cl_max_deg": 16.0,
+      "turned_over": true,
+      "y_plus_max_worst": 1.58386,
+      "rows": [
+        {
+          "case_id": "airfoil2d-a8fb2276f8",
+          "reynolds": 3000000.0,
+          "alpha_deg": 0.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 3680,
+          "max_iter": 8000,
+          "wall_time_s": 1402.812452645012,
+          "status": "not_converged",
+          "cl": 0.4089549092869565,
+          "cd": 0.008843757501744565,
+          "cm_nose_up": -0.08556856736491848,
+          "cd_drift_pct": 0.28295433673034726,
+          "y_plus_max": 0.6918289
+        },
+        {
+          "case_id": "airfoil2d-a6cff138b3",
+          "reynolds": 3000000.0,
+          "alpha_deg": 4.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 8000,
+          "max_iter": 8000,
+          "wall_time_s": 3025.514413744997,
+          "status": "stationary",
+          "cl": 0.8250339919651251,
+          "cd": 0.011472005502975,
+          "cm_nose_up": -0.08111631052818752,
+          "cd_drift_pct": 0.17462006371504693,
+          "y_plus_max": 0.8245646
+        },
+        {
+          "case_id": "airfoil2d-7d78251949",
+          "reynolds": 3000000.0,
+          "alpha_deg": 8.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 4207,
+          "max_iter": 8000,
+          "wall_time_s": 1770.0605772620038,
+          "status": "not_converged",
+          "cl": 1.208124023111639,
+          "cd": 0.015944144265249406,
+          "cm_nose_up": -0.07350797162097387,
+          "cd_drift_pct": 0.2993824377691943,
+          "y_plus_max": 1.044021
+        },
+        {
+          "case_id": "airfoil2d-071fedbdbb",
+          "reynolds": 3000000.0,
+          "alpha_deg": 12.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 9321,
+          "max_iter": 10000,
+          "wall_time_s": 3580.8935340239987,
+          "status": "not_converged",
+          "cl": 1.513213508698821,
+          "cd": 0.024438795047642015,
+          "cm_nose_up": -0.060065419847084675,
+          "cd_drift_pct": 0.28728023832558125,
+          "y_plus_max": 1.314317
+        },
+        {
+          "case_id": "airfoil2d-8ce6e4346d",
+          "reynolds": 3000000.0,
+          "alpha_deg": 14.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 5482,
+          "max_iter": 10000,
+          "wall_time_s": 2243.3118085790047,
+          "status": "not_converged",
+          "cl": 1.6199052798797817,
+          "cd": 0.03195804700080145,
+          "cm_nose_up": -0.05237243040169399,
+          "cd_drift_pct": 0.47663628835520044,
+          "y_plus_max": 1.441225
+        },
+        {
+          "case_id": "airfoil2d-4c51ac0d76",
+          "reynolds": 3000000.0,
+          "alpha_deg": 16.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 10000,
+          "max_iter": 10000,
+          "wall_time_s": 3779.3065203820006,
+          "status": "not_converged",
+          "cl": 1.662460621547,
+          "cd": 0.04487548672474,
+          "cm_nose_up": -0.044947295005089996,
+          "cd_drift_pct": 0.341451524351701,
+          "y_plus_max": 1.532712
+        },
+        {
+          "case_id": "airfoil2d-f804dda2f6",
+          "reynolds": 3000000.0,
+          "alpha_deg": 18.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 10000,
+          "max_iter": 10000,
+          "wall_time_s": 3734.1529648669966,
+          "status": "not_converged",
+          "cl": 1.6312677458240001,
+          "cd": 0.06649098444508,
+          "cm_nose_up": -0.04194947836638,
+          "cd_drift_pct": 0.29578089068217966,
+          "y_plus_max": 1.58386
+        }
+      ]
+    },
+    "re_1p8m": {
+      "n_cases": 7,
+      "n_exit0": 7,
+      "n_o1_kept": 3,
+      "fit_0_4": {
+        "n_points": 2,
+        "slope_per_deg": 0.10267136312450001,
+        "cl_at_zero": 0.3991891116312499
+      },
+      "fit_0_8": {
+        "n_points": 3,
+        "slope_per_deg": 0.09796064022921877,
+        "cl_at_zero": 0.4054700754916248
+      },
+      "cm_c4_0_4_mean": -0.081219219978,
+      "cd_alpha0": 0.010029399034300002,
+      "cl_max": 1.595318404527,
+      "alpha_cl_max_deg": 16.0,
+      "turned_over": true,
+      "y_plus_max_worst": 1.4618,
+      "rows": [
+        {
+          "case_id": "airfoil2d-5f83984f67",
+          "reynolds": 1800000.0,
+          "alpha_deg": 0.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 8000,
+          "max_iter": 8000,
+          "wall_time_s": 3320.785316980997,
+          "status": "stationary",
+          "cl": 0.39918911163125,
+          "cd": 0.010029399034300002,
+          "cm_nose_up": -0.083789637970125,
+          "cd_drift_pct": 0.051105916208711764,
+          "y_plus_max": 0.7470171
+        },
+        {
+          "case_id": "airfoil2d-d823087a9d",
+          "reynolds": 1800000.0,
+          "alpha_deg": 4.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 8000,
+          "max_iter": 8000,
+          "wall_time_s": 3292.943981759003,
+          "status": "not_converged",
+          "cl": 0.8098745641292502,
+          "cd": 0.0126760417873375,
+          "cm_nose_up": -0.07864880198587501,
+          "cd_drift_pct": 0.23151121409556888,
+          "y_plus_max": 0.8257275
+        },
+        {
+          "case_id": "airfoil2d-0209ad92d1",
+          "reynolds": 1800000.0,
+          "alpha_deg": 8.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 8000,
+          "max_iter": 8000,
+          "wall_time_s": 3356.819772593997,
+          "status": "stationary",
+          "cl": 1.182874233465,
+          "cd": 0.017602063872212498,
+          "cm_nose_up": -0.07011069557865,
+          "cd_drift_pct": 0.18691907203850489,
+          "y_plus_max": 1.035336
+        },
+        {
+          "case_id": "airfoil2d-12ea114d29",
+          "reynolds": 1800000.0,
+          "alpha_deg": 12.0,
+          "mesh_level": "medium",
+          "o1_state": "kept",
+          "exit_code": 0,
+          "iterations": 7016,
+          "max_iter": 10000,
+          "wall_time_s": 2844.6247957930027,
+          "status": "not_converged",
+          "cl": 1.4742401563105412,
+          "cd": 0.027125090518076923,
+          "cm_nose_up": -0.05663561358481482,
+          "cd_drift_pct": 0.23413613363498595,
+          "y_plus_max": 1.242041
+        },
+        {
+          "case_id": "airfoil2d-f09ebb5eb0",
+          "reynolds": 1800000.0,
+          "alpha_deg": 14.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 10000,
+          "max_iter": 10000,
+          "wall_time_s": 4106.577376963003,
+          "status": "not_converged",
+          "cl": 1.5647267066650001,
+          "cd": 0.036107906600260004,
+          "cm_nose_up": -0.0490992691079,
+          "cd_drift_pct": 0.216664337550488,
+          "y_plus_max": 1.317859
+        },
+        {
+          "case_id": "airfoil2d-ea6e7bd1c4",
+          "reynolds": 1800000.0,
+          "alpha_deg": 16.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 10000,
+          "max_iter": 10000,
+          "wall_time_s": 3850.3862183789897,
+          "status": "not_converged",
+          "cl": 1.595318404527,
+          "cd": 0.05092268910998,
+          "cm_nose_up": -0.04321432382447,
+          "cd_drift_pct": 0.337839917289243,
+          "y_plus_max": 1.418482
+        },
+        {
+          "case_id": "airfoil2d-445216dc65",
+          "reynolds": 1800000.0,
+          "alpha_deg": 18.0,
+          "mesh_level": "medium",
+          "o1_state": "budget_capped",
+          "exit_code": 0,
+          "iterations": 10000,
+          "max_iter": 10000,
+          "wall_time_s": 3951.132755227998,
+          "status": "not_converged",
+          "cl": 1.547591691952,
+          "cd": 0.07564899188419,
+          "cm_nose_up": -0.042539337623230006,
+          "cd_drift_pct": 0.30706012568562624,
+          "y_plus_max": 1.4618
+        }
+      ]
+    }
+  },
+  "re_scaling": {
+    "anchor_6m_to_3m": {
+      "su2_cl_max_6m": 1.74753584928157,
+      "su2_cl_max_3m": 1.662460621547,
+      "su2_delta_cl_max": -0.0850752277345701,
+      "su2_ratio": 0.951317034343218,
+      "naca824_cl_max_6m": 1.56987,
+      "naca824_cl_max_3m": 1.41777,
+      "naca824_delta_cl_max": -0.15210000000000012,
+      "naca824_ratio": 0.9031129966175543,
+      "delta_agreement_error": 0.06702477226543002,
+      "su2_to_naca_slope_ratio": 0.559337460450822
+    },
+    "target_3m_to_1p8m": {
+      "su2_cl_max_1p8m": 1.595318404527,
+      "su2_delta_cl_max_from_3m": -0.06714221702,
+      "su2_delta_cl_max_from_6m": -0.1522174447545701,
+      "su2_ratio_from_3m": 0.9596127474240437,
+      "anchored_cl_max_1p8m_additive": 1.35062778298,
+      "anchored_cl_max_1p8m_ratio": 1.3605101649153863,
+      "anchored_cl_max_1p8m_calibrated": 1.297731165186605,
+      "naca824_log_extrap_1p8m": 1.3056775331273198,
+      "r2_ledger_cl_max_airfoil": 1.41777,
+      "r2_ledger_band": [
+        1.228734,
+        1.606806
+      ],
+      "additive_inside_ledger_band": true,
+      "ratio_inside_ledger_band": true,
+      "calibrated_inside_ledger_band": true
+    }
+  },
+  "figure": "docs/validation/figures/2026-12-30_task12_o1_lowre/lowre_scaling.png"
+}

@@ -2,13 +2,17 @@
 # Preserves the historical 2026-12-29 Gate C snapshot in data/task12/pd_r2_closure_rulings.yaml untouched.
 
 r2_detailed_design:
-  date: "2026-12-30"
+  date: "2026-12-31"
   by: "Éder (owner)"
   baseline_gatec_decision: "PD-40"
   cnbeta_record: "runs/task12/r2_risks/cnbeta/cnbeta_vspaero.json"
   cnbeta_report: "docs/validation/2026-12-30_task12_r2_cnbeta_sizing.md"
   carried_risks_record: "runs/task12/r2_risks/carried_risks/carried_risks.json"
   carried_risks_report: "docs/validation/2026-12-30_task12_r2_carried_risks.md"
+  shaft_detail_record: "runs/task12/r2_risks/shaft_detail/shaft_detail.json"
+  shaft_detail_report: "docs/validation/2026-12-30_task12_r2_shaft_detail.md"
+  o1_lowre_record: "runs/t12_o1_lowre/summary.json"
+  o1_lowre_report: "docs/validation/2026-12-30_task12_o1_lowre_sweep.md"
 
 adopted_vertical_tail:
   decision: "PD-41"
@@ -30,31 +34,91 @@ adopted_vertical_tail:
   delta_sm_aft: -0.0028138517922348468
   delta_loiter_h_fixed_mtow: -0.05526929342925949
 
+gust_certification_basis:
+  decision: "PD-42"
+  basis: "STANAG_4671_ruled"
+  u_de_vc_fps: 30.0
+  u_de_vd_fps: 15.0
+  peak_gust_up_g: 3.3307124901292986
+  peak_gust_down_g: -1.3307124901292986
+  n_limit_pos: 3.8
+  n_limit_neg: -1.8
+  nz_ultimate: 5.7
+  delta_W0_lb: 0.0
+  cs23_declined_delta_W0_lb: 241.79350873003568
+
+adopted_drive_shaft:
+  decision: "PD-42"
+  material: "7075_t6_aluminum"
+  tube_od_in: 2.50
+  tube_wall_in: 0.095
+  full_span_ft: 3.781
+  bom_installed_lb: 15.53
+  pd21_band_lb: [4.21, 21.04]
+  coupling_stiffness_inlb_rad: 400000.0
+  f_t1_hz: 24.79
+  sep_1p_pct: 26.7
+  sep_3p_pct: 75.6
+  first_forward_whirl_rpm: 10204.0
+  forward_whirl_margin_ratio: 5.03
+  aft_bearing_pair: "7211-B DB"
+  aft_mission_l10h: 287874.0
+  aft_static_s0: 8.85
+  pre_first_flight_gate: "bench_or_ground_torsional_tap_test_with_vendor_inertias"
+
+wing_tip_lowre_detailing:
+  decision: "PD-42"
+  outboard_washout_deg: [2.0, 3.0]
+  re_tip_20kft_stall: 1770000.0
+  re_sweep_target: 1800000.0
+  anchored_cl_max_1p8m_additive: 1.3506
+  anchored_cl_max_1p8m_ratio: 1.3605
+  anchored_cl_max_1p8m_calibrated: 1.2977
+  naca824_log_extrap_1p8m: 1.3057
+  r2_ledger_band: [1.228734, 1.606806]
+  absolute_o1_gate_status: "FAIL (frozen data/task12/o1_su2_polar_validation.yaml untouched)"
+
 rulings:
   - item: "Detailed-design vertical-tail sizing"
     decision: "PD-41"
     ruling: "Adopt vt_span_p10 (+10% dorsal vertical-tail span to h_v = 7.7403 ft, S_v = 36.3108 ft^2, A_v = 1.65, chords and straight TE at x_te = 28.7688 ft unchanged) as the detailed-design CAD vertical-tail baseline, closing the carried PD-34/PD-40 directional-stability action without re-sizing r2."
     evidence: "3D OpenVSP 3.57.1 / VSPAERO L2 raises C_n_beta at worst payload-on aft CG (with +3.41 lb weight CG shift) from +0.0623 to +0.0791 /rad (DATCOM nominal +0.0733 /rad) for +0.55% CD0, -0.0028 aft SM, and -3.3 min fixed-MTOW loiter."
+  - item: "Gust certification basis (O-2 / PD-35)"
+    decision: "PD-42"
+    ruling: "Keep the STANAG 4671 ruled gust envelope (30 fps @ V_C, 15 fps @ V_D, n_limit = +3.8 / -1.8, N_z = 5.7) and keep r2 at W0 = 3,382.5 lb with no structural re-size."
+    evidence: "Peak STANAG gust is +3.33 / -1.33 g (inside limit); civil CS-23 (50/25 fps) costs +241.8 lb MTOW and is declined."
+  - item: "Pusher drive-shaft baseline (PD-33)"
+    decision: "PD-42"
+    ruling: "Adopt the 7075-T6 aluminum drive-shaft assembly (2.50 x 0.095 in tube, disc-pack coupling, floating 6011 forward bearing, 7211-B DB aft thrust pair; 15.53 lb BOM) with a mandatory bench/ground torsional tap-test gate prior to first flight."
+    evidence: "Clears PD-21 mass band [4.21, 21.04 lb], torsional 1P/3P separation (26.7% / 75.6%), FEM lateral whirl (5.03x), ISO 281/76 bearing life/static gates, and composite tail-cone skin stresses without composite torque-joint qualification."
+  - item: "Wing-tip low-Re stall detailing (O-1 / PD-39) and vendor propulsion gate (O-3)"
+    decision: "PD-42"
+    ruling: "Specify 2-3 deg outboard washout in detailed wing lofting to protect root-first stall, close computational O-1 under PD-39 (absolute O-1 gate stays FAIL), and carry O-3 strictly as a vendor RFQ gate."
+    evidence: "14-case Re=3.0M/1.8M SU2 SST v2 sweep confirms attached linear polars/moments and places all four NACA-824-anchored Re=1.8M predictions (1.298-1.361) inside r2's [1.2287, 1.6068] ledger band; r2 holds >= 8.0 h loiter down to prop_real_to_ideal = 0.80."
 
 carried_risk_dispositions:
   - decision: "PD-34 / PD-40 -> PD-41"
     status: "closed (detailed-design baseline adopted)"
     summary: "Adopted vt_span_p10 (+10% dorsal span); 3D VSPAERO L2 C_n_beta = +0.0791 /rad."
-  - decision: "PD-35"
-    status: "quantified on r2 (O-2 gust-rule choice remains owner risk)"
-    summary: "CS-23 Amdt 4 gust peaks at 4.934 g on r2 and adds +241.8 lb MTOW (+90.4 lb wing, power_ok = True, +152.0 hp margin)."
+  - decision: "PD-35 / O-2 -> PD-42"
+    status: "closed (STANAG 4671 basis retained)"
+    summary: "Kept STANAG 4671 30/15 fps gusts (peak 3.33 g, r2 stays 3,382.5 lb); civil CS-23 (+241.8 lb) declined."
+  - decision: "PD-33 -> PD-42"
+    status: "closed analytically (hardware tap-test gate carried)"
+    summary: "Adopted 7075-T6 aluminum driveline baseline (15.53 lb BOM, 26.7% 1P torsional margin, 5.03x FEM whirl); bench/ground torsional tap test required before first flight."
+  - decision: "O-1 / PD-39 -> PD-42"
+    status: "closed computationally (2-3 deg outboard washout specified)"
+    summary: "14-case Re=3.0M/1.8M SU2 SST v2 sweep completed; all NACA-anchored 1.8M CL_max predictions (1.298-1.361) fall inside r2 ledger band; frozen absolute O-1 gate stays FAIL."
   - decision: "PD-14"
     status: "diagnosed & bounded on r2"
     summary: "OpenVSP 3.57.1 CompGeom whole areas agree 0.1-1.3%; wetted discrepancy (-1.27% total) traced to intersection-trimming discretization and shifts r2 CD0 by +1.10% (-0.053 h loiter)."
   - decision: "PD-32"
     status: "second route established"
     summary: "OpenVSP ParasiteDrag (Hoerner & Torenbeek) and textbook Hoerner/Torenbeek buildups all fall inside the ruled +/-10% PD-32 band across 20,000 ft ref (9.5%), actual loiter (4.3%), and sea level (5.7%)."
-  - decision: "O-3 / P6"
-    status: "open (carried, audited & bounded)"
-    summary: "P6 validation rows 3 & 5 remain FAIL; r2 stays >= 8.0 h down to prop_real_to_ideal = 0.80 (8.10 h); awaits vendor propeller map and engine deck."
+  - decision: "O-3 / P6 -> PD-42"
+    status: "open (vendor RFQ gate only)"
+    summary: "P6 validation rows 3 & 5 remain FAIL; r2 stays >= 8.0 h down to prop_real_to_ideal = 0.80 (8.10 h); awaits vendor propeller map, M250-B17F engine deck, and gearbox spline/inertia drawing."
 
 still_open:
-  - "O-1 SU2 low-Reynolds relative Re-scaling sweep under PD-39 (steady 2D SU2 SST cleared for attached polars and relative Re-scaling only; absolute stall stays anchored to NACA Report 824 and PD-33 bands, and the frozen absolute O-1 gate stays FAIL)."
-  - "Detailed mechanical design of the pusher drive shaft (couplings, bearings, housing, tail cone, and torsional vibration) following the feasible preliminary tube sizing in Spec 006 (PD-33)."
-  - "O-2 gust-rule selection (CS-23 Amdt 4 weight cost now quantified on r2 at +241.8 lb MTOW under PD-35)."
-  - "O-3 propeller map and engine deck from supplier (P6 validation remains FAIL; r2 sensitivity bounded down to prop_real_to_ideal = 0.80)."
+  - "O-3 vendor RFQ gate: obtain supplier propeller polar/efficiency map, Rolls-Royce M250-B17F engine deck, and gearbox output spline/inertia + propeller inertia drawings prior to PDR/CDR freeze."
+  - "PD-33 hardware verification gate: run bench/ground torsional tap test on the 7075-T6 pusher driveline assembly prior to first flight."
