@@ -1001,4 +1001,32 @@ data in `data/task12/pd_r2_rulings.yaml`.
   (d) **External vendor RFQ gate (`O-3`):** carry `O-3` strictly as a procurement/RFQ gate requiring the supplier
   propeller polar/efficiency map, Rolls-Royce M250-B17F engine deck, and gearbox output spline/inertia drawings prior to
   PDR/CDR hardware freeze. Data words: `data/task12/pd_r2_detailed_design_rulings.yaml`. Override: the owner's.
+- **PD-43 — Spec 009 detailed-design flying-qualities & control-surface baseline: `+2.0°` wing dihedral, resized
+  elevator (`c_e/c_h = 0.35`, `-28°/+20°`), and resized rudder (`c_r/c_v = 0.40`, `±30°`) (owner ruling, 2027-01-01).**
+  Following the Spec 009 6-DOF OpenVSP 3.57.1 / `VSPAERO v.7.2.2` stability, flying-qualities, and control-authority
+  study (`docs/validation/2027-01-01_task12_r2_flight_dynamics.md`,
+  `runs/task12/r2_risks/flight_dynamics/flight_dynamics.json`) on `r2` + PD-41 `vt_span_p10` + PD-42 (`2.5°` linear
+  outboard wing washout & `7075-T6` drive shaft), ruling (Éder, 2027-01-01):
+  (a) **Wing geometric dihedral (`+2.0°` adopted over `0.0°` and `+2.5°`):** adopt **`+2.0°` upward geometric dihedral**
+  on the low wing. In 3D VSPAERO, raising dihedral from `0.0°` to `+2.0°` strengthens full-aircraft `Cl_beta` at loiter
+  to `-0.0624 /rad` (`L2_full` `-0.0586 /rad`) and moves bare-airframe MIL-STD-1797A Class II/III compliance from `4/8`
+  to **`8/8` Level 1 across all five modes (`40/40` mode checks)**: short period (`8/8`, `ζ_sp = 0.79–0.97`,
+  `CAP = 0.71–1.42`), phugoid (`8/8`, `ζ_ph = 0.064–0.160`), Dutch roll (`8/8`, `ω_n,dr = 1.37–2.25 rad/s`,
+  `ζ_dr = 0.112–0.244`, min `ζ_dr ω_n,dr = 0.153 rad/s`, no yaw damper needed), roll subsidence (`8/8`,
+  `τ_r = 0.071–0.271 s`), and spiral (`8/8`, `T_2 = 16.7–16.8 s` approach Cat C vs `>= 12 s`, `46.0–46.2 s` loiter Cat B
+  vs `>= 20 s`, `110.5–117.0 s` cruise/`V_C`). The `+2.5°` dihedral trade check is declined because spiral-vs-Dutch-roll
+  coupling drops `loiter_20kft` takeoff `ζ_dr ω_n,dr` to `0.146 rad/s` (`< 0.150 rad/s` Level 1) and high-alpha wake
+  interaction trims approach spiral `T_2` to `11.5 s` (`5/8` overall Level 1).
+  (b) **Elevator sizing (`c_e/c_h = 0.35`, `-28°/+20°`):** adopt plain-flap elevator span `eta = 0.10–0.95`, chord
+  fraction **`c_e/c_h = 0.35`**, and deflection limits **`-28°` up / `+20°` down** (replacing baseline `0.30` /
+  `-25°/+20°`), widening `41.3 kt` takeoff rotation margin (`0.85` Roskam viscous factor) from `+0.9°` (`-24.1°`) to
+  **`+5.7°` (`-22.3°`)**, trimming all conditions within `5.0°`, and arresting EP-4's `-45°` dive from `V_C = 110 kt` in
+  **`2.23 s`** (`V_peak = 120.3 kt` vs `V_D = 165 kt`, `183 ft` lost, `-2.2°` elevator).
+  (c) **Rudder & aileron sizing (`c_r/c_v = 0.40`, `±30°`; ailerons `c_a/c = 0.25`, `±20°`):** adopt rudder span
+  `eta = 0.10–0.95` on PD-41 `vt_span_p10`, chord fraction **`c_r/c_v = 0.40`**, and travel **`±30°`** (replacing
+  baseline `0.35` / `±25°`), raising steady `90°` wing-low approach crosswind capability (`61.0 kt`, `0.85` viscous
+  factor) from `19.5 kt` to **`28.9 kt`** (`rudder_30deg`) and cleanly clearing `25 kt` (`δ_r = +25.7°`, `δ_a = -4.3°`,
+  `φ = +5.9°`). Retain baseline ailerons (`eta = 0.65–0.95`, `c_a/c = 0.25`, `±20°`), which pass MIL-STD-1797A Level 1
+  `t_30` across all four flight conditions (`1.19 s` approach vs `1.80 s`, `0.88 s` loiter vs `2.00 s`). Data words:
+  `data/task12/pd_r2_detailed_design_rulings.yaml`. Override: the owner's.
 

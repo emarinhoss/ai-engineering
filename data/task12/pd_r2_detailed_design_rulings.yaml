@@ -2,7 +2,7 @@
 # Preserves the historical 2026-12-29 Gate C snapshot in data/task12/pd_r2_closure_rulings.yaml untouched.
 
 r2_detailed_design:
-  date: "2026-12-31"
+  date: "2027-01-01"
   by: "Éder (owner)"
   baseline_gatec_decision: "PD-40"
   cnbeta_record: "runs/task12/r2_risks/cnbeta/cnbeta_vspaero.json"
@@ -13,6 +13,8 @@ r2_detailed_design:
   shaft_detail_report: "docs/validation/2026-12-30_task12_r2_shaft_detail.md"
   o1_lowre_record: "runs/t12_o1_lowre/summary.json"
   o1_lowre_report: "docs/validation/2026-12-30_task12_o1_lowre_sweep.md"
+  flight_dynamics_record: "runs/task12/r2_risks/flight_dynamics/flight_dynamics.json"
+  flight_dynamics_report: "docs/validation/2027-01-01_task12_r2_flight_dynamics.md"
 
 adopted_vertical_tail:
   decision: "PD-41"
@@ -78,6 +80,43 @@ wing_tip_lowre_detailing:
   r2_ledger_band: [1.228734, 1.606806]
   absolute_o1_gate_status: "FAIL (frozen data/task12/o1_su2_polar_validation.yaml untouched)"
 
+adopted_flight_dynamics_controls:
+  decision: "PD-43"
+  wing_dihedral_deg: 2.0
+  declined_dihedral_trade_deg: 2.5
+  aileron:
+    eta_start: 0.65
+    eta_end: 0.95
+    cf_c: 0.25
+    max_deg: 20.0
+    approach_t30_s: 1.19
+    loiter_t30_s: 0.88
+  elevator:
+    eta_start: 0.10
+    eta_end: 0.95
+    cf_c: 0.35
+    max_up_deg: -28.0
+    max_down_deg: 20.0
+    takeoff_rotation_de_deg: -22.3
+    takeoff_rotation_margin_deg: 5.7
+    ep4_recovery_time_s: 2.23
+    ep4_peak_speed_kt: 120.3
+  rudder:
+    eta_start: 0.10
+    eta_end: 0.95
+    cf_c: 0.40
+    max_deg: 30.0
+    approach_max_crosswind_kt: 28.9
+    approach_25kt_within_limits: true
+    approach_crosswind_limiter: "rudder_30deg"
+  bare_airframe_mil_std_1797a:
+    overall_level1_points: "8/8 (40/40 mode checks)"
+    min_dutch_roll_zeta: 0.112
+    min_dutch_roll_zeta_wn_rad_s: 0.153
+    approach_spiral_t2_s: 16.7
+    loiter_spiral_t2_s: 46.0
+    yaw_damper_required: false
+
 rulings:
   - item: "Detailed-design vertical-tail sizing"
     decision: "PD-41"
@@ -95,6 +134,10 @@ rulings:
     decision: "PD-42"
     ruling: "Specify 2-3 deg outboard washout in detailed wing lofting to protect root-first stall, close computational O-1 under PD-39 (absolute O-1 gate stays FAIL), and carry O-3 strictly as a vendor RFQ gate."
     evidence: "14-case Re=3.0M/1.8M SU2 SST v2 sweep confirms attached linear polars/moments and places all four NACA-824-anchored Re=1.8M predictions (1.298-1.361) inside r2's [1.2287, 1.6068] ledger band; r2 holds >= 8.0 h loiter down to prop_real_to_ideal = 0.80."
+  - item: "Wing dihedral and primary control-surface sizing (Spec 009)"
+    decision: "PD-43"
+    ruling: "Adopt +2.0 deg low-wing geometric dihedral, resized elevator (eta 0.10-0.95, c_e/c_h = 0.35, -28/+20 deg), resized rudder (eta 0.10-0.95, c_r/c_v = 0.40, +/-30 deg on PD-41 vt_span_p10), and baseline ailerons (eta 0.65-0.95, c_a/c = 0.25, +/-20 deg)."
+    evidence: "3D OpenVSP 3.57.1 / VSPAERO 6-DOF study achieves 8/8 MIL-STD-1797A Level 1 across all five bare-airframe modes (40/40 checks; min Dutch-roll zeta*wn = 0.153 rad/s, spiral T_2 = 16.7 s approach / 46.0 s loiter; beating both 0 deg 4/8 and +2.5 deg 5/8), widens 41.3 kt takeoff rotation margin to +5.7 deg (-22.3 deg vs -28 deg), arrests EP-4 dive in 2.23 s (V_peak = 120.3 kt), and raises steady 90-deg approach crosswind capability to 28.9 kt (25 kt PASS)."
 
 carried_risk_dispositions:
   - decision: "PD-34 / PD-40 -> PD-41"
@@ -109,6 +152,9 @@ carried_risk_dispositions:
   - decision: "O-1 / PD-39 -> PD-42"
     status: "closed computationally (2-3 deg outboard washout specified)"
     summary: "14-case Re=3.0M/1.8M SU2 SST v2 sweep completed; all NACA-anchored 1.8M CL_max predictions (1.298-1.361) fall inside r2 ledger band; frozen absolute O-1 gate stays FAIL."
+  - decision: "Spec 009 -> PD-43"
+    status: "closed (6-DOF bare-airframe Level 1 & control sizing adopted)"
+    summary: "Adopted +2.0 deg wing dihedral, elevator c_e/c_h = 0.35 (-28/+20 deg), rudder c_r/c_v = 0.40 (+/-30 deg), and aileron c_a/c = 0.25 (+/-20 deg); 8/8 Level 1 bare-airframe across all 5 modes, +5.7 deg rotation margin, 28.9 kt steady 90-deg approach crosswind."
   - decision: "PD-14"
     status: "diagnosed & bounded on r2"
     summary: "OpenVSP 3.57.1 CompGeom whole areas agree 0.1-1.3%; wetted discrepancy (-1.27% total) traced to intersection-trimming discretization and shifts r2 CD0 by +1.10% (-0.053 h loiter)."
