@@ -37,7 +37,7 @@ from geometry3d import openvsp_check as oc
 from prelim import r2_cnbeta_vspaero as rv
 
 THICK_SET, THIN_SET = rv.THICK_SET, rv.THIN_SET
-BULK = rv.BULK + (".stab", ".polar")
+BULK = rv.BULK + (".stab", ".polar", ".tag", ".taglist", ".flt")
 KEEP_COLUMNS = rv.KEEP_COLUMNS
 
 
