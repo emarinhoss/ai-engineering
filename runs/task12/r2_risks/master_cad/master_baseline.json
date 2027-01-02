@@ -1,0 +1,298 @@
+{
+  "generated_at": "2027-01-02T00:13:01Z",
+  "inputs": {
+    "design": "runs/task12/pd/2026-12-27/r2_closure/pass3/r2/design_pusher.json",
+    "design_sha256": "69fd4fc3a3b2ae3df7b78018a9ab3715b8c09e24a273736d056f17beadd5c9c1",
+    "rulings": "data/task12/pd_r2_detailed_design_rulings.yaml",
+    "rulings_sha256": "37514efbe7ff7afa4e412cd19691b4ed5865bbd6a21d122b3928fb76a3c477bf",
+    "spec007_cnbeta_sha256": "feb9227910285671c321e10501ec75d1892969c223c4ec887d78645f4df4a63c",
+    "spec008_shaft_sha256": "b4a9666392a637702ff30c086cf1413533a4e302536245522d6feb9babed66d8",
+    "spec009_fd_sha256": "bf2c787aac634018ebda651dce7169e6dc956c68cddee2cabf8ad8d6023cc6f2"
+  },
+  "openvsp_meta": {
+    "openvsp": "OpenVSP 3.57.1",
+    "python": "3.12.16"
+  },
+  "post_pd43_geometry": {
+    "wing_area_ft2": 260.1888337097027,
+    "wing_span_ft": 42.676947359996575,
+    "wing_mac_ft": 6.389097379527261,
+    "wing_x_le_ft": 10.067465260806369,
+    "wing_washout_deg": 2.5,
+    "wing_dihedral_deg": 2.0,
+    "vt_height_factor": 1.1,
+    "controls": {
+      "aileron": {
+        "eta_start": 0.65,
+        "eta_end": 0.95,
+        "cf_c": 0.25,
+        "max_deg": 20.0
+      },
+      "elevator": {
+        "eta_start": 0.1,
+        "eta_end": 0.95,
+        "cf_c": 0.35,
+        "max_up_deg": -28.0,
+        "max_down_deg": 20.0
+      },
+      "rudder": {
+        "eta_start": 0.1,
+        "eta_end": 0.95,
+        "cf_c": 0.4,
+        "max_deg": 30.0
+      }
+    }
+  },
+  "cad_exports": {
+    "vsp3": {
+      "file": "r2_post_pd43.vsp3",
+      "bytes": 1028307
+    },
+    "step": {
+      "file": "r2_post_pd43.stp.gz",
+      "bytes": 11109178,
+      "uncompressed_bytes": 63592178
+    },
+    "stl": {
+      "file": "r2_post_pd43.stl",
+      "bytes": 9710356
+    }
+  },
+  "reconciliation": {
+    "mass_buildup": {
+      "r2_gatec_W0_lb": 3382.454838226135,
+      "r2_gatec_We_lb": 1942.622868859197,
+      "r2_gatec_fuel_lb": 939.8301500768705,
+      "payload_lb": 500.0,
+      "pd41_vt_span_p10_delta_lb": 3.413238070241885,
+      "pd42_shaft_7075t6_delta_lb": 5.010249076949659,
+      "pd43_dihedral_controls_delta_lb": 0.0,
+      "total_we_delta_lb": 8.423487147191544,
+      "post_pd43_We_lb": 1951.0463560063886
+    },
+    "fixed_mtow_mode": {
+      "W0_lb": 3382.454838226135,
+      "fuel_lb": 931.406662929679,
+      "wing_loading_psf": 13.0,
+      "x_cg_takeoff_ft": 12.847213879726066,
+      "x_cg_zero_fuel_ft": 12.932376380492551,
+      "sm_zero_fuel_p4": 0.08626648279598706,
+      "sm_zero_fuel_spec009_vlm": 0.11732371613531392,
+      "min_payload_off_ballast_p4_lb": 435.83384425445354,
+      "loiter_h_est": 8.557930302458725,
+      "delta_loiter_min": -6.085949430601474,
+      "meets_8h_target": true
+    },
+    "fixed_fuel_mode": {
+      "W0_lb": 3390.878325373327,
+      "fuel_lb": 939.8301500768705,
+      "wing_loading_psf": 13.032374514413597,
+      "x_cg_takeoff_ft": 12.846657154968597,
+      "x_cg_zero_fuel_ft": 12.932376380492551,
+      "sm_zero_fuel_p4": 0.08626648279598706,
+      "sm_zero_fuel_spec009_vlm": 0.11732371613531392,
+      "loiter_h_est": 8.603195001147371,
+      "delta_loiter_min": -3.3700675092827126,
+      "meets_8h_target": true
+    },
+    "wetted_area_and_cd0": {
+      "r2_compgeom_fine_wetted_ft2": {
+        "fuselage": 274.1628699430894,
+        "wing": 475.9479902293808,
+        "horizontal_tail": 267.29409702979734,
+        "vertical_tail": 58.342608077345126,
+        "sponson_left": 50.579441620754935,
+        "sponson_right": 50.57944162075494,
+        "turret": 1.9581156297719666
+      },
+      "post_pd43_compgeom_fine_wetted_ft2": {
+        "fuselage": 274.1634039401564,
+        "wing": 478.2206733688351,
+        "horizontal_tail": 267.25949742068235,
+        "vertical_tail": 65.03616361506549,
+        "sponson_left": 52.346122258849284,
+        "sponson_right": 52.3461222588493,
+        "turret": 1.958115629771966
+      },
+      "r2_5part_wetted_ft2": 1176.9064485211225,
+      "post_pd43_5part_wetted_ft2": 1189.371982862438,
+      "delta_5part_wetted_ft2": 12.46553434131556,
+      "r2_total_wetted_ft2": 1178.8645641508945,
+      "post_pd43_total_wetted_ft2": 1191.3300984922098,
+      "r2_pdrag_hoerner_loiter": 0.016796234216634794,
+      "post_pd43_pdrag_hoerner_loiter": 0.016983884225956532,
+      "delta_pdrag_hoerner_pct": 1.1172147691051633,
+      "r2_pdrag_torenbeek_loiter": 0.017596013161902044,
+      "post_pd43_pdrag_torenbeek_loiter": 0.017792085677048305,
+      "delta_pdrag_torenbeek_pct": 1.1143007983807764,
+      "r2_stage1_cd0_loiter": 0.02024389761112256,
+      "post_pd43_cd0_loiter_analytic": 0.020355273243050313,
+      "delta_cd0_analytic_pct": 0.5501689154294133,
+      "delta_cd0_vsp_vs_stage1_pct": 0.9269460502439941
+    },
+    "reference_nps": {
+      "x_np_p4_multhopp_ft": 13.483541339665425,
+      "x_np_spec009_vlm_ft": 13.681969027809085,
+      "r2_loiter_base_h": 8.65936279296875
+    }
+  },
+  "clearances_and_masking": {
+    "turret_masking_post_pd43_stl": {
+      "center_origin": {
+        "sponson_masked_pct": 1.937216454279558,
+        "sponson_only_masked_pct": 1.937216454279558,
+        "total_airframe_masked_pct": 1.9420647141633127,
+        "clear_hemisphere_pct": 98.05793528583669
+      },
+      "bottom_origin": {
+        "sponson_masked_pct": 0.36843526097298274,
+        "sponson_only_masked_pct": 0.36843526097298274,
+        "total_airframe_masked_pct": 0.36843526097298274,
+        "clear_hemisphere_pct": 99.63156473902701
+      },
+      "spec006_baseline_center_sponson_pct": 1.917897211114888,
+      "spec006_baseline_bottom_sponson_pct": 0.36843526097298274
+    },
+    "dihedral_clearances": {
+      "wing_dihedral_deg": 2.0,
+      "wing_lift_at_sponson_ft": 0.17153513134054688,
+      "wing_lift_at_sponson_in": 2.0584215760865625,
+      "wingtip_lift_ft": 0.744701991831504,
+      "wingtip_lift_in": 8.936423901978047,
+      "wingtip_static_ground_0deg_ft": 7.282985892700432,
+      "wingtip_static_ground_pd43_ft": 8.027687884531936,
+      "wingtip_bank10_ground_0deg_ft": 3.5829782609514647,
+      "wingtip_bank10_ground_pd43_ft": 4.316366556190763,
+      "wingtip_bank10_positive_clearance": true
+    },
+    "tail_and_prop_clearances": {
+      "vt_height_pd41_ft": 7.740341234854949,
+      "vt_straight_te_x_ft": 28.768840925250316,
+      "prop_plane_x_ft": 30.581127478072055,
+      "tail_to_prop_clearance_ft": 1.812286552821739,
+      "prop_rotation_clearance_in": 16.5
+    },
+    "stl_part_bboxes": {
+      "overall": {
+        "min_ft": [
+          -4.6259292693e-18,
+          -21.331631521,
+          -2.4825805279
+        ],
+        "max_ft": [
+          31.467427832,
+          21.331631521,
+          8.3629259355
+        ],
+        "n_triangles": 32976
+      },
+      "fuselage": {
+        "min_ft": [
+          -4.6259292693e-18,
+          -1.7704546868,
+          -1.7704546868
+        ],
+        "max_ft": [
+          31.467427832,
+          1.7704546868,
+          1.7704546868
+        ],
+        "n_triangles": 11712
+      },
+      "wing": {
+        "min_ft": [
+          10.067465261,
+          -21.331631521,
+          -0.70679562787
+        ],
+        "max_ft": [
+          18.476715972,
+          21.331631521,
+          0.84021121813
+        ],
+        "n_triangles": 4208
+      },
+      "horizontal_tail": {
+        "min_ft": [
+          21.85449028,
+          -11.756537804,
+          0.59257633621
+        ],
+        "max_ft": [
+          29.692182149,
+          11.756537804,
+          1.5319692879
+        ],
+        "n_triangles": 4208
+      },
+      "vertical_tail": {
+        "min_ft": [
+          22.514019725,
+          -0.3748383483,
+          0.62258470061
+        ],
+        "max_ft": [
+          28.768840925,
+          0.3748383483,
+          8.3629259355
+        ],
+        "n_triangles": 2288
+      },
+      "sponson_left": {
+        "min_ft": [
+          3.9071519534,
+          -5.6603325158,
+          -2.4825805279
+        ],
+        "max_ft": [
+          15.508394359,
+          -4.1699027339,
+          -0.24206516944
+        ],
+        "n_triangles": 3520
+      },
+      "sponson_right": {
+        "min_ft": [
+          3.9071519534,
+          4.1699027339,
+          -2.4825805279
+        ],
+        "max_ft": [
+          15.508394359,
+          5.6603325158,
+          -0.24206516944
+        ],
+        "n_triangles": 3520
+      },
+      "turret": {
+        "min_ft": [
+          2.3827274989,
+          -0.45,
+          -2.2204546868
+        ],
+        "max_ft": [
+          3.2827274989,
+          0.45,
+          -1.3204546868
+        ],
+        "n_triangles": 3520
+      }
+    }
+  },
+  "master_scorecard": {
+    "r5_ellipsoid_r3": 1.0449,
+    "pd41_l2_cn_beta": 0.07906820616061358,
+    "shaft_bom_lb": 15.52951152383088,
+    "shaft_1p_margin_pct": 26.742119240660585,
+    "shaft_whirl_ratio": 5.026612809617619,
+    "fq_overall_l1": "8/8",
+    "rotation_de_deg": -22.336132157491672,
+    "rotation_margin_deg": 5.663867842508328,
+    "approach_max_cw_kt": 28.90430395043092,
+    "ep4_recovery_s": 2.2299999999999964
+  },
+  "figures": {
+    "cad_orthographic_3view": "docs/validation/figures/2027-01-01_task12_r2_master_cad/cad_orthographic_3view.png",
+    "cad_3d_beauty_renders": "docs/validation/figures/2027-01-01_task12_r2_master_cad/cad_3d_beauty_renders.png"
+  }
+}
